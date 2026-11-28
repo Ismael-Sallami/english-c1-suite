@@ -15,10 +15,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Subida y publicación en jobs separados (patrón oficial): el deploy empieza
+  # cuando el artefacto ya está registrado. En un solo job fallaba a veces con
+  # "No artifacts named github-pages" al subir los audios (~31 MB).
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,6 +32,22 @@ jobs:
         with:
           path: "./site"
 
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Retry deploy (fallo puntual de artefactos)
+        if: failure()
+        run: sleep 20
+
+      - name: Deploy to GitHub Pages (reintento)
+        if: failure()
+        id: deployment_retry
         uses: actions/deploy-pages@v4
