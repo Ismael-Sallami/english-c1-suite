@@ -46,11 +46,17 @@ function playFile(src, onProgress) {
   return new Promise((resolve) => {
     const a = new Audio(src);
     boost(a);
-    let stopped = false;
-    current = { stop() { stopped = true; a.pause(); resolve(); } };
+    let stopped = false, finished = false, watchdog = null;
+    const finish = () => { if (finished) return; finished = true; clearTimeout(watchdog); onProgress(1); resolve(); };
+    current = { stop() { stopped = true; a.pause(); finish(); } };
     a.addEventListener("timeupdate", () => a.duration && onProgress(a.currentTime / a.duration));
-    a.addEventListener("ended", () => { onProgress(1); if (!stopped) resolve(); });
-    a.addEventListener("error", () => resolve());
+    a.addEventListener("ended", () => { if (!stopped) finish(); });
+    a.addEventListener("error", () => finish());
+    // Red de seguridad: si el navegador no emite "ended", se da por terminado por duración.
+    a.addEventListener("playing", () => {
+      clearTimeout(watchdog);
+      if (a.duration && isFinite(a.duration)) watchdog = setTimeout(finish, ((a.duration - a.currentTime) / (a.playbackRate || 1)) * 1000 + 4000);
+    });
     a.play().catch(() => {
       // Autoplay bloqueado: pedir un clic.
       const b = document.createElement("button");

@@ -53,7 +53,7 @@ async function hub() {
       <button class="btn small ghost" id="theme">◐</button></div></div>
     <section class="hero">
       <h1>Trinity ISE Digital · Simulador C1</h1>
-      <p>Cinco exámenes completos de la ruta C1–C2 con el formato, los tiempos y la interfaz del examen real. Writing y Speaking los corrige Antigravity con las <i>rating scales</i> oficiales de Trinity. Para tener el C1 necesitas al menos <b>105/150 en cada módulo</b>.</p>
+      <p>Cinco exámenes completos de la ruta C1–C2 con el formato, los tiempos y la interfaz del examen real. Writing y Speaking los corrige Antigravity con las <i>rating scales</i> oficiales de Trinity. El C1 empieza en <b>105/150</b>. Trinity da nota por módulo y un nivel global; confirma con la UGR si exigen C1 en cada destreza.</p>
       ${days > 0 ? `<span class="countdown">Faltan ${days} días · 10 de diciembre</span>` : ""}
     </section>
     ${h.local ? "" : `<div class="notice info" style="margin-bottom:10px"><b>Estás en modo web.</b> Levelling, Reading, Listening y Gramática se corrigen aquí mismo. Para que Antigravity corrija Writing y Speaking, abre el simulador en local con <code>./start.sh</code> (repo english-c1-suite).</div>`}
@@ -132,13 +132,16 @@ function levelBar({ autos = {}, graded = [], pending = [] }, title = "Tu nivel h
   const pend = new Set(pending.map((p) => SKILL_OF_TASK(p.task)));
   const vals = Object.values(mods);
   const min = vals.length ? Math.min(...vals) : null;
+  const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+  const prov = vals.length < 4 ? " (provisional)" : "";
   return `<section class="card flat stack"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3>${esc(title)}</h3>
-    ${min != null ? `<span>Nivel certificable${vals.length < 4 ? " provisional" : ""}: <span class="cefr ${min >= 105 ? "pass" : "fail"}">${cefrFromScore(min)}</span> <b>${min}</b>/150</span>` : ""}</div>
+    ${avg != null ? `<span style="display:flex;gap:14px;flex-wrap:wrap"><span title="Media de los módulos: estimación del combined level de Trinity">Nivel global${prov}: <span class="cefr ${avg >= 105 ? "pass" : "fail"}">${cefrFromScore(avg)}</span> <b>${avg}</b></span>
+      <span title="Escenario prudente: si se exige el nivel en cada destreza">Mínimo: <span class="cefr ${min >= 105 ? "pass" : "fail"}">${cefrFromScore(min)}</span> <b>${min}</b></span></span>` : ""}</div>
     <div class="module-scores">${skills.map((s) => mods[s] != null
       ? `<div class="mscore"><span class="small muted">${s}</span><b>${mods[s]}</b><span class="cefr ${mods[s] >= 105 ? "pass" : "fail"}">${cefrFromScore(mods[s])}</span></div>`
       : `<div class="mscore"><span class="small muted">${s}</span><b class="muted">—</b><span class="small muted">${pend.has(s) ? "se corrige al final" : "pendiente"}</span></div>`).join("")}
       ${autos.levelling ? `<div class="mscore"><span class="small muted">Levelling (no puntúa)</span><b>${autos.levelling.correct}/${autos.levelling.total}</b></div>` : ""}</div>
-    <p class="small muted">Para el C1 necesitas ≥ 105 en cada destreza (cuenta la más baja). Speaking = (T1 + T2 + 1,5·T3 + 1,5·T4) / 5 · Writing = (T1 + 1,5·T2) / 2,5 · Reading/Listening: estimación lineal (70 % ≈ 105).</p></section>`;
+    <p class="small muted">Global = media de los módulos (estimación; Trinity da un <i>combined level</i> sin publicar la fórmula). Mínimo = escenario prudente si se exige C1 en cada destreza: confírmalo con la UGR. Speaking = (T1 + T2 + 1,5·T3 + 1,5·T4) / 5 · Writing = (T1 + 1,5·T2) / 2,5 · Reading/Listening: estimación lineal (70 % ≈ 105).</p></section>`;
 }
 
 // ---------------------------------------------------------------- práctica

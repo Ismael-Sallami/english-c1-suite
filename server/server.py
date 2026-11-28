@@ -130,7 +130,7 @@ def build_prompt(task: str) -> str:
         if speaking else
         "The candidate typed the answer under exam conditions (time limit and word limits in task.json)."
     )
-    return f"""You are a senior, strict, trained Trinity College London ISE Digital examiner.
+    return f"""You are a senior, trained and calibrated Trinity College London ISE Digital examiner.
 Mark one candidate response for: {name}. The candidate is aiming for CEFR C1.
 
 Files in the current directory (read ALL of them before marking):
@@ -147,9 +147,11 @@ Rules:
   text / Delivery). maxBand = top band of that scale.
 - Respect word limits: in Writing, text beyond the maximum word count is ignored by real examiners; copied
   chunks from sources get no credit.
-- Be honest and demanding: do not inflate. A C1 pass on the 0–150 module scale starts at 105
-  (C2 130, B2 80, B1 55). estimatedScore = your best estimate of the candidate's 0–150 scaled score
-  for this task's performance; overallCefr one of A2, B1, B2, C1, C2 (you may add +/-).
+- Mark exactly as a calibrated official Trinity examiner would: best fit to the band descriptors, neither lenient
+  nor harsher than the rubric. Do not penalise beyond what the descriptors say; minor slips that do not impede
+  communication are expected at C1. A C1 pass on the 0–150 module scale starts at 105 (C2 130, B2 80, B1 55).
+  Map bands to the scale consistently: a response that best fits the C1-level descriptors of the rubric should
+  get 105–129. estimatedScore = your best estimate of the candidate's 0–150 scaled score for this task's performance; overallCefr one of A2, B1, B2, C1, C2 (you may add +/-).
 - errors: list EVERY language error you find (grammar, vocabulary, collocation, spelling, register, cohesion),
   quoting the exact original fragment, the correction, a short type label, and a brief explanation IN SPANISH.
 - summary, strengths, improvements and justifications: write them IN SPANISH, concrete, referring to the rubric

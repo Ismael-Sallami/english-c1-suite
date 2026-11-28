@@ -210,19 +210,31 @@ export async function runListening(exam, ui, only = null, { onTaskDone } = {}) {
       <div class="panel"><div class="platform">📝 Notepad</div><textarea class="notepad" placeholder="Click here to take notes"></textarea></div></div>`);
     const upd = () => ui.progress(Object.keys(answers).length, total);
     bindMC(ui.body, answers, upd); upd();
-    ui.showNext(false);
     const st = $("#st", ui.body), cd = $("#cd", ui.body), ab = $("#ab", ui.body);
-    try {
-      await ui.guard(countdown(t.previewSeconds || 25, (l) => (cd.textContent = Math.ceil(l))));
+    // "Next" siempre disponible: puedes enviar cuando quieras (corta el audio que esté sonando).
+    let skipped = false, waiting = null;
+    const nextP = ui.waitNext({ label: "Submit ›" }).then(() => { skipped = true; waiting?.skip?.(); stopAudio(); });
+    const flow = (async () => {
+      waiting = countdown(t.previewSeconds || 25, (l) => (cd.textContent = Math.ceil(l)));
+      await waiting;
       cd.textContent = "";
-      for (let p = 1; p <= plays; p++) {
+      for (let p = 1; p <= plays && !skipped; p++) {
         st.textContent = `▶ Playing (${p} of ${plays})`;
-        await ui.guard(play(`${exam.id}/listening-${t.i + 1}`, t.script, t.speakers, (x) => (ab.style.width = `${x * 100}%`)));
-        if (p < plays) { st.textContent = "Second listening in…"; await ui.guard(countdown(5, (l) => (cd.textContent = Math.ceil(l)))); cd.textContent = ""; ab.style.width = "0"; }
+        ab.style.width = "0";
+        await play(`${exam.id}/listening-${t.i + 1}`, t.script, t.speakers, (x) => (ab.style.width = `${x * 100}%`));
+        if (p < plays && !skipped) {
+          st.textContent = "Second listening in…";
+          waiting = countdown(5, (l) => (cd.textContent = Math.ceil(l)));
+          await waiting;
+          cd.textContent = "";
+        }
       }
-      st.textContent = "Recording finished. Check your answers.";
-      await ui.waitNext();
-    } catch (e) { stopAudio(); if (e instanceof TimeUp) break; throw e; }
+      if (!skipped) st.textContent = "Recording finished. Check your answers and select Submit.";
+    })();
+    try {
+      await nextP;
+      await Promise.race([flow, sleep(300)]);
+    } catch (e) { skipped = true; waiting?.skip?.(); stopAudio(); if (e instanceof TimeUp) break; throw e; }
     if (onTaskDone && t !== tasks[tasks.length - 1]) await onTaskDone(t, answers, "listening");
   }
   return gradeMC("listening", tasks, answers);
@@ -321,7 +333,7 @@ export function writingContext(exam, which) {
 
 async function recordStep(ui, { label, seconds, practice }) {
   const box = $("#rec", ui.body);
-  box.innerHTML = `<span class="rec-dot"></span><span class="status">Record your response now</span><span class="big-count" id="rc">${fmtTime(seconds)}</span><div class="bar rec"><i id="rb"></i></div>${practice ? `<button class="btn small ghost" id="stop-rec">Terminar respuesta</button>` : ""}`;
+  box.innerHTML = `<span class="rec-dot"></span><span class="status">Record your response now</span><span class="big-count" id="rc">${fmtTime(seconds)}</span><div class="bar rec"><i id="rb"></i></div><button class="btn small ghost" id="stop-rec">Terminar respuesta</button>`;
   const rc = $("#rc", box), rb = $("#rb", box);
   const p = record(seconds, (l) => { rc.textContent = fmtTime(l); rb.style.width = `${(1 - l / seconds) * 100}%`; });
   const stop = $("#stop-rec", box);
@@ -333,8 +345,10 @@ async function recordStep(ui, { label, seconds, practice }) {
 
 async function prep(ui, seconds, text = "Prepare your answer") {
   const box = $("#rec", ui.body);
-  box.innerHTML = `<span class="status">${esc(text)}</span><span class="big-count" id="pc">${seconds}</span><div class="bar"><i id="pb"></i></div>`;
-  await ui.guard(countdown(seconds, (l) => { $("#pc", box).textContent = Math.ceil(l); $("#pb", box).style.width = `${(1 - l / seconds) * 100}%`; }));
+  box.innerHTML = `<span class="status">${esc(text)}</span><span class="big-count" id="pc">${seconds}</span><div class="bar"><i id="pb"></i></div><button class="btn small ghost" id="skip-prep">Empezar ya</button>`;
+  const c = countdown(seconds, (l) => { $("#pc", box).textContent = Math.ceil(l); $("#pb", box).style.width = `${(1 - l / seconds) * 100}%`; });
+  $("#skip-prep", box).onclick = () => c.skip();
+  await ui.guard(c);
 }
 
 async function speak(ui, key, text, voice = "female", who = "L") {

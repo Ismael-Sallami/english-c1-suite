@@ -269,43 +269,35 @@
    "script": [
     {
      "speaker": "Priya",
-     "text": "So I finally signed up for that river monitoring project I've been banging on about. You know, the one where volunteers test the water for nitrates and phosphates?"
+     "text": "So I finally signed up for that river monitoring project I've been banging on about, where volunteers test the water for nitrates and phosphates."
     },
     {
      "speaker": "Tom",
-     "text": "Oh, right, the citizen science thing. Honestly, Priya, I'm a bit torn about those. I mean, it's lovely that people get involved, but can you really trust data collected by enthusiastic amateurs with a plastic test kit?"
+     "text": "Oh, the citizen science thing. Honestly, I'm a bit torn. It's lovely that people get involved, but can you really trust data collected by enthusiastic amateurs with a plastic test kit?"
     },
     {
      "speaker": "Priya",
-     "text": "That's the first thing everybody says, and, to be fair, it was my worry too. But the coordinators were really upfront about it. Every volunteer does a short training session, and then a random sample of readings gets checked against lab results. Apparently the discrepancy is smaller than you'd think."
+     "text": "That was my worry too. But every volunteer gets trained, and a random sample of readings is checked against lab results. The discrepancy is smaller than you'd think."
     },
     {
      "speaker": "Tom",
-     "text": "Hm, smaller than I'd think isn't exactly a ringing endorsement."
+     "text": "Smaller than I'd think isn't exactly a ringing endorsement."
     },
     {
      "speaker": "Priya",
-     "text": "Ha, no, fair enough. But here's the thing, it's the scale. A single university team could never sample two hundred sites every fortnight. Volunteers can. So you trade a bit of precision for sheer coverage, and when you're looking for patterns, like a spike after heavy rain, coverage matters more."
+     "text": "But here's the thing, it's the scale. A single university team could never sample two hundred sites every fortnight. So you trade a bit of precision for sheer coverage, and when you're looking for patterns, like a spike after heavy rain, coverage matters more."
     },
     {
      "speaker": "Priya",
-     "text": "And actually, one of the findings from our local stretch was that a farm drain nobody had flagged was leaking into the river. A volunteer noticed the readings jumped every Tuesday."
+     "text": "One finding from our local stretch was that a farm drain nobody had flagged was leaking into the river. A volunteer noticed the readings jumped every Tuesday."
     },
     {
      "speaker": "Tom",
-     "text": "Every Tuesday? That's oddly specific."
+     "text": "Right, so that's genuinely useful. I'd assumed it was mostly a feel-good exercise."
     },
     {
      "speaker": "Priya",
-     "text": "Turned out to be when they cleaned out the milking sheds. The council's now investigating."
-    },
-    {
-     "speaker": "Tom",
-     "text": "Right, so that's genuinely useful. I'll admit I'd assumed it was mostly a feel-good exercise, a way for people to say they'd contributed to science."
-    },
-    {
-     "speaker": "Priya",
-     "text": "Well, I'd be lying if I said that wasn't part of the appeal for me. It's quite satisfying. But the other thing the coordinator said, which stuck with me, is that the real risk isn't bad data, it's volunteers drifting away after a few months. Retention is the headache."
+     "text": "Well, that's part of the appeal for me, I'll admit. But the real risk isn't bad data, it's volunteers drifting away after a few months. Retention is the headache."
     },
     {
      "speaker": "Tom",

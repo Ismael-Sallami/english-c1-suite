@@ -398,19 +398,19 @@
       "script": [
         {
           "speaker": "Chair",
-          "text": "Good evening, everyone, and welcome to this evening's discussion on the future of tourism in our old town. With me are Dr Elena Marsh, an urban geographer, and Tomas Reyes, who runs a family guesthouse in the historic quarter. Elena, perhaps you could start us off by saying what you mean by overtourism, because the word gets used rather loosely."
+          "text": "Good evening, and welcome to tonight's discussion on tourism in our old town. With me are Dr Elena Marsh, an urban geographer, and Tomas Reyes, who runs a family guesthouse in the historic quarter. Elena, what do you mean by overtourism?"
         },
         {
           "speaker": "Elena",
-          "text": "Certainly. It isn't simply a matter of large numbers. A city can host millions of visitors and cope perfectly well if they are spread out through the year and across many districts. Overtourism describes the point at which visitors start to degrade the place for those who live there, so you see rents rise, shops that serve locals replaced by souvenir stands, and ordinary residents leaving. The crucial indicator, in my view, is not footfall but displacement."
+          "text": "Certainly. It isn't simply a matter of large numbers. Overtourism describes the point at which visitors start to degrade the place for those who live there, so you see rents rise, local shops replaced by souvenir stands, and residents leaving. The crucial indicator, in my view, is not footfall but displacement."
         },
         {
           "speaker": "Tomas",
-          "text": "Can I come in there? Because I accept that, but from where I stand it's a little unfair to treat us as villains. My family has run that guesthouse for forty years. Without visitors, half the street would be boarded up, and I'm not sure the neighbours who complain would be any happier living among empty shops."
+          "text": "Can I come in there? Because I accept that, but from where I stand it's a little unfair to treat us as villains. My family has run that guesthouse for forty years. Without visitors, half the street would be boarded up."
         },
         {
           "speaker": "Elena",
-          "text": "I don't doubt that, Tomas, and I wouldn't paint small operators as the problem. The difficulty has changed over the last decade, because a great many flats have been taken off the housing market altogether and turned into short-term lets, often by investors who don't even live in the country."
+          "text": "I don't doubt that, Tomas, and I wouldn't paint small operators as the problem. The difficulty is that a great many flats have been taken off the housing market altogether and turned into short-term lets, often by investors who don't even live here."
         },
         {
           "speaker": "Tomas",
@@ -422,15 +422,15 @@
         },
         {
           "speaker": "Elena",
-          "text": "Partly. But quantity does matter at certain times. If twelve thousand people try to squeeze through one medieval street at noon in August, no amount of good behaviour will prevent damage to the fabric of the place. Which is why some cities have introduced timed tickets for certain sites, or small entry fees for day visitors. The evidence on fees is mixed, mind you. They raise money, but they haven't noticeably reduced numbers."
+          "text": "Partly. But quantity does matter at certain times. If twelve thousand people squeeze through one medieval street at noon in August, no good behaviour will prevent damage. Which is why some cities have introduced timed tickets, or small entry fees for day visitors. The evidence on fees is mixed, mind you. They raise money, but they haven't noticeably reduced numbers."
         },
         {
           "speaker": "Tomas",
-          "text": "And that worries me, because a fee puts off precisely the wrong people. Families on a budget stay away, while the cruise passengers who spend six hours ashore and buy nothing carry on regardless."
+          "text": "And that worries me, because a fee puts off precisely the wrong people. Families on a budget stay away, while cruise passengers who buy nothing carry on regardless."
         },
         {
           "speaker": "Elena",
-          "text": "That's a fair point, and it's why I'd argue for limiting cruise-ship landings, which have more impact than almost any other single factor, rather than charging everyone."
+          "text": "That's a fair point, and it's why I'd argue for limiting cruise-ship landings rather than charging everyone."
         },
         {
           "speaker": "Chair",
@@ -438,11 +438,11 @@
         },
         {
           "speaker": "Tomas",
-          "text": "Honestly, yes. If I had to choose, I'd far rather lose a few cruise days than lose the neighbourhood. What I'd want in return, though, is some say in how the money gets spent. At the moment, the tourist tax disappears into the general budget and I never see a bin or a bench to show for it."
+          "text": "Honestly, yes. I'd rather lose a few cruise days than the neighbourhood. What I'd want in return is some say in how the money gets spent."
         },
         {
           "speaker": "Elena",
-          "text": "There I think we've got a genuine area of agreement. The most successful schemes I've studied are the ones where revenue is visibly reinvested locally, and residents are consulted before decisions are made rather than after."
+          "text": "There I think we've got a genuine area of agreement. The best schemes I've studied are the ones where revenue is visibly reinvested locally, and residents are consulted before decisions are made rather than after."
         },
         {
           "speaker": "Chair",
@@ -537,23 +537,23 @@
       "script": [
         {
           "speaker": "Dr Okafor",
-          "text": "Good afternoon. I'd like to talk for a few minutes about what multilingualism actually does to the mind, because there's a lot of popular myth in this area. For decades, bilingual children were thought to be at a disadvantage. Teachers worried that two languages would compete for space, and some parents were even advised to drop their home language. We now know that advice was misguided."
+          "text": "Good afternoon. I'd like to talk about what multilingualism actually does to the mind, because there's a lot of popular myth here. For decades, bilingual children were thought to be at a disadvantage, and some parents were even advised to drop their home language. We now know that advice was misguided."
         },
         {
           "speaker": "Dr Okafor",
-          "text": "The picture emerging from research is more subtle. Bilingual speakers do tend to be better at what psychologists call executive control, which is the ability to switch attention, ignore distractions and hold information in mind. The explanation is fairly intuitive. If you speak two languages, both are active in your brain whenever you speak, and you constantly have to suppress the one you don't need. That's a kind of daily mental workout."
+          "text": "The picture emerging from research is more subtle. Bilingual speakers do tend to be better at what psychologists call executive control, which is the ability to switch attention and ignore distractions. The explanation is fairly intuitive. If you speak two languages, both are active in your brain whenever you speak, and you constantly have to suppress the one you don't need."
         },
         {
           "speaker": "Dr Okafor",
-          "text": "However, I should add a note of caution. Some of the early studies were small, and when larger ones were carried out the advantage in everyday tasks turned out to be modest, or in some cases impossible to detect. So I'd resist anyone who tells you that learning Spanish will make you cleverer. What is better supported is the finding that, among people who develop dementia, those who've used two languages for most of their lives show symptoms, on average, a few years later. The brain isn't protected from the disease, but it seems to compensate for longer."
+          "text": "However, I should add a note of caution. Some early studies were small, and when larger ones were carried out the advantage in everyday tasks turned out to be modest, or in some cases impossible to detect. So I'd resist anyone who tells you that learning Spanish will make you cleverer. What is better supported is the finding that, among people who develop dementia, those who've used two languages for most of their lives show symptoms, on average, a few years later. The brain isn't protected from the disease, but it seems to compensate for longer."
         },
         {
           "speaker": "Dr Okafor",
-          "text": "Now, what about adults who start from scratch? It's often assumed that after puberty the door closes. In fact, adults learn grammar and vocabulary faster than children in the early stages, because they can use analytical strategies children haven't developed. Where children win is in pronunciation and in the effortless, intuitive command of the sounds. But accent isn't the same as fluency, and plenty of highly proficient speakers have an accent."
+          "text": "Now, what about adults who start from scratch? It's often assumed that after puberty the door closes. In fact, adults learn grammar and vocabulary faster than children in the early stages, because they can use analytical strategies. Where children win is in pronunciation and in the effortless, intuitive command of the sounds. But accent isn't the same as fluency."
         },
         {
           "speaker": "Dr Okafor",
-          "text": "What matters most, I'd say, is not age but exposure and motivation. People who need a language to build a life, to talk to a partner or to find work, tend to progress further than those who study it purely as a hobby. Which, I suppose, is why apps alone rarely produce fluency. They keep you practising, but they seldom push you into the uncomfortable situation of having to make yourself understood, and that discomfort seems to be where the learning happens."
+          "text": "What matters most, I'd say, is not age but exposure and motivation. People who need a language to build a life tend to progress further than those who study it purely as a hobby. Which is why apps alone rarely produce fluency. They keep you practising, but they seldom push you into the uncomfortable situation of having to make yourself understood."
         },
         {
           "speaker": "Dr Okafor",
@@ -561,7 +561,7 @@
         },
         {
           "speaker": "Host",
-          "text": "Thank you, Dr Okafor. That was refreshingly honest. I think what stands out for me is that the myth about confusion has been completely overturned, but the myth about superpowers is being treated with equal scepticism. Perhaps the key takeaway for parents is that there's no need to worry about raising children with two languages, while for adults it's never too late to begin, provided they put themselves in real conversations rather than relying on an app. It's a pleasing conclusion that learning a language is as much a social act as an intellectual one."
+          "text": "Thank you, Dr Okafor. That was refreshingly honest. Perhaps the key takeaway for parents is that there's no need to worry about raising children with two languages, while for adults it's never too late to begin, provided they put themselves in real conversations rather than relying on an app. Learning a language is as much a social act as an intellectual one."
         }
       ],
       "questions": [
