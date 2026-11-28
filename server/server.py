@@ -107,6 +107,9 @@ GRADE_SCHEMA = {
 
 JOBS: dict[str, dict] = {}
 JOBS_LOCK = threading.Lock()
+# Una corrección cada vez: dos agy en paralelo pasaban de 3 GB y el sistema mataba el servidor.
+GRADE_SLOT = threading.Semaphore(int(os.environ.get("ISE_GRADE_PARALLEL", "1")))
+AGY_MEM = os.environ.get("ISE_AGY_MEMORY", "2500M")
 _WHISPER = None
 _WHISPER_LOCK = threading.Lock()
 
@@ -193,9 +196,15 @@ def run_grade(job_id: str, payload: dict) -> None:
     schema_path = job_dir / "schema.json"
     schema_path.write_text(json.dumps(GRADE_SCHEMA))
 
-    cmd = [AGY, "--model", MODEL, "--output-format", "json", "--json-schema", str(schema_path),
+    # agy va en su propio scope de systemd (fuera del límite del servidor) y con prioridad baja.
+    wrap = ["systemd-run", "--user", "--scope", "--quiet", "-p", f"MemoryMax={AGY_MEM}", "nice", "-n", "10"] \
+        if shutil.which("systemd-run") else ["nice", "-n", "10"]
+    cmd = wrap + [AGY, "--model", MODEL, "--output-format", "json", "--json-schema", str(schema_path),
            "--print-timeout", f"{GRADE_TIMEOUT}s", "--sandbox", "--mode", "plan",
            "-p", build_prompt(task)]
+    update_job(job_id, status="queued")
+    GRADE_SLOT.acquire()
+    update_job(job_id, status="running")
     t0 = time.time()
     try:
         proc = subprocess.run(cmd, cwd=job_dir, capture_output=True, text=True, timeout=GRADE_TIMEOUT + 60)
@@ -229,6 +238,8 @@ def run_grade(job_id: str, payload: dict) -> None:
         update_job(job_id, status="error", error=f"agy tardó más de {GRADE_TIMEOUT}s")
     except Exception as exc:  # noqa: BLE001
         update_job(job_id, status="error", error=str(exc))
+    finally:
+        GRADE_SLOT.release()
 
 
 def update_job(job_id: str, **fields) -> None:

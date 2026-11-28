@@ -32,11 +32,21 @@ export async function startGrade(task, context, response) {
 
 export async function waitJob(jobId, onTick = () => {}) {
   const t0 = Date.now();
+  let fails = 0;
   for (;;) {
     await sleep(2500);
     onTick((Date.now() - t0) / 1000);
     let job;
-    try { job = await getJSON(`/api/job/${jobId}`); } catch { continue; }
+    try {
+      const r = await fetch(`/api/job/${jobId}`, { cache: "no-store" });
+      if (r.status === 404) throw new Error("GONE");
+      job = await r.json();
+      fails = 0;
+    } catch (e) {
+      // Servidor caído o reiniciado: avisar en vez de quedarse cargando para siempre.
+      if (e.message === "GONE" || ++fails >= 6) throw new Error("Se perdió la conexión con el servidor local (¿se cerró ./start.sh?). Tu respuesta está guardada: vuelve a arrancarlo y pulsa «Reintentar corrección».");
+      continue;
+    }
     if (job.status === "done") return job;
     if (job.status === "error") throw new Error(job.error || "Error en la corrección");
   }

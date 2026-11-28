@@ -1,6 +1,6 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js";
 import { chrome, Clock, TimeUp, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js";
 import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel } from "./grading.js";
 import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js";
@@ -176,6 +176,7 @@ async function practice(examId, module, part) {
       const r = await runWriting(exam, ui, part || null);
       clock.stop();
       const items = writingItems(exam, r);
+      if (!items.length) { $("#app").innerHTML = `<div class="wrap stack"><div class="notice">No hay ninguna tarea con texto suficiente (mínimo 10 palabras) para corregir.</div><a class="btn" href="${back}">Volver</a></div>`; return; }
       if (items.length === 1) return gradeAndShow({ ...items[0], examId: exam.id, backHref: back });
       return gradeBundle(exam, items, { back });
     }
@@ -197,7 +198,8 @@ function writingItems(exam, r) {
     const warns = copyCheck(r.t2.text || "", exam.writing.t2.sources.map((s) => s.text));
     items.push({ task: "writing-t2", context: writingContext(exam, "t2"), response: r.t2.text || "", words: r.t2.words, copyWarnings: warns });
   }
-  return items.filter((i) => i.response.trim());
+  // Menos de 10 palabras = tarea no hecha: no se gasta cuota en corregirla.
+  return items.filter((i) => wordCount(i.response) >= 10);
 }
 
 /** Transcribe con Whisper (servidor local) y arma las respuestas de Speaking. null si no se puede. */
