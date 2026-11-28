@@ -288,3 +288,14 @@ details.transcript summary { cursor: pointer; font-weight: 700; }
   .exam-body.with-drawer { margin-right: min(560px, 44vw); max-width: none; }
 }
 .sticky-actions { position: sticky; bottom: 0; display: flex; gap: 10px; flex-wrap: wrap; padding: 12px 0; background: var(--bg); border-top: 1px solid var(--line); z-index: 5; }
+/* panel en vivo de Antigravity */
+details.live { margin-top: 18px; text-align: left; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 12px; padding: 10px 14px; }
+details.live summary { cursor: pointer; font-weight: 700; }
+.live-job { margin-top: 12px; font-size: .86rem; }
+.live-job .t { opacity: .6; font-variant-numeric: tabular-nums; margin-right: 6px; }
+.live-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.live-st { font-size: .75rem; padding: 1px 8px; border-radius: 99px; background: rgba(255,255,255,.18); }
+.live-st.running { background: var(--tr-yellow); color: #2c1a4a; }
+.live-st.done { background: #2fa866; }
+.live-st.error { background: #d9534f; }
+.live-text { margin-top: 6px; max-height: 160px; overflow: auto; white-space: pre-wrap; word-break: break-word; font-size: .78rem; background: rgba(0,0,0,.25); padding: 8px; border-radius: 8px; }

@@ -199,47 +199,81 @@ def run_grade(job_id: str, payload: dict) -> None:
     # agy va en su propio scope de systemd (fuera del límite del servidor) y con prioridad baja.
     wrap = ["systemd-run", "--user", "--scope", "--quiet", "-p", f"MemoryMax={AGY_MEM}", "nice", "-n", "10"] \
         if shutil.which("systemd-run") else ["nice", "-n", "10"]
-    cmd = wrap + [AGY, "--model", MODEL, "--output-format", "json", "--json-schema", str(schema_path),
+    # stream-json: cada evento de agy llega en vivo y se muestra en el panel de la web.
+    cmd = wrap + [AGY, "--model", MODEL, "--output-format", "stream-json", "--json-schema", str(schema_path),
            "--print-timeout", f"{GRADE_TIMEOUT}s", "--sandbox", "--mode", "plan",
            "-p", build_prompt(task)]
-    update_job(job_id, status="queued")
+    update_job(job_id, status="queued", log=[log_line("En cola: esperando a que termine la corrección anterior")])
     GRADE_SLOT.acquire()
-    update_job(job_id, status="running")
+    update_job(job_id, status="running", log=[log_line("Lanzando Antigravity (" + MODEL + ")")], live="")
     t0 = time.time()
+    proc = None
     try:
-        proc = subprocess.run(cmd, cwd=job_dir, capture_output=True, text=True, timeout=GRADE_TIMEOUT + 60)
-        (job_dir / "out.json").write_text(proc.stdout)
-        (job_dir / "stderr.log").write_text(proc.stderr)
-        result = None
-        outer = extract_json(proc.stdout)
-        if isinstance(outer, dict):
-            for key in ("structured_output", "result", "response", "output"):
-                val = outer.get(key)
-                if isinstance(val, dict) and "criteria" in val:
-                    result = val
-                    break
-                if isinstance(val, str):
-                    result = extract_json(val)
-                    if isinstance(result, dict) and "criteria" in result:
-                        break
-                    result = None
-            if result is None and "criteria" in outer:
-                result = outer
+        proc = subprocess.Popen(cmd, cwd=job_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1)
+        killer = threading.Timer(GRADE_TIMEOUT + 60, proc.kill)
+        killer.start()
+        final_text, live, thinking = "", "", 0
+        with (job_dir / "stream.jsonl").open("w") as raw:
+            for line in proc.stdout:
+                raw.write(line)
+                try:
+                    ev = json.loads(line)
+                except Exception:
+                    continue
+                kind = ev.get("event")
+                if kind == "result":
+                    final_text = (ev.get("result") or {}).get("response") or ""
+                    append_log(job_id, "Informe terminado")
+                    continue
+                st = ev.get("step_update") or {}
+                if st.get("step_type") == "tool" and st.get("state") == "ACTIVE":
+                    params = (st.get("tool_info") or {}).get("parameters") or {}
+                    target = Path(str(params.get("Path") or params.get("path") or "")).name
+                    what = {"rubric.txt": "la rating scale oficial", "task.json": "la tarea", "response.txt": "tu respuesta"}.get(target, target)
+                    append_log(job_id, f"Leyendo {what}" if what else f"Usando {st.get('tool_name')}")
+                elif st.get("step_type") == "agent_response":
+                    if st.get("text_delta"):
+                        live += st["text_delta"]
+                        update_job(job_id, live=live[-4000:], chars=len(live))
+                    usage = st.get("usage") or {}
+                    if st.get("state") == "DONE" and usage.get("thinking_tokens"):
+                        thinking += usage["thinking_tokens"]
+                        append_log(job_id, f"Razonando sobre la rúbrica… ({thinking:,} tokens de razonamiento)".replace(",", "."))
+        proc.wait()
+        killer.cancel()
+        err_txt = proc.stderr.read() if proc.stderr else ""
+        (job_dir / "stderr.log").write_text(err_txt)
+        result = extract_json(final_text) or extract_json(live)
         if not isinstance(result, dict) or "criteria" not in result:
-            err = (proc.stderr or "").strip()[-600:] or (proc.stdout or "").strip()[-600:]
+            err = err_txt.strip()[-600:] or final_text.strip()[-600:]
             if "quota" in err.lower() or "RESOURCE_EXHAUSTED" in err:
                 m = re.search(r"Resets in ([0-9hms ]+)", err)
                 raise RuntimeError("Cuota de Antigravity agotada" + (f": se renueva en {m.group(1).strip()}." if m else ".")
                                    + " Tu respuesta está guardada: pulsa «Reintentar corrección» cuando se renueve.")
+            if time.time() - t0 > GRADE_TIMEOUT + 50:
+                raise RuntimeError(f"agy tardó más de {GRADE_TIMEOUT}s")
             raise RuntimeError(f"agy no devolvió una corrección válida (rc={proc.returncode}). {err}")
         elapsed = round(time.time() - t0, 1)
+        append_log(job_id, f"Corrección lista en {elapsed} s")
         update_job(job_id, status="done", result=result, elapsed=elapsed, model=MODEL)
-    except subprocess.TimeoutExpired:
-        update_job(job_id, status="error", error=f"agy tardó más de {GRADE_TIMEOUT}s")
     except Exception as exc:  # noqa: BLE001
+        if proc and proc.poll() is None:
+            proc.kill()
         update_job(job_id, status="error", error=str(exc))
     finally:
         GRADE_SLOT.release()
+
+
+def log_line(text: str) -> dict:
+    return {"t": time.strftime("%H:%M:%S"), "text": text}
+
+
+def append_log(job_id: str, text: str) -> None:
+    with JOBS_LOCK:
+        log = JOBS[job_id].setdefault("log", [])
+        log.append(log_line(text))
+        del log[:-40]
+    update_job(job_id)
 
 
 def update_job(job_id: str, **fields) -> None:

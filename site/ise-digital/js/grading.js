@@ -1,7 +1,7 @@
 // Corrección de Writing y Speaking con Antigravity (agy · Gemini Hydrogen) a través del servidor local.
 // Pantalla "Your response is being marked…" + página de corrección.
 
-import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore } from "./util.js";
+import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store } from "./util.js";
 
 const TASK_LABEL = {
   "writing-t1": "Writing · Task 1 · Written online communication",
@@ -47,6 +47,7 @@ export async function waitJob(jobId, onTick = () => {}) {
       if (e.message === "GONE" || ++fails >= 6) throw new Error("Se perdió la conexión con el servidor local (¿se cerró ./start.sh?). Tu respuesta está guardada: vuelve a arrancarlo y pulsa «Reintentar corrección».");
       continue;
     }
+    onTick((Date.now() - t0) / 1000, job);
     if (job.status === "done") return job;
     if (job.status === "error") throw new Error(job.error || "Error en la corrección");
   }
@@ -55,26 +56,48 @@ export async function waitJob(jobId, onTick = () => {}) {
 /** Pantalla de carga mientras se corrigen uno o varios trabajos. jobs = [{task, jobId}]. */
 export async function markingScreen(jobs, title = "Your response is being marked") {
   const app = $("#app");
+  const open = store.get("liveOpen", false);
   app.innerHTML = `<div class="marking"><div class="box">
     <div class="spinner"></div>
     <h2>${esc(title)}…</h2>
     <p style="opacity:.85">A Trinity-trained examiner model (Antigravity · Gemini Hydrogen) is applying the official ISE Digital rating scale.</p>
     <div class="steps">${STEPS.map((s, i) => `<div data-i="${i}">${esc(s)}</div>`).join("")}</div>
     <div class="elapsed">00:00</div>
-    <p class="small" style="opacity:.7;margin-top:10px">${jobs.length > 1 ? `${jobs.length} tasks · ` : ""}Suele tardar entre 30 s y 3 min.</p>
+    <p class="small" style="opacity:.7;margin-top:10px" id="mk-count">${jobs.length > 1 ? `0 de ${jobs.length} tareas corregidas · se corrigen de una en una` : "Suele tardar entre 1 y 2 min."}</p>
+    <details class="live" ${open ? "open" : ""}><summary>Ver qué está haciendo Antigravity</summary><div id="live-body"></div></details>
   </div></div>`;
+  $("details.live", app).addEventListener("toggle", (e) => store.set("liveOpen", e.target.open));
   const stepEls = [...app.querySelectorAll(".steps div")];
   const elapsedEl = app.querySelector(".elapsed");
   const t0 = Date.now();
+  const latest = new Map(jobs.map((j) => [j.jobId, { status: "queued", log: [] }]));
+  const STATUS = { queued: "En cola", running: "Corrigiendo", done: "Hecho", error: "Error" };
+  const renderLive = () => {
+    const body = $("#live-body", app);
+    if (!body) return;
+    body.innerHTML = jobs.map((j) => {
+      const job = latest.get(j.jobId) || {};
+      const log = (job.log || []).slice(-8).map((l) => `<div><span class="t">${esc(l.t)}</span> ${esc(l.text)}</div>`).join("");
+      const beat = job.status === "running" && job.updated ? `<div><span class="t">ahora</span> ⏳ Pensando… última actividad hace ${Math.max(0, Math.round(Date.now() / 1000 - job.updated))} s</div>` : "";
+      const live = job.status === "running" && job.live ? `<pre class="live-text">${esc(job.live.slice(-700))}</pre>` : "";
+      return `<div class="live-job"><div class="live-head"><b>${esc(taskLabel(j.task))}</b><span class="live-st ${esc(job.status || "")}">${STATUS[job.status] || "…"}</span></div>${log}${beat}${live}</div>`;
+    }).join("");
+    const done = [...latest.values()].filter((x) => x.status === "done" || x.status === "error").length;
+    if (jobs.length > 1) $("#mk-count", app).textContent = `${done} de ${jobs.length} tareas corregidas · se corrigen de una en una`;
+  };
+  renderLive();
   const anim = setInterval(() => {
     const s = (Date.now() - t0) / 1000;
     elapsedEl.textContent = fmtTime(s);
+    renderLive();
     const k = Math.min(STEPS.length - 1, Math.floor(Math.log2(1 + s / 4)) + 1);
     stepEls.forEach((el, i) => { el.className = i < k ? "done" : i === k ? "on" : ""; });
   }, 500);
   const results = await Promise.all(jobs.map(async (j) => {
-    try { const job = await waitJob(j.jobId); return { ...j, result: job.result, elapsed: job.elapsed, model: job.model }; }
-    catch (e) { return { ...j, error: e.message }; }
+    try {
+      const job = await waitJob(j.jobId, (_, jb) => { if (jb) { latest.set(j.jobId, jb); renderLive(); } });
+      return { ...j, result: job.result, elapsed: job.elapsed, model: job.model };
+    } catch (e) { latest.set(j.jobId, { status: "error", log: [{ t: "", text: e.message }] }); renderLive(); return { ...j, error: e.message }; }
   }));
   clearInterval(anim);
   stepEls.forEach((el) => (el.className = "done"));
