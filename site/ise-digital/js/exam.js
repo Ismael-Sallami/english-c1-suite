@@ -2,7 +2,7 @@
 // y los cinco módulos: Levelling, Speaking, Listening, Reading, Writing.
 
 import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js";
-import { play, say, stopAudio, record, countdown, micReady } from "./audio.js";
+import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume } from "./audio.js";
 
 export const CANDIDATE = () => store.get("candidate", "Ismael Sallami Moreno");
 
@@ -46,7 +46,7 @@ export function chrome(moduleName, { clock, onQuit, practice = true } = {}) {
   const app = $("#app");
   app.innerHTML = `<div class="exam">
     <div class="exam-bar"><span>Test: <b>${esc(moduleName)}</b></span>
-      <span style="display:flex;gap:12px;align-items:center">Candidate: <b>${esc(CANDIDATE())}</b><button class="quit" id="quit">${practice ? "Salir" : "Abandonar"}</button></span></div>
+      <span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><label class="vol" title="Volumen">🔊 <input type="range" id="vol" min="0.5" max="2.5" step="0.1" value="${getVolume()}"></label>Candidate: <b>${esc(CANDIDATE())}</b><button class="quit" id="quit">${practice ? "Salir" : "Abandonar"}</button></span></div>
     <div class="exam-sub">
       <span class="clock" id="clock" title="${practice ? "Tiempo del módulo" : "Total Test Time Remaining"}">⏱ <span>--:--</span></span>
       <span class="attempted" id="attempted"></span>
@@ -55,6 +55,7 @@ export function chrome(moduleName, { clock, onQuit, practice = true } = {}) {
     <main class="exam-body" id="body"></main>
     <div class="exam-foot"><span class="small muted" id="foot-note"></span><button class="next-btn" id="next">Next ›</button></div>
   </div>`;
+  $("#vol").addEventListener("input", (e) => setVolume(Number(e.target.value)));
   const body = $("#body"), next = $("#next"), clockEl = $("#clock"), prog = $("#prog"), att = $("#attempted");
   let expiredReject = null;
   if (clock) {

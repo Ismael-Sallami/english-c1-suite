@@ -1,7 +1,21 @@
 // Audio del simulador: reproducción (MP3 pregenerados con Kokoro o, si faltan, voz del navegador)
 // y grabación de micrófono para Speaking.
 
-import { getJSON } from "./util.js";
+import { getJSON, store } from "./util.js";
+
+// Volumen global (1 = 100 %, hasta 2,5 = 250 % con amplificación Web Audio).
+export const getVolume = () => Number(store.get("volume", 1.6)) || 1.6;
+export function setVolume(v) { store.set("volume", v); if (_gain) _gain.gain.value = v; }
+let _ctx = null, _gain = null;
+function boost(audioEl) {
+  try {
+    _ctx = _ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (_ctx.state === "suspended") _ctx.resume();
+    if (!_gain) { _gain = _ctx.createGain(); _gain.connect(_ctx.destination); }
+    _gain.gain.value = getVolume();
+    _ctx.createMediaElementSource(audioEl).connect(_gain);
+  } catch { audioEl.volume = Math.min(1, getVolume()); }
+}
 
 let manifest = null;
 async function getManifest() {
@@ -31,6 +45,7 @@ export async function play(key, lines, speakers = [], onProgress = () => {}) {
 function playFile(src, onProgress) {
   return new Promise((resolve) => {
     const a = new Audio(src);
+    boost(a);
     let stopped = false;
     current = { stop() { stopped = true; a.pause(); resolve(); } };
     a.addEventListener("timeupdate", () => a.duration && onProgress(a.currentTime / a.duration));
@@ -88,7 +103,7 @@ async function speakLines(lines, speakers, onProgress) {
       const u = new SpeechSynthesisUtterance(line.text);
       const v = map[line.speaker] || Object.values(map)[0];
       if (v?.voice) { u.voice = v.voice; u.lang = v.voice.lang; } else u.lang = "en-GB";
-      u.pitch = v?.pitch ?? 1; u.rate = 0.98;
+      u.pitch = v?.pitch ?? 1; u.rate = 0.98; u.volume = 1;
       u.onend = u.onerror = () => resolve();
       speechSynthesis.speak(u);
     });

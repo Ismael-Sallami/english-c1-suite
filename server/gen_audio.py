@@ -91,7 +91,9 @@ def to_mp3(audio: np.ndarray, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
         sf.write(tmp.name, audio.astype(np.float32), SR)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-ac", "1", "-b:a", "56k", str(dest)], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-threads", "1", "-i", tmp.name,
+                        "-af", "highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-14:TP=-1:LRA=7",
+                        "-ar", "24000", "-ac", "1", "-b:a", "64k", str(dest)], check=True)
 
 
 def clips_for(exam: dict):
