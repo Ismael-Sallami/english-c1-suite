@@ -174,7 +174,7 @@
       "questions": [
         "How do you usually keep in touch with friends or colleagues who live far away, and do you think technology has made those relationships easier to maintain?",
         "Some people say they work better at home, others in a shared space. Where do you concentrate best, and why?",
-        "To what extent do you think we have become too dependent on our phones and on the internet in general?"
+        "Do you think employers should let their staff decide where they work? Why, or why not?"
       ]
     },
     "t2": {
@@ -1037,19 +1037,19 @@
           "label": "A",
           "title": "The skills employers cannot find",
           "type": "article",
-          "text": "Across the technology sector, vacancies for software developers outnumber qualified applicants by a margin that has widened every year for the past decade. Employers say the problem starts early: most graduates first meet programming at university, by which point a large share of their peers have already decided it is not for them. Introducing coding at secondary level, supporters argue, would not only fill future vacancies but would demystify the technology that shapes daily life. A teenager who has built even a simple app is less likely to regard software as magic, and more likely to ask who writes the rules a program follows, and whose interests they serve. Several countries that made computing compulsory a decade ago now report that more pupils, and a more diverse group of pupils, choose it at the age of sixteen."
+          "text": "Across the technology sector, vacancies for software developers outnumber qualified applicants by a margin that has widened every year for a decade. Employers say the problem starts early: most graduates first meet programming at university, by which point many peers have already decided it is not for them. Introducing coding at secondary level, supporters argue, would fill future vacancies and demystify the technology that shapes daily life. A teenager who has built even a simple app is less likely to regard software as magic, and more likely to ask who writes the rules a program follows. Countries that made computing compulsory a decade ago now report that more, and more diverse, pupils choose it at sixteen."
         },
         {
           "label": "B",
           "title": "Another subject on an overcrowded timetable",
           "type": "blog post",
-          "text": "As a secondary teacher I am all in favour of children learning to code, but compulsion worries me. Our timetable is already stretched, and every new compulsory subject squeezes out something else, usually art, music or a second language. Worse, many schools lack teachers qualified to teach programming; in my own department the 'computing specialist' is a geography teacher who completed a weekend course. A badly taught coding lesson doesn't inspire anyone. It simply convinces thirteen-year-olds that the subject is dull and confusing. Policymakers love announcing new compulsory subjects because they cost nothing to announce, whereas training teachers takes years and a good deal of money. I would rather see well-resourced optional courses than a compulsory subject delivered with no expertise."
+          "text": "As a secondary teacher I favour children learning to code, but compulsion worries me. Our timetable is already stretched, and every new compulsory subject squeezes out something else, usually art, music or a second language. Worse, many schools lack qualified programming teachers; in my department the 'computing specialist' is a geography teacher who completed a weekend course. A badly taught coding lesson inspires no one; it simply convinces thirteen-year-olds that the subject is dull and confusing. Policymakers love announcing compulsory subjects because announcing costs nothing, whereas training teachers takes years and money. I would rather see well-resourced optional courses."
         },
         {
           "label": "C",
           "title": "Digital skills survey summary",
           "type": "survey summary",
-          "text": "A survey of 1,200 employers found that 71% valued 'computational thinking', the ability to break down problems and design step-by-step solutions, more highly than knowledge of any specific programming language. Respondents noted that languages change every few years, whereas logical reasoning remains useful across careers from engineering to marketing. However, only 34% believed that school leavers currently demonstrated this skill. Employers also remarked that candidates who could explain their reasoning aloud impressed them more than those with certificates alone. Among 800 students surveyed, 58% said coding lessons had made them more confident about using technology, though a quarter reported that the lessons felt unconnected to anything they wanted to do in future. Teachers interviewed for the study said the most effective lessons linked coding to projects students cared about, such as music, games or school sports statistics."
+          "text": "A survey of 1,200 employers found that 71% valued 'computational thinking', the ability to break down problems and design step-by-step solutions, above knowledge of any specific programming language. Languages change every few years, whereas logical reasoning remains useful from engineering to marketing. However, only 34% believed school leavers currently demonstrated it. Among 800 students surveyed, 58% said coding lessons had made them more confident with technology, though a quarter found the lessons unconnected to anything they wanted to do. Teachers said the most effective lessons linked coding to projects students cared about, such as music, games or school sports statistics."
         }
       ]
     }

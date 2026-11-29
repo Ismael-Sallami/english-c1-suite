@@ -174,7 +174,7 @@
       "questions": [
         "Do you prefer to learn new things on your own or together with other people? Why?",
         "Some people believe that everyone should be able to study at university for free. What is your view?",
-        "What, in your opinion, makes a really good teacher, and can that quality be taught?"
+        "If university were free for everyone, what problems do you think that might cause?"
       ]
     },
     "t2": {
@@ -1017,19 +1017,19 @@
           "label": "A",
           "title": "Language-exchange scheme: end-of-year survey",
           "type": "survey summary",
-          "text": "Of 310 participants surveyed, 72 per cent said their speaking confidence had improved, and 64 per cent said they had made at least one friend from another country. However, only 41 per cent were still meeting their partner after the first term. The most common reasons for stopping were timetable clashes (38 per cent), a mismatch of language level (27 per cent) and a lack of structure for sessions (19 per cent). Students who attended the optional launch event were twice as likely to keep meeting. Only 9 per cent of participants were postgraduates, and fewer than one in five came from the university's mature-student population, although both groups had expressed interest at registration. Staff time devoted to the scheme amounted to roughly four hours a week."
+          "text": "Of 310 participants surveyed, 72 per cent said their speaking confidence had improved, and 64 per cent had made at least one friend from another country. However, only 41 per cent were still meeting their partner after the first term. The most common reasons for stopping were timetable clashes (38 per cent), mismatched language level (27 per cent) and lack of structure for sessions (19 per cent). Students who attended the optional launch event were twice as likely to keep meeting. Only 9 per cent of participants were postgraduates, and fewer than one in five were mature students, although both groups had expressed interest. Staff time amounted to about four hours a week."
         },
         {
           "label": "B",
           "title": "Eight months of tandem Spanish",
           "type": "blog post",
-          "text": "I signed up expecting to practise Spanish and, in the end, I learned more about Chile than about verbs. My partner, Camila, and I met every Wednesday in the library cafe. Some weeks we barely managed a coherent conversation; other weeks we talked for two hours about housing, football and her grandmother's cooking. I'll admit the first month was awkward because nobody told us what we were supposed to do, and Camila, who is a patient soul, still had to spend half the time explaining words I should have known. We invented our own routine: half an hour in each language, with a theme chosen in advance. That helped enormously. The scheme itself, I think, could do more to share ideas like that, perhaps through a short guide for newcomers or a noticeboard of conversation topics. And it would be good if it counted for something. I put in about a hundred hours and have nothing to show for it officially."
+          "text": "I signed up expecting to practise Spanish and ended up learning more about Chile than about verbs. My partner, Camila, and I met every Wednesday in the library cafe. Some weeks we barely managed a coherent conversation; others we talked for two hours about housing and football. The first month was awkward because nobody told us what to do. We invented our own routine: half an hour in each language, with a theme chosen in advance. That helped enormously. The scheme could do more to share such ideas, perhaps through a short guide for newcomers. And it should count for something: I put in about a hundred hours and have nothing to show for it officially."
         },
         {
           "label": "C",
           "title": "'Informal learning needs a light touch'",
           "type": "interview extract",
-          "text": "Dr Helen Okoye, who researches language acquisition, was asked whether universities should formalise exchange schemes. 'There's a tension,' she said. 'The great strength of tandem learning is that it's voluntary and relaxed. The moment you attach grades or compulsory logbooks, people start performing for the assessor rather than talking to their partner. That said, doing nothing isn't the answer either. Pairing is the delicate step. If you match a near-beginner with a fluent speaker, one of them gets nothing out of it. A short training session and a few suggested activities cost very little, and I'd put money there before I put money into certificates. In my experience, the schemes that survive are the ones where participants feel looked after at the start and then left alone.'"
+          "text": "Dr Helen Okoye, a language-acquisition researcher, was asked whether universities should formalise exchange schemes. 'There's a tension,' she said. 'Tandem learning's great strength is that it's voluntary and relaxed. Attach grades or compulsory logbooks and people start performing for the assessor rather than talking to their partner. That said, doing nothing isn't the answer either. Pairing is the delicate step: match a near-beginner with a fluent speaker and one of them gets nothing out of it. A short training session and a few suggested activities cost very little, and I'd put money there before certificates. The schemes that survive are those where participants feel looked after at the start and then left alone.'"
         }
       ]
     }

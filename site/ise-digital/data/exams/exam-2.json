@@ -174,7 +174,7 @@
    "questions": [
     "Do you think people in your area make enough effort to look after the environment? Why, or why not?",
     "How has the way you or your family travel around town changed over the last few years?",
-    "Some people say individuals can do very little about climate change compared with governments and big companies. How far do you agree?"
+    "What could your local council do to encourage more people to leave their cars at home?"
    ]
   },
   "t2": {
@@ -987,19 +987,19 @@
      "label": "A",
      "title": "Green means growth",
      "type": "article",
-     "text": "Local traders are often the first to object when a town proposes planting trees or pedestrianising streets, yet the evidence suggests they have little to fear. A study of twelve European towns found that streets with more greenery and wider pavements saw footfall rise by an average of fifteen per cent within two years. Shoppers stayed longer, spent more per visit and reported feeling safer. 'People don't linger on a road lined with parked cars,' says retail analyst Joanna Pike. 'But give them shade and a bench, and they'll stop for a coffee, and then they'll browse.' The upfront cost of landscaping can be high, but most towns recouped the investment within five years through higher business rates and reduced spending on pollution-related health problems. Critics counter that the figures are drawn from prosperous, tourist-friendly places, and may not translate to smaller, struggling high streets. Even so, Pike insists the principle holds: 'Pleasant places attract people, and people attract trade.'"
+     "text": "Traders often object to planting trees or pedestrianising streets, yet the evidence suggests they have little to fear. A study of twelve European towns found that streets with more greenery and wider pavements saw footfall rise by an average of fifteen per cent within two years. Shoppers stayed longer and spent more. 'Give people shade and a bench,' says retail analyst Joanna Pike, 'and they'll stop for a coffee.' Landscaping costs are high, but most towns recouped them within five years through higher business rates and lower pollution-related health spending. Critics counter that the figures come from prosperous, tourist-friendly places, and may not translate to struggling high streets."
     },
     {
      "label": "B",
      "title": "Survey of town-centre residents",
      "type": "survey summary",
-     "text": "A survey of 1,200 residents carried out last autumn asked what would most improve the town centre. Forty-one per cent chose 'more trees, planting and green spaces', while thirty-three per cent selected 'better public transport', and twenty-two per cent chose 'cheaper or more parking'. Only four per cent named a ban on cars. Among those aged under thirty, support for greening rose to fifty-eight per cent, whereas respondents over sixty-five were more likely to prioritise parking and access (thirty-nine per cent). Many comments expressed concern about the safety of cycling in the centre, and about the lack of shaded seating in summer. A recurring theme was maintenance: respondents wanted assurance that any new planting would be properly looked after, citing a flower bed in Market Square that has stood neglected for two years. Respondents with mobility difficulties said that they would support pedestrianisation only if drop-off points and accessible parking were retained nearby."
+     "text": "A survey of 1,200 residents asked what would most improve the town centre. Forty-one per cent chose 'more trees, planting and green spaces', thirty-three per cent 'better public transport' and twenty-two per cent 'cheaper or more parking'. Only four per cent named a ban on cars. Among those under thirty, support for greening rose to fifty-eight per cent, whereas over-sixty-fives prioritised parking and access (thirty-nine per cent). Many worried about cycling safety and the lack of shaded seating, and wanted assurance that new planting would be maintained, citing a Market Square flower bed neglected for two years. Respondents with mobility difficulties would support pedestrianisation only if drop-off points and accessible parking remained."
     },
     {
      "label": "C",
      "title": "The quiet success of Ashford's 'Living Streets'",
      "type": "interview",
-     "text": "Interviewer: Ashford replaced a through road with planters, bike racks and seating three years ago. Was it controversial? Councillor Ruth Adeyemi: Very. The first six months were turbulent, with petitions and angry letters. But we kept the changes reversible, using movable planters and temporary paint, so that people could see the benefits without feeling anything was permanent. We also set up a residents' panel, which decided where the benches went. Interviewer: And now? Councillor Adeyemi: Air-quality readings have improved by nearly a fifth and two new cafés have opened. Mind you, it isn't flawless. Some traders say deliveries are harder, and rents on the street have risen, which worries me. We are looking at ways to protect small independent businesses, perhaps by capping rent increases for existing tenants. The lesson is that you can't impose a transformation; you have to let people grow into it."
+     "text": "Interviewer: Ashford replaced a through road with planters, bike racks and seating three years ago. Was it controversial? Councillor Ruth Adeyemi: Very, with petitions and angry letters at first. But we kept the changes reversible, using movable planters, and a residents' panel decided where the benches went. Interviewer: And now? Councillor Adeyemi: Air-quality readings have improved by nearly a fifth and two new cafés have opened. It isn't flawless, though. Some traders say deliveries are harder, and rents have risen, which worries me. We are considering capping rent increases for existing tenants. You can't impose a transformation; you have to let people grow into it."
     }
    ]
   }

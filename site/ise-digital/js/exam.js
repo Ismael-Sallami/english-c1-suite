@@ -385,7 +385,7 @@ export async function runSpeaking(exam, ui, only = null, { practice = true } = {
     if (tasks.includes("t1")) {
       ui.progress(n, total); ui.showNext(false);
       out.t1 = { questions: s.t1.questions, recs: [] };
-      ui.page(`<div class="lexis"><div class="avatar">L</div><div><h2>Task 1 · Responding to questions</h2><p>You will hear 3 questions. You have <b>30 seconds</b> to answer each one.</p></div></div><div class="audio-box" id="rec"></div><div id="qtext" class="instructions"></div>`);
+      ui.page(`<div class="lexis"><div class="avatar">L</div><div><h2>Task 1 · Responding to questions</h2><p>You will hear two questions and a follow-up question. You have <b>30 seconds</b> to answer each one.</p></div></div><div class="audio-box" id="rec"></div><div id="qtext" class="instructions"></div>`);
       for (let i = 0; i < s.t1.questions.length; i++) {
         const q = s.t1.questions[i];
         $("#qtext", ui.body).innerHTML = `<b>Question ${i + 1}:</b> <span class="muted">(listen)</span>`;
@@ -462,7 +462,7 @@ export async function runSpeaking(exam, ui, only = null, { practice = true } = {
 export function speakingContext(exam, which, out) {
   const s = exam.speaking;
   const base = { note: "Response is a speech-to-text transcript of timed recordings." };
-  if (which === "t1") return { ...base, task: "Responding to questions", timing: "3 questions, 30 seconds each", questions: s.t1.questions };
+  if (which === "t1") return { ...base, task: "Responding to questions", timing: "question 1, question 2 and a follow-up question to question 2, 30 seconds each", questions: s.t1.questions };
   if (which === "t2") return { ...base, task: "Delivering a prepared talk", timing: "2-minute talk on a topic chosen and prepared by the candidate + 1 follow-up question, 30 seconds", topic: out?.topic, followup: out?.followup };
   if (which === "t3") return { ...base, task: "Interacting", timing: "listen, 15 s to think, 1 minute response; then new information and 30 seconds response", partner: s.t3.partner, situation: s.t3.situation, partnerLine: s.t3.partnerLine, newInfo: s.t3.newInfo, newTask: s.t3.newTask };
   return { ...base, task: "Summarising a talk or conversation", timing: "listen with notes, 30 s to plan, 1 minute summary + opinion, 1 minute follow-up", instructions: s.t4.instructions, conversationScript: s.t4.script, followup: s.t4.followup };

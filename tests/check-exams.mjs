@@ -4,6 +4,7 @@
  * - Sesgo de opciones (Reading/Listening): la correcta no puede ser casi siempre la más larga.
  * - Longitud de opciones equilibrada dentro de cada pregunta.
  * - Textos de Reading en rango (single 260–340 palabras, paired 500–750).
+ * - Writing T2: fuentes 250–350 palabras en total (booklet oficial).
  *
  * Uso: node tests/check-exams.mjs [exam-1 exam-2 ...]
  *
@@ -35,6 +36,9 @@ for (const f of files) {
   if (lq !== "4,6,6,6") fail(f, `listening [${lq}]`);
   if (rq !== "4,4,5,5") fail(f, `reading [${rq}]`);
   if (d.writing.t2.sources.length !== 3) fail(f, "writing t2 sin 3 fuentes");
+  const srcWords = d.writing.t2.sources.reduce((n, s) => n + words(s.text ?? s.body ?? ""), 0);
+  if (srcWords < 250 || srcWords > 350) fail(f, `writing t2: fuentes ${srcWords} palabras (oficial 250–350 en total)`);
+  if (d.speaking.t1.questions.length !== 3) fail(f, "speaking t1 ≠ 3 preguntas (Q1, Q2 y follow-up de Q2)");
 
   const qs = [...d.reading, ...d.listening].flatMap((t) => t.questions);
   let longest = 0, shortest = 0, ratioBad = 0;

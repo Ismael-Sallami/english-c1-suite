@@ -174,7 +174,7 @@
       "questions": [
         "How do you usually keep up with the news, and how far do you trust what you read online?",
         "Some people say that learning a language is easier when you are young. What is your own experience of learning languages?",
-        "Do you think people spend too much time on their phones nowadays? Why, or why not?"
+        "What advice would you give to an adult who wants to start learning a new language?"
       ]
     },
     "t2": {
@@ -1019,19 +1019,19 @@
           "label": "A",
           "title": "Crowded out",
           "type": "survey summary",
-          "text": "A survey of 2,400 residents in five popular European cities found that 61% believed visitor numbers were 'too high' during the summer months, and 38% said they had considered moving away from their neighbourhood in the past five years. Among those living within the historic centre, the figure rose to 52%. Yet 70% of respondents also said that tourism provided jobs for family or friends. Researchers noted that residents were far more critical of short-term holiday rentals and cruise-ship day visitors than of hotel guests or visitors staying several nights. The authors concluded that opinion is not simply for or against tourism, but about the form it takes and who benefits from it. Several respondents added that the benefits of tourism were rarely visible in their own streets."
+          "text": "A survey of 2,400 residents in five popular European cities found that 61% believed visitor numbers were 'too high' during summer, and 38% had considered moving away from their neighbourhood in the past five years; among those in the historic centre, the figure rose to 52%. Yet 70% said tourism provided jobs for family or friends. Residents were far more critical of short-term holiday rentals and cruise-ship day visitors than of hotel guests or longer stays. The authors concluded that opinion is not simply for or against tourism, but about the form it takes and who benefits from it."
         },
         {
           "label": "B",
           "title": "Do not close the gate",
           "type": "blog post",
-          "text": "I run a small hotel in a coastal town, and every summer I hear the same phrase: 'We need to cap the numbers.' It sounds sensible until you ask who decides who stays out. Quotas tend to favour those who can book early and pay more, and they punish the people who rely on the season for the whole year's income. My town has no other industry; the fishing fleet shrank decades ago. Instead of limiting visitors, we should encourage them to come outside July and August, build better transport so that they spread out, and tax the businesses that profit most. A gate is a blunt tool; a well-designed calendar and a fair levy would do more good, and fewer people would be left behind."
+          "text": "I run a small hotel in a coastal town, and every summer I hear the same phrase: 'We need to cap the numbers.' It sounds sensible until you ask who decides who stays out. Quotas favour those who can book early and pay more, and punish people who rely on the season for the whole year's income. My town has no other industry; the fishing fleet shrank decades ago. Instead of limiting visitors, we should encourage them to come outside July and August, build better transport so they spread out, and tax the businesses that profit most. A gate is a blunt tool; a well-designed calendar and a fair levy would do more good."
         },
         {
           "label": "C",
           "title": "What the old quarter has lost",
           "type": "interview",
-          "text": "'I grew up in this street,' says Maria Costa, 68, a retired teacher. 'My neighbours were bakers, tailors, a man who repaired clocks. Now there are three shops selling the same fridge magnets and a hostel above the bakery that closed. I'm not against visitors. I like meeting people from all over the world. But the street is no longer a place to live; it's a stage set. When the council introduced a limit on tour groups in the main square, noise dropped and a few local cafes reopened. So yes, limits can work, but only if the town truly wants to keep its residents and not just their rent.' I just wish the people in charge would ask us before deciding."
+          "text": "'I grew up in this street,' says Maria Costa, 68, a retired teacher. 'My neighbours were bakers, tailors, a man who repaired clocks. Now there are three shops selling the same fridge magnets and a hostel above the bakery that closed. I'm not against visitors. But the street is no longer a place to live; it's a stage set. When the council limited tour groups in the main square, noise dropped and a few local cafes reopened. So yes, limits can work, but only if the town truly wants to keep its residents and not just their rent.'"
         }
       ]
     }

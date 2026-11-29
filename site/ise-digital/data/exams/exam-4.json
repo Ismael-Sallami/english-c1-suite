@@ -174,7 +174,7 @@
    "questions": [
     "How do you usually unwind after a particularly stressful day?",
     "How easy is it for you to get enough sleep, and what tends to get in the way?",
-    "Do you think people today are more health-conscious than previous generations were, or just more anxious about health?"
+    "Should schools and workplaces do more to help people get enough rest? What could they do?"
    ]
   },
   "t2": {
@@ -1017,19 +1017,19 @@
      "label": "A",
      "title": "Reading between the likes",
      "type": "survey summary",
-     "text": "A survey of 2,000 adults in the UK found that 61 per cent had looked for health information on social media in the previous year, and that 44 per cent had changed a habit as a result, such as taking a supplement or cutting out a food group. Younger respondents were most likely to say they trusted personalities with large followings, while older respondents were more likely to trust official health websites. However, when asked to identify which of six sample claims were supported by evidence, only 23 per cent of all respondents got five or more right, and confidence in their own judgement bore almost no relationship to accuracy. Researchers concluded that people are poor at assessing their own ability to spot unreliable advice."
+     "text": "A survey of 2,000 UK adults found that 61 per cent had looked for health information on social media in the previous year, and that 44 per cent had changed a habit as a result, such as taking a supplement or cutting out a food group. Younger respondents were most likely to trust personalities with large followings, older ones official health websites. However, when asked which of six sample claims were supported by evidence, only 23 per cent got five or more right, and confidence in their own judgement bore almost no relationship to accuracy. Researchers concluded that people are poor at assessing their ability to spot unreliable advice."
     },
     {
      "label": "B",
      "title": "'I'm not trying to replace your doctor'",
      "type": "interview",
-     "text": "Dr Amara Okafor is a hospital physician with 800,000 followers. 'I started posting because my patients kept arriving with misinformation they had absorbed online, and I thought: if I can't beat it, I'll join it. A thirty-second video can't cover nuance, and that's the problem. Platforms reward certainty and outrage, so the loudest voices are rarely the best qualified. But I'm wary of removing content wholesale. Who decides what counts as false, and on whose authority? Science changes, and it should. Ten years ago some advice we now accept was considered fringe. I'd rather see platforms promote qualified voices and label sources clearly than delete posts and drive people towards forums where nobody can respond. Frankly, that worries me more than any single viral video.'"
+     "text": "Dr Amara Okafor is a hospital physician with 800,000 followers. 'I started posting because my patients kept arriving with misinformation absorbed online. A thirty-second video can't cover nuance, and that's the problem. Platforms reward certainty and outrage, so the loudest voices are rarely the best qualified. But I'm wary of removing content wholesale. Who decides what counts as false? Science changes, and it should; some advice we now accept was considered fringe ten years ago. I'd rather see platforms promote qualified voices and label sources clearly than delete posts and drive people towards forums where nobody can respond.'"
     },
     {
      "label": "C",
      "title": "Teach the sceptics, not the censors",
      "type": "blog post",
-     "text": "Every time a health scare goes viral, as one does almost every month, someone demands that tech companies 'do something'. But moderation always lags behind the next rumour and the one after that, and heavy-handed removal tends to confirm the suspicions of those who already distrust institutions. A more durable answer is education. Schools in Finland have taught pupils for years to check sources, spot emotional manipulation and ask who profits from a claim, and studies suggest that such training makes people measurably better at rejecting false stories. It is slower and less satisfying than a ban, but it equips people for the misinformation that has not been invented yet, and, crucially, it treats them as capable adults rather than as targets to be protected."
+     "text": "Every time a health scare goes viral, someone demands that tech companies 'do something'. But moderation always lags behind the next rumour, and heavy-handed removal tends to confirm the suspicions of those who already distrust institutions. A more durable answer is education. Schools in Finland have taught pupils for years to check sources, spot emotional manipulation and ask who profits from a claim, and studies suggest such training makes people measurably better at rejecting false stories. It is slower and less satisfying than a ban, but it equips people for misinformation not yet invented and treats them as capable adults rather than targets to be protected."
     }
    ]
   }
