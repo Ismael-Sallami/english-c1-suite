@@ -320,46 +320,46 @@
     {
      "q": "What is Mark's main reservation at the start of the conversation?",
      "options": [
-      "He doubts that anyone would use the park.",
-      "He thinks the plan is too expensive.",
-      "He feels the library would lose visitors.",
-      "He believes the space is needed for something else."
+      "He thinks the council has not consulted enough people.",
+      "He feels the site is needed for car parking.",
+      "He fears the library would lose visitors to the park.",
+      "He believes the traders have already approved the plan."
      ],
-     "answer": 3,
-     "explanation": "Mark wonders 'whether it's the best use of the space' because the town is 'desperately short of parking' and traders are losing customers."
+     "answer": 1,
+     "explanation": "Mark wonders 'whether it's the best use of the space' given the town is 'desperately short of parking' and traders are losing customers."
     },
     {
      "q": "Why does Julia mention the project in Leeds?",
      "options": [
-      "to show that small parks can improve a neighbourhood",
-      "to prove that shops earn more when cars are banned",
-      "to criticise the way the council plans projects",
-      "to warn about the risks of derelict land"
+      "to warn Mark that derelict plots attract antisocial behaviour",
+      "to prove that shops earn more once cars are kept away",
+      "to criticise how the council chose the Leeds site",
+      "to show that small parks can improve nearby streets"
      ],
-     "answer": 0,
-     "explanation": "She says antisocial behaviour dropped 'noticeably' because the place 'looks cared for'."
+     "answer": 3,
+     "explanation": "Antisocial behaviour dropped 'noticeably' because 'the place just looks cared for'. The shop-spending point came earlier and is separate."
     },
     {
      "q": "What does Mark's comment about the community garden suggest?",
      "options": [
-      "He is surprised that it has lasted so long.",
-      "He resents the time his neighbour spends there.",
-      "He now has more confidence in volunteer upkeep.",
-      "He thinks it should be replaced by a play area."
+      "He is more willing to trust volunteers with upkeep.",
+      "He is annoyed that it takes up space on Albert Road.",
+      "He is surprised that it has survived for so long.",
+      "He thinks the school should run it instead of residents."
      ],
-     "answer": 2,
-     "explanation": "'Ah, now that one has worked well, I'll give you that' shows he concedes volunteers can work."
+     "answer": 0,
+     "explanation": "'Ah, now that one has worked well, I'll give you that'; he then asks about volunteers and says 'that does shift things a little'."
     },
     {
      "q": "What does Julia encourage Mark to do?",
      "options": [
-      "campaign actively for the park",
-      "give his views in the consultation",
-      "speak to the traders about their fears",
-      "volunteer for the maintenance team"
+      "to campaign actively in favour of the new park",
+      "to ask the traders what they fear from the plan",
+      "to put his doubts to the council in the survey",
+      "to join the group that will maintain the park"
      ],
-     "answer": 1,
-     "explanation": "'You should fill in the survey. If you've got doubts, say so.'"
+     "answer": 2,
+     "explanation": "'You should fill in the survey. If you've got doubts, say so.' Mark agrees to 'put my objections in writing'."
     }
    ]
   },
@@ -457,67 +457,67 @@
     {
      "q": "What does Rahul identify as the basic problem with city streets?",
      "options": [
-      "They are too narrow for modern traffic.",
-      "One use has come to dominate shared space.",
-      "They are poorly maintained by councils.",
-      "They discourage shops from opening."
+      "They are poorly maintained by local councils.",
+      "Cafes and markets have taken up too much of them.",
+      "Cars have crowded out almost every other use.",
+      "They discourage new shops from opening nearby."
      ],
-     "answer": 1,
-     "explanation": "'We've allowed one use of them... to crowd out almost everything else.'"
+     "answer": 2,
+     "explanation": "'We've allowed one use of them, storing and moving private vehicles, to crowd out almost everything else.'"
     },
     {
      "q": "Why does Gareth believe a car-free centre would hurt his business?",
      "options": [
-      "Cyclists tend to be poor customers.",
-      "Parking charges would rise sharply.",
-      "His shop is too far from public transport.",
-      "His customers need to transport bulky goods."
+      "His customers buy goods too bulky to carry home.",
+      "Rents on his street would rise immediately.",
+      "His shop is too far from the nearest bus stop.",
+      "Customers would be put off by the new bollards."
      ],
-     "answer": 3,
-     "explanation": "His customers buy 'paint, ladders, bags of compost' and cannot carry them on the bus."
+     "answer": 0,
+     "explanation": "His customers buy 'paint, ladders, bags of compost' and 'they're not carrying those home on the bus'. Rents are a later worry about gentrification."
     },
     {
      "q": "What is the purpose of Rahul's reference to the Bristol survey?",
      "options": [
-      "to prove that car-free zones always raise sales",
-      "to criticise the quality of research on the subject",
-      "to show that traders sometimes misjudge their customers",
-      "to suggest that Gareth's shop is unusual"
+      "to prove that car-free zones always increase takings",
+      "to show that traders can misjudge how people travel",
+      "to suggest that research on the subject is unreliable",
+      "to prove that Gareth is wrong about his own customers"
      ],
-     "answer": 2,
-     "explanation": "Traders guessed sixty per cent arrived by car, 'the actual figure was closer to twenty'."
+     "answer": 1,
+     "explanation": "Traders guessed 'around sixty per cent' arrived by car; 'the actual figure was closer to twenty'. Gareth replies that it may not apply to him, and Rahul does not claim otherwise."
     },
     {
      "q": "What does Gareth say about his objections to the scheme's introduction?",
      "options": [
-      "He would accept it if it were introduced gradually with consultation.",
-      "He wants all vehicles banned from his street.",
-      "He doubts any consultation would take place.",
-      "He would back it only if rents were frozen."
+      "He would accept it only if the rents were frozen.",
+      "He thinks any consultation would be ignored.",
+      "He would welcome an overnight ban with clear signs.",
+      "He would accept change that involves local people."
      ],
-     "answer": 0,
-     "explanation": "People accept change 'if they feel it's being done with them rather than to them'; he criticises the overnight one-way system."
+     "answer": 3,
+     "explanation": "People accept change 'if they feel it's being done with them rather than to them'; he hated the one-way system announced 'overnight, with a few bollards and a leaflet'."
     },
     {
      "q": "What example does Rahul give of opposition to such schemes fading?",
      "options": [
-      "Oslo",
-      "Ghent",
-      "Bristol",
-      "Pontevedra"
+      "Ghent, where air quality improved after closure",
+      "Bristol, where traders overestimated car use",
+      "Oslo, where initial hostility gave way to approval",
+      "Pontevedra, where noise levels dropped sharply"
      ],
-     "answer": 0,
-     "explanation": "'In Oslo the initial reaction was bitterly hostile, and a few years later most residents wouldn't hear of going back.'"
+     "answer": 2,
+     "explanation": "'In Oslo the initial reaction was bitterly hostile, and a few years later most residents wouldn't hear of going back.' The other cities are mentioned for different points."
     },
     {
      "q": "What concern do Rahul and Gareth share at the end?",
      "options": [
-      "that tourists will stop visiting the centre",
-      "that deliveries will be delayed by bollards",
-      "that the scheme could drive up rents and displace people",
-      "that cyclists will not respect pedestrian areas"
+      "that visitors will be put off by the new rules",
+      "that rising rents could price out local people",
+      "that deliveries will be delayed by the bollards",
+      "that cyclists will ignore the pedestrian areas"
      ],
-     "answer": 2,
+     "answer": 1,
      "explanation": "Rahul: 'pricing out the very people you set out to help'; Gareth: 'the rent review that comes afterwards'."
     }
    ]
@@ -552,65 +552,65 @@
     {
      "q": "What was Alice's purpose in mentioning the household diaries?",
      "options": [
-      "to compare rich and poor families",
-      "to criticise a particular type of shopper",
-      "to show how households record purchases",
-      "to demonstrate that waste is larger than people believe"
+      "to compare food waste in richer and poorer homes",
+      "to criticise people who shop without planning",
+      "to show how families keep track of their spending",
+      "to show that waste is bigger than people assume"
      ],
      "answer": 3,
-     "explanation": "People reacted with 'polite disbelief', yet the average family binned 'several hundred pounds a year'."
+     "explanation": "People reacted with 'polite disbelief', yet the average family was binning 'several hundred pounds' of food a year."
     },
     {
      "q": "What does Alice mean by 'the optimism problem'?",
      "options": [
-      "People buy food for an idealised version of themselves.",
-      "People expect food prices to fall.",
-      "People trust best-before dates too much.",
-      "People assume supermarkets will waste less."
+      "People buy food for the person they hope to be.",
+      "People hope food prices will fall again soon.",
+      "People trust date labels more than they should.",
+      "People believe supermarkets will cut their waste."
      ],
      "answer": 0,
-     "explanation": "'We shop for the person we'd like to be, not the person we are.'"
+     "explanation": "'We shop for the person we'd like to be, not the person we are.' Date labels are her separate 'second culprit'."
     },
     {
      "q": "What does Alice imply about people who waste food because of optimism?",
      "options": [
-      "They are acting irrationally.",
-      "They should feel guilty.",
-      "They are not simply being careless.",
-      "They are mostly wealthy."
+      "They behave irrationally and should plan better.",
+      "They are over-ambitious, not simply careless.",
+      "They are mainly wealthy people who can afford to.",
+      "They ought to feel guilty about what they bin."
      ],
-     "answer": 2,
-     "explanation": "'Nobody is behaving irrationally; it's simply that our plans are more ambitious than our evenings', and carelessness is only part of it."
+     "answer": 1,
+     "explanation": "'Nobody is behaving irrationally; it's simply that our plans are more ambitious than our evenings'; carelessness 'does play a part' but is not the whole story. Guilt 'doesn't work'."
     },
     {
      "q": "What did the survey reveal about date labels?",
      "options": [
       "Most people understand the difference between them.",
-      "Many people treat both labels as signalling danger.",
-      "Few people read the labels at all.",
-      "The labels are printed too small."
+      "Few people look at the labels before buying food.",
+      "Date labels are printed too small to read easily.",
+      "Many people treat both labels as meaning the same."
      ],
-     "answer": 1,
-     "explanation": "More than half 'treated the two as interchangeable' and discarded food that was fine."
+     "answer": 3,
+     "explanation": "More than half 'treated the two as interchangeable' and threw away yoghurt that was fine."
     },
     {
      "q": "According to Alice, how far do rising prices reduce food waste?",
      "options": [
-      "It has stopped waste entirely.",
-      "It makes people feel guilty.",
-      "It has no effect on anyone.",
-      "It affects only some households."
+      "Only some households waste less as a result.",
+      "It makes households feel guilty enough to stop.",
+      "It cuts waste for everyone, even the better off.",
+      "It has had no effect on any household at all."
      ],
-     "answer": 3,
+     "answer": 0,
      "explanation": "'Households under real financial pressure do waste less... For everyone else, a forgotten bag of salad barely registers.'"
     },
     {
      "q": "What does Daniel say he would like to hear more about?",
      "options": [
-      "the survey methodology",
-      "the role of supermarkets",
-      "date-label legislation",
-      "cooking from leftovers"
+      "how the household diaries were analysed",
+      "the part supermarkets play through multi-buys",
+      "whether date labels should be changed by law",
+      "ways of cooking meals from leftover food"
      ],
      "answer": 1,
      "explanation": "'The supermarkets surely have a part to play, with their multi-buy offers, and I hope that's something you'll come back to.'"
@@ -647,68 +647,68 @@
     {
      "q": "What does Ian say rewilding is fundamentally about?",
      "options": [
-      "abandoning land completely",
-      "removing farmers from the uplands",
-      "allowing natural processes to operate",
-      "planting non-native forests"
+      "sealing off land and leaving it untouched",
+      "replacing upland farmers with conservationists",
+      "letting natural processes do more of the work",
+      "planting fast-growing forests of non-native trees"
      ],
      "answer": 2,
-     "explanation": "'Restoring natural processes and letting nature do more of the work.'"
+     "explanation": "'Restoring natural processes and letting nature do more of the work'; it is not about 'sealing off a landscape' or 'turning farmers into villains'."
     },
     {
      "q": "What does Ian mean by describing the uplands as 'in a state of arrested development'?",
      "options": [
-      "They have been neglected for centuries.",
-      "They are beautiful but ecologically limited.",
-      "They are developing too fast.",
-      "They are protected by law."
+      "They have been left unmanaged for centuries.",
+      "They are changing faster than wildlife can cope with.",
+      "They are legally protected from any change.",
+      "They look beautiful but support little wildlife."
      ],
-     "answer": 1,
-     "explanation": "Heavy grazing stops trees establishing: 'Visually beautiful, but ecologically it's thin.'"
+     "answer": 3,
+     "explanation": "Heavy grazing stops trees establishing: 'Visually it's beautiful, but ecologically it's thin.' The land has been heavily grazed, not neglected."
     },
     {
      "q": "What benefit of returning woodland does Ian mention?",
      "options": [
-      "reduced flooding downstream",
-      "cheaper farming",
-      "higher tourist prices",
-      "warmer winters"
+      "Less water rushes down into villages after rain.",
+      "Farmers can graze larger flocks on the slopes.",
+      "Local tourism businesses charge higher prices.",
+      "Winters in the valleys become noticeably warmer."
      ],
      "answer": 0,
-     "explanation": "Woodland acts 'like a sponge'; lower flood peaks reported."
+     "explanation": "Woodland 'acts like a sponge': rain is held back from 'villages downstream' and some projects report 'measurably lower flood peaks'. Tourism is mentioned only as a source of jobs."
     },
     {
      "q": "What is Ian's attitude to claims about carbon storage?",
      "options": [
-      "enthusiastic",
-      "dismissive",
-      "indifferent",
-      "cautious"
+      "enthusiastic about how much carbon is stored",
+      "cautious, as the figures are often overstated",
+      "dismissive of any carbon benefit whatever",
+      "indifferent to how much carbon is stored"
      ],
-     "answer": 3,
-     "explanation": "'I'd urge caution there; claims... are often wildly overstated.'"
+     "answer": 1,
+     "explanation": "'I'd urge caution there; claims about how much is stored are often wildly overstated.' He does not deny a benefit."
     },
     {
      "q": "Why does Ian mention the farmer who lost lambs?",
      "options": [
-      "to show reintroducing predators raises fair questions about cost",
-      "to argue that predators should not be reintroduced",
-      "to criticise farmers' attitudes",
-      "to suggest that lynx are harmless"
+      "to argue that lynx should never be reintroduced",
+      "to accuse farmers of resisting every change",
+      "to suggest that lynx do little harm to livestock",
+      "to show that cost is a fair concern for farmers"
      ],
-     "answer": 0,
-     "explanation": "'Entitled to ask who pays.'"
+     "answer": 3,
+     "explanation": "'Ecologically the case is strong, but a farmer who lost lambs last spring is entitled to ask who pays.'"
     },
     {
      "q": "What is Priya's response to Ian's talk?",
      "options": [
-      "She is persuaded about reintroducing lynx.",
-      "She rejects the notion of partnership.",
-      "She backs the talk, with a reservation about one aspect.",
-      "She thinks the carbon claims should be emphasised."
+      "She has been won over about reintroducing lynx.",
+      "She doubts that local people need to be consulted.",
+      "She welcomes the talk but doubts the lynx idea.",
+      "She wants the carbon claims to be stressed more."
      ],
      "answer": 2,
-     "explanation": "She praises the talk but 'still not convinced about lynx'."
+     "explanation": "She calls the talk 'refreshing' and backs partnership, but is 'still not convinced about lynx'; she is glad of the caution on carbon."
     }
    ]
   }
@@ -718,51 +718,51 @@
    "type": "single",
    "title": "The true cost of a five-pound dress",
    "genre": "article",
-   "text": "There is a particular kind of optimism in a rail of five-pound dresses. Each garment seems to promise a version of the evening ahead, and at that price the promise barely feels like a purchase at all. That, of course, is precisely the point. Fast fashion has not merely lowered the price of clothing; it has altered our sense of what clothing is for, converting it from something we keep into something we sample.\n\nThe industry's logic is deceptively simple. Rather than two seasons a year, the leading online retailers now release thousands of new styles every week, producing them in small batches and adjusting to demand with astonishing speed. Such nimbleness requires suppliers to work to brutal deadlines and even more brutal margins, and it is invariably the workers at the bottom of the chain who absorb the strain, a fact that, though well documented, appears to have remarkably little effect on sales.\n\nThe environmental accounts are no less sobering. Producing a single cotton shirt can consume thousands of litres of water, while the synthetic fibres in many cheap garments shed microplastics at every wash. Yet perhaps the most telling statistic concerns longevity: by some estimates, a typical item is worn only seven or eight times before being discarded. Much of what is donated to charity shops proves unsellable, and is shipped abroad, sometimes ending up in vast dumps on the outskirts of cities that never asked for it.\n\nIt would be comforting to blame the shoppers, but that is too neat. Many of those who buy cheaply do so out of necessity rather than vanity, and sustainable alternatives remain, for the moment, the preserve of the comfortably off. What is needed is less a change of heart than a change of rules: longer warranties, honest labelling, and producers made financially liable for the waste they create. Several countries are already exploring such schemes.\n\nSome retailers have responded with 'conscious' ranges, which are reassuring in tone but often account for a sliver of total output. A cynic might say that this is merely the industry buying itself a better conscience at modest expense. The cynic may well be right. Still, the fashion for repair workshops and clothes-swapping events among the young suggests that attitudes are shifting, albeit unevenly. Whether they shift quickly enough to matter is, as ever, another question.",
+   "text": "There is a particular kind of optimism in a rail of five-pound dresses. Each garment seems to promise a version of the evening ahead, and at that price the promise barely feels like a purchase. That is precisely the point. Fast fashion has not merely lowered the price of clothing; it has altered our sense of what clothing is for, converting it from something we keep into something we sample.\n\nThe industry's logic is deceptively simple. Rather than two seasons a year, leading online retailers release thousands of new styles every week, adjusting to demand. Such nimbleness requires suppliers to work to brutal deadlines and even more brutal margins, and it is the workers at the bottom of the chain who absorb the strain, a fact that, though well documented, appears to have remarkably little effect on sales.\n\nThe environmental accounts are no less sobering. A single cotton shirt can consume thousands of litres of water, and by some estimates a typical item is worn only seven or eight times before being discarded. Much of what is donated to charity shops proves unsellable and is shipped abroad, sometimes ending up in dumps in places that never asked for it.\n\nIt would be comforting to blame the shoppers, but that is too neat. Many who buy cheaply do so out of necessity rather than vanity, and sustainable alternatives remain the preserve of the comfortably off. What is needed is less a change of heart than a change of rules: honest labelling, longer warranties, and producers made financially liable for the waste they create.\n\nSome retailers have responded with 'conscious' ranges, which are reassuring in tone but often account for a sliver of total output. A cynic might say that this is merely the industry buying itself a better conscience. The cynic may well be right. Still, the fashion for repair workshops and clothes-swapping among the young suggests that attitudes are shifting, albeit unevenly.",
    "questions": [
     {
      "q": "What point does the writer make in the first paragraph?",
      "options": [
-      "Low prices have changed how people think about clothing.",
-      "Cheap clothes are poor quality.",
-      "Shoppers are naturally optimistic.",
-      "Fast fashion is only popular at weekends."
+      "Shoppers feel more optimistic when clothes cost very little.",
+      "Retailers now sell each dress as a promise of a good evening.",
+      "Low prices have changed what people expect clothing to be for.",
+      "Fast fashion has made garments seem more durable than before."
      ],
-     "answer": 0,
-     "explanation": "Fast fashion 'has altered our sense of what clothing is for, converting it from something we keep into something we sample'."
+     "answer": 2,
+     "explanation": "Fast fashion 'has altered our sense of what clothing is for, converting it from something we keep into something we sample'. The optimism and the 'evening' are only the opening image."
     },
     {
      "q": "What does the writer imply about the suffering of garment workers?",
      "options": [
-      "It is a hidden fact that few have heard of.",
-      "It is widely known but has done little to deter buyers.",
-      "It has led retailers to improve their suppliers' conditions.",
-      "It is exaggerated by campaigners."
+      "It is well documented, yet hardly affects what people buy.",
+      "It is hardly known, because retailers keep supply chains secret.",
+      "It has pushed retailers to improve conditions for suppliers.",
+      "It has been exaggerated, and sales have fallen as a result."
      ],
-     "answer": 1,
+     "answer": 0,
      "explanation": "'A fact that, though well documented, appears to have remarkably little effect on sales.'"
     },
     {
      "q": "What does the writer suggest in the fourth paragraph about responsibility for fast fashion?",
      "options": [
-      "Shoppers deserve most of the blame.",
-      "Poorer consumers have more ethical choices than wealthier ones.",
-      "Charities should stop accepting donations.",
-      "Systemic reform is a better answer than urging individuals to change."
+      "Shoppers deserve most of the blame for the waste.",
+      "Poorer shoppers buy cheaply mainly out of vanity.",
+      "Charity shops should refuse clothes they cannot sell.",
+      "Changing the rules matters more than blaming buyers."
      ],
      "answer": 3,
-     "explanation": "Blaming shoppers is 'too neat'; 'less a change of heart than a change of rules'."
+     "explanation": "Blaming shoppers is 'too neat'; many buy cheaply 'out of necessity rather than vanity'; 'less a change of heart than a change of rules'."
     },
     {
      "q": "What is the writer's attitude to the retailers' 'conscious' ranges?",
      "options": [
-      "admiring",
-      "hostile",
-      "sceptical",
-      "uncertain"
+      "doubtful about their value",
+      "impressed by their ambition",
+      "angry about their dishonesty",
+      "unsure what to make of them"
      ],
-     "answer": 2,
-     "explanation": "They are 'a sliver of total output'; the cynic 'may well be right'."
+     "answer": 0,
+     "explanation": "They are 'reassuring in tone' but 'a sliver of total output', and 'the cynic may well be right': the writer is sceptical."
     }
    ]
   },
@@ -770,50 +770,50 @@
    "type": "single",
    "title": "Learning to live with the weather in our heads",
    "genre": "blog",
-   "text": "A few weeks ago, a seventeen-year-old I mentor told me, quite matter-of-factly, that she wasn't sure she wanted children. When I asked why, she shrugged and said, 'Well, what would I be bringing them into?' I have been thinking about that shrug ever since.\n\nSurveys of young people across a dozen countries suggest she is far from unusual. Large majorities report feeling worried about climate change, and a substantial minority say the worry interferes with sleep, concentration or their plans for the future. The term 'climate anxiety' has entered the vocabulary, and, predictably, a backlash has followed: some commentators insist it is a fashionable label for ordinary teenage angst, others that it is a pathology invented by therapists in want of clients.\n\nI think both reactions miss the point. Anxiety is not a malfunction when it is a proportionate response to a genuine threat. What matters is whether the feeling leads somewhere. Psychologists who work with young people distinguish between worry that paralyses and worry that mobilises. The former, characterised by dread and a sense of futility, tends to push people into avoidance; the latter, though uncomfortable, can fuel the kind of purposeful engagement that makes a person feel less helpless.\n\nWhat, then, helps? Not, I'd argue, reassurance. Telling a teenager that 'it'll all be fine' is both unconvincing and faintly insulting, since she can read the same reports we do. Nor does relentless news consumption do any good, since it keeps the alarm ringing without offering a way to respond. The people who seem to cope best are those with some outlet for action, whether that's joining a local tree-planting group, campaigning, or simply changing what they eat, along with a trusted adult willing to listen without hurrying to fix.\n\nThere's also a quieter point about responsibility. It strikes me as unfair that a generation that did so little to cause the problem is being asked to carry so much of the emotional burden. If the adults in the room, schools, employers, governments, behaved as though they took the threat as seriously as the young do, the anxiety might feel less like a private affliction and more like a shared task.\n\nMy mentee, for the record, has joined a litter-picking group. She says it's not going to save the planet. She also says she sleeps better.",
+   "text": "A few weeks ago, a seventeen-year-old I mentor told me, quite matter-of-factly, that she wasn't sure she wanted children. When I asked why, she shrugged and said, 'Well, what would I be bringing them into?' I have been thinking about that shrug ever since.\n\nSurveys of young people suggest she is far from unusual. Large majorities report feeling worried about climate change, and many say the worry interferes with sleep or concentration. A backlash has predictably followed: some commentators insist 'climate anxiety' is a fashionable label for ordinary teenage angst, others that it is a pathology invented by therapists in want of clients.\n\nI think both reactions miss the point. Anxiety is not a malfunction when it is a proportionate response to a genuine threat. Psychologists distinguish between worry that paralyses and worry that mobilises: the former, marked by dread and futility, pushes people into avoidance; the latter, though uncomfortable, can fuel purposeful engagement that makes a person feel less helpless.\n\nWhat, then, helps? Not reassurance. Telling a teenager that 'it'll all be fine' is both unconvincing and faintly insulting, since she can read the same reports we do. Nor does relentless news consumption, which keeps the alarm ringing without offering a way to respond. Those who cope best have some outlet for action, along with a trusted adult willing to listen without hurrying to fix.\n\nIt is unfair that a generation that did so little to cause the problem is asked to carry so much of the emotional burden. If the adults in the room behaved as though they took the threat as seriously as the young do, the anxiety might feel less like a private affliction and more like a shared task.\n\nMy mentee, for the record, has joined a litter-picking group. She says it's not going to save the planet. She also says she sleeps better.",
    "questions": [
     {
      "q": "Why does the writer begin with the story of the seventeen-year-old?",
      "options": [
-      "to explain why she mentors teenagers",
-      "to illustrate a widespread feeling among the young",
-      "to criticise the teenager's attitude",
-      "to show that young people dislike children"
+      "to explain why the writer began mentoring teenagers",
+      "to illustrate a worry shared by many young people",
+      "to criticise a teenager's reluctance to have children",
+      "to suggest most young people dislike the idea of children"
      ],
      "answer": 1,
-     "explanation": "The writer says 'she is far from unusual' and surveys back this up."
+     "explanation": "The writer says 'she is far from unusual' and surveys back this up; the anecdote illustrates a widespread feeling."
     },
     {
      "q": "What is the writer's view of the 'backlash' against the term 'climate anxiety'?",
      "options": [
-      "It misjudges the nature of the feeling.",
-      "It is justified by the evidence.",
-      "It was started by psychologists.",
-      "It is a harmless fashion."
+      "It is deserved, since teenagers have always been anxious.",
+      "It is partly fair, as therapists have invented a disorder.",
+      "It is harmless, since the label is only a passing fashion.",
+      "It misses the point, as anxiety can be a fitting response."
      ],
-     "answer": 0,
-     "explanation": "'I think both reactions miss the point. Anxiety is not a malfunction when it is a proportionate response.'"
+     "answer": 3,
+     "explanation": "'I think both reactions miss the point. Anxiety is not a malfunction when it is a proportionate response to a genuine threat.'"
     },
     {
      "q": "What does the writer suggest about reassurance?",
      "options": [
-      "It is most effective when it comes from experts.",
-      "It should be combined with news coverage.",
-      "It is unhelpful because young people are well informed.",
-      "It works better for older teenagers."
+      "It rings hollow to teenagers who read the same reports.",
+      "It works best when it comes from a trusted adult.",
+      "It helps most when combined with constant news coverage.",
+      "It is needed more by older teenagers than younger ones."
      ],
-     "answer": 2,
-     "explanation": "'Unconvincing and faintly insulting, since she can read the same reports we do.'"
+     "answer": 0,
+     "explanation": "'Unconvincing and faintly insulting, since she can read the same reports we do.' The trusted adult is there to listen, not to reassure; news consumption is called unhelpful."
     },
     {
      "q": "What is the purpose of the final paragraph?",
      "options": [
-      "to prove that litter-picking solves the climate crisis",
-      "to criticise the mentee's decision",
-      "to suggest that sleep problems are unconnected to anxiety",
-      "to show how action can ease worry, even if it does not solve the problem"
+      "to prove that litter-picking can solve the climate crisis",
+      "to criticise the mentee for choosing such a small act",
+      "to show that action eases worry without solving anything",
+      "to suggest that her sleep problems have no link to worry"
      ],
-     "answer": 3,
+     "answer": 2,
      "explanation": "'It's not going to save the planet. She also says she sleeps better.'"
     }
    ]
@@ -835,57 +835,57 @@
     {
      "q": "What is the writer of Text A's main complaint?",
      "options": [
-      "Renewable technology is not yet reliable.",
-      "Governments publish too few reports.",
-      "Gas plants are cheaper than wind farms.",
-      "Planning procedures hold back deployment unnecessarily."
+      "Slow planning rules hold back projects ready to build.",
+      "Renewable technology is not yet cheap enough to rely on.",
+      "Too many reports appear and hardly anyone reads them.",
+      "Hydrogen and fusion are being developed too slowly."
      ],
-     "answer": 3,
-     "explanation": "'A wind farm can spend longer in consultation than it will spend generating power.'"
+     "answer": 0,
+     "explanation": "'A wind farm can spend longer in consultation than it will spend generating power'; solar and wind are already the cheapest, and the writer says not to wait for hydrogen or fusion."
     },
     {
      "q": "How would the writer of Text A probably view the Eskdale residents' complaints about consultation?",
      "options": [
-      "as justified and decisive",
-      "as understandable but outweighed by the costs of delay",
-      "as evidence that wind farms are unpopular",
-      "as an excuse promoted by gas companies"
+      "as decisive, since local consent should come first",
+      "as proof that wind farms are widely unpopular",
+      "as an excuse encouraged by the gas industry",
+      "as fair but outweighed by the cost of delay"
      ],
-     "answer": 1,
-     "explanation": "Opponents' point has 'truth in it' but 'the costs of delay are not borne equally either'."
+     "answer": 3,
+     "explanation": "Opponents have a point ('there is truth in that') but 'the costs of delay are not borne equally either'; sharing benefits 'is not the same as granting a veto'."
     },
     {
      "q": "What does the phrase 'more textured' in Text B suggest?",
      "options": [
-      "The effects of the project are mixed and complex.",
-      "The project has been a clear success.",
-      "Opinions have become more polarised.",
-      "The report is based on little evidence."
+      "The farm has turned out better than anyone hoped.",
+      "The results have been mixed rather than one-sided.",
+      "Opinion in the village has become more divided.",
+      "The journalist found little evidence either way."
      ],
-     "answer": 0,
-     "explanation": "Reactions 'more textured than either side predicted': good and bad."
+     "answer": 1,
+     "explanation": "Reactions were 'more textured than either side predicted': real benefits (homes powered, village hall roof) alongside real grievances."
     },
     {
      "q": "What view do both writers share?",
      "options": [
-      "Local communities should be able to veto projects.",
-      "Wind farms should be publicly owned.",
-      "Speed in delivering clean energy is a worthwhile aim.",
-      "Energy storage is the main barrier."
+      "Clean energy should be delivered without undue delay.",
+      "Local objectors should be able to block any scheme.",
+      "Storage and grid upgrades are the main obstacle.",
+      "Developers should publish fewer glossy leaflets."
      ],
-     "answer": 2,
-     "explanation": "Text A urges us to 'build things' quickly; Text B concludes that the transition should be 'both quick and fair'."
+     "answer": 0,
+     "explanation": "Text A urges us to 'build things' now; Text B concludes the transition should be 'both quick and fair'. Text A explicitly rejects a veto."
     },
     {
      "q": "Which issue does Text B raise that Text A largely overlooks?",
      "options": [
-      "the cost of storage",
-      "the value of involving local people early",
-      "the need for emissions cuts",
-      "the role of hydrogen"
+      "the effect of fuel prices on poorer households",
+      "the case for building clean capacity quickly",
+      "the importance of cutting emissions as early as possible",
+      "the value of involving residents from the start"
      ],
-     "answer": 1,
-     "explanation": "Text B concludes the transition should 'bring [the community] along'; Text A stresses speed and treats consultation as an obstacle."
+     "answer": 3,
+     "explanation": "Text B concludes the quickest route is to 'bring [the community] along'; Text A treats consultation as an obstacle, and itself raises fuel prices, speed and emissions."
     }
    ]
   },
@@ -906,57 +906,57 @@
     {
      "q": "What is the main purpose of the first paragraph of Text A?",
      "options": [
-      "to show the strength of demand for allotments",
-      "to describe the smell of the allotments",
-      "to criticise the council's waiting list",
-      "to explain how to apply for a plot"
+      "to evoke the atmosphere of an allotment weekend",
+      "to explain how residents can apply for a plot",
+      "to show how much demand there is for plots",
+      "to blame the council for the long waiting list"
      ],
-     "answer": 0,
-     "explanation": "Eighty plots, waiting list of nearly five hundred."
+     "answer": 2,
+     "explanation": "'Eighty-odd plots... a waiting list of nearly five hundred', and demand 'has far outstripped supply'. The smell is only scene-setting."
     },
     {
      "q": "What does 'less arithmetic than belonging' mean in Text A?",
      "options": [
-      "Gardeners are poor at calculating costs.",
-      "Plots rarely repay their rent.",
-      "The social value matters more to gardeners than the financial return.",
-      "Mehmet dislikes the community."
+      "Plots rarely earn back what gardeners pay for them.",
+      "The sense of belonging matters more than the money.",
+      "Gardeners are bad at working out what plots cost.",
+      "Mehmet feels he does not belong to the community."
      ],
-     "answer": 2,
-     "explanation": "Money is mentioned, 'the point is less arithmetic than belonging'."
+     "answer": 1,
+     "explanation": "After the financial point, 'the point is less arithmetic than belonging': the social value matters more."
     },
     {
      "q": "How does the council briefing (Text B) view the sites it proposes to release?",
      "options": [
-      "as vital to the borough's ecology",
-      "as already allocated for housing",
-      "as too small to be useful",
-      "as of limited value in their current state"
+      "as important wildlife areas needing protection",
+      "as too small to help with the housing shortfall",
+      "as having little value to residents as they are",
+      "as land already promised to private developers"
      ],
-     "answer": 3,
-     "explanation": "'Poorly drained, inaccessible, or used by only a handful of people.'"
+     "answer": 2,
+     "explanation": "'Poorly drained, inaccessible, or used by only a handful of people': of limited value as they stand."
     },
     {
      "q": "What would the writers of both texts probably agree on?",
      "options": [
-      "All unused land should be built on.",
-      "Green space provides benefits for the local community.",
-      "Allotments should be privately funded.",
-      "Housing is a less pressing issue than food."
+      "Green space brings real benefits to local people.",
+      "Unused land should be built on without delay.",
+      "Allotments ought to be paid for by their users.",
+      "Food growing matters more than new housing."
      ],
-     "answer": 1,
-     "explanation": "Text A lists benefits; Text B 'recognises the value residents place on open space'."
+     "answer": 0,
+     "explanation": "Text A lists benefits of plots; Text B 'recognises the value that residents place on open space'."
     },
     {
      "q": "How might the writer of Text A react to the proposal in Text B?",
      "options": [
-      "with enthusiasm, as it ends the waiting list",
-      "with concern that releasing land may reduce scarce growing space",
-      "with indifference, as allotments are unaffected",
-      "with approval for building on allotment sites"
+      "with relief, as the proceeds would expand plots",
+      "with indifference, as allotments would not be affected",
+      "with concern that scarce growing space could be lost",
+      "with approval, as building on allotments is justified"
      ],
-     "answer": 1,
-     "explanation": "Text A stresses scarcity and 'pressure from housing'; Text B releases green land."
+     "answer": 2,
+     "explanation": "Text A stresses scarcity and warns that built-on land is 'almost never replaced, whatever the promises'; Text B's promised allotments would not reassure that writer."
     }
    ]
   }

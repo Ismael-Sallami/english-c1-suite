@@ -180,6 +180,14 @@ export async function runReading(exam, ui, only = null, { onTaskDone } = {}) {
   return gradeMC("reading", tasks, answers, exam);
 }
 
+/** Huella de las preguntas/opciones: detecta si el examen cambió después de un intento guardado. */
+export function fingerprint(tasks) {
+  const str = JSON.stringify(tasks.map((t) => t.questions.map((q) => [q.options, q.answer])));
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = (Math.imul(31, h) + str.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+
 function gradeMC(module, tasks, answers) {
   const detail = [];
   let correct = 0, total = 0;
@@ -188,7 +196,7 @@ function gradeMC(module, tasks, answers) {
     total++; if (chosen === q.answer) correct++;
     detail.push({ task: t.i, k, chosen });
   });
-  return { module, correct, total, answers, taskIdx: tasks.map((t) => t.i) };
+  return { module, correct, total, answers, taskIdx: tasks.map((t) => t.i), fp: fingerprint(tasks) };
 }
 
 // ---------------------------------------------------------------- LISTENING

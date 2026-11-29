@@ -332,46 +332,46 @@
         {
           "q": "How does Mark feel about the amount he earns from streaming?",
           "options": [
-            "He is surprised that it varies so much.",
-            "He thinks it barely reflects how popular his music is.",
-            "He accepts it as fair for an unknown artist.",
-            "He believes the label is keeping too much of it."
+            "He is surprised by how much it changes each month.",
+            "He accepts it as a fair rate for an unknown act.",
+            "He thinks it bears little relation to his popularity.",
+            "He blames the label for taking most of the money."
           ],
-          "answer": 1,
-          "explanation": "He had thousands of plays but the month's payout 'came to about the price of a sandwich'. He does mention the label's cut, but his main point is the mismatch with popularity."
+          "answer": 2,
+          "explanation": "Thousands of plays and a gig of sixty people, yet the month's payout 'came to about the price of a sandwich'. He mentions the label's cut, but his main point is the mismatch with popularity."
         },
         {
           "q": "Why does Julia mention bands in the seventies?",
           "options": [
             "to suggest that Mark is exaggerating his difficulties",
-            "to argue that musicians used to earn more from records",
-            "to show that audiences have become less loyal",
-            "to imply that live performance has always been the main source of income"
+            "to imply that touring has always been the main income",
+            "to argue that musicians once earned more from records",
+            "to show that fans were more loyal in those days"
           ],
-          "answer": 3,
-          "explanation": "She says 'bands in the seventies didn't make money from records either... They toured', implying that it is not a new situation."
+          "answer": 1,
+          "explanation": "'Bands in the seventies didn't make money from records either, did they? They toured.' She implies the situation is not new; Mark replies that it is different now."
         },
         {
           "q": "What positive aspect of streaming does Mark admit?",
           "options": [
-            "It reaches listeners he could not otherwise find.",
-            "It makes touring unnecessary.",
-            "It brings in a steady monthly income.",
-            "It encourages people to buy albums."
+            "It makes touring unnecessary for artists like him.",
+            "It reaches listeners he could never otherwise find.",
+            "It provides him with a steady monthly income.",
+            "It persuades many listeners to buy his albums."
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "A listener in Kraków found him through a playlist: 'I'd have had no route to that person ten years ago.'"
         },
         {
           "q": "What does Mark suggest listeners should do to support artists?",
           "options": [
-            "attend more small gigs",
-            "subscribe to more than one platform",
-            "buy music directly from the artist",
-            "play songs repeatedly on playlists"
+            "buy music directly from the artists",
+            "go to more gigs by small local bands",
+            "subscribe to several platforms at once",
+            "replay favourite songs as often as possible"
           ],
-          "answer": 2,
-          "explanation": "'Buying one album outright does more than a year of streams.'"
+          "answer": 0,
+          "explanation": "'If you want to support someone, buying one album outright does more than a year of streams.' Repeated plays earn 'practically nothing'."
         }
       ]
     },
@@ -453,68 +453,68 @@
         {
           "q": "According to Elena, what is the key sign that a place suffers from overtourism?",
           "options": [
-            "complaints from residents about noise",
-            "the total number of visitors per year",
-            "local people being pushed out of their own neighbourhood",
-            "damage to historic buildings"
+            "rising complaints from residents about visitor noise",
+            "the total number of visitors received each year",
+            "serious wear and tear to the historic buildings",
+            "residents being pushed out of their neighbourhood"
           ],
-          "answer": 2,
-          "explanation": "'The crucial indicator, in my view, is not footfall but displacement.'"
+          "answer": 3,
+          "explanation": "'The crucial indicator, in my view, is not footfall but displacement.' Visitor numbers are explicitly not the key sign."
         },
         {
           "q": "Why does Tomas interrupt Elena's opening remarks?",
           "options": [
-            "to defend small businesses like his against criticism",
-            "to ask for a clearer definition",
-            "to propose a solution",
-            "to correct a factual error"
+            "to ask for a clearer definition of the term",
+            "to propose a practical solution to the problem",
+            "to defend small operators like himself against blame",
+            "to correct a factual error in Elena's figures"
           ],
-          "answer": 0,
-          "explanation": "He says it is 'a little unfair to treat us as villains' and describes his family's guesthouse."
+          "answer": 2,
+          "explanation": "He says it is 'a little unfair to treat us as villains' and points to his family's forty years running the guesthouse."
         },
         {
           "q": "What do Elena and Tomas agree about short-term holiday lets?",
           "options": [
-            "They should be banned outright.",
-            "They are less harmful than hotels.",
-            "They are mostly run by local families.",
-            "They have contributed to the housing shortage and need stricter rules."
+            "They should be banned completely in the old town.",
+            "They do less harm to the area than hotels.",
+            "They have reduced housing and need stricter regulation.",
+            "They are mostly run by long-established local families."
           ],
-          "answer": 3,
-          "explanation": "Elena notes flats taken off the housing market; Tomas calls them 'hotels without staff or accountability' and supports tighter rules."
+          "answer": 2,
+          "explanation": "Elena: flats 'taken off the housing market'; Tomas: 'hotels without staff or accountability', and he would not object to 'tighter rules'. Neither calls for a ban, and the investors 'don't even live here'."
         },
         {
           "q": "What reservation does Tomas have about entry fees for day visitors?",
           "options": [
-            "They would be unpopular with residents.",
-            "They might deter the wrong kind of visitor.",
-            "They would harm his guesthouse bookings.",
-            "They would be too expensive to collect."
+            "They would be resented by local residents.",
+            "They might put off the wrong sort of visitor.",
+            "They could reduce the bookings at his guesthouse.",
+            "They would be too costly to administer properly."
           ],
           "answer": 1,
-          "explanation": "'A fee puts off precisely the wrong people' - budget families - while cruise passengers carry on."
+          "explanation": "'A fee puts off precisely the wrong people': budget families stay away, while cruise passengers who buy nothing carry on."
         },
         {
           "q": "What does Elena imply by saying 'The evidence on fees is mixed, mind you'?",
           "options": [
-            "She thinks fees are unfair to residents.",
-            "She is unsure whether fees raise any revenue.",
-            "She is cautioning against assuming fees are a complete solution.",
-            "She wants to move on to another topic."
+            "She is cautioning that fees are no cure-all.",
+            "She believes fees are unfair to local residents.",
+            "She doubts that fees bring in any money at all.",
+            "She is keen to move the discussion elsewhere."
           ],
-          "answer": 2,
-          "explanation": "Fees 'raise money, but they haven't noticeably reduced numbers', so she qualifies her earlier suggestion."
+          "answer": 0,
+          "explanation": "Fees 'raise money, but they haven't noticeably reduced numbers', so she qualifies her earlier suggestion; she does not say they raise nothing."
         },
         {
           "q": "What do the speakers agree would make tourism schemes more successful?",
           "options": [
-            "visible local reinvestment and consultation with residents",
-            "fewer visitors in August",
-            "higher taxes on guesthouses",
-            "more timed tickets"
+            "reducing visitor numbers during peak summer weeks",
+            "heavier taxation of small family guesthouses",
+            "a wider use of timed tickets for the busiest streets",
+            "visible local reinvestment and consulting residents"
           ],
-          "answer": 0,
-          "explanation": "Elena: schemes work where 'revenue is visibly reinvested locally, and residents are consulted'; Tomas wants a say in spending."
+          "answer": 3,
+          "explanation": "Elena: the best schemes show 'revenue... visibly reinvested locally' and consult residents 'before decisions are made'; Tomas wants 'some say in how the money gets spent'. Timed tickets were mentioned only as one existing measure."
         }
       ]
     },
@@ -568,68 +568,68 @@
         {
           "q": "What does the speaker say about the early advice given to bilingual families?",
           "options": [
-            "It has since been shown to be wrong.",
-            "It is still followed in some schools.",
-            "It only applied to certain languages.",
-            "It was based on reliable evidence at the time."
+            "It is still followed in some schools today.",
+            "It applied only to certain pairs of languages.",
+            "It rested on solid evidence at the time.",
+            "It has since been shown to be mistaken."
           ],
-          "answer": 0,
+          "answer": 3,
           "explanation": "'We now know that advice was misguided.'"
         },
         {
           "q": "Why does the speaker say that bilinguals develop better executive control?",
           "options": [
-            "They study more than monolingual people.",
-            "They remember vocabulary more easily.",
-            "They tend to come from more educated families.",
-            "They have to keep suppressing the language they are not using."
+            "They tend to study harder than monolingual people.",
+            "They memorise vocabulary more quickly than others.",
+            "They keep having to suppress the unused language.",
+            "They usually come from better-educated families."
           ],
-          "answer": 3,
+          "answer": 2,
           "explanation": "Both languages are active, so 'you constantly have to suppress the one you don't need'."
         },
         {
           "q": "What is the speaker's attitude to the claim that learning a language makes you cleverer?",
           "options": [
-            "hostile, as it discourages adults",
-            "sceptical, because larger studies found modest or no advantage",
-            "indifferent, as the topic is too complex",
-            "enthusiastic, as the evidence is overwhelming"
+            "hostile, because it may discourage adult learners",
+            "sceptical, because larger studies found little benefit",
+            "indifferent, because the subject is too complex",
+            "enthusiastic, because the evidence is overwhelming"
           ],
           "answer": 1,
-          "explanation": "Larger studies found the advantage 'modest, or ... impossible to detect', and she says she would 'resist anyone' making the claim."
+          "explanation": "Larger studies found the advantage 'modest, or... impossible to detect', and she says she would 'resist anyone' making the claim."
         },
         {
           "q": "What does the speaker say is the finding better supported by evidence?",
           "options": [
-            "Bilinguals recover faster from illness.",
-            "Bilinguals read more quickly.",
-            "Bilinguals are slower to suffer symptoms of dementia.",
+            "Bilinguals show dementia symptoms later, on average.",
+            "Bilinguals recover from illness more quickly.",
+            "Bilinguals read considerably faster than others.",
             "Bilinguals are less likely to develop dementia."
           ],
-          "answer": 2,
-          "explanation": "Bilingual dementia patients show symptoms 'a few years later'; the brain is not protected from the disease but 'compensates for longer'."
+          "answer": 0,
+          "explanation": "Symptoms appear 'a few years later'; 'the brain isn't protected from the disease', so it is not that bilinguals are less likely to develop it."
         },
         {
           "q": "In what area do children have an advantage over adult learners?",
           "options": [
-            "speed of early progress",
-            "intuitive command of pronunciation",
-            "building vocabulary",
-            "learning grammar rules"
+            "a natural feel for pronunciation",
+            "faster progress in the early stages",
+            "quicker mastery of vocabulary and grammar",
+            "greater ability to study analytically"
           ],
-          "answer": 1,
-          "explanation": "'Where children win is in pronunciation and in the effortless, intuitive command of the sounds.'"
+          "answer": 0,
+          "explanation": "'Where children win is in pronunciation and in the effortless, intuitive command of the sounds.' Adults are faster at grammar, vocabulary and early progress."
         },
         {
           "q": "How does the host's summary differ from the talk?",
           "options": [
-            "The host disagrees with the speaker about myths.",
-            "The host emphasises the intellectual benefits more than the speaker did.",
-            "The host overstates the role of apps in language learning.",
-            "The host adds a point about parents that the speaker did not make directly."
+            "The host disputes the speaker's view of the myths.",
+            "The host stresses intellectual benefits more than she did.",
+            "The host overstates what language apps can achieve.",
+            "The host adds advice for parents the speaker did not give."
           ],
           "answer": 3,
-          "explanation": "The host draws a practical conclusion for parents ('no need to worry about raising children with two languages'), which Dr Okafor implied but did not say as advice to parents. He does not overstate apps or disagree with her."
+          "explanation": "The host draws a practical conclusion for parents ('no need to worry about raising children with two languages'), which the speaker implied but did not state as advice. He agrees with her on myths, and he is critical of apps."
         }
       ]
     },
@@ -679,68 +679,68 @@
         {
           "q": "Why does the speaker object to the phrase 'fake news'?",
           "options": [
-            "It was invented by politicians.",
-            "It exaggerates the scale of the problem.",
-            "It is too technical for most audiences.",
-            "It covers several different things that need separate responses."
+            "Politicians were the ones who coined it.",
+            "It overstates how big the problem really is.",
+            "It lumps together several different things.",
+            "It is too technical for general audiences."
           ],
-          "answer": 3,
+          "answer": 2,
           "explanation": "It 'lumps together very different things' and 'we have to separate them'."
         },
         {
           "q": "According to the speaker, why do false stories spread so fast?",
           "options": [
-            "Journalists repeat them without checking.",
-            "People share material that provokes strong reactions.",
-            "They are better written than true stories.",
-            "Automated accounts promote them."
+            "Journalists repeat them without checking first.",
+            "People share items that provoke strong reactions.",
+            "They are written more skilfully than true stories.",
+            "Automated accounts promote them aggressively."
           ],
           "answer": 1,
-          "explanation": "'Mostly it's ordinary people, who share items that provoke surprise or outrage.'"
+          "explanation": "'The reason is not... that automated accounts push them. Mostly it's ordinary people, who share items that provoke surprise or outrage.'"
         },
         {
           "q": "What reservation does the speaker express about fact-checking?",
           "options": [
-            "It tends to reach fewer people than the original claim and can reinforce it.",
-            "It is mainly used by politicians.",
-            "It focuses too much on statistics.",
-            "It is too expensive to carry out."
+            "It is mostly used by politicians to attack rivals.",
+            "It seldom reaches the original audience and may backfire.",
+            "It concentrates too heavily on statistical claims alone.",
+            "It is too expensive for most newsrooms to carry out."
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "A correction 'rarely reaches the people who saw the original claim' and repeating a falsehood 'can sometimes make it more memorable'."
         },
         {
           "q": "What is distinctive about the way professional fact-checkers work?",
           "options": [
-            "They spend a long time analysing a single website.",
-            "They avoid websites that look professional.",
-            "They compare what other sources say about a page instead of staying on it.",
-            "They check the author's qualifications first."
+            "They check what other sources say about the page.",
+            "They spend a long time studying a single website.",
+            "They avoid any site that looks professionally made.",
+            "They look first at the author's qualifications."
           ],
-          "answer": 2,
-          "explanation": "They 'leave it and open other tabs' - lateral reading."
+          "answer": 0,
+          "explanation": "They 'leave it and open other tabs to see what others say about it': lateral reading. Checking the author is the conventional advice she says they do not follow."
         },
         {
           "q": "What does the speaker mean by 'calibrated trust'?",
           "options": [
-            "trusting sources to the extent that they deserve it",
             "believing nothing without personal experience",
-            "trusting the majority opinion",
-            "trusting only official institutions"
+            "following whatever the majority believes",
+            "relying only on official institutions",
+            "trusting sources only as far as they deserve"
           ],
-          "answer": 0,
-          "explanation": "The contrast is with 'blanket suspicion': trust should be proportional, avoiding cynicism."
+          "answer": 3,
+          "explanation": "It is contrasted with 'blanket suspicion': trust should be proportional, avoiding both gullibility and cynicism."
         },
         {
           "q": "What point does the moderator add to the speaker's argument?",
           "options": [
-            "Fact-checkers are unreliable.",
-            "Pupils are more sceptical than adults.",
-            "Propaganda often aims to create confusion rather than belief in a particular lie.",
-            "Schools should stop teaching media literacy."
+            "Fact-checking organisations are largely unreliable.",
+            "Pupils tend to be more sceptical than adults.",
+            "Propaganda often aims at confusion, not belief in one lie.",
+            "Schools should drop media literacy lessons altogether."
           ],
           "answer": 2,
-          "explanation": "The moderator says propaganda's 'more modest ambition may be to leave us exhausted and unsure whom to believe'."
+          "explanation": "The moderator says propaganda's 'more modest ambition may be to leave us exhausted and unsure whom to believe'. He wants better media literacy, not none."
         }
       ]
     }
@@ -750,51 +750,51 @@
       "type": "single",
       "title": "The appeal of the awkward",
       "genre": "article",
-      "text": "There is a particular ritual that anyone who owns a record player will recognise. You slide the disc from its sleeve, hold it by the edges as if it were a hot plate, lower the stylus, and then, quite deliberately, sit down. Nobody, as far as I know, has ever done the washing-up to a vinyl album, because the format itself resists multitasking. Side A lasts about twenty minutes; if you want something else, you must get up and make it happen.\n\nIt is precisely this inconvenience that seems to be driving one of the stranger commercial stories of the past two decades. Vinyl, pronounced dead when compact discs arrived, now outsells CDs in several markets, and pressing plants, which many assumed would be scrapped, have waiting lists stretching into the following year. The buyers are not, as cynics tend to suppose, grey-haired collectors rebuying their youth. A substantial share are under thirty, people who have never known a world without instant access to practically every recording ever made.\n\nWhy would they bother? The nostalgia explanation is the easiest, and the least convincing, since you cannot be nostalgic for something you never experienced. A more plausible account is that abundance has made listening cheap in every sense. When a skip of the thumb summons any song, the song is worth about as much as the effort it took, which is to say nothing. A record, by contrast, costs money, takes up space and demands attention, and those very constraints lend it weight.\n\nNone of this should be romanticised. Pressing is expensive, the environmental footprint of the plastic is considerable, and a good many of the records sold today are never played at all, merely displayed, like trophies on a shelf. Yet the sound quality debate rather misses the point. People who buy turntables are seldom chasing fidelity; they are chasing a certain relationship with music, one in which listening is an act rather than a background condition.\n\nWhich may explain why the revival has spread beyond records to cassette tapes, film cameras and even paper diaries. Whatever you think of the fashion, it hints at something genuine: a fatigue with frictionless living, and a suspicion that some things are better for being a little bit difficult.",
+      "text": "There is a particular ritual that anyone who owns a record player will recognise. You slide the disc from its sleeve, lower the stylus, and then, quite deliberately, sit down. Nobody, as far as I know, has ever done the washing-up to a vinyl album, because the format itself resists multitasking. Side A lasts about twenty minutes; if you want something else, you must get up and make it happen.\n\nIt is precisely this inconvenience that seems to be driving one of the stranger commercial stories of the past two decades. Vinyl, pronounced dead when compact discs arrived, now outsells CDs in several markets. The buyers are not, as cynics tend to suppose, grey-haired collectors rebuying their youth. A substantial share are under thirty, people who have never known a world without instant access to practically every recording ever made.\n\nWhy would they bother? Nostalgia seems unlikely, since you cannot miss what you never knew. A more plausible account is that abundance has made listening cheap in every sense. When a skip of the thumb summons any song, the song is worth about as much as the effort it took, which is to say nothing. A record, by contrast, costs money, takes up space and demands attention, and those very constraints lend it weight.\n\nNone of this should be romanticised. A good many of the records sold today are never played at all, merely displayed, like trophies on a shelf. People who buy turntables are seldom chasing fidelity; they are chasing a certain relationship with music, one in which listening is an act rather than a background condition.\n\nWhich may explain why the revival has spread beyond records to cassette tapes, film cameras and even paper diaries. It hints at something genuine: a fatigue with frictionless living, and a suspicion that some things are better for being a little bit difficult.",
       "questions": [
         {
           "q": "What point does the writer make in the first paragraph?",
           "options": [
-            "Vinyl records are easy to damage.",
-            "The ritual of handling records has become less common.",
-            "Playing a record requires more attention than other formats.",
-            "People enjoy household chores more when listening to music."
+            "Playing a record takes more attention than other formats.",
+            "Handling a disc safely takes more skill than people think.",
+            "Owning a record player has become an unusual habit.",
+            "Vinyl works best as background to everyday chores."
           ],
-          "answer": 2,
-          "explanation": "'The format itself resists multitasking' - you must get up and make the change yourself."
+          "answer": 0,
+          "explanation": "'The format itself resists multitasking': you must get up and change the side yourself. The washing-up remark is a joke about what vinyl does not suit, not a claim that chores are enjoyable."
         },
         {
           "q": "What does the writer suggest about people who buy vinyl today?",
           "options": [
-            "Many are young listeners with no memory of the format.",
-            "They tend to own several record players.",
-            "They are mainly interested in sound quality.",
-            "Most are older people recapturing their youth."
+            "Many are older collectors buying back their youth.",
+            "Many are enthusiasts seeking superior sound quality.",
+            "Many are dedicated fans with several turntables.",
+            "Many are young people raised on instant access."
           ],
-          "answer": 0,
-          "explanation": "'A substantial share are under thirty... who have never known a world without instant access.'"
+          "answer": 3,
+          "explanation": "'A substantial share are under thirty... who have never known a world without instant access.' The writer rejects the grey-haired collector idea ('as cynics tend to suppose') and says buyers are 'seldom chasing fidelity'."
         },
         {
           "q": "What does the writer mean by 'the song is worth about as much as the effort it took'?",
           "options": [
-            "Songs have become shorter.",
-            "Streaming services pay artists very little.",
-            "Listeners choose songs without thinking.",
-            "Music that is easy to obtain is valued less."
+            "Modern songs are produced with little creative effort.",
+            "Artists are paid very little for each streamed song.",
+            "Music that is easy to get is given less value.",
+            "Listeners pick tracks without giving them much thought."
           ],
-          "answer": 3,
-          "explanation": "When any song is a thumb-skip away, effort is nil and so the song's value is 'nothing'; constraints give a record 'weight'."
+          "answer": 2,
+          "explanation": "When 'a skip of the thumb summons any song', obtaining it costs no effort, so it is worth 'nothing'; constraints give a record 'weight'. The comment is about value, not about production effort or artists' pay."
         },
         {
           "q": "Why does the writer include the comment about records 'displayed, like trophies on a shelf'?",
           "options": [
-            "to argue that collectors are dishonest",
-            "to qualify an otherwise positive account of the vinyl market",
-            "to criticise the quality of modern pressings",
-            "to show that the revival is entirely a passing trend"
+            "to suggest that most collectors are being dishonest",
+            "to add a reservation to a largely positive picture",
+            "to complain about the poor quality of modern pressings",
+            "to prove that the vinyl revival is only a passing fad"
           ],
           "answer": 1,
-          "explanation": "The paragraph begins 'None of this should be romanticised' - it adds reservations to the positive picture without rejecting it."
+          "explanation": "The paragraph opens 'None of this should be romanticised' and adds drawbacks, yet the final paragraph calls the revival 'something genuine', so it is not dismissed as a passing fad."
         }
       ]
     },
@@ -802,51 +802,51 @@
       "type": "single",
       "title": "Life in the frame",
       "genre": "review",
-      "text": "When I started reading about influencers, I assumed I was in for a gentle anthropological study of vanity. Instead, Marguerite Dane's debut book, *The Ring Light Economy*, turned out to be something more unsettling and a good deal more interesting: an account of what it feels like to turn your own life into a product.\n\nDane, a former brand strategist, spent three years following a dozen content creators, from teenage gamers to a sixty-year-old woman whose gardening videos have become an unlikely hit. Her sympathy for them is evident, but never uncritical. She is at her best when describing the daily arithmetic of the job: the posting schedule dictated by the algorithm, the sponsor who vanishes after one lukewarm review, the follower count watched like a patient's pulse. One interviewee confesses that she has not eaten a meal off camera in two years, and the remark lands with all the more force because Dane resists the temptation to comment on it.\n\nWhere the book is less convincing is in its argument that influencers have fundamentally altered the nature of trust. Dane maintains that audiences place faith in creators precisely because they seem ordinary, unlike celebrities, and that this perceived intimacy is the real commodity being sold. It is a neat thesis, and there is something in it, but she offers little evidence beyond anecdote, and she is surprisingly incurious about the audiences themselves. We hear a great deal about those who make the videos and almost nothing from those who watch them, which leaves the central claim hovering somewhere between insight and assertion.\n\nThere are also stretches where the prose slackens into marketing jargon, a hazard, perhaps, for someone who spent a decade in the industry she is examining. Phrases like 'authentic engagement journeys' sit awkwardly beside the genuinely moving reportage that surrounds them.\n\nStill, these are quibbles. The book's great strength is that it refuses both easy contempt and easy admiration. Dane's creators are neither fools nor saints; they are workers in an economy so new that its rules are being written while they play. Anyone who has ever wondered why a stranger's breakfast is of interest to half a million people will find this a lively place to begin, if not a final answer.",
+      "text": "Marguerite Dane's debut book, *The Ring Light Economy*, is something more unsettling and a good deal more interesting: an account of what it feels like to turn your own life into a product.\n\nDane, a former brand strategist, spent three years following a dozen content creators, from teenage gamers to a sixty-year-old gardener. Her sympathy for them is evident, but never uncritical. She is at her best when describing the daily arithmetic of the job: the posting schedule dictated by the algorithm, the follower count watched like a patient's pulse. One interviewee confesses that she has not eaten a meal off camera in two years, and the remark lands with all the more force because Dane resists the temptation to comment on it.\n\nWhere the book is less convincing is in its argument that influencers have fundamentally altered the nature of trust. Dane maintains that audiences place faith in creators precisely because they seem ordinary, unlike celebrities, and that this perceived intimacy is the real commodity being sold. She offers little evidence beyond anecdote, and she is surprisingly incurious about the audiences themselves. We hear a great deal about those who make the videos and almost nothing from those who watch them, which leaves the central claim hovering somewhere between insight and assertion.\n\nThere are also stretches where the prose slackens into marketing jargon, a hazard, perhaps, for someone who spent a decade in the industry she is examining. Phrases like 'authentic engagement journeys' sit awkwardly beside the genuinely moving reportage that surrounds them.\n\nStill, these are quibbles. The book's great strength is that it refuses both easy contempt and easy admiration. Dane's creators are neither fools nor saints; they are workers in an economy so new that its rules are being written while they play.",
       "questions": [
         {
           "q": "What is the reviewer's attitude to the book's first-hand reporting?",
           "options": [
-            "critical, as it relies on teenage gamers",
-            "mixed, as the writer is too sympathetic",
-            "dismissive, because the subjects are unrepresentative",
-            "admiring, especially where the author lets the details speak for themselves"
+            "critical, because it relies heavily on teenage gamers",
+            "admiring, because she lets the details speak for themselves",
+            "mixed, because the author sympathises too much with creators",
+            "dismissive, because the creators chosen are unrepresentative"
           ],
-          "answer": 3,
-          "explanation": "'Dane resists the temptation to comment', and the confession about never eating off camera 'lands with all the more force'."
+          "answer": 1,
+          "explanation": "'Dane resists the temptation to comment', and the confession about never eating off camera 'lands with all the more force'. Her sympathy is 'never uncritical', so it is not a flaw."
         },
         {
           "q": "What is the reviewer's main criticism of Dane's argument about trust?",
           "options": [
-            "It applies only to older creators.",
-            "It lacks evidence and ignores the viewers' perspective.",
-            "It contradicts the evidence presented elsewhere.",
-            "It is too obvious to be worth making."
+            "It rests on thin evidence and ignores the viewers.",
+            "It holds only for creators who are already famous.",
+            "It clashes with the interviews reported elsewhere.",
+            "It is too obvious to need such lengthy argument."
           ],
-          "answer": 1,
-          "explanation": "'She offers little evidence beyond anecdote... almost nothing from those who watch them.'"
+          "answer": 0,
+          "explanation": "'She offers little evidence beyond anecdote... almost nothing from those who watch them.' The reviewer calls the idea 'a neat thesis' with 'something in it'; he does not say it is obvious."
         },
         {
           "q": "Why does the reviewer quote the phrase 'authentic engagement journeys'?",
           "options": [
-            "to illustrate the jargon that weakens parts of the writing",
-            "to praise the author's inventive language",
-            "to show that the interviewees use marketing language",
-            "to suggest the book is aimed at professionals"
+            "to praise the author's inventive turns of phrase",
+            "to show that the creators themselves speak this way",
+            "to suggest the book is written for marketing professionals",
+            "to show how jargon weakens parts of the writing"
           ],
-          "answer": 0,
-          "explanation": "The prose 'slackens into marketing jargon' and such phrases 'sit awkwardly'."
+          "answer": 3,
+          "explanation": "The prose 'slackens into marketing jargon' and such phrases 'sit awkwardly' beside the good reportage; the phrase is the author's own, not the interviewees'."
         },
         {
           "q": "What does the reviewer mean by 'these are quibbles'?",
           "options": [
-            "The criticisms are unfair to the author.",
-            "The book is too short to be taken seriously.",
-            "The book's flaws are minor compared with its strengths.",
-            "The author has ignored earlier criticism."
+            "The reviewer is merely repeating what other critics said.",
+            "The book is too slight to deserve serious criticism.",
+            "The faults are minor beside the book's strengths.",
+            "The author has already addressed these points elsewhere."
           ],
           "answer": 2,
-          "explanation": "The next sentences praise the book's balance, implying the faults are of limited importance."
+          "explanation": "'Still, these are quibbles' is followed by praise for the book's balance, implying the faults are of limited importance compared with its strengths."
         }
       ]
     },
@@ -867,57 +867,57 @@
         {
           "q": "What is the writer of Text A's attitude to the phrase 'ongoing dialogue'?",
           "options": [
-            "She sees it as a genuine attempt at cooperation.",
-            "She regards it as a way of avoiding a decision.",
-            "She thinks it is used only by smaller museums.",
-            "She believes it describes recent progress accurately."
+            "She sees it as a sincere offer to cooperate.",
+            "She thinks it is a phrase only small museums use.",
+            "She sees it as a way of avoiding a firm answer.",
+            "She considers it an accurate account of recent progress."
           ],
-          "answer": 1,
-          "explanation": "The statement 'gives little away' and the 'era of evasion' is ending."
+          "answer": 2,
+          "explanation": "The response 'gives little away' and she says 'the era of evasion is ending'; she presents the phrase as evasive, not as real cooperation."
         },
         {
           "q": "Why does the writer of Text A use the word 'acquisition' in inverted commas?",
           "options": [
-            "to show that the term is technical",
-            "to indicate uncertainty about the facts",
-            "to quote a museum director directly",
-            "to suggest that it disguises what really happened"
+            "to signal that the word is a technical term",
+            "to imply that it hides what really happened",
+            "to show she is uncertain about the facts involved",
+            "to repeat a phrase used by one museum director"
           ],
-          "answer": 3,
-          "explanation": "She calls it 'a euphemism that deceives nobody'."
+          "answer": 1,
+          "explanation": "She calls it 'a euphemism that deceives nobody': objects were taken when owners 'had no meaningful power to refuse'."
         },
         {
           "q": "What do both writers accept?",
           "options": [
-            "Some objects have a stronger case for return than others.",
-            "Public opinion is irrelevant to the debate.",
-            "Digital access is a satisfactory substitute.",
-            "Museums should never keep contested objects."
+            "Some cases for return are stronger than others.",
+            "Public opinion should decide the outcome of claims.",
+            "Digital access can fully replace physical return.",
+            "Contested objects should never stay in museums."
           ],
           "answer": 0,
-          "explanation": "A admits 'not every case is simple'; B says 'of course some objects should go back' (remains, sacred items)."
+          "explanation": "A admits 'I do not claim every case is simple'; B says 'Of course some objects should go back' (remains, sacred items). B treats digital access only as part of shared custody, and A does not mention it."
         },
         {
           "q": "How would the writer of Text B probably respond to the claim in Text A that the burden of proof should lie with the holder?",
           "options": [
-            "by suggesting it is an issue for lawyers rather than curators",
-            "by agreeing that museums have lost the public's trust",
-            "by pointing out that it replaces one fixed rule with another",
-            "by arguing that claimants should always provide proof"
+            "by arguing that this is a matter for lawyers, not curators",
+            "by agreeing that museums have lost public trust",
+            "by insisting that claimants should always prove ownership",
+            "by objecting that it swaps one rigid rule for another"
           ],
-          "answer": 2,
-          "explanation": "B: 'to replace one rigid rule with another'."
+          "answer": 3,
+          "explanation": "B: 'to suggest that the burden of proof should always fall on the holder is to replace one rigid rule with another.' B does not say claimants should carry the burden; he wants 'patient research'."
         },
         {
           "q": "What is the main purpose of Text B?",
           "options": [
-            "to describe the history of a particular collection",
-            "to report on a new law about repatriation",
-            "to defend museums against every claim",
-            "to question Text A's position and propose a compromise"
+            "to trace the history of one particular collection",
+            "to announce a new law on returning artefacts",
+            "to defend museums against every claim for return",
+            "to challenge Text A's view and offer a compromise"
           ],
           "answer": 3,
-          "explanation": "B agrees with the 'moral instinct' but disagrees with the conclusions and proposes shared custody."
+          "explanation": "B agrees with the 'moral instinct' but disagrees with what is built on it, and proposes shared custody. He concedes 'some objects should go back', so he does not defend museums against every claim."
         }
       ]
     },
@@ -938,57 +938,57 @@
         {
           "q": "What is the writer of Text A's attitude to translation apps?",
           "options": [
-            "mostly positive, but doubtful that they make language learning unnecessary",
-            "indifferent to their social effects",
-            "enthusiastic about replacing language classes",
-            "dismissive, as they cannot translate humour"
+            "indifferent, as she sees them as a passing novelty",
+            "enthusiastic, as she wants them to replace language classes",
+            "positive overall, but doubtful they make learning pointless",
+            "dismissive, because they cannot handle humour or tone"
           ],
-          "answer": 0,
-          "explanation": "She admires them ('a real liberation') but 'question[s] the conclusion' that learning languages is a relic."
+          "answer": 2,
+          "explanation": "She admires them ('a real liberation') but 'question[s] the conclusion' that learning languages is a relic. Humour is her reason for doubting the conclusion, not for dismissing the apps."
         },
         {
           "q": "Why does the writer of Text A mention horses?",
           "options": [
-            "to describe a personal hobby",
-            "to compare apps with an outdated technology",
-            "to illustrate that language learning is no longer thought valuable",
-            "to suggest that translation is as slow as travelling by horse"
+            "to recall a childhood pastime of the writer's own",
+            "to show how some people see language learning as obsolete",
+            "to argue that apps are as outdated as horse-drawn transport",
+            "to suggest that human translation is hopelessly slow"
           ],
-          "answer": 2,
-          "explanation": "People think learning languages is 'a quaint relic, like learning to shoe horses': the comparison conveys a belief that it is obsolete."
+          "answer": 1,
+          "explanation": "Many conclude that learning languages is 'a quaint relic, like learning to shoe horses': the comparison is with language learning, not with the apps, and it expresses what others believe."
         },
         {
           "q": "What does the writer of Text B mean by 'a smooth one does not'?",
           "options": [
-            "Fluent translations are less accurate than clumsy ones.",
-            "Smooth translations are easier to check.",
-            "Good translations are always costly.",
-            "A fluent translation gives no warning that it may contain errors."
+            "A fluent translation offers no hint that it may be wrong.",
+            "Smooth translations are generally less accurate overall.",
+            "Smooth translations are easier for readers to check.",
+            "Polished translations cost more than rough ones."
           ],
-          "answer": 3,
-          "explanation": "'A clumsy translation announces its own unreliability'; a smooth one hides its errors."
+          "answer": 0,
+          "explanation": "'A clumsy translation announces its own unreliability; a smooth one does not.' Fluency hides errors; the writer does not say fluent versions are inherently less accurate."
         },
         {
           "q": "Which idea is shared by both writers?",
           "options": [
-            "Machine translation is rarely accurate enough to be useful.",
-            "Understanding the language still matters even when technology is available.",
-            "Learning a language is mainly useful for tourists.",
-            "Contracts should never be translated by software."
+            "Some knowledge of the language still matters today.",
+            "Machine translation is seldom accurate enough to be useful.",
+            "Language learning is mainly worthwhile for travellers.",
+            "Software should never be used for legal documents."
           ],
-          "answer": 1,
-          "explanation": "A stresses meaning conveyed by what is unsaid; B argues you need 'some knowledge of the language' to tell when the machine is guessing."
+          "answer": 0,
+          "explanation": "A stresses meaning carried by what is unsaid; B says you need 'some knowledge of the language' to tell when the machine is guessing. Both still use translation tools."
         },
         {
           "q": "How might the writer of Text A react to the final paragraph of Text B?",
           "options": [
             "She would argue that contracts are a special case.",
             "She would object that apps should not be used at all.",
-            "She would probably agree that learners use technology better.",
-            "She would think the writer's lessons were a waste of time."
+            "She would consider the writer's lessons a waste of time.",
+            "She would likely agree that learners use apps better."
           ],
-          "answer": 2,
-          "explanation": "Both see machine and human knowledge as complementary; A would likely welcome B's conclusion."
+          "answer": 3,
+          "explanation": "B concludes that people who know some of the language use machines better; A questions the idea that learning is pointless, so she would likely welcome this."
         }
       ]
     }

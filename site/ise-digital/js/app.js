@@ -1,7 +1,7 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
 import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js";
-import { chrome, Clock, TimeUp, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js";
+import { fingerprint, chrome, Clock, TimeUp, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js";
 import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel } from "./grading.js";
 import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js";
 import { stopAudio } from "./audio.js";
@@ -278,6 +278,10 @@ function reviewAutoHTML(exam, r) {
     return `<section class="card flat">${reviewQuestions(exam.levelling.map((it) => ({ q: it.prompt, options: it.options, answer: it.answer })), (k) => r.answers[k])}</section>`;
   }
   const list = r.module === "reading" ? exam.reading : exam.listening;
+  // Intento guardado con una versión anterior de las preguntas: la nota vale, la revisión no.
+  if (r.fp !== fingerprint(r.taskIdx.map((i) => ({ ...list[i], i })))) {
+    return `<div class="notice info">Las preguntas de este examen se han actualizado después de tu intento (opciones reequilibradas). Tu nota de entonces se mantiene (${r.correct}/${r.total}), pero la revisión pregunta a pregunta ya no corresponde. Puedes repetir el módulo para verla.</div>`;
+  }
   return r.taskIdx.map((i) => {
     const t = { ...list[i], i };
     const correct = t.questions.filter((q, k) => r.answers[`${i}-${k}`] === q.answer).length;
