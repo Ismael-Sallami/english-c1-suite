@@ -16,7 +16,8 @@
    "The essay is dead. Long live the essay?",
    "Artificial intelligence at work",
    "Learning online"
-  ]
+  ],
+  "section": "oficial"
  },
  {
   "id": "exam-2",
@@ -35,7 +36,8 @@
    "Learning to live with the weather in our heads",
    "Powering down the old grid",
    "Who is the city's green space for?"
-  ]
+  ],
+  "section": "oficial"
  },
  {
   "id": "exam-3",
@@ -54,7 +56,8 @@
    "Back to the classroom at fifty-two",
    "Group projects at university",
    "Volunteering and who benefits"
-  ]
+  ],
+  "section": "oficial"
  },
  {
   "id": "exam-4",
@@ -73,7 +76,8 @@
    "Marginal gains and their discontents",
    "Living longer: opportunity or burden?",
    "Tracking our own bodies"
-  ]
+  ],
+  "section": "oficial"
  },
  {
   "id": "exam-5",
@@ -92,6 +96,67 @@
    "Life in the frame",
    "Should museums return their collections?",
    "Translation technology and language learning"
-  ]
+  ],
+  "section": "oficial"
+ },
+ {
+  "id": "exam-6",
+  "title": "Exigente 1",
+  "theme": "Science, medicine and ethics (demanding level): antibiotic resistance, germline gene editing, open-label placebos, alternatives to animal testing, longevity research, chronotherapy and sleep, biobank consent, payment of trial volunteers, home genetic testing, opt-out organ donation, xenotransplantation",
+  "t1": "forum",
+  "t2": "essay",
+  "listening": [
+   "The prescription that wasn't",
+   "Editing the next generation",
+   "Placebos without deception",
+   "Beyond the animal model"
+  ],
+  "reading": [
+   "The longevity dividend, reconsidered",
+   "Medicine against the clock",
+   "Consent and the biobank",
+   "Paying people to take risks"
+  ],
+  "section": "exigente"
+ },
+ {
+  "id": "exam-7",
+  "title": "Exigente 2",
+  "theme": "Economics, society and politics (demanding level): housing markets and inheritance, universal basic income pilots, behavioural economics and nudges, inequality and positional goods, trust in institutions and official statistics, compulsory voting, cashless societies",
+  "t1": "chat",
+  "t2": "essay",
+  "listening": [
+   "A deposit with strings attached",
+   "Universal basic income: what the pilot found",
+   "Seasoning, not the meal: the limits of nudges",
+   "Trusted or trustworthy?"
+  ],
+  "reading": [
+   "The arithmetic of envy",
+   "When money changes the meaning",
+   "Housing: home or asset?",
+   "Numbers, experts and doubt"
+  ],
+  "section": "exigente"
+ },
+ {
+  "id": "exam-8",
+  "title": "Exigente 3",
+  "theme": "Culture, language and mind: linguistic relativity, museum replicas after restitution, the attention economy, memory and nostalgia, literary translation and AI, the value of boredom",
+  "t1": "chat",
+  "t2": "report",
+  "listening": [
+   "A copy in the case",
+   "Who translates the novel?",
+   "Does language shape thought?",
+   "Rethinking nostalgia"
+  ],
+  "reading": [
+   "Paying in glances",
+   "The myth of the untranslatable word",
+   "Remembering and misremembering",
+   "The uses of boredom"
+  ],
+  "section": "exigente"
  }
 ]

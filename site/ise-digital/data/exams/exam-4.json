@@ -320,21 +320,21 @@
     {
      "q": "What was Tom's initial attitude towards citizen science projects?",
      "options": [
-      "He thought such projects were too costly to run properly",
-      "He doubted that amateurs could produce trustworthy data",
-      "He feared volunteers might damage the sites studied",
-      "He felt volunteers seldom had enough free time"
+      "He thought it too costly",
+      "He feared damage to sites",
+      "He doubted amateur data",
+      "He felt volunteers lacked time"
      ],
-     "answer": 1,
+     "answer": 2,
      "explanation": "Tom asks 'can you really trust data collected by enthusiastic amateurs with a plastic test kit?' Cost, damage and free time are never mentioned."
     },
     {
      "q": "Why does Priya say coverage can matter more than precision?",
      "options": [
-      "Laboratory testing is too slow to detect pollution",
-      "Volunteers are trained to a higher standard than scientists",
-      "Small errors tend to cancel each other out over time",
-      "Patterns can only be spotted with samples from many sites"
+      "Lab tests are too slow",
+      "Volunteers are better trained",
+      "Errors cancel out over time",
+      "Patterns need many sites"
      ],
      "answer": 3,
      "explanation": "A university team 'could never sample two hundred sites every fortnight'; 'when you're looking for patterns... coverage matters more'. Priya admits you 'trade a bit of precision', so errors do not simply cancel."
@@ -342,23 +342,23 @@
     {
      "q": "What does the story about the Tuesday readings illustrate?",
      "options": [
-      "Councils usually take no notice of volunteer findings",
-      "Volunteers can spot what professionals overlooked",
-      "Farm drains are the main cause of river pollution",
-      "Volunteers need training to identify who is polluting"
+      "Councils ignore volunteer findings",
+      "Farm drains cause most pollution",
+      "Volunteers must identify polluters",
+      "Volunteers spot what experts miss"
      ],
-     "answer": 1,
+     "answer": 3,
      "explanation": "A farm drain 'nobody had flagged' was found because a volunteer noticed readings jumped every Tuesday. The story is about one drain, not farms in general."
     },
     {
-     "q": "According to the coordinator, what is the greatest threat to the project?",
+     "q": "According to Priya, what is the greatest threat to the project?",
      "options": [
-      "Test kits giving unreliable readings",
-      "The council cutting the project's funding",
-      "Lab checks contradicting volunteers' results",
-      "Volunteers drifting away after a few months"
+      "Test kits giving poor readings",
+      "Council funding being cut",
+      "Volunteers quitting early",
+      "Labs contradicting volunteers"
      ],
-     "answer": 3,
+     "answer": 2,
      "explanation": "'The real risk isn't bad data, it's volunteers drifting away after a few months. Retention is the headache.' Accuracy is the tempting wrong answer."
     }
    ]
@@ -453,10 +453,10 @@
     {
      "q": "What is Callum's main criticism of how universities respond to student distress?",
      "options": [
-      "They are slow to expand their counselling teams",
-      "They overlook students who work alongside their studies",
-      "They offer counselling but leave course design alone",
-      "They publicise their services too little to students"
+      "They expand counselling too slowly",
+      "They ignore working students",
+      "They leave course design alone",
+      "They advertise services poorly"
      ],
      "answer": 2,
      "explanation": "'We're treating the symptom... you're still sending them back into the very thing that's making them ill.' He wants 'more counsellors, but also a hard look at how courses are designed'."
@@ -464,56 +464,56 @@
     {
      "q": "What does Aisha suggest about the reported rise in distress?",
      "options": [
-      "Part of it reflects students being readier to speak up",
-      "It has been inflated by sensational media coverage",
-      "It is concentrated mostly among first-year students",
-      "It shows that young people are less resilient than before"
+      "Media coverage inflates it",
+      "It affects first-years most",
+      "Students are less resilient",
+      "More students speak up"
      ],
-     "answer": 0,
+     "answer": 3,
      "explanation": "'A chunk of that rise is down to more students being willing to say so.' She worries about eroding confidence but does not claim resilience has declined."
     },
     {
      "q": "What concern does Aisha raise about labelling anxiety as a mental health problem?",
      "options": [
-      "Students may doubt they can handle ordinary stress",
-      "Students may be put off asking for professional help",
-      "Universities may spend too much on therapy services",
-      "Staff may overlook serious conditions in students"
+      "Students may avoid seeking help",
+      "Students may doubt they can cope",
+      "Money may be wasted on therapy",
+      "Staff may miss serious illness"
      ],
-     "answer": 0,
+     "answer": 1,
      "explanation": "Labelling risks 'eroding students' confidence that they can cope with ordinary stress'."
     },
     {
      "q": "Why does Callum object to the phrase 'it's normal stress'?",
      "options": [
-      "It is inaccurate about how stressed students are",
-      "It offends students who are finding things hard",
-      "It ignores the effect of loneliness on students",
-      "It can let institutions avoid making any changes"
+      "It lets institutions do nothing",
+      "It is factually wrong",
+      "It offends struggling students",
+      "It ignores student loneliness"
      ],
-     "answer": 3,
+     "answer": 0,
      "explanation": "'It's normal stress' can be 'a very convenient phrase for institutions that don't want to change anything'. He does not say it is untrue."
     },
     {
      "q": "What do both speakers say about peer support schemes?",
      "options": [
-      "They could eventually take over from counselling",
-      "They need professional backing, not cost-cutting",
-      "They suit first-year students better than others",
-      "They are too risky for any university to attempt"
+      "They need professional support",
+      "They could replace counselling",
+      "They suit first-years best",
+      "They are too risky to try"
      ],
-     "answer": 1,
+     "answer": 0,
      "explanation": "Aisha: volunteers 'need supervision' and cheap peer support is 'a false economy'; Callum: 'It can't be a cheap substitute for proper services'. Neither rejects peer support altogether."
     },
     {
      "q": "What is the purpose of Aisha's proposed change?",
      "options": [
-      "To cut the number of assessments students face",
-      "To reduce the waiting lists for counselling",
-      "To notice struggling students before a crisis",
-      "To train more first-year students as peer listeners"
+      "To cut assessment numbers",
+      "To shorten counselling waits",
+      "To train first-year listeners",
+      "To catch problems early"
      ],
-     "answer": 2,
+     "answer": 3,
      "explanation": "A check-in with every first-year so that struggling students 'are noticed before they reach crisis point'. Capping deadlines is Callum's proposal."
     }
    ]
@@ -560,10 +560,10 @@
     {
      "q": "What does the speaker suggest about why nutrition myths persist?",
      "options": [
-      "Journalists deliberately oversimplify the research",
-      "People would rather believe food industry advice",
-      "Scientists struggle to explain what they have found",
-      "They often start as distorted versions of sound ideas"
+      "Journalists oversimplify research",
+      "People trust industry advice",
+      "Scientists explain poorly",
+      "They distort reasonable ideas"
      ],
      "answer": 3,
      "explanation": "'They're often a distorted version of something that was once reasonable.' He explicitly says people are not foolish."
@@ -571,56 +571,56 @@
     {
      "q": "Why does the speaker mention that breakfast eaters smoke less and exercise more?",
      "options": [
-      "To explain why cause and effect is hard to establish",
-      "To show that breakfast leads people to live healthily",
-      "To question how the breakfast studies were funded",
-      "To argue that skipping breakfast does real harm"
+      "To show breakfast aids health",
+      "To question study funding",
+      "To show causes are unclear",
+      "To show skipping is harmful"
      ],
-     "answer": 0,
+     "answer": 2,
      "explanation": "Breakfast eaters also smoke less, exercise more and sleep better, 'so it's very hard to isolate the meal itself'. Randomised trials show only a 'modest' effect on weight."
     },
     {
      "q": "What is the speaker's attitude towards detox products?",
      "options": [
-      "Amused by how popular the products have become",
-      "Concerned that some of the products are harmful",
-      "Dismissive, as the body already does this itself",
-      "Undecided until further research has been done"
+      "amused",
+      "dismissive",
+      "worried",
+      "undecided"
      ],
-     "answer": 2,
-     "explanation": "The liver and kidneys 'do this, continuously, and rather well, and no product has been shown to improve on them'."
+     "answer": 1,
+     "explanation": "The liver and kidneys 'do this, continuously, and rather well, and no product has been shown to improve on them'. He is dismissive, not amused, worried about harm or undecided."
     },
     {
      "q": "What does the example of low-fat products illustrate?",
      "options": [
-      "Fat is even more harmful than experts once believed",
-      "Well-meant advice can have unintended results",
-      "Manufacturers tend to ignore scientific advice",
-      "Shoppers rarely read the labels on food products"
+      "Good advice can backfire",
+      "Fat is worse than thought",
+      "Makers ignore scientists",
+      "Shoppers skip food labels"
      ],
-     "answer": 1,
+     "answer": 0,
      "explanation": "Industry responded to anti-fat advice with 'low-fat products loaded with sugar': manufacturers followed the advice, with unintended results."
     },
     {
      "q": "What does the speaker say about headlines that promise certainty?",
      "options": [
-      "They normally come from one very large study",
-      "They should in themselves make readers wary",
-      "They are more trustworthy if universities back them",
-      "They signal genuine progress in nutrition research"
+      "They come from large studies",
+      "They are credible if backed",
+      "They should make us wary",
+      "They show real progress"
      ],
-     "answer": 1,
+     "answer": 2,
      "explanation": "'When a headline promises certainty, that should itself raise suspicion.'"
     },
     {
      "q": "Which of the speaker's points does Sofia leave out of her summary?",
      "options": [
-      "That the evidence should be weighed as a whole",
-      "That myths grow out of half-truths and slogans",
-      "That people often misremember what they have eaten",
-      "That well-meant fat advice led to sugary foods"
+      "People misremember what they ate",
+      "Evidence must be weighed overall",
+      "Myths grow from half-truths",
+      "Fat advice led to sugar"
      ],
-     "answer": 2,
+     "answer": 0,
      "explanation": "Sofia covers half-truths, breakfast, detox, fat and weighing evidence, but never mentions that studies rely on people 'remembering accurately what they ate'."
     }
    ]
@@ -667,10 +667,10 @@
     {
      "q": "What is the speaker's criticism of how the word 'placebo' is used?",
      "options": [
-      "It implies that patients are being deceived",
-      "It is applied to drugs that really do work",
-      "It is mostly used in trials about pain relief",
-      "It implies that nothing real is going on"
+      "It implies patients are deceived",
+      "It is used for real drugs",
+      "It is mostly used for pain",
+      "It implies nothing is happening"
      ],
      "answer": 3,
      "explanation": "'As if nothing at all were happening. I'd like to suggest that this is rather misleading.'"
@@ -678,43 +678,43 @@
     {
      "q": "What does the naloxone finding show?",
      "options": [
-      "The placebo effect has a physical basis in the body",
-      "Many drug trials are poorly designed overall",
-      "Placebos can work better than real painkillers",
-      "Patients cannot distinguish real pills from dummies"
+      "Trials are badly designed",
+      "Placebos beat real painkillers",
+      "Patients cannot spot dummies",
+      "It has a physical basis"
      ],
-     "answer": 0,
+     "answer": 3,
      "explanation": "When naloxone blocks natural opioids the effect 'largely disappears', so 'the body is producing its own painkillers'. No comparison with real painkillers is made."
     },
     {
      "q": "Why does the speaker mention larger pills, injections and branded packets?",
      "options": [
-      "To criticise how drugs are advertised to patients",
-      "To explain why some drugs cost more than others",
-      "To show how presentation shapes expectations",
-      "To argue that low-dose treatments are ineffective"
+      "To show packaging affects belief",
+      "To criticise drug advertising",
+      "To explain drug price differences",
+      "To argue small doses fail"
      ],
-     "answer": 2,
+     "answer": 0,
      "explanation": "These details illustrate 'what shapes that expectation': the brain 'interpreting signals about how serious a treatment is'."
     },
     {
      "q": "What does the speaker find most surprising about open-label placebos?",
      "options": [
-      "They are far cheaper than conventional medicines",
-      "They can work even when patients know the truth",
-      "They remove the need for further clinical trials",
-      "They help with pain but not with other symptoms"
+      "They work when patients know",
+      "They are much cheaper",
+      "They replace clinical trials",
+      "They only help with pain"
      ],
-     "answer": 1,
+     "answer": 0,
      "explanation": "IBS patients were told 'quite honestly' the pills were inert 'and yet many still improved', undermining the assumption that deception is essential."
     },
     {
      "q": "What is the speaker's view of placebos in serious illness?",
      "options": [
-      "They ease symptoms but leave the disease untouched",
-      "They could replace standard drugs in serious cases",
-      "They have been shown to shrink some small tumours",
-      "They are risky because they encourage false hope"
+      "They ease symptoms only",
+      "They could replace drugs",
+      "They shrink small tumours",
+      "They give false hope"
      ],
      "answer": 0,
      "explanation": "'They do not shrink tumours or clear infections. The danger lies in confusing relief of symptoms with treatment of disease.'"
@@ -722,12 +722,12 @@
     {
      "q": "What reservation does Ben express?",
      "options": [
-      "That the opioid evidence is not convincing enough",
-      "That doctors rarely have time to listen to patients",
-      "That placebo trials raise too many ethical problems",
-      "That routine open-label use could undermine trust"
+      "Routine use might erode trust",
+      "Opioid evidence is weak",
+      "Doctors lack time to listen",
+      "Trials raise ethical problems"
      ],
-     "answer": 3,
+     "answer": 0,
      "explanation": "He wonders whether patients 'might come to feel they were being fobbed off, and that could erode trust'. He says he is 'persuaded by the opioid evidence'."
     }
    ]
@@ -743,46 +743,46 @@
     {
      "q": "What is the writer's purpose in the second paragraph?",
      "options": [
-      "To prove that people once slept less than they do now",
-      "To question the reliability of historians' diary evidence",
-      "To show that the modern sleep norm is not a timeless one",
-      "To advise insomniacs to adopt a two-part sleep routine"
+      "To prove people slept less",
+      "To question diary evidence",
+      "To advise two-part sleep",
+      "To show a norm is recent"
      ],
-     "answer": 2,
-     "explanation": "Ekirch's 'first sleep' and 'second sleep' suggest the single eight-hour block is 'a norm that is only a couple of centuries old'. The writer says the universal pattern 'is disputed', so is not proving people slept less, and gives no advice."
+     "answer": 3,
+     "explanation": "Ekirch's 'first sleep' and 'second sleep' suggest the eight-hour block is 'a norm that is only a couple of centuries old'. The writer calls the universal pattern 'disputed', so does not prove people slept less, does not attack the diaries and gives no advice."
     },
     {
      "q": "What does the writer conclude from the studies of communities without electricity?",
      "options": [
-      "Sleep needs vary and duration is not everything",
-      "Modern societies are sleeping far too little",
-      "Six hours is adequate for most healthy adults",
-      "Electric light is the chief cause of insomnia"
+      "Modern life lacks sleep.",
+      "Six hours is enough.",
+      "Sleep needs vary.",
+      "Light causes insomnia."
      ],
-     "answer": 0,
-     "explanation": "'Need varies, and... the quality, timing and regularity of sleep may count for as much as sheer duration.' The writer explicitly rejects the idea that 'we can all get by on six hours'."
+     "answer": 2,
+     "explanation": "'Need varies, and... the quality, timing and regularity of sleep may count for as much as sheer duration.' The writer rejects the idea that 'we can all get by on six hours' and never blames electric light."
     },
     {
      "q": "What does the writer mean by saying the eight-hour rule is 'blunt'?",
      "options": [
-      "It is too harsh on people who struggle with insomnia",
-      "It relies on research that has since been overturned",
-      "It is routinely ignored by most of the public",
-      "It suits the average person but not individuals"
+      "It has since been disproved",
+      "It is harsh on insomniacs",
+      "It is widely ignored",
+      "It fits averages, not people"
      ],
      "answer": 3,
-     "explanation": "It is 'not that it is wrong but that it is blunt': fine as a rough average, imprecise for someone who feels well on seven hours. The writer says it rests on 'rather less evidence' than believed, not that it is overturned."
+     "explanation": "'Not that it is wrong but that it is blunt': fine as a rough average, imprecise for someone who feels well on seven hours. It is not overturned or harsh, and nothing says it is ignored."
     },
     {
      "q": "Why does the writer use the word 'ironically' in the final sentence?",
      "options": [
-      "To hint that scientific studies of sleep contradict themselves",
-      "To point out that fretting about sleep can cause insomnia",
-      "To poke fun at insomniacs who fret at night",
-      "To show that short sleepers are healthier than others"
+      "Studies contradict themselves",
+      "Worrying can cause insomnia",
+      "Short sleepers are healthier",
+      "It mocks insomniacs"
      ],
      "answer": 1,
-     "explanation": "Worry about sleep 'is, ironically, one of the most dependable ways of losing it': the anxiety produces the very problem feared. The tone is sympathetic, not mocking."
+     "explanation": "Worry about sleep 'is, ironically, one of the most dependable ways of losing it': the anxiety produces the problem feared. The tone is sympathetic, not mocking, and short sleep is linked to health risks."
     }
    ]
   },
@@ -795,46 +795,46 @@
     {
      "q": "What is the writer's attitude to the philosophy of marginal gains?",
      "options": [
-      "Dismissive of its usefulness even in elite sport",
-      "Admiring of the idea but wary of its application",
-      "Enthusiastic about its successful spread into business",
-      "Undecided because the available evidence is so mixed"
+      "dismissive",
+      "admiring but wary",
+      "enthusiastic",
+      "undecided"
      ],
      "answer": 1,
-     "explanation": "It is 'a wonderfully motivating story' that 'deserves rather more scepticism'. The writer is not dismissive and does not hesitate: the criticism is clear and the closing lesson is positive."
+     "explanation": "It is 'a wonderfully motivating story' that 'deserves rather more scepticism'. The writer is not dismissive, not simply enthusiastic and not undecided: the criticism is clear and the closing lesson is positive."
     },
     {
      "q": "What flaw does the writer identify in the 'one per cent' calculation?",
      "options": [
-      "It overlooks the money athletes spend on equipment",
-      "It underestimates how quickly athletes tire of changes",
-      "It sets targets too small to be measured reliably",
-      "It assumes small improvements add up when they interact"
+      "It assumes gains don't interact",
+      "It ignores equipment costs",
+      "It sets targets too small",
+      "It underrates athletes' fatigue"
      ],
-     "answer": 3,
-     "explanation": "The calculation 'assumes that each small improvement is independent of the others... In a living body they rarely do.' Cost, fatigue with change and measurability are never raised."
+     "answer": 0,
+     "explanation": "The calculation 'assumes that each small improvement is independent of the others... In a living body they rarely do.' Cost, target size and fatigue are never raised."
     },
     {
      "q": "Why does the writer describe certain athletes as 'so-called non-responders'?",
      "options": [
-      "To imply that the category may not really exist",
-      "To criticise the athletes for not trying hard enough",
-      "To flag the term as outdated laboratory slang",
-      "To stress that the finding is firmly established"
+      "To blame athletes' effort",
+      "To suggest they may not exist",
+      "To mark outdated slang",
+      "To stress it is established"
      ],
-     "answer": 0,
-     "explanation": "The writer calls them 'statistical mirages' and 'measurement noise': what looked like a biological category 'may be little more than' noise. No blame is placed on the athletes."
+     "answer": 1,
+     "explanation": "The writer calls them 'statistical mirages' and 'measurement noise': the category 'may be little more than' noise. No blame is placed on athletes, and the finding is not established."
     },
     {
      "q": "What does the writer suggest is the true value of marginal gains?",
      "options": [
-      "Collecting as many measurements as an athlete can manage",
-      "Letting sensors take over the coach's judgement",
-      "Attending to what matters for each individual",
-      "Making as many small changes as possible at once"
+      "Tracking every possible measurement",
+      "Noticing what matters to individuals",
+      "Letting sensors replace coaches",
+      "Making many changes at once"
      ],
-     "answer": 2,
-     "explanation": "'The real lesson of marginal gains... is not accounting but attention: a habit of noticing what actually matters for this particular person.' The text warns against tracking dozens of variables and says the coach is 'not made redundant'."
+     "answer": 1,
+     "explanation": "'The real lesson... is not accounting but attention: a habit of noticing what actually matters for this particular person.' The text warns against tracking dozens of variables and says the coach is 'not made redundant'."
     }
    ]
   },
@@ -855,57 +855,57 @@
     {
      "q": "What do both writers agree about the phrase 'demographic time bomb'?",
      "options": [
-      "It is an unhelpful way to describe ageing",
-      "It overstates how many older people there will be",
-      "It was coined by economists to justify pension cuts",
-      "It is broadly accurate but needlessly alarming"
+      "It overstates elderly numbers",
+      "It is an unhelpful label",
+      "It is accurate but alarmist",
+      "It justifies pension cuts"
      ],
-     "answer": 0,
-     "explanation": "A: 'It is time to retire the metaphor'; B: 'It is lazy, and it encourages the notion that older people are a problem'. Neither says the numbers are overstated or that it is accurate."
+     "answer": 1,
+     "explanation": "A: 'It is time to retire the metaphor'; B: 'It is lazy, and it encourages the notion that older people are a problem'. Neither says the numbers are overstated, that it is accurate, or links it to pension cuts."
     },
     {
      "q": "What does the word 'dividend' in Text A suggest about longer lives?",
      "options": [
-      "A guaranteed financial return from older workers",
-      "A gain that is enjoyed mainly by older people",
-      "A benefit that must be earned through investment",
-      "A windfall that arrives without further effort"
+      "A guaranteed financial return",
+      "A gain that must be earned",
+      "A gain for the old only",
+      "A windfall needing no effort"
      ],
-     "answer": 2,
+     "answer": 1,
      "explanation": "'Dividends, of course, must be earned. They depend on investment in health, retraining and age-friendly workplaces.' So it is not guaranteed or effortless."
     },
     {
      "q": "What is the writer of Text B suggesting with the phrase 'cheerful rebranding'?",
      "options": [
-      "Governments have knowingly misled the public",
-      "Positive wording may hide real hardship",
-      "The writer welcomes the more optimistic tone",
-      "Older people themselves prefer positive labels"
+      "Governments are misleading us",
+      "The writer likes the tone",
+      "It may hide real hardship",
+      "Older people prefer it"
      ],
-     "answer": 1,
-     "explanation": "The writer has 'a growing unease' with the rebranding: longer lives are announced as a windfall, which 'is real for some. For many, it is not.' No deliberate deception by governments is alleged."
+     "answer": 2,
+     "explanation": "The writer has 'a growing unease' with the rebranding: longer lives are announced as a windfall, which 'is real for some. For many, it is not.' No deliberate deception is alleged, and the writer does not welcome it."
     },
     {
      "q": "How would the writer of Text A probably respond to Text B's criticism of raising the retirement age?",
      "options": [
-      "By insisting that everyone should work until seventy",
-      "By claiming that retirement ages hardly matter at all",
-      "By blaming inequality rather than retirement rules",
-      "By favouring phased retirement over one fixed age"
+      "It favours phased retirement",
+      "Everyone should work to seventy",
+      "Retirement age hardly matters",
+      "Inequality is the real culprit"
      ],
-     "answer": 3,
+     "answer": 0,
      "explanation": "Text A says the old fixed-age model 'suits neither the individual who wants to taper gradually nor the employer' and favours 'flexible, phased retirement'. Text A never discusses inequality."
     },
     {
      "q": "Who would find Text B most useful?",
      "options": [
-      "An employer planning part-time roles for older staff",
-      "A student writing a history of retirement systems",
-      "A journalist looking for examples of the silver economy",
-      "A researcher into health inequalities and care funding"
+      "An employer hiring older staff",
+      "A pension history student",
+      "A health policy researcher",
+      "A silver economy journalist"
      ],
-     "answer": 3,
-     "explanation": "Text B covers the gap between life expectancy and healthy life expectancy, regional inequality and social care funding. Part-time roles and the silver economy are in Text A."
+     "answer": 2,
+     "explanation": "Text B covers the gap between life expectancy and healthy life expectancy, inequality and social care funding. Part-time roles and the silver economy are in Text A, and Text B has no history of pensions."
     }
    ]
   },
@@ -926,57 +926,57 @@
     {
      "q": "What does the writer of Text A admit about the ring?",
      "options": [
-      "That it did not help the writer sleep better",
-      "That it sometimes left the writer feeling anxious",
-      "That its readings were often inaccurate",
-      "That its data were too complicated to follow"
+      "It failed to improve sleep",
+      "It made the writer anxious",
+      "Its readings were inaccurate",
+      "Its data was too complex"
      ],
      "answer": 1,
-     "explanation": "'An unimpressive score of 62 soured my mood' and 'keeping me up with worry'. Sleep did improve ('waking up feeling better'), and the writer only half understands one metric, not the whole device."
+     "explanation": "'An unimpressive score of 62 soured my mood' and 'keeping me up with worry'. Sleep did improve ('waking up feeling better'), and only one metric is half understood."
     },
     {
      "q": "What is the main purpose of Text B?",
      "options": [
-      "To promote a new generation of sleep monitoring devices",
-      "To explain how sleep tracking sensors gather data",
-      "To weigh the evidence on consumer trackers and urge caution",
-      "To argue that consumers should stop buying trackers"
+      "To advertise new sleep monitors",
+      "To describe how sensors work",
+      "To discourage buying trackers",
+      "To assess trackers cautiously"
      ],
-     "answer": 2,
-     "explanation": "Text B reviews validation studies and behavioural evidence, then recommends caution, and concludes 'We do not conclude that these devices are without value'."
+     "answer": 3,
+     "explanation": "Text B reviews validation studies and behavioural evidence, then recommends caution, and says 'We do not conclude that these devices are without value'."
     },
     {
      "q": "Which idea appears in both texts?",
      "options": [
-      "Fixating on sleep data can itself disturb sleep",
-      "Sleep stages can be measured with great precision",
-      "Alcohol has little effect on resting heart rate",
-      "Trackers are chiefly valuable to sleep clinicians"
+      "Sleep stages are measured precisely",
+      "Alcohol barely affects heart rate",
+      "Obsessing over data disrupts sleep",
+      "Trackers mainly help clinicians"
      ],
-     "answer": 0,
+     "answer": 2,
      "explanation": "A: lying awake worrying about the 'deep sleep I was losing'; B: 'orthosomnia', where preoccupation with scores worsens sleep. B says stage data are 'considerably less dependable'."
     },
     {
      "q": "How would the authors of Text B probably react to the writer of Text A's discovery about wine?",
      "options": [
-      "They would reject it, since trackers cannot measure heart rate",
-      "They would say it contradicts laboratory recordings of sleep",
-      "They would find it plausible, as heart rate is fairly reliable",
-      "They would take it as proof that sleep stages are accurate"
+      "They would reject heart data",
+      "They would say labs disagree",
+      "They would find it credible",
+      "They would say stages are exact"
      ],
      "answer": 2,
-     "explanation": "B says heart rate measurements are 'reasonably reliable' and cites the effect of alcohol on resting heart rate as a sensible use. The wine finding concerns heart rate, not sleep stages."
+     "explanation": "B says heart rate measurements are 'reasonably reliable' and cites alcohol's effect on resting heart rate as a sensible use. The wine finding concerns heart rate, not sleep stages."
     },
     {
      "q": "Why does the writer of Text A report that the partner calls the ring 'a gentle tyrant'?",
      "options": [
-      "To show how the ring came to control the writer's mood",
-      "To suggest the ring is marketed too aggressively",
-      "To show that the partner disapproves of wearing the ring",
-      "To argue that the ring should be switched off at night"
+      "To say it is marketed pushily",
+      "To show it controls the mood",
+      "To show partner disapproval",
+      "To urge nightly switching off"
      ],
-     "answer": 0,
-     "explanation": "The writer agrees ('She has a point') because the score began to dictate mood and caused worry, the 'irony' of a sleep aid keeping the writer awake. The writer's advice is to remove it for a week, not nightly."
+     "answer": 1,
+     "explanation": "The writer agrees ('She has a point') because the score began to dictate mood and caused worry, the 'irony' of a sleep aid keeping the writer awake. The advice is to remove it for a week, not nightly."
     }
    ]
   }

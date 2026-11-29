@@ -336,46 +336,46 @@
         {
           "q": "Why did Dan set aside his handout?",
           "options": [
-            "Callum needed to understand why the steps worked",
-            "Callum had already mastered the method it covered",
-            "Dan found the handout too difficult for a first-year",
-            "The training day had warned tutors against handouts"
+            "Callum lacked insight",
+            "Callum knew the method",
+            "It was too advanced",
+            "Training banned handouts"
           ],
           "answer": 0,
-          "explanation": "Callum 'didn't actually need the method. He needed to know why he kept getting lost'; he had memorised steps without knowing what they were for. The warning on the training day was about rescuing students."
+          "explanation": "Callum said he did not need the method; he 'needed to know why he kept getting lost'. He had memorised steps without understanding their purpose."
         },
         {
           "q": "What is Priya's opinion of the coordinator's advice?",
           "options": [
-            "Helpful to beginners but unnecessary for experienced tutors",
-            "Sensible in principle, but too inflexible in practice",
-            "Wrong, since tutors ought to rescue students quickly",
-            "Impractical, since the department expects tutors to intervene"
+            "Helpful to novices only",
+            "Sensible but too rigid",
+            "Wrong about rescuing",
+            "Impractical for the scheme"
           ],
           "answer": 1,
-          "explanation": "She says 'I thought she overdid it a bit. There are times when someone is genuinely stuck and a quick nudge is kinder than silence.' She still accepts the principle (hints, not answers)."
+          "explanation": "Priya says the coordinator 'overdid it a bit': sometimes 'a quick nudge is kinder than silence.' She does not reject the advice entirely."
         },
         {
           "q": "What does Priya do when a student is struggling?",
           "options": [
-            "She waits quietly until the student asks for help",
-            "She shows the solution once the student looks upset",
-            "She switches to an easier problem to rebuild confidence",
-            "She gives a hint that points towards a method"
+            "She waits in silence",
+            "She shows the answer",
+            "She switches problems",
+            "She gives a hint"
           ],
           "answer": 3,
-          "explanation": "'If they've been stuck for more than a couple of minutes ... I give a hint, not an answer', such as 'what happens if you rewrite it as a product'. She does not show the answer."
+          "explanation": "'I give a hint, not an answer,' after a couple of minutes of struggle, for example rewriting it as a product."
         },
         {
           "q": "Why does Priya consider the session logs worth completing?",
           "options": [
-            "They help decide whether the scheme keeps its funding",
-            "Tutors are marked on how well they record sessions",
-            "Students use them to prepare for later sessions",
-            "The coordinator uses them to pair students and tutors"
+            "They affect funding",
+            "They count for grades",
+            "Students read them",
+            "They pair up students"
           ],
           "answer": 0,
-          "explanation": "'the department uses them to decide whether to keep funding the scheme, so it's worth doing'. Dan complains he cannot see who reads them, but nobody marks tutors on them."
+          "explanation": "'The department uses them to decide whether to keep funding the scheme, so it's worth doing.'"
         }
       ]
     },
@@ -465,68 +465,68 @@
         {
           "q": "What is Marcus's initial view of tuition fees?",
           "options": [
-            "They have caused applications from poorer families to fall",
-            "They have not put many poorer applicants off applying",
-            "They matter less than where poorer students can afford to live",
-            "They are the biggest obstacle to poorer students' access"
+            "They deter many applicants",
+            "They deter few applicants",
+            "They matter less than rent",
+            "They are the main barrier"
           ],
           "answer": 1,
-          "explanation": "'fees themselves have not deterred many applicants from poorer backgrounds ... Participation has risen.' He calls repayment 'a muddle', but his view of fees is that they have not deterred applicants. Where students can afford to live is Amara's point, not his."
+          "explanation": "Marcus: 'fees themselves have not deterred many applicants from poorer backgrounds... Participation has risen.'"
         },
         {
           "q": "What point does Amara make about students who study close to home?",
           "options": [
-            "They deliberately choose weaker universities to save money",
-            "They are likelier than others to quit before graduating",
-            "Access is narrowed in ways the application figures hide",
-            "They would prefer lower fees to cheaper accommodation"
+            "They pick weaker courses",
+            "They prefer lower fees",
+            "Access narrows unnoticed",
+            "They quit more often"
           ],
           "answer": 2,
-          "explanation": "'a narrowing of access that never shows up in the application figures.' Dropout is mentioned separately, and they choose nearby universities because they 'can't afford rent', not on purpose."
+          "explanation": "Amara: choosing a nearby university is 'a narrowing of access that never shows up in the application figures.'"
         },
         {
           "q": "According to Marcus, why might abolishing fees backfire?",
           "options": [
-            "Paying for it might mean limiting the number of places",
-            "Universities would be unwilling to admit poorer students",
-            "Graduates would have no reason to repay what they owe",
-            "Better-off applicants would choose to study abroad"
+            "Places might be capped",
+            "Graduates would not repay",
+            "Students would go abroad",
+            "Dropout would increase"
           ],
           "answer": 0,
-          "explanation": "'the money would have to come from somewhere, and in the past that has meant capping places.' Rationing favours the better off, but they would not leave."
+          "explanation": "Marcus: the money 'would have to come from somewhere, and in the past that has meant capping places.'"
         },
         {
           "q": "Why does Amara mention a seventeen-year-old?",
           "options": [
-            "To claim that schools explain loans badly to teenagers",
-            "To suggest parents should lend money to their children",
-            "To show dread of debt can put people off anyway",
-            "To show that repayments are unfair to poorer families"
+            "To criticise school advice",
+            "To urge parents to lend",
+            "To illustrate fear of debt",
+            "To show loans are unfair"
           ],
           "answer": 2,
-          "explanation": "He 'simply switches off, however many times you explain that repayments depend on income.' The point is fear of debt, not the quality of explanation or the fairness of repayment."
+          "explanation": "A teenager from a non-borrowing family 'simply switches off' at the figure: debt aversion is real even if repayments depend on income."
         },
         {
           "q": "What does Amara imply by 'that's rather the point, isn't it?'",
           "options": [
-            "Schools have no interest in providing such advice",
-            "Marcus has misunderstood how stretched schools are",
-            "Advice costs more to provide than living-cost grants",
-            "Advice is among the first things cut when money is short"
+            "Schools lack interest",
+            "Marcus missed her point",
+            "Advice costs too much",
+            "Advice is cut first"
           ],
           "answer": 3,
-          "explanation": "'Advice is the first thing to go when budgets get squeezed.' She says advice is realistic 'if it's funded', so schools are not unwilling."
+          "explanation": "'Advice is the first thing to go when budgets get squeezed.' She means it is realistic only if funded, which is the problem."
         },
         {
           "q": "What do Marcus and Amara agree on?",
           "options": [
-            "Tuition fees ought to be lowered for all students",
-            "Living-cost help should go to those who need it",
-            "Abolishing fees would not reduce the number of places",
-            "Debt aversion is not a real obstacle for applicants"
+            "Fees should fall for all",
+            "Aid should be targeted",
+            "Places would not shrink",
+            "Debt fear is no obstacle"
           ],
           "answer": 1,
-          "explanation": "Marcus: 'Targeted grants, I can get behind.' Amara: 'support for living costs is where the damage is being done.' She still wants lower fees, but he opposes that."
+          "explanation": "Marcus backs targeted grants and Amara agrees that living-cost support is where damage is done. They still disagree about fees."
         }
       ]
     },
@@ -568,68 +568,68 @@
         {
           "q": "Why does Fiona mention the period before standardised tests existed?",
           "options": [
-            "To claim that admissions are fairer today than before",
-            "To show the tests were meant to make admission fairer",
-            "To criticise how markers once judged candidates",
-            "To suggest schools reported results more honestly then"
+            "To praise present admissions",
+            "To show tests were fairer",
+            "To criticise old markers",
+            "To suggest honest reporting"
           ],
           "answer": 1,
-          "explanation": "'admission often depended on who you knew, so standardisation was, in part, a democratising reform.' She is explaining the original purpose of tests, not comparing past and present."
+          "explanation": "Before common tests admission 'often depended on who you knew', so standardisation was 'a democratising reform'."
         },
         {
           "q": "What is the purpose of the study Fiona describes?",
           "options": [
-            "To show rising scores can reflect practice with the format",
-            "To suggest that schools teach pupils very little",
-            "To argue that low-stakes tests are unreliable guides",
-            "To confirm that results rise when tests are used for years"
+            "To show scores reflect drilling",
+            "To prove schools teach little",
+            "To dismiss low-stakes tests",
+            "To confirm steady gains"
           ],
           "answer": 0,
-          "explanation": "Results rose sharply, but with an unfamiliar low-stakes assessment 'the gains largely vanished. They hadn't learnt more; they'd learnt the format.' The rise itself is the tempting but misleading point."
+          "explanation": "Gains vanished on an unfamiliar low-stakes test: 'They hadn't learnt more; they'd learnt the format.'"
         },
         {
           "q": "What does Fiona say about what tests fail to capture?",
           "options": [
-            "They are unfair to pupils who struggle with recall",
-            "They are biased against pupils who are creative",
-            "They fail to capture qualities employers look for",
-            "They make it impossible to compare different schools"
+            "Basic recall skills",
+            "Following procedure",
+            "Skills employers want",
+            "School comparisons"
           ],
           "answer": 2,
-          "explanation": "Tests 'handle collaboration, curiosity and persistence rather badly', qualities employers 'struggle to find'. She says they handle recall well and are good for comparing schools."
+          "explanation": "Tests handle recall and procedure well, but handle collaboration, curiosity and persistence badly, qualities employers struggle to find."
         },
         {
           "q": "What approach does Fiona recommend?",
           "options": [
-            "Replace national tests with coursework alone",
-            "Leave the system as it is but mark more carefully",
-            "Swap national exams for ones set by each school",
-            "Keep tests but cut what depends on each result"
+            "Rely on coursework only",
+            "Keep tests unchanged",
+            "Use school-set exams",
+            "Reduce test stakes"
           ],
           "answer": 3,
-          "explanation": "'neither abolition nor the status quo ... reduce what rides on any single result' and combine tests with coursework and teacher judgement."
+          "explanation": "She argues for 'neither abolition nor the status quo': reduce what rides on any single result and combine tests with coursework."
         },
         {
           "q": "What does Jonah see as the main difficulty in putting Fiona's ideas into practice?",
           "options": [
-            "Persuading teachers to take on more coursework",
-            "Changing how parents read their children's scores",
-            "Finding the money to set up new assessments",
-            "Convincing pupils that tests are worth effort"
+            "Teacher workload",
+            "Parents' attitudes",
+            "Funding new tests",
+            "Pupil motivation"
           ],
           "answer": 1,
-          "explanation": "'Parents have been taught for years to see a number as a verdict, and unlearning that takes time.' He calls communication 'the hardest part'."
+          "explanation": "Jonah: 'the hardest part is the communication. Parents have been taught for years to see a number as a verdict.'"
         },
         {
           "q": "How would you describe Jonah's response to Fiona's talk?",
           "options": [
-            "Courteous but basically opposed to her proposals",
-            "Fully in agreement, with no reservations of any kind",
-            "Sceptical about the evidence in the study she cites",
-            "Broadly supportive, with a practical reservation"
+            "Courteously opposed",
+            "Fully in agreement",
+            "Doubting the evidence",
+            "Broadly supportive"
           ],
           "answer": 3,
-          "explanation": "He summarises her view accurately, agrees that 'leaving things as they are looks hard to defend', and adds a concern about communication with parents. He accepts the study."
+          "explanation": "He summarises her view fairly, agrees that leaving things as they are is hard to defend, and adds one practical reservation."
         }
       ]
     },
@@ -667,43 +667,43 @@
         {
           "q": "What is Ian's main purpose in his opening remarks?",
           "options": [
-            "To suggest that gap-year stereotypes are too simple",
-            "To condemn gap years as an expensive form of idleness",
-            "To defend gap years against criticism from parents",
-            "To introduce research whose conclusions he rejects"
+            "To question stereotypes",
+            "To condemn gap years",
+            "To defend gap years",
+            "To reject some research"
           ],
           "answer": 0,
-          "explanation": "'both caricatures miss the point, because what a gap year does depends almost entirely on how it is structured.' Idleness is one of the two caricatures he sets aside."
+          "explanation": "'Both caricatures miss the point': what a gap year does depends on how it is structured."
         },
         {
           "q": "Why does Ian urge caution about the study's findings?",
           "options": [
-            "The study followed too few students to be reliable",
-            "Motivation is difficult to measure in first-term students",
-            "Gap-year students may simply have had advantages already",
-            "The researchers made no attempt to control for differences"
+            "The sample was small",
+            "Motivation is hard to rate",
+            "Selection may explain it",
+            "No controls were used"
           ],
           "answer": 2,
-          "explanation": "'we may be looking at a selection effect rather than a benefit of the year itself.' The sample was 'several thousand' and researchers did try to control, 'with partial success'."
+          "explanation": "Students who take gap years 'have the resources and confidence', so it may be 'a selection effect'. Researchers did try to control for it."
         },
         {
           "q": "What does Ian mean by 'the most photogenic gap years tend to be the least transformative'?",
           "options": [
-            "Students who travel enjoy the year less than others",
-            "Work placements look dull but turn out costlier",
-            "The best-looking trips tend to do the least good",
-            "Students who photograph trips learn less from them"
+            "Travellers enjoy it less",
+            "Work looks dull but pays",
+            "Showy trips do little good",
+            "Photographers learn less"
           ],
           "answer": 2,
-          "explanation": "Those whose year was 'short, expensive trips abroad, showed little difference from their peers': the most impressive-looking years are the least beneficial. 'Photogenic' is figurative."
+          "explanation": "'Photogenic' means good-looking: short, expensive trips abroad 'showed little difference from their peers'."
         },
         {
           "q": "How does Ian suggest access to gap years could be widened?",
           "options": [
-            "By combining deferred entry with funded placements",
-            "By lowering tuition fees for those taking a year out",
-            "By offering every student a grant to travel abroad",
-            "By discouraging costly trips through university rules"
+            "Funded placements",
+            "Lower tuition fees",
+            "Travel grants",
+            "Entry rules"
           ],
           "answer": 0,
           "explanation": "'Some universities now offer deferred entry with funded placements, which strikes me as a promising way to widen who benefits.'"
@@ -711,24 +711,24 @@
         {
           "q": "What does Nadia imply by describing her warehouse job as 'hardly glamorous'?",
           "options": [
-            "She regrets that she could not afford to travel",
-            "It was worthwhile despite lacking the glamour of travel",
-            "It taught her little she could use at university",
-            "She doubts that work placements suit most students"
+            "She regrets not travelling",
+            "It was valuable anyway",
+            "It taught her nothing",
+            "Placements suit few"
           ],
           "answer": 1,
-          "explanation": "'hardly glamorous, but it did exactly what you describe': it was the sustained, purposeful kind of year. She calls it 'the version most students could realistically manage'."
+          "explanation": "'Hardly glamorous, but it did exactly what you describe': worthwhile despite lacking glamour."
         },
         {
           "q": "What can be inferred about Ian's closing question?",
           "options": [
-            "He thinks every student should be required to take one",
-            "He considers the data conclusive in either direction",
-            "He is undecided on whether gap years make any difference",
-            "He cares more about purpose and fairness than a yes or no"
+            "He thinks all should go",
+            "He finds the data conclusive",
+            "He cannot make up his mind",
+            "He prizes purpose and access"
           ],
           "answer": 3,
-          "explanation": "'what this year is for, and who gets to have one.' He is not against gap years, and he has treated the data with caution."
+          "explanation": "He says the question should be 'what this year is for, and who gets to have one', not yes or no."
         }
       ]
     }
@@ -743,46 +743,46 @@
         {
           "q": "What is the purpose of the opening paragraph?",
           "options": [
-            "To argue that politicians are right to doubt the humanities",
-            "To mock the relatives who question graduates' career plans",
-            "To raise a doubt about the humanities that is then tested",
-            "To describe how uncomfortable graduates feel at family events"
+            "To endorse politicians' view",
+            "To mock the relatives",
+            "To raise a criticism",
+            "To show graduates' unease"
           ],
           "answer": 2,
-          "explanation": "The uncle's question is called 'not entirely unreasonable' and the paragraph ends with the political criticism that the article goes on to examine. The writer does not endorse the politicians, mock the relatives or focus on graduates' feelings."
+          "explanation": "The uncle's question is called 'not entirely unreasonable' and the paragraph ends with the political criticism the article goes on to test. The writer does not endorse it, mock the relatives or focus on feelings."
         },
         {
           "q": "Why does the writer say that the salary argument 'concedes too much'?",
           "options": [
-            "It accepts that earnings are the proper test of study",
-            "It overstates how quickly graduates catch up in earnings",
-            "It overlooks how expensive tuition now is for students",
-            "It relies on surveys that cannot be considered reliable"
+            "It accepts pay as the measure",
+            "It overstates graduate earnings",
+            "It ignores the cost of tuition",
+            "It relies on weak surveys"
           ],
           "answer": 0,
-          "explanation": "'To defend a subject purely in terms of salary is to accept that salary is the proper measure of an education.' The writer calls the earnings conclusion 'not false', so the data are not the problem."
+          "explanation": "'To defend a subject purely in terms of salary is to accept that salary is the proper measure of an education.' The conclusion is called 'not false', so the data are not the problem."
         },
         {
           "q": "Why does the writer describe humanities skills as 'slow'?",
           "options": [
-            "Humanities courses take longer to finish than others",
-            "Graduates are slow to put them to use in their jobs",
-            "They cannot be acquired in fewer than three years",
-            "They build up gradually and show their worth only later"
+            "Courses take longer",
+            "Graduates start jobs late",
+            "Three years are required",
+            "They mature gradually"
           ],
           "answer": 3,
-          "explanation": "'they mature in ways visible only in retrospect, which is partly why they are so easily undervalued.' The three years is just the period the student spends learning, not a minimum."
+          "explanation": "'they mature in ways visible only in retrospect.' The three years is just the period of study, not a minimum."
         },
         {
           "q": "What is the writer's attitude to humanities departments?",
           "options": [
-            "Scornful of most courses but hopeful they can be improved",
-            "Critical of their poor self-defence but against abandoning them",
-            "Satisfied that they already explain their value clearly",
-            "Unconcerned by criticism because the subjects speak for themselves"
+            "Scornful but hopeful",
+            "Critical but supportive",
+            "Satisfied and relaxed",
+            "Unconcerned and proud"
           ],
           "answer": 1,
-          "explanation": "Departments prefer 'a wounded silence to a clear account', yet 'the remedy for a poorly argued case is a better one, not abandonment.' He is critical, not scornful or satisfied."
+          "explanation": "Departments prefer 'a wounded silence to a clear account', yet 'the remedy for a poorly argued case is a better one, not abandonment.' The writer is critical, not scornful or satisfied."
         }
       ]
     },
@@ -795,46 +795,46 @@
         {
           "q": "Why did the writer sign up for the course?",
           "options": [
-            "He had been won over by talk of lifelong learning",
-            "He needed to master a new system used in his business",
-            "His supplier had asked him to attend a training course",
-            "His nephew had grown tired of helping him with computers"
+            "To follow a lifelong ideal",
+            "To use a new system",
+            "To please his supplier",
+            "To impress his nephew"
           ],
           "answer": 1,
-          "explanation": "He was 'tired of asking my nephew for help' with the supplier's new ordering system; it was not 'grand conviction about lifelong learning'. It was he, not the nephew, who was tired, and the supplier only changed its system."
+          "explanation": "He says it was not out of conviction about lifelong learning: his supplier switched to an online ordering system he could not use. The supplier did not ask him to attend."
         },
         {
           "q": "What does the writer suggest by 'nothing terrible happened'?",
           "options": [
-            "He had expected the tutor to be stricter than she was",
-            "He caught up with his classmates faster than he expected",
-            "He was relieved that nobody noticed his old trainers",
-            "His fear of admitting ignorance proved groundless"
+            "The course was easy",
+            "He learned quickly",
+            "Nobody saw his trainers",
+            "His fear was unfounded"
           ],
           "answer": 3,
-          "explanation": "He admitted 'out loud, that I didn't understand. And, curiously, nothing terrible happened'; the tutor 'simply explained it again'. His classmates absorbed material faster than he did, and the trainers belong to his schooldays."
+          "explanation": "He admitted out loud that he did not understand and 'nothing terrible happened': the tutor just explained again. The course was 'humbling' and classmates were faster."
         },
         {
           "q": "What point does the writer make in the third paragraph?",
           "options": [
-            "Learning chances depend too much on circumstances",
-            "Employers should fund all training for their workers",
-            "Evening classes are too inconvenient for working people",
-            "Regional schemes are fairer than ones run nationally"
+            "Access depends on chance",
+            "Employers should pay all",
+            "Evening classes are hard",
+            "Regional schemes are best"
           ],
           "answer": 0,
-          "explanation": "'If lifelong learning is to mean anything, it can't depend on whether you happen to work somewhere generous or live somewhere with a scheme.' The closed workshop is a practical obstacle, not his main point."
+          "explanation": "Fees, employers and local schemes decide who can learn: it 'can't depend on whether you happen to work somewhere generous or live somewhere with a scheme.' He does not say employers must fund everything."
         },
         {
           "q": "What does the writer value most about the experience?",
           "options": [
-            "Practical skills that will help his workshop run better",
-            "The satisfaction of keeping pace with younger students",
-            "A more relaxed attitude to his own ignorance",
-            "Friendships formed with classmates half his age"
+            "Useful new skills",
+            "Keeping up with youth",
+            "Ease with not knowing",
+            "Friends made in class"
           ],
           "answer": 2,
-          "explanation": "'What I've gained is a looser relationship with my own ignorance'; the new skills 'are useful, but they are not the point'. He struggled to keep pace with the younger students."
+          "explanation": "'What I've gained is a looser relationship with my own ignorance.' The new skills 'are not the point'."
         }
       ]
     },
@@ -855,57 +855,57 @@
         {
           "q": "What is the writer of Text A's attitude to the claim that group work mirrors working life?",
           "options": [
-            "Convinced, but critical of how group work is marked",
-            "Indifferent, because employers value teamwork anyway",
-            "Dismissive, believing employers do not want teamwork",
-            "Unconvinced, since workplace shirkers are penalised"
+            "Sceptical",
+            "Convinced",
+            "Indifferent",
+            "Dismissive"
           ],
-          "answer": 3,
-          "explanation": "'In a job, a colleague's laziness has consequences for them ... At university, those incentives are largely absent.' A does not deny that employers want teamwork; she disputes the comparison."
+          "answer": 0,
+          "explanation": "'I'm not convinced.' In a job, shirkers face consequences; at university the conscientious absorb the cost. Text A does not dismiss teamwork itself."
         },
         {
           "q": "What does Text A suggest about peer assessment?",
           "options": [
-            "It should replace collective marks in every department",
-            "It looks sensible but allows abuse and unfairness",
-            "It benefits international students more than others",
-            "It has been tried by too few departments to judge"
+            "It should replace group marks",
+            "It looks fair but is abused",
+            "It favours overseas students",
+            "Departments rarely use it"
           ],
           "answer": 1,
-          "explanation": "'In principle, a neat fix. In practice ...' friends collude and quieter students are marked down. A does not propose replacing group marks, and international students are mentioned only as those who most dread group work."
+          "explanation": "'In principle, a neat fix. In practice' friends collude and quiet students are marked down. Nothing says it should replace collective marks or that it is rare."
         },
         {
           "q": "What idea appears in both texts?",
           "options": [
-            "Students should be free to pick their own teammates",
-            "Collective assignments should be dropped from degrees",
-            "Individuals should be credited within group work",
-            "Free-riders rarely affect the outcome of group projects"
+            "Choosing your own teams",
+            "Dropping group projects",
+            "Credit for individuals",
+            "Free-riders rarely matter"
           ],
           "answer": 2,
-          "explanation": "A wants 'individual accountability within the collective task'; B makes part of the mark an 'individual reflective report'. Neither wants group work dropped, and B admits a free-rider 'can still do damage'."
+          "explanation": "Text A wants 'individual accountability within the collective task'; Text B uses an individual reflective report for part of the mark. Neither wants group work dropped."
         },
         {
           "q": "How would the writer of Text B respond to the complaint in Text A about conflict and unfairness?",
           "options": [
-            "By saying disagreement is part of the lesson",
-            "By conceding that group projects should be optional",
-            "By denying that free-riders can ever harm a team",
-            "By advising students to ignore the mark altogether"
+            "Conflict is part of learning",
+            "Group work should be optional",
+            "Free-riders never harm teams",
+            "Marks should be ignored"
           ],
           "answer": 0,
-          "explanation": "'conflict in a team is not a failure of the exercise but its subject matter.' B says the grade 'is not the point' but still marks the work, and admits free-riders can do damage."
+          "explanation": "Text B says 'conflict in a team is not a failure of the exercise but its subject matter.' The writer admits free-riders can do damage and does not drop the grade."
         },
         {
           "q": "Who would Text B be most useful for?",
           "options": [
-            "Lecturers planning how to assess group projects",
-            "Students looking for ways to cope with a free-rider",
-            "Employers judging how well graduates cooperate",
-            "Applicants describing teamwork in job interviews"
+            "Lecturers designing projects",
+            "Students facing free-riders",
+            "Employers judging graduates",
+            "Interview candidates"
           ],
           "answer": 0,
-          "explanation": "B describes practical changes to supervision and marking (individual reports, fixed check-ins, openness about the process), which is advice aimed at those who design and run group assessments."
+          "explanation": "Text B describes how a supervisor redesigned group projects and their marking, so it suits lecturers. It is not advice for coping students, employers or applicants."
         }
       ]
     },
@@ -926,57 +926,57 @@
         {
           "q": "What is the purpose of the final paragraph of Text A?",
           "options": [
-            "To restate how the interviews with graduates were done",
-            "To warn students that unpaid work may harm their careers",
-            "To propose ways to stop volunteering deepening inequality",
-            "To cast doubt on the link between volunteering and jobs"
+            "To explain the method",
+            "To warn students off",
+            "To suggest remedies",
+            "To doubt the findings"
           ],
           "answer": 2,
-          "explanation": "It recommends recognition, stipends and help with applications; 'Without such steps ... entrench existing inequalities.' The doubts about the link appear in the previous paragraph."
+          "explanation": "The final paragraph begins 'We therefore recommend' and proposes recognition, stipends and help with applications to stop inequality being entrenched."
         },
         {
           "q": "Which concern is raised in both texts?",
           "options": [
-            "Volunteering ought to be made compulsory for students",
-            "Poorer students have fewer opportunities to volunteer",
-            "Volunteers are given too little support by charities",
-            "Careers advisers exaggerate how useful volunteering is"
+            "Compulsory service",
+            "Unequal opportunity",
+            "Poor charity support",
+            "Exaggerated benefits"
           ],
           "answer": 1,
-          "explanation": "A: lower-income graduates were 'less likely to have volunteered at all'; B: the flatmate who worked at a supermarket 'could not' give up evenings. Only B mentions careers advisers."
+          "explanation": "Text A: lower-income graduates were less likely to volunteer. Text B: her flatmate could not afford to. Neither mentions compulsion or charity support."
         },
         {
           "q": "How would the writer of Text B view the employers' reaction reported in Text A?",
           "options": [
-            "As proof that volunteers really are more dependable",
-            "As understandable given how much volunteering widens networks",
-            "As a sensible response to students' genuine generosity",
-            "As unfair to reliable students who could not volunteer"
+            "As evidence of character",
+            "As a sensible choice",
+            "As a natural reaction",
+            "As unfair to others"
           ],
           "answer": 3,
-          "explanation": "B's flatmate had 'a perfectly good record of reliability behind a till' but got no warm response, and B asks employers 'to stop treating unpaid work as a proxy for character'."
+          "explanation": "Text B's flatmate had a good record of reliability but 'got no such response', so the writer sees the reaction as unfair to those who could not volunteer."
         },
         {
           "q": "Why does the writer of Text B say 'I would not trade it'?",
           "options": [
-            "To confirm that he regrets nothing about his career choice",
-            "To discourage readers from doubting the value of volunteering",
-            "To make clear his criticism follows a positive experience",
-            "To stress how heavily the centre depended on his help"
+            "To recommend the centre",
+            "To rebut other critics",
+            "To soften later criticism",
+            "To stress his usefulness"
           ],
           "answer": 2,
-          "explanation": "He adds 'I want to say that first, because what follows may sound ungrateful': the remark signals that his criticism comes from a good experience, not hostility."
+          "explanation": "'I would not trade it. I want to say that first, because what follows may sound ungrateful.' The remark prepares for criticism after a positive experience."
         },
         {
           "q": "In Text A, 'entrench' most nearly means",
           "options": [
-            "bring out into the open",
-            "do away with altogether",
-            "shield from criticism",
-            "fix more firmly in place"
+            "reveal",
+            "remove",
+            "defend",
+            "embed"
           ],
           "answer": 3,
-          "explanation": "Volunteering could 'entrench existing inequalities' instead of 'levelling the field', i.e. make them more deeply fixed."
+          "explanation": "'Entrench existing inequalities' means to fix them more firmly in place."
         }
       ]
     }

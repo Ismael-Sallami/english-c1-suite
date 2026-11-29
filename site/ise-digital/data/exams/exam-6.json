@@ -1,0 +1,1037 @@
+{
+ "id": "exam-6",
+ "title": "Exigente 1",
+ "theme": "Science, medicine and ethics (demanding level): antibiotic resistance, germline gene editing, open-label placebos, alternatives to animal testing, longevity research, chronotherapy and sleep, biobank consent, payment of trial volunteers, home genetic testing, opt-out organ donation, xenotransplantation",
+ "levelling": [
+  {
+   "type": "synonym",
+   "prompt": "spurious",
+   "options": [
+    "tentative",
+    "bogus",
+    "obscure",
+    "genuine"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "synonym",
+   "prompt": "equivocal",
+   "options": [
+    "definitive",
+    "belligerent",
+    "ambiguous",
+    "frugal"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "synonym",
+   "prompt": "obfuscate",
+   "options": [
+    "obscure",
+    "clarify",
+    "accelerate",
+    "alleviate"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "synonym",
+   "prompt": "corroborate",
+   "options": [
+    "contradict",
+    "embellish",
+    "postpone",
+    "substantiate"
+   ],
+   "answer": 3
+  },
+  {
+   "type": "complete",
+   "prompt": "No sooner ___ the results been published than other laboratories tried to replicate them.",
+   "options": [
+    "have",
+    "did",
+    "had",
+    "were"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "synonym",
+   "prompt": "intractable",
+   "options": [
+    "fragile",
+    "insoluble",
+    "tangible",
+    "transient"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "complete",
+   "prompt": "___ the drug to be approved, it would transform the treatment of the disease.",
+   "options": [
+    "Should",
+    "Had",
+    "Unless",
+    "Were"
+   ],
+   "answer": 3
+  },
+  {
+   "type": "complete",
+   "prompt": "The findings, ___ preliminary, have attracted considerable attention from clinicians.",
+   "options": [
+    "albeit",
+    "despite",
+    "whereas",
+    "however"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "synonym",
+   "prompt": "perfunctory",
+   "options": [
+    "punctual",
+    "thorough",
+    "hostile",
+    "cursory"
+   ],
+   "answer": 3
+  },
+  {
+   "type": "complete",
+   "prompt": "The ethics committee insisted that every participant ___ fully informed of the risks.",
+   "options": [
+    "being",
+    "was being",
+    "be",
+    "will be"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "synonym",
+   "prompt": "nascent",
+   "options": [
+    "emerging",
+    "declining",
+    "innate",
+    "notorious"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "complete",
+   "prompt": "Several reviewers took ___ with the way the trial data had been presented.",
+   "options": [
+    "offence",
+    "issue",
+    "umbrage",
+    "objection"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "synonym",
+   "prompt": "efficacious",
+   "options": [
+    "extravagant",
+    "apparent",
+    "voluntary",
+    "effective"
+   ],
+   "answer": 3
+  },
+  {
+   "type": "complete",
+   "prompt": "Little ___ the researchers suspect that the compound would prove so toxic.",
+   "options": [
+    "had",
+    "were",
+    "did",
+    "do"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "complete",
+   "prompt": "The vaccine is thought ___ thousands of lives during the last outbreak.",
+   "options": [
+    "to have saved",
+    "to save",
+    "having saved",
+    "to be saving"
+   ],
+   "answer": 0
+  }
+ ],
+ "speaking": {
+  "t1": {
+   "questions": [
+    "How much attention do you pay to health advice you come across online or in the news, and how do you decide what to believe?",
+    "Have you ever changed a daily habit, such as your sleep, diet or exercise, because of something you learnt about science or health? What happened?",
+    "Looking back, was that change worth the effort, and would you recommend it to other people? Why, or why not?"
+   ]
+  },
+  "t2": {
+   "followups": [
+    "Which part of your topic do you think is most often misrepresented in the media, and why?",
+    "If you had to persuade a sceptical audience about your main point, what evidence would you rely on?",
+    "Are there any ethical questions connected with your topic that people tend to overlook?"
+   ]
+  },
+  "t3": {
+   "partner": "the laboratory manager",
+   "situation": "You are a postgraduate student working part-time as a research assistant in a university sleep laboratory. The lab is about to start a study in which volunteers spend three nights sleeping in the lab while their brain activity is recorded. You have been asked to plan how to recruit thirty participants. You think the payment currently offered is too low to attract anyone except students. You are meeting the laboratory manager to give your recommendations.",
+   "partnerLine": "Thanks for coming in. So, we need thirty volunteers for the three-night study by the end of next month. What do you suggest, and do you think the payment we're offering will be enough?",
+   "newInfo": "Right, I can see where you're coming from. But I've just heard back from the ethics committee. They're worried that a bigger payment might pressure people into ignoring the risks, and they also want at least a third of the participants to be over sixty. And we can't move the start date.",
+   "newTask": "React to the new information and suggest how the lab could still recruit the volunteers it needs."
+  },
+  "t4": {
+   "title": "Pig organs for human patients",
+   "instructions": "Listen to two people talking about transplanting organs from genetically modified pigs into humans. Summarise the main points: What possible benefits do the speakers mention? What concerns do they raise, and how far do they agree?",
+   "speakers": [
+    {
+     "name": "Nadia",
+     "voice": "female"
+    },
+    {
+     "name": "Grant",
+     "voice": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "Nadia",
+     "text": "Did you see that story about the man who was given a kidney from a genetically modified pig? Apparently he's been off dialysis for months."
+    },
+    {
+     "speaker": "Grant",
+     "text": "I did. Honestly, my first reaction was a bit of a shudder. A pig's kidney! But then I read that thousands of people die every year waiting for a human donor, and the shudder seemed rather beside the point."
+    },
+    {
+     "speaker": "Nadia",
+     "text": "Exactly. And the pigs are edited so that the human immune system doesn't attack the organ straight away, which used to be the whole obstacle. If it works reliably, you could in theory have organs available on demand, rather than waiting for someone to die in a car crash."
+    },
+    {
+     "speaker": "Grant",
+     "text": "In theory. The trouble is, the early patients have mostly been very ill already, so it's hard to tell whether a failure is down to the organ or to the person. And there's the infection risk, isn't there? Pig viruses crossing into humans."
+    },
+    {
+     "speaker": "Nadia",
+     "text": "That's the bit that worries me more, to be honest. One patient's death was linked to a pig virus, though I think the screening's been tightened since then. And it isn't only a risk to the patient. In principle, it could spread."
+    },
+    {
+     "speaker": "Grant",
+     "text": "Then there's the animal side. We breed and kill millions of pigs for bacon without much debate, so it'd be odd to object to raising a few to save lives. Still, these animals spend their whole lives in completely sterile conditions, which isn't exactly a natural existence."
+    },
+    {
+     "speaker": "Nadia",
+     "text": "Hmm. I hadn't thought about that. I suppose I'd still say saving a life outweighs it, but I can see why some people would draw the line there."
+    },
+    {
+     "speaker": "Grant",
+     "text": "Me too, on balance. I'd just want it tested properly before anyone starts calling it the answer to the donor shortage."
+    },
+    {
+     "speaker": "Nadia",
+     "text": "Agreed. A miracle cure it isn't. Not yet, anyway."
+    }
+   ],
+   "followup": "Do you think it is acceptable to use animals in this way if it saves human lives? Why, or why not?"
+  }
+ },
+ "listening": [
+  {
+   "type": "conversation",
+   "title": "The prescription that wasn't",
+   "context": "Two friends, Hannah and Leo, are chatting about Leo's recent visit to the doctor.",
+   "plays": 2,
+   "previewSeconds": 25,
+   "speakers": [
+    {
+     "name": "Hannah",
+     "voice": "female"
+    },
+    {
+     "name": "Leo",
+     "voice": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "Hannah",
+     "text": "You look rough. Did you finally go to the doctor about that chest thing?"
+    },
+    {
+     "speaker": "Leo",
+     "text": "I did, and I came away with precisely nothing. Well, a leaflet. She listened to my chest for about ten seconds, said it was viral and told me to let it run its course. Three weeks I've had this."
+    },
+    {
+     "speaker": "Hannah",
+     "text": "Mm. To be fair, three weeks isn't that unusual for a cough. My sister's hung around for over a month last winter, and she was fine in the end."
+    },
+    {
+     "speaker": "Leo",
+     "text": "Sure, but I wasn't asking for miracles, just a course of something. In my parents' day you'd walk out with a prescription whatever you had."
+    },
+    {
+     "speaker": "Hannah",
+     "text": "Which is sort of the problem, isn't it? I read that loads of those prescriptions did nothing at all, because antibiotics don't touch viruses. They just gave bacteria somewhere to practise."
+    },
+    {
+     "speaker": "Leo",
+     "text": "Practise? You make them sound like a football team."
+    },
+    {
+     "speaker": "Hannah",
+     "text": "Ha, well, sort of. Every time you take them when you don't need them, the bugs that happen to survive get to multiply. Do that across millions of people and you end up with infections nothing works on."
+    },
+    {
+     "speaker": "Leo",
+     "text": "Okay, I get that in theory. But it's a bit rich to make me carry the can for it. Aren't farms the real culprits? Pumping antibiotics into perfectly healthy animals?"
+    },
+    {
+     "speaker": "Hannah",
+     "text": "Partly, yeah, and I'm not saying your one cough is going to bring down modern medicine. But 'someone else is worse' isn't exactly an argument, is it?"
+    },
+    {
+     "speaker": "Leo",
+     "text": "Hmm. No, I suppose not. What actually got to me, if I'm honest, was that she didn't explain any of that. If she'd spent two minutes telling me why, instead of just saying no, I'd probably have walked out happy."
+    },
+    {
+     "speaker": "Hannah",
+     "text": "That's fair. Though she probably had a waiting room full of people demanding exactly the same thing."
+    },
+    {
+     "speaker": "Leo",
+     "text": "True. Anyway, she did say that if I'm not better in another fortnight, or I start running a temperature, I should go back and they'll do a test."
+    },
+    {
+     "speaker": "Hannah",
+     "text": "There you go, then. That's not nothing, that's a plan. You just didn't like the plan."
+    },
+    {
+     "speaker": "Leo",
+     "text": "Alright, alright. You'd have made a terrible GP, you know. Far too smug."
+    }
+   ],
+   "questions": [
+    {
+     "q": "How does Leo feel about his appointment at first?",
+     "options": [
+      "anxious",
+      "embarrassed",
+      "short-changed",
+      "relieved"
+     ],
+     "answer": 2,
+     "explanation": "'I came away with precisely nothing. Well, a leaflet.' He feels he did not get what he came for."
+    },
+    {
+     "q": "Why does Hannah mention her sister?",
+     "options": [
+      "to say his cough is normal",
+      "to show coughs can be serious",
+      "to recommend another doctor",
+      "to admit she was also ill"
+     ],
+     "answer": 0,
+     "explanation": "'Three weeks isn't that unusual for a cough. My sister's hung around for over a month... and she was fine in the end.'"
+    },
+    {
+     "q": "How does Hannah respond to Leo's point about farms?",
+     "options": [
+      "She dismisses it as a popular myth.",
+      "She agrees it lets him off the hook.",
+      "She says farming rules have changed.",
+      "She grants it but rejects his logic."
+     ],
+     "answer": 3,
+     "explanation": "'Partly, yeah' (she accepts farms play a role), but ''someone else is worse' isn't exactly an argument'."
+    },
+    {
+     "q": "What does Leo finally admit really bothered him?",
+     "options": [
+      "the doctor's hurried manner",
+      "the lack of explanation",
+      "the length of the wait",
+      "the refusal to run a test"
+     ],
+     "answer": 1,
+     "explanation": "'What actually got to me... was that she didn't explain any of that.' A test is offered later, so it was not refused."
+    }
+   ]
+  },
+  {
+   "type": "discussion",
+   "title": "Editing the next generation",
+   "context": "A radio presenter talks to a clinical geneticist and a bioethicist about gene editing in human embryos.",
+   "plays": 2,
+   "previewSeconds": 30,
+   "speakers": [
+    {
+     "name": "Ruth",
+     "voice": "female"
+    },
+    {
+     "name": "Samuel",
+     "voice": "male"
+    },
+    {
+     "name": "Ingrid",
+     "voice": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "Ruth",
+     "text": "Good evening and welcome to Frontiers. Tonight, germline gene editing: changes made to embryos that would be passed on to every future generation. I'm joined by Dr Samuel Adeyemi, a clinical geneticist, and Professor Ingrid Lindqvist, who chairs a national bioethics council. Samuel, is the science anywhere near ready?"
+    },
+    {
+     "speaker": "Samuel",
+     "text": "Ready is a strong word. We can make very precise cuts in DNA, yes, but precision at the level of the cut isn't the same as precision in the outcome. In embryo studies we still see what's called mosaicism, where some cells carry the edit and others don't, plus unintended changes at sites we weren't aiming at. So for now, no, I wouldn't put it anywhere near a clinic."
+    },
+    {
+     "speaker": "Ruth",
+     "text": "For now. Ingrid, do you hear that as a technical delay rather than a moral objection?"
+    },
+    {
+     "speaker": "Ingrid",
+     "text": "I do, and that's rather my worry. If the only barrier is safety, then the moment the error rate falls, the debate is over by default. There are questions safety data simply can't answer. Who consents on behalf of people who don't yet exist? And who decides which conditions count as worth eliminating?"
+    },
+    {
+     "speaker": "Samuel",
+     "text": "With respect, we make decisions for future people all the time. Every climate policy does exactly that. And for a couple who both carry a serious recessive condition, the alternative isn't some untouched natural state. It's embryo screening, or not having a biological child at all."
+    },
+    {
+     "speaker": "Ingrid",
+     "text": "That's a fair challenge, and I'm not claiming the status quo is innocent. But screening selects among embryos that already exist; editing designs one. That shift matters, I think, even if I'd struggle to tell you exactly where the line falls."
+    },
+    {
+     "speaker": "Ruth",
+     "text": "Critics talk about a slippery slope towards enhancement. Taller children, cleverer children."
+    },
+    {
+     "speaker": "Samuel",
+     "text": "I'm sceptical of that, frankly. Traits like intelligence involve thousands of genes, each with a tiny effect, and many of them do other jobs as well. Editing for them isn't just ethically dubious, it's biologically naive. Single-gene diseases are a completely different proposition."
+    },
+    {
+     "speaker": "Ingrid",
+     "text": "Biologically naive today. I'd be wary of resting an ethical position on a technical limitation, for the reason I gave earlier. But I'll concede the slope is less slippery than the headlines suggest. My real concern is access. If this becomes a private service in a handful of countries, you entrench inequalities in health at the level of inheritance."
+    },
+    {
+     "speaker": "Samuel",
+     "text": "On that we agree entirely. In fact, I'd go further: without public funding and international oversight, I'd oppose it even if it were perfectly safe."
+    },
+    {
+     "speaker": "Ruth",
+     "text": "That's quite a shift from where you started, Samuel."
+    },
+    {
+     "speaker": "Samuel",
+     "text": "Is it? I'd say it's the other half of the same position. Safety is necessary; it just isn't sufficient."
+    },
+    {
+     "speaker": "Ruth",
+     "text": "Ingrid, a final word. A ban, or a framework?"
+    },
+    {
+     "speaker": "Ingrid",
+     "text": "A framework, reluctantly. A ban simply drives the work to wherever the rules are weakest. I'd rather regulate something I'm uneasy about than pretend it isn't happening."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What is Samuel's view of the current technology?",
+     "options": [
+      "too crude to edit DNA at all",
+      "precise but unpredictable",
+      "ready for small trials",
+      "safe but too expensive"
+     ],
+     "answer": 1,
+     "explanation": "'We can make very precise cuts... but precision at the level of the cut isn't the same as precision in the outcome.'"
+    },
+    {
+     "q": "Why is Ingrid uneasy about treating safety as the main issue?",
+     "options": [
+      "Safety data are often unreliable.",
+      "Scientists overstate the dangers.",
+      "It ignores the cost to patients.",
+      "It could end the debate early."
+     ],
+     "answer": 3,
+     "explanation": "'The moment the error rate falls, the debate is over by default.'"
+    },
+    {
+     "q": "Why does Samuel mention climate policy?",
+     "options": [
+      "to rebut her consent point",
+      "to compare two kinds of risk",
+      "to show he shares her doubts",
+      "to suggest other priorities"
+     ],
+     "answer": 0,
+     "explanation": "Ingrid asks who consents for people who don't yet exist; Samuel replies 'we make decisions for future people all the time. Every climate policy does exactly that.'"
+    },
+    {
+     "q": "How does Ingrid distinguish screening from editing?",
+     "options": [
+      "Screening is the safer method.",
+      "Editing requires less consent.",
+      "One selects; the other designs.",
+      "Screening costs far more."
+     ],
+     "answer": 2,
+     "explanation": "'Screening selects among embryos that already exist; editing designs one.'"
+    },
+    {
+     "q": "What is Ingrid's attitude to the slippery-slope argument?",
+     "options": [
+      "deeply alarmed",
+      "openly scornful",
+      "fully convinced",
+      "partly reassured"
+     ],
+     "answer": 3,
+     "explanation": "She warns against relying on technical limits but concedes 'the slope is less slippery than the headlines suggest'."
+    },
+    {
+     "q": "How does Samuel react when Ruth says his position has shifted?",
+     "options": [
+      "He admits he has changed.",
+      "He withdraws his support.",
+      "He denies any inconsistency.",
+      "He blames the regulators."
+     ],
+     "answer": 2,
+     "explanation": "'Is it? I'd say it's the other half of the same position. Safety is necessary; it just isn't sufficient.'"
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "title": "Placebos without deception",
+   "context": "A medical researcher gives a talk to a conference of family doctors, followed by a comment from the session chair.",
+   "plays": 1,
+   "previewSeconds": 30,
+   "speakers": [
+    {
+     "name": "Dr Hale",
+     "voice": "female"
+    },
+    {
+     "name": "Owen",
+     "voice": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "Dr Hale",
+     "text": "For most of the last century, the placebo came with an awkward condition attached: it only worked, we assumed, if the patient was deceived. That assumption made placebos ethically untouchable in ordinary medicine. A doctor can hardly prescribe sugar pills while pretending they're something else."
+    },
+    {
+     "speaker": "Dr Hale",
+     "text": "Over the past fifteen years, however, a modest body of research has tested what are called open-label placebos. Patients are told, quite explicitly, that the pills contain no active ingredient, and are given a brief explanation of how expectation and ritual may influence symptoms. In trials involving irritable bowel syndrome and chronic lower back pain, a number of these patients reported meaningful relief, well beyond that of groups who received no pill at all. Which raises an obvious question: if the pill is inert and everyone knows it, what exactly is doing the work?"
+    },
+    {
+     "speaker": "Dr Hale",
+     "text": "I'd urge caution in reading too much into this. The trials are small, rarely blinded in any meaningful sense, and rely almost entirely on self-reported outcomes, which are precisely the measures most open to the enthusiasm of both patients and researchers. Nobody has shown that an honest placebo shrinks a tumour or lowers blood pressure."
+    },
+    {
+     "speaker": "Dr Hale",
+     "text": "What intrigues me is not the pill but what surrounds it. In several studies, the warmth and attentiveness of the clinician mattered almost as much as the tablet. If that holds, the uncomfortable implication is that some of what we call the placebo effect is simply the effect of being taken seriously, something a ten-minute appointment rarely allows."
+    },
+    {
+     "speaker": "Owen",
+     "text": "Thank you, Dr Hale. If I've understood correctly, honest placebos seem to help with symptoms that people report themselves, but the evidence is still thin, and the bigger lesson may be about the consultation rather than the capsule. Which, for a room full of GPs, is perhaps a more awkward message than the one we were expecting."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Why were placebos long seen as unusable in routine care?",
+     "options": [
+      "They had serious side effects.",
+      "They seemed to require lying.",
+      "They were costly to produce.",
+      "Patients refused to take them."
+     ],
+     "answer": 1,
+     "explanation": "'It only worked, we assumed, if the patient was deceived... A doctor can hardly prescribe sugar pills while pretending they're something else.'"
+    },
+    {
+     "q": "What is distinctive about open-label placebos?",
+     "options": [
+      "Patients know what they are.",
+      "They contain a tiny active dose.",
+      "They are only for back pain.",
+      "Doctors don't know who gets them."
+     ],
+     "answer": 0,
+     "explanation": "'Patients are told, quite explicitly, that the pills contain no active ingredient.'"
+    },
+    {
+     "q": "What kind of evidence do these trials mainly rely on?",
+     "options": [
+      "patients' own reports",
+      "blood test results",
+      "independent scans",
+      "doctors' observations"
+     ],
+     "answer": 0,
+     "explanation": "They 'rely almost entirely on self-reported outcomes'."
+    },
+    {
+     "q": "Why does Dr Hale mention tumours and blood pressure?",
+     "options": [
+      "to show where results are strongest",
+      "to mark the limits of the evidence",
+      "to suggest areas for future trials",
+      "to challenge a colleague's claims"
+     ],
+     "answer": 1,
+     "explanation": "'Nobody has shown that an honest placebo shrinks a tumour or lowers blood pressure': objective outcomes have not improved."
+    },
+    {
+     "q": "What does Dr Hale find most intriguing?",
+     "options": [
+      "the size of the trials",
+      "the colour of the pills",
+      "the clinician's manner",
+      "the patients' diagnoses"
+     ],
+     "answer": 2,
+     "explanation": "'What intrigues me is not the pill but what surrounds it... the warmth and attentiveness of the clinician.'"
+    },
+    {
+     "q": "How does Owen suggest the audience may find the main lesson?",
+     "options": [
+      "reassuring",
+      "irrelevant",
+      "exaggerated",
+      "uncomfortable"
+     ],
+     "answer": 3,
+     "explanation": "'For a room full of GPs, [it] is perhaps a more awkward message than the one we were expecting.'"
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "title": "Beyond the animal model",
+   "context": "A pharmacologist gives a public lecture on alternatives to animal testing, followed by a response from the event host.",
+   "plays": 1,
+   "previewSeconds": 30,
+   "speakers": [
+    {
+     "name": "Professor Rahman",
+     "voice": "male"
+    },
+    {
+     "name": "Clare",
+     "voice": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "Professor Rahman",
+     "text": "When people ask whether we can stop testing on animals, they usually expect one of two answers: 'never', from scientists, or 'tomorrow', from campaigners. I'm going to disappoint both camps."
+    },
+    {
+     "speaker": "Professor Rahman",
+     "text": "Let's start with an uncomfortable statistic. Of the drugs that look safe and effective in animals, roughly nine in ten fail once they reach human trials. Mice are not small people; their metabolism, immune systems and lifespans differ in ways that matter. So the case for alternatives isn't only ethical. It's scientific."
+    },
+    {
+     "speaker": "Professor Rahman",
+     "text": "And the alternatives are no longer hypothetical. Organ-on-a-chip devices, about the size of a memory stick, line tiny channels with human cells, so we can watch lung tissue, say, respond to a drug in real time. Organoids, miniature clusters of human tissue grown from stem cells, have already flagged liver toxicity that animal studies missed. And both are getting cheaper every year, which matters enormously for smaller laboratories."
+    },
+    {
+     "speaker": "Professor Rahman",
+     "text": "But, and it's a considerable but, a chip models an organ, not an organism. It can't yet tell you how a compound absorbed in the gut will behave in the brain three weeks later, or whether it will harm a developing foetus. Regulators know this, which is why most still require animal data before a drug reaches people."
+    },
+    {
+     "speaker": "Professor Rahman",
+     "text": "So my position is this. The realistic goal for the next decade is not abolition but substitution, test by test, wherever a validated human-based method does the job better. That's less dramatic than a ban, but far more likely to happen."
+    },
+    {
+     "speaker": "Clare",
+     "text": "Thank you, Professor. So, to put it simply: animal testing is a poor predictor of what happens in people, the new human-based tools are genuinely promising, but they can't yet reproduce a whole body. The way forward is gradual replacement rather than an outright ban. I suspect not everyone in the room is entirely satisfied with that, but it's hard to argue with the logic."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does the speaker say about his talk at the start?",
+     "options": [
+      "It will favour the scientists.",
+      "It will be mainly statistical.",
+      "It will please neither side.",
+      "It will avoid ethical issues."
+     ],
+     "answer": 2,
+     "explanation": "'I'm going to disappoint both camps', meaning both scientists and campaigners."
+    },
+    {
+     "q": "Why does he quote the 'nine in ten' figure?",
+     "options": [
+      "to defend animal research",
+      "to criticise drug companies",
+      "to show trials are too strict",
+      "to build a scientific case"
+     ],
+     "answer": 3,
+     "explanation": "'So the case for alternatives isn't only ethical. It's scientific.'"
+    },
+    {
+     "q": "What have organoids already achieved?",
+     "options": [
+      "modelling lung infections",
+      "spotting missed liver damage",
+      "predicting effects on the brain",
+      "detecting harm to a foetus"
+     ],
+     "answer": 1,
+     "explanation": "Organoids 'have already flagged liver toxicity that animal studies missed'. Lungs were an example for chips; brain and foetus are limitations."
+    },
+    {
+     "q": "What is the main limitation of organ chips?",
+     "options": [
+      "They can't model a whole body.",
+      "They still rely on animal cells.",
+      "Regulators have banned them.",
+      "They are too costly to scale."
+     ],
+     "answer": 0,
+     "explanation": "'A chip models an organ, not an organism.'"
+    },
+    {
+     "q": "What is the speaker's overall position?",
+     "options": [
+      "immediate abolition",
+      "a total moratorium",
+      "no change for now",
+      "gradual substitution"
+     ],
+     "answer": 3,
+     "explanation": "'Not abolition but substitution, test by test.'"
+    },
+    {
+     "q": "What does Clare imply about the audience?",
+     "options": [
+      "Most will reject the logic.",
+      "Some may be dissatisfied.",
+      "They had expected a ban.",
+      "They found it too technical."
+     ],
+     "answer": 1,
+     "explanation": "'I suspect not everyone in the room is entirely satisfied with that.'"
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "type": "single",
+   "title": "The longevity dividend, reconsidered",
+   "genre": "opinion essay",
+   "text": "There is a peculiar asymmetry in how we talk about ageing research. Extend average life expectancy by curing a disease, and the achievement is celebrated; propose to slow ageing itself, and the same people reach for words like hubris. The distinction is less principled than it appears. Most of the conditions that kill people in wealthy countries, from heart disease to dementia, share one overwhelming risk factor, which is simply having lived a long time. Treating them one by one, as medicine largely has, resembles repairing a leaking roof tile by tile while the timber beneath quietly rots.\n\nThis is the reasoning behind what researchers call geroscience: the attempt to target the biological processes of ageing itself, such as the accumulation of senescent cells, cells that have stopped dividing but refuse to die, releasing inflammatory signals into the surrounding tissue. In mice, clearing such cells has delayed several age-related diseases at once. Whether this translates to humans remains, to put it mildly, an open question.\n\nYet the more interesting objections are not biological. Critics warn that longer lives would strain pensions, block promotions and freeze societies in the opinions of their oldest members. These concerns deserve a hearing, but they rest on an assumption worth examining: that the extra years would be years of frailty. The stated aim of most serious researchers is not longevity for its own sake but an extended 'healthspan', compressing illness into a shorter period at the very end of life. A seventy-five-year-old with the physiology of a fifty-five-year-old is not a drain on the pension system; she may well still be paying into it.\n\nNone of this excuses the extravagant promises of the clinics now selling unproven 'rejuvenation' infusions to the wealthy, whose marketing has done the field more harm than any sceptic. But it does suggest that the reflexive unease with which we greet the subject says more about our habits of thought than about the science.",
+   "questions": [
+    {
+     "q": "What is the main point of the first paragraph?",
+     "options": [
+      "Life expectancy is now falling.",
+      "Ageing research is overfunded.",
+      "Our reactions are inconsistent.",
+      "Most diseases are now curable."
+     ],
+     "answer": 2,
+     "explanation": "The 'peculiar asymmetry': curing a disease is celebrated, slowing ageing is called hubris, though 'the distinction is less principled than it appears'."
+    },
+    {
+     "q": "According to the text, senescent cells are cells that...",
+     "options": [
+      "linger and do harm",
+      "divide too rapidly",
+      "die off too early",
+      "repair damaged tissue"
+     ],
+     "answer": 0,
+     "explanation": "They 'have stopped dividing but refuse to die, releasing inflammatory signals into the surrounding tissue'."
+    },
+    {
+     "q": "How does the writer respond to concerns about pensions?",
+     "options": [
+      "by questioning a premise",
+      "by dismissing them outright",
+      "by accepting them in full",
+      "by offering new statistics"
+     ],
+     "answer": 0,
+     "explanation": "They 'deserve a hearing, but they rest on an assumption worth examining: that the extra years would be years of frailty'."
+    },
+    {
+     "q": "What is the writer's attitude to 'rejuvenation' clinics?",
+     "options": [
+      "ambivalent",
+      "curious",
+      "scornful",
+      "tolerant"
+     ],
+     "answer": 2,
+     "explanation": "Their promises are 'extravagant', the infusions 'unproven', and their marketing 'has done the field more harm than any sceptic'."
+    }
+   ]
+  },
+  {
+   "type": "single",
+   "title": "Medicine against the clock",
+   "genre": "feature article",
+   "text": "Every cell in your body keeps time. This is not a metaphor: in almost all tissues, a set of so-called clock genes switches on and off over a cycle of roughly twenty-four hours, coordinated by a small cluster of neurons behind the eyes that responds to light. The liver, for instance, is chemically a different organ at four in the morning than at four in the afternoon. Medicine, curiously, has paid this almost no attention. Drugs are tested, approved and prescribed as though the body were identical at every hour, although physicians in antiquity had already noticed that asthma attacks cluster at night.\n\nChronotherapy, the practice of timing treatment to these internal rhythms, sets out to change that, and its advocates point to striking findings. In one widely discussed trial, patients who took blood pressure medication at bedtime rather than in the morning appeared to suffer markedly fewer heart attacks and strokes. Some cancer drugs seem to be both more effective and less toxic when given at particular hours, because healthy cells and tumour cells are vulnerable at different points in their cycles.\n\nThe difficulty is that 'appeared' and 'seem' are doing a good deal of work in those sentences. The blood pressure trial has been criticised for its design, and a later study involving more than twenty thousand people found no difference between morning and evening doses. Effects that are dramatic in mice, which are nocturnal and kept in rigidly controlled laboratories, often shrink in humans whose routines are disrupted by shift work, jet lag and late-night screens.\n\nThat last point may be the most important. A treatment timed to the body clock assumes there is a reliable clock to time it to. For the growing number of people whose sleep is chronically irregular, the internal rhythm itself may be the thing most in need of treatment. Chronotherapy, in other words, may yet prove to be less a refinement of prescribing than an argument for taking sleep far more seriously.",
+   "questions": [
+    {
+     "q": "Why does the writer mention the liver?",
+     "options": [
+      "to identify the body's master clock",
+      "to explain how drugs are absorbed",
+      "to show which organ is most at risk",
+      "to illustrate daily chemical change"
+     ],
+     "answer": 3,
+     "explanation": "It 'is chemically a different organ at four in the morning than at four in the afternoon'. The master clock is the neurons behind the eyes."
+    },
+    {
+     "q": "What does the writer imply about medicine so far?",
+     "options": [
+      "It relies too heavily on mice.",
+      "It has ignored timing.",
+      "It overprescribes heart drugs.",
+      "It approves drugs too slowly."
+     ],
+     "answer": 1,
+     "explanation": "'Medicine, curiously, has paid this almost no attention... as though the body were identical at every hour.'"
+    },
+    {
+     "q": "Why does the writer draw attention to 'appeared' and 'seem'?",
+     "options": [
+      "to praise cautious scientific writing",
+      "to signal doubts about the evidence",
+      "to suggest the effects were very small",
+      "to criticise the way journalists write"
+     ],
+     "answer": 1,
+     "explanation": "The words 'are doing a good deal of work': the trial was criticised and a larger study found no difference."
+    },
+    {
+     "q": "What does the writer conclude in the final paragraph?",
+     "options": [
+      "Sleep may matter more than timing.",
+      "Chronotherapy should be abandoned.",
+      "Shift work should be restricted.",
+      "Mouse studies have no value at all."
+     ],
+     "answer": 0,
+     "explanation": "Chronotherapy may be 'less a refinement of prescribing than an argument for taking sleep far more seriously'."
+    }
+   ]
+  },
+  {
+   "type": "paired",
+   "title": "Consent and the biobank",
+   "textA": {
+    "title": "What I agreed to, apparently",
+    "genre": "opinion column",
+    "text": "When I gave a blood sample during a routine check-up eight years ago, I signed a form agreeing that it could be stored 'for future research'. I did not read it closely; few people do. Last month I learnt that samples from the same collection had been used in a study of genetic variants associated with aggression, a field with a troubled history and an unhappy talent for being misquoted. I had assumed, insofar as I thought about it at all, that my blood would be used to study diabetes or cancer, the sort of conditions one imagines when ticking a box marked 'medical research'. Nobody broke any rules. That, I think, is exactly the problem.\n\n'Broad consent', as the arrangement is known, allows researchers to use stored samples for purposes nobody could have specified when they were collected. Its defenders argue, reasonably enough, that re-contacting hundreds of thousands of donors for every new project would make large-scale research impossible, and that the public benefits enormously from studies that could never have been planned in advance. I do not dispute the arithmetic. What I dispute is the implication that a signature given in a waiting room, on the way to something else, amounts to an informed decision about questions that had not yet been asked. Consent, after all, is meant to protect a person's interests, not merely to authorise an institution's plans.\n\nThere are alternatives. Some biobanks now offer 'dynamic consent': an online dashboard through which donors can see which projects are using their data and opt out of particular categories of research. Critics say only the digitally confident would use it. Perhaps. But the point is not that everyone would log in; it is that the option would exist, and its existence would oblige institutions to explain themselves in terms ordinary people could follow. I would have opted out of that particular study. I would happily have stayed in a hundred others."
+   },
+   "textB": {
+    "title": "Biobank governance: summary of recommendations",
+    "genre": "policy report",
+    "text": "Large population biobanks have become indispensable to medical research. By linking stored biological samples with health records over many years, they allow investigators to identify risk factors that would be invisible in smaller studies. Several collections now hold samples from half a million people or more, some of them gathered decades ago under very different expectations. Their scientific value, however, depends on public trust, and that trust cannot be assumed to be permanent.\n\nThe working group considered three models of consent. Specific consent, in which donors agree to a single defined study, offers the strongest protection but is incompatible with long-term collections whose future uses cannot be foreseen. Dynamic consent, though attractive in principle, has so far shown low and uneven engagement: in pilot schemes, fewer than one donor in five returned to adjust their preferences, and those who did were disproportionately young and university educated. There is a risk, therefore, that it formalises a kind of participation that only some groups are able to exercise.\n\nThe group recommends that broad consent remain the default, but that it be accompanied by robust governance. In particular, an independent access committee including lay members should review every application to use samples, paying explicit attention to research likely to prove controversial or stigmatising for particular communities. Where research is judged especially sensitive, the committee should have the power to require consultation with the communities affected before approval is granted. Summaries of approved projects should be published in plain language, and donors should retain a straightforward right to withdraw at any time.\n\nBroad consent is sometimes described as a blank cheque. It need not be. Its legitimacy rests less on the moment of signature than on the quality and transparency of the oversight that follows."
+   },
+   "questions": [
+    {
+     "q": "Why does the writer of Text A say 'Nobody broke any rules'?",
+     "options": [
+      "to defend the research team",
+      "to admit he signed willingly",
+      "to praise the biobank's caution",
+      "to fault the rules themselves"
+     ],
+     "answer": 3,
+     "explanation": "'Nobody broke any rules. That, I think, is exactly the problem': the rules allowed a use he never really agreed to."
+    },
+    {
+     "q": "What does the writer of Text A accept about broad consent?",
+     "options": [
+      "It is properly informed.",
+      "It protects donors adequately.",
+      "It makes big studies feasible.",
+      "It is rarely used nowadays."
+     ],
+     "answer": 2,
+     "explanation": "'I do not dispute the arithmetic': re-contacting every donor 'would make large-scale research impossible'."
+    },
+    {
+     "q": "What is Text B's main reservation about dynamic consent?",
+     "options": [
+      "It is too expensive to run.",
+      "It confuses most donors.",
+      "It may favour certain groups.",
+      "It overlooks lay opinion."
+     ],
+     "answer": 2,
+     "explanation": "Those who used it 'were disproportionately young and university educated': participation 'only some groups are able to exercise'."
+    },
+    {
+     "q": "Which concern about dynamic consent appears in both texts?",
+     "options": [
+      "data security",
+      "high running costs",
+      "vague research aims",
+      "uneven take-up"
+     ],
+     "answer": 3,
+     "explanation": "Text A: 'only the digitally confident would use it'; Text B: 'low and uneven engagement'."
+    },
+    {
+     "q": "How would the writer of Text B probably view the study described in Text A?",
+     "options": [
+      "as needing independent review",
+      "as something to ban entirely",
+      "as requiring specific consent",
+      "as the donor's business alone"
+     ],
+     "answer": 0,
+     "explanation": "Text B wants a committee to give 'explicit attention to research likely to prove controversial or stigmatising', rather than banning it or abandoning broad consent."
+    }
+   ]
+  },
+  {
+   "type": "paired",
+   "title": "Paying people to take risks",
+   "textA": {
+    "title": "Sixteen days on a trial ward",
+    "genre": "blog post",
+    "text": "The ward was quieter than I had imagined: twelve beds, a table-tennis table nobody used and a schedule of blood tests so precise that breakfast arrived at 7.42. I was there, I should be honest, for the money. Two thousand eight hundred pounds for sixteen days was more than I earned in two months of temping, and I had rent to find. The other volunteers were, almost without exception, people who needed the money as much as I did: students, a pair of out-of-work actors, a delivery driver between contracts.\n\nPhase one trials, for the uninitiated, are the first time a new compound is given to humans. Their purpose is not to see whether a drug works but whether it is safe, and at what dose things start to go wrong. That is why they recruit healthy volunteers, and why the payment, as the consent form takes pains to stress, is compensation for time and inconvenience rather than for risk.\n\nI understand why the form says that. Pay people explicitly for danger and you put a price on harm, which no ethics committee would approve. But it struck me as a polite fiction. Around the table-tennis table, the conversations were about overdue bills and deposits, not scientific curiosity. One man was on his fourth trial in a year, which I gather is not supposed to happen. Nobody seemed to be checking.\n\nNothing went wrong for me, and the nurses were kind and scrupulous; I never felt pressured to stay. I had a headache on day three and an unforgettably dull fortnight. Yet I left with the uneasy sense that the system works precisely because it relies on people like me, people for whom the sum is persuasive. I do not think that makes it wrong. I think it makes it something we ought to talk about more honestly."
+   },
+   "textB": {
+    "title": "Undue inducement reconsidered",
+    "genre": "academic article",
+    "text": "Payment to research participants has long been viewed with suspicion by ethicists, chiefly on the grounds that it may constitute 'undue inducement': an offer so attractive that it distorts a person's judgement and leads them to accept risks they would otherwise refuse. On this view, the higher the payment, the more doubtful the consent.\n\nThis position deserves closer scrutiny. Empirical studies have found little evidence that larger payments cause volunteers to underestimate risks; if anything, well-paid participants appear to read consent documents at least as carefully as others. Moreover, the logic of undue inducement can produce perverse outcomes. Keeping payments low does not remove financial motivation from those who need money most; it merely ensures they are paid less for undertaking the same burdens. The related fear that volunteers might conceal symptoms to secure their final payment is better addressed by paying in instalments than by keeping sums low. The effect is to protect institutions from the appearance of exploitation while doing little to protect participants from its substance.\n\nA more defensible approach treats research participation as a form of work. Payments would be calculated on the same basis as wages for comparable unskilled labour, adjusted for the time, discomfort and restrictions involved, and would not vary with the perceived attractiveness of the study. This would also make payments predictable, allowing volunteers to compare studies on the basis of burden rather than headline sums. Such a model also implies obligations familiar from employment: limits on how often an individual may take part, enforced through shared registries, and accessible routes for complaint.\n\nNone of this resolves the deeper concern that the burdens of early-phase research fall disproportionately on those with fewer economic options. But that is a problem of social inequality, which trial sponsors can hardly be expected to remedy, rather than of payment as such."
+   },
+   "questions": [
+    {
+     "q": "What does the writer of Text A mean by 'a polite fiction'?",
+     "options": [
+      "a necessary legal rule",
+      "a convenient pretence",
+      "a running joke on the ward",
+      "an honest simplification"
+     ],
+     "answer": 1,
+     "explanation": "The form says payment is not for risk, but the volunteers' talk was about 'overdue bills and deposits': everyone knows money for risk is the real deal."
+    },
+    {
+     "q": "Why does the writer of Text A mention the man on his fourth trial?",
+     "options": [
+      "to praise his scientific commitment",
+      "to show the trials are perfectly safe",
+      "to explain why the ward was so quiet",
+      "to hint at financial dependence"
+     ],
+     "answer": 3,
+     "explanation": "He appears among talk of 'overdue bills and deposits', and repeat participation 'is not supposed to happen'."
+    },
+    {
+     "q": "According to Text B, what is a perverse effect of low payments?",
+     "options": [
+      "The needy earn less.",
+      "Fewer people volunteer.",
+      "Trials take much longer.",
+      "Consent forms get longer."
+     ],
+     "answer": 0,
+     "explanation": "Low payments 'merely ensure they are paid less for undertaking the same burdens'."
+    },
+    {
+     "q": "Which proposal in Text B would address the case of the man in Text A?",
+     "options": [
+      "higher pay for risk",
+      "a shared registry",
+      "plain-language forms",
+      "a lay review panel"
+     ],
+     "answer": 1,
+     "explanation": "Text B proposes 'limits on how often an individual may take part, enforced through shared registries'."
+    },
+    {
+     "q": "What view do both writers share about paying volunteers?",
+     "options": [
+      "It should be far higher.",
+      "It mainly exploits the poor.",
+      "It is not wrong in itself.",
+      "It distorts people's judgement."
+     ],
+     "answer": 2,
+     "explanation": "Text A: 'I do not think that makes it wrong'; Text B treats payment as legitimate wages and says the inequality problem is not 'of payment as such'."
+    }
+   ]
+  }
+ ],
+ "writing": {
+  "t1": {
+   "version": "forum",
+   "platform": "Science and Society course: discussion board, Week 3",
+   "instructions": "You are taking part in an online discussion for a course on science and society. Read the messages below and write a post of approximately 70 words (maximum 90 words) contributing to the discussion. Share your own view and refer to what the others have said. In your post you should: say whether you would use a home genetic testing kit, and why; suggest one rule that companies selling these kits should have to follow.",
+   "bullets": [
+    "say whether you would use a home genetic testing kit, and why",
+    "suggest one rule that companies selling these kits should have to follow"
+   ],
+   "thread": [
+    {
+     "author": "Dr Mensah",
+     "role": "Course tutor",
+     "text": "This week: home genetic testing kits. For under a hundred pounds, you can post off a saliva sample and learn about your ancestry and some of your health risks. Empowering, or a risk to privacy and peace of mind?"
+    },
+    {
+     "author": "Clara",
+     "role": "Student",
+     "text": "I did one last year and found it fascinating. Knowing I have a higher risk of type 2 diabetes has actually made me take exercise more seriously."
+    },
+    {
+     "author": "Tariq",
+     "role": "Student",
+     "text": "I'm wary. These companies keep your DNA, and some have shared data with drug firms. Also, a 'higher risk' result without a doctor to explain it could cause a lot of unnecessary anxiety."
+    }
+   ]
+  },
+  "t2": {
+   "genre": "essay",
+   "title": "Should organ donation be based on an opt-out system?",
+   "instructions": "Your class has been discussing ethical questions in medicine. Your tutor has asked you to write an essay of approximately 250 words (maximum 300 words) discussing whether everyone should be treated as an organ donor unless they have registered a refusal. Read the three texts below. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
+   "sources": [
+    {
+     "label": "A",
+     "title": "Does presumed consent work?",
+     "type": "research summary",
+     "text": "Under an opt-out, or 'presumed consent', system, adults are treated as willing organ donors unless they have registered a refusal. Several countries that adopted such laws saw donation rates rise in the following years, but the picture is less clear-cut than campaigners suggest. Spain, which now has the highest donation rate in the world, introduced presumed consent in 1979 yet saw little change for a decade; its later success is usually credited to investment in hospital transplant coordinators and intensive-care beds. Wales, which switched in 2015, recorded a rise in consent rates, though the number of actual donors grew more slowly than expected."
+    },
+    {
+     "label": "B",
+     "title": "The conversation that changes",
+     "type": "blog post",
+     "text": "I'm a transplant coordinator. In theory, the law now assumes consent. In practice, I still sit down with every family, and if they object, we do not proceed. Families overrule a loved one's presumed wishes more often than people realise, usually because they are grieving and unsure what the person really wanted. What opt-out changes is the conversation. Instead of asking whether their relative would have wanted to donate, I can say that, unless they told them otherwise, they were a donor. That sounds like a small shift, but it presents donation as the normal choice rather than an exceptional act of generosity. Still, nothing helps more than a family who already knew."
+    },
+    {
+     "label": "C",
+     "title": "Silence is not consent",
+     "type": "magazine article",
+     "text": "Presumed consent is a misnomer. Consent, in any meaningful sense, is an active decision; silence is not agreement, particularly when many people have never heard of the policy or find the process of registering a refusal confusing. Supporters reply that the stakes, thousands of patients waiting for transplants, justify a little paternalism. Perhaps. But a policy that depends on public inertia risks undermining the very trust on which donation relies. A better route may be 'mandated choice', in which every adult must record a decision, yes or no, when renewing a driving licence or registering with a doctor."
+    }
+   ]
+  }
+ }
+}

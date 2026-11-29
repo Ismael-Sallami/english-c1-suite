@@ -41,6 +41,13 @@ route();
 
 // ---------------------------------------------------------------- portada
 
+const SECTIONS = [
+  { id: "oficial", name: "Formato oficial", sub: "105 min · Levelling → Speaking → Listening → Reading → Writing · solo hacia delante",
+    desc: "Fieles a la ruta C1–C2 de Trinity: estructura, tiempos, longitud de textos y opciones cortas como en el examen de ejemplo oficial. Es la simulación del día del examen." },
+  { id: "exigente", name: "Nivel exigente", sub: "mismo formato y tiempos, contenido C1 alto / C2",
+    desc: "Textos más densos y abstractos, más inferencia y distractores más finos, Listening más rápido. Si aquí sacas C1, en el real vas sobrado." },
+];
+
 async function hub() {
   const [idx, h, hist] = await Promise.all([loadExamIndex(), health(), loadHistory()]);
   const days = Math.ceil((EXAM_DATE - new Date()) / 86400000);
@@ -53,26 +60,35 @@ async function hub() {
       <button class="btn small ghost" id="theme">◐</button></div></div>
     <section class="hero">
       <h1>Trinity ISE Digital · Simulador C1</h1>
-      <p>Cinco exámenes completos de la ruta C1–C2 con el formato, los tiempos y la interfaz del examen real. Writing y Speaking los corrige Antigravity con las <i>rating scales</i> oficiales de Trinity. El C1 empieza en <b>105/150</b>. Trinity da nota por módulo y un nivel global; confirma con la UGR si exigen C1 en cada destreza.</p>
+      <p>Exámenes completos de la ruta C1–C2 con el formato, los tiempos y la interfaz del examen real. Writing y Speaking los corrige Antigravity con las <i>rating scales</i> oficiales de Trinity. El C1 empieza en <b>105/150</b>. Trinity da nota por módulo y un nivel global; confirma con la UGR si exigen C1 en cada destreza.</p>
       ${days > 0 ? `<span class="countdown">Faltan ${days} días · 10 de diciembre</span>` : ""}
     </section>
     ${h.local ? "" : `<div class="notice info" style="margin-bottom:10px"><b>Estás en modo web.</b> Levelling, Reading, Listening y Gramática se corrigen aquí mismo. Para que Antigravity corrija Writing y Speaking, abre el simulador en local con <code>./start.sh</code> (repo english-c1-suite).</div>`}
 
-    <h2 class="section-title">Examen completo <span class="muted">105 min · Levelling → Speaking → Listening → Reading → Writing · solo hacia delante</span></h2>
-    <div class="grid">${idx.map((e, i) => {
+    ${SECTIONS.map((sec) => {
+      const list = idx.filter((e) => (e.section || "oficial") === sec.id);
+      if (!list.length) return "";
+      return `<h2 class="section-title">${sec.name} <span class="muted">${sec.sub}</span></h2>
+    <p class="small muted" style="margin:-6px 0 10px">${sec.desc}</p>
+    <div class="grid">${list.map((e, i) => {
       const lm = lastMock(e.id);
       const sv = loadMock(e.id);
       const svLabel = sv && (sv.idx >= ORDER.length ? "Correcciones pendientes" : `A medias: vas por ${MOD_NAME[ORDER[sv.idx]]} · ${fmtTime(sv.left)}`);
       return `<div class="card exam-card"><div class="num">${i + 1}</div><h3>${esc(e.title)}</h3>
         <div class="meta">${esc(e.theme.split(":")[0])}<br>Writing: ${esc(e.t1)} + ${esc(e.t2)}${lm ? `<br><b>Último: ${esc(lm.cefr)} (${lm.minScore}/150)</b>` : ""}${sv ? `<br><b style="color:var(--tr-purple-2)">${esc(svLabel)}</b>` : ""}</div>
         <div class="row"><a class="btn primary small" href="#/mock/${e.id}">${sv ? "Continuar" : "Empezar examen"}</a></div></div>`;
-    }).join("")}</div>
+    }).join("")}</div>`;
+    }).join("")}
 
     <h2 class="section-title">Práctica por partes <span class="muted">elige módulo o tarea suelta, con su tiempo oficial</span></h2>
     <div class="table-scroll"><table class="practice-table"><thead><tr><th>Examen</th>${MODULES.map((m) => `<th>${m.name}</th>`).join("")}</tr></thead><tbody>
-    ${idx.map((e, i) => `<tr><td><b>${i + 1}</b> <span class="small muted">${esc(e.title)}</span></td>${MODULES.map((m) => `<td><div class="task-links">
+    ${SECTIONS.map((sec) => {
+      const list = idx.filter((e) => (e.section || "oficial") === sec.id);
+      if (!list.length) return "";
+      return `<tr class="sec-row"><td colspan="${MODULES.length + 1}"><b>${sec.name}</b></td></tr>` + list.map((e) => `<tr><td><span class="small">${esc(e.title)}</span></td>${MODULES.map((m) => `<td><div class="task-links">
       <a href="#/practice/${e.id}/${m.id}" class="${doneKey.has(`${e.id}|${m.id}|`) ? "done" : ""}">${m.tasks.length ? "Módulo" : "Hacer"}</a>
-      ${m.tasks.map(([t, l]) => `<a href="#/practice/${e.id}/${m.id}/${t}" title="${esc(l)}" class="${doneKey.has(`${e.id}|${m.id}|${t}`) ? "done" : ""}">${esc(l)}</a>`).join("")}</div></td>`).join("")}</tr>`).join("")}
+      ${m.tasks.map(([t, l]) => `<a href="#/practice/${e.id}/${m.id}/${t}" title="${esc(l)}" class="${doneKey.has(`${e.id}|${m.id}|${t}`) ? "done" : ""}">${esc(l)}</a>`).join("")}</div></td>`).join("")}</tr>`).join("");
+    }).join("")}
     </tbody></table></div>
 
     <h2 class="section-title">Más</h2>

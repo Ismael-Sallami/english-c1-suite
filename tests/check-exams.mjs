@@ -23,7 +23,8 @@ const words = (t) => (String(t).match(/[A-Za-z']+/g) || []).length;
 const MAX_LONGEST_SHARE = 0.35; // la correcta es la más larga en ≤ 35 % de preguntas
 const MIN_SHORTEST_SHARE = 0.1; // y a veces es la más corta
 const MAX_RATIO = 1.4; // opción más larga / más corta (en caracteres) por pregunta
-const MAX_RATIO_VIOLATIONS = 0.1; // se tolera un 10 % de preguntas por encima
+const MAX_RATIO_VIOLATIONS = 0.1;
+const MAX_AVG_WORDS = 6.5; // opciones cortas como en el examen oficial (1–8 palabras) // se tolera un 10 % de preguntas por encima
 
 let failed = false;
 const fail = (f, msg) => { failed = true; console.error(`✗ ${f}: ${msg}`); };
@@ -41,7 +42,7 @@ for (const f of files) {
   if (d.speaking.t1.questions.length !== 3) fail(f, "speaking t1 ≠ 3 preguntas (Q1, Q2 y follow-up de Q2)");
 
   const qs = [...d.reading, ...d.listening].flatMap((t) => t.questions);
-  let longest = 0, shortest = 0, ratioBad = 0;
+  let longest = 0, shortest = 0, ratioBad = 0, optWords = 0;
   const pos = [0, 0, 0, 0];
   for (const q of qs) {
     if (q.options.length !== 4 || q.answer < 0 || q.answer > 3) fail(f, `pregunta mal formada: ${q.q}`);
@@ -49,7 +50,8 @@ for (const f of files) {
     const max = Math.max(...L), min = Math.min(...L);
     if (L[q.answer] === max && L.filter((x) => x === max).length === 1) longest++;
     if (L[q.answer] === min && L.filter((x) => x === min).length === 1) shortest++;
-    if (max / min > MAX_RATIO) ratioBad++;
+    if (max > 20 && max / min > MAX_RATIO) ratioBad++; // opciones de 1-2 palabras: no aplica
+    optWords += q.options.reduce((n, o) => n + words(o), 0);
     pos[q.answer]++;
   }
   const n = qs.length;
@@ -57,6 +59,8 @@ for (const f of files) {
   if (longest / n > MAX_LONGEST_SHARE) fail(f, `la correcta es la más larga en ${pct(longest)} (máx ${MAX_LONGEST_SHARE * 100}%)`);
   if (shortest / n < MIN_SHORTEST_SHARE) fail(f, `la correcta casi nunca es la más corta (${pct(shortest)})`);
   if (ratioBad / n > MAX_RATIO_VIOLATIONS) fail(f, `${ratioBad} preguntas con opciones muy desiguales (>${MAX_RATIO}×)`);
+  const avgW = optWords / (n * 4);
+  if (avgW > MAX_AVG_WORDS) fail(f, `opciones demasiado largas: media ${avgW.toFixed(1)} palabras (estilo oficial ≤ ${MAX_AVG_WORDS})`);
   if (Math.max(...pos) / n > 0.4) fail(f, `posición de la correcta desequilibrada [${pos}]`);
 
   d.reading.forEach((t, i) => {
@@ -65,7 +69,7 @@ for (const f of files) {
     if (w < lo || w > hi) fail(f, `reading[${i}] ${t.type} ${w} palabras (rango ${lo}–${hi})`);
   });
 
-  console.log(`${failed ? "·" : "✓"} ${f}: correcta=más larga ${pct(longest)} · más corta ${pct(shortest)} · desiguales ${ratioBad}/${n} · posiciones [${pos}]`);
+  console.log(`${failed ? "·" : "✓"} ${f}: correcta=más larga ${pct(longest)} · más corta ${pct(shortest)} · desiguales ${ratioBad}/${n} · media ${avgW.toFixed(1)} pal. · posiciones [${pos}]`);
 }
 
 if (failed) process.exit(1);

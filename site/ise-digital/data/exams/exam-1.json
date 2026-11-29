@@ -324,45 +324,45 @@
         {
           "q": "How does Daniel respond to Priya's concern about Callum?",
           "options": [
-            "He agrees that remote work has left some staff isolated.",
-            "He insists Callum is doing well enough not to need help.",
-            "He proposes that HR should keep a closer eye on new starters.",
-            "He says good management matters more than location."
+            "He agrees remote staff feel isolated",
+            "He blames management, not location",
+            "He insists Callum is coping fine",
+            "He wants HR to monitor newcomers"
           ],
-          "answer": 3,
+          "answer": 1,
           "explanation": "Daniel: 'that's a management problem, not a location problem... you'd hope their line manager would notice, wherever they happen to be sitting.'"
         },
         {
           "q": "What point does Priya make about video calls?",
           "options": [
-            "They are more tiring than meeting people face to face.",
-            "Signs of a struggling colleague are easier to miss.",
-            "Staff tend to conceal weak performance when on camera.",
-            "They make it harder to build trust with newcomers."
+            "They are more tiring than meetings",
+            "Staff hide poor work on camera",
+            "They make building trust harder",
+            "Struggling staff are easier to miss"
           ],
-          "answer": 1,
+          "answer": 3,
           "explanation": "Priya: 'It's so much easier to miss things on a video call... In an office you'd catch the sigh, the untouched lunch.'"
         },
         {
           "q": "What does Priya mean when she says fixed days 'rather defeats the point'?",
           "options": [
-            "Rigid days would undermine the togetherness the policy aims for.",
-            "Staff would simply refuse to come in on the days set by HR.",
-            "Enforcing attendance on all three days would cost too much.",
-            "The office would be so crowded that nobody could work properly there."
+            "Staff would refuse to attend",
+            "Attendance would cost too much",
+            "It would undermine togetherness",
+            "Nobody could work in the crowd"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "If everyone attends the same days, 'the office will be heaving on those days and deserted on the others', so the benefits of being together are lost on the other days."
         },
         {
           "q": "What does Priya recommend doing about the policy?",
           "options": [
-            "Decline to comply until HR has properly consulted staff.",
-            "Wait and see whether HR reverses its decision unprompted.",
-            "Send HR a measured written reply with alternatives.",
-            "Ask Callum to raise the matter with senior management."
+            "Refuse to comply until consulted",
+            "Wait for HR to reverse itself",
+            "Ask Callum to complain upwards",
+            "Send a constructive written reply"
           ],
-          "answer": 2,
+          "answer": 3,
           "explanation": "Priya: 'it's worth putting something in writing... staggered days, or anchor days... Just keep it constructive. If it reads like a rant, it'll go straight in the bin.'"
         }
       ]
@@ -465,65 +465,65 @@
         {
           "q": "What is Marcus's main point about the flexibility platforms offer?",
           "options": [
-            "It is an illusion that most workers quickly see through.",
-            "Surveys of contented drivers have exaggerated its value.",
-            "It serves the platform at least as much as the worker.",
-            "Only workers with another source of income appreciate it."
+            "It is lopsided towards platforms",
+            "Workers see it as an illusion",
+            "Surveys overstate its value",
+            "Only workers with other income like it"
           ],
-          "answer": 2,
+          "answer": 0,
           "explanation": "'the platform's algorithm flexes too... So the freedom is real, it's just lopsided.'"
         },
         {
           "q": "Why does Sofia mention working on Friday nights in the rain?",
           "options": [
-            "To show how ratings can pressure workers into poor shifts.",
-            "To explain why couriers prefer working in the evening hours.",
-            "To argue that couriers deserve extra pay in bad weather.",
-            "To criticise customers who leave couriers low ratings."
+            "To show why evenings are popular",
+            "To show ratings pressure workers",
+            "To argue for bad-weather pay",
+            "To blame customers for low ratings"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "The best slots go to high-rated workers, 'so you end up working Friday night in the rain to protect your score. Nobody orders you to, but... you do it.'"
         },
         {
           "q": "What does Marcus mean by 'managed autonomy'?",
           "options": [
-            "Workers set their own schedules with hardly any oversight.",
-            "Platforms let workers supervise one another's performance closely.",
-            "Managers are given little freedom over how algorithms run.",
-            "Workers are formally independent yet steered by the platform."
+            "Free from nearly all oversight",
+            "Formally independent but steered",
+            "Workers monitoring their peers",
+            "Managers lacking algorithm control"
           ],
-          "answer": 3,
+          "answer": 1,
           "explanation": "'Nominally independent, practically supervised.'"
         },
         {
           "q": "How does Marcus view the platforms' warning that reclassification will cut jobs?",
           "options": [
-            "He treats it as a deliberate exaggeration by the platforms.",
-            "He takes it seriously, though the evidence is far from settled.",
-            "He considers it proven by what happened after Spain's law.",
-            "He thinks it matters less than the gains for employees."
+            "A deliberate platform exaggeration",
+            "Settled by Spain's rider law",
+            "Less important than workers' gains",
+            "Serious, though far from proven"
           ],
-          "answer": 1,
+          "answer": 3,
           "explanation": "'I don't think we should dismiss that outright... the evidence is nowhere near conclusive.'. He adds that some firms were just shifting costs, so Spain does not prove it."
         },
         {
           "q": "What is Sofia's objection to the argument that reclassification means fewer jobs?",
           "options": [
-            "Most platform workers would easily find work elsewhere.",
-            "Platforms would simply recruit cheaper workers from abroad.",
-            "Fewer jobs would at least mean less competition for orders.",
-            "Many of those jobs paid poorly once costs were deducted."
+            "Most workers could find other jobs",
+            "Platforms would hire cheaper labour",
+            "Many of those jobs paid badly",
+            "Fewer jobs mean less competition"
           ],
-          "answer": 3,
+          "answer": 2,
           "explanation": "'Once you subtract fuel, repairs and the unpaid waiting... many of us were earning below the minimum.'"
         },
         {
           "q": "What do Sofia and Marcus agree on towards the end?",
           "options": [
-            "Rules achieve little unless they are properly enforced.",
-            "The platform model will have disappeared within ten years.",
-            "The line between employee and freelancer should be scrapped.",
-            "Campaigners have paid too much attention to transparency."
+            "Rules need proper enforcement",
+            "The platform model will vanish",
+            "Freelance status should be scrapped",
+            "Campaigners overrate transparency"
           ],
           "answer": 0,
           "explanation": "Marcus: 'enforcement matters at least as much as the definition'; Sofia: 'Legislation is just paper if nobody holds the platforms to it.'. Marcus predicts the model will spread, not disappear."
@@ -576,54 +576,54 @@
         {
           "q": "What does Dr Brandt find misleading about the word 'detox'?",
           "options": [
-            "It suggests the effects of social media are only temporary.",
-            "It wrongly implies technology itself is the poison.",
-            "It overstates how many hours people really spend online.",
-            "It makes giving up devices sound easier than it really is."
+            "It suggests effects are temporary",
+            "It exaggerates time spent online",
+            "It makes quitting sound easy",
+            "It implies technology is poison"
           ],
-          "answer": 1,
+          "answer": 3,
           "explanation": "'Detox implies that technology is a toxin... What actually distinguishes people... is not quantity of use, but intention.'"
         },
         {
           "q": "Why does she mention video-calling a grandmother?",
           "options": [
-            "To argue that elderly relatives benefit most from technology.",
-            "To suggest that video calls are healthier than social media.",
-            "To show that equal screen time can serve very different ends.",
-            "To illustrate how screen habits first form in childhood."
+            "To show equal hours differ in use",
+            "To show elderly benefit most",
+            "To argue calls beat social media",
+            "To show habits form in childhood"
           ],
-          "answer": 2,
+          "answer": 0,
           "explanation": "She contrasts three hours with a grandmother with three hours of half-asleep scrolling to make the point that intention matters."
         },
         {
           "q": "What did the larger trials of social media abstinence find?",
           "options": [
-            "Participants' anxiety actually rose during the experiment.",
-            "Results were too inconsistent to support any conclusion.",
-            "Mood improved markedly, though only among heavy users.",
-            "Benefits were slight and partly cancelled by feeling left out."
+            "Anxiety rose during abstinence",
+            "Inconsistent results, no conclusion",
+            "Small benefits, partly cancelled",
+            "Marked mood gains in heavy users"
           ],
-          "answer": 3,
+          "answer": 2,
           "explanation": "'effects so small that they barely survived statistical scrutiny, and a notable proportion... reported feeling left out.'"
         },
         {
           "q": "Why does she compare detoxes to crash dieting?",
           "options": [
-            "Both bring dramatic change that fades, then a rebound.",
-            "Both are promoted mainly by firms that profit from them.",
-            "Both can harm people's health if kept up for too long.",
-            "Both work only when an expert supervises the process."
+            "Both are sold by profiting firms",
+            "Both fade quickly, then rebound",
+            "Both harm health if prolonged",
+            "Both need expert supervision"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "'dramatic, short-lived, and followed by a rebound... returned to their previous screen time within a fortnight.'"
         },
         {
           "q": "What does she say about the responsibility of employers?",
           "options": [
-            "They ought to forbid out-of-hours messages altogether.",
-            "Their demands can make personal willpower futile.",
-            "They should pay for employees to attend detox retreats.",
-            "They are largely unaware of how much staff use phones."
+            "They should ban evening messages",
+            "They can make willpower futile",
+            "They should fund detox retreats",
+            "They ignore staff phone use"
           ],
           "answer": 1,
           "explanation": "'If a company expects replies at ten p.m., an individual's willpower hardly stands a chance.'"
@@ -631,10 +631,10 @@
         {
           "q": "What reservation does Tom express?",
           "options": [
-            "Dr Brandt underestimates how addictive social media is.",
-            "The crash-diet comparison is unfair to the participants.",
-            "Cutting notifications may be unrealistic in some jobs.",
-            "Employers are unlikely to accept any share of blame."
+            "She underrates social media addiction",
+            "The diet comparison is unfair",
+            "Notification advice suits few jobs",
+            "Employers will never share blame"
           ],
           "answer": 2,
           "explanation": "Tom: 'I'm slightly less convinced by the notifications advice; for some jobs, being reachable is simply the job.'"
@@ -687,65 +687,65 @@
         {
           "q": "Why does the speaker mention the repeatedly revised headlines?",
           "options": [
-            "To show that journalists exaggerate scientific findings.",
-            "To argue that automation has never threatened employment.",
-            "To explain why governments ignore expert predictions so often.",
-            "To suggest forecasts overlook the jobs technology creates."
+            "To suggest forecasts miss new jobs",
+            "To show reporters exaggerate findings",
+            "To claim automation never harms jobs",
+            "To show governments ignore experts"
           ],
-          "answer": 3,
+          "answer": 0,
           "explanation": "'we are consistently better at imagining what technology will destroy than what it will create.'"
         },
         {
           "q": "What criticism does he make of the 2013 study?",
           "options": [
-            "It measured technical possibility, not what firms would do.",
-            "Its sample of occupations was too small to be reliable.",
-            "It was built on outdated assumptions about what machines can do.",
-            "Its authors deliberately inflated the figures to attract attention."
+            "Its occupation sample was too small",
+            "Its machine assumptions were outdated",
+            "Its figures were deliberately inflated",
+            "It confused possible with likely"
           ],
-          "answer": 0,
+          "answer": 3,
           "explanation": "It 'assessed whether tasks could technically be automated, not whether employers would find it profitable, legal or socially acceptable.'"
         },
         {
           "q": "What is the purpose of the radiologist example?",
           "options": [
-            "To prove that medical professions are safe from automation.",
-            "To argue that scan-reading software cannot be trusted.",
-            "To show one job contains several tasks, only some automatable.",
-            "To illustrate that patients prefer to see human doctors."
+            "To prove doctors cannot be replaced",
+            "To show jobs contain many tasks",
+            "To show scan software is unreliable",
+            "To show patients prefer human doctors"
           ],
-          "answer": 2,
+          "answer": 1,
           "explanation": "'A radiologist doesn't only read scans... Software may absorb the first activity while the job itself shifts.'"
         },
         {
           "q": "Why did the number of bank tellers hold steady?",
           "options": [
-            "Banks were legally obliged to keep employing their tellers on.",
-            "Cheaper branches multiplied and the work changed in nature.",
-            "Customers distrusted cash machines and avoided using them.",
-            "Tellers left for jobs in other industries altogether."
+            "The law required tellers be kept",
+            "Customers distrusted cash machines",
+            "Tellers moved to other industries",
+            "More branches and changed work"
           ],
-          "answer": 1,
+          "answer": 3,
           "explanation": "'cheaper branches meant more branches, and the work moved towards advice and sales.'"
         },
         {
           "q": "What does he mean by saying optimists could be 'right about the economy and wrong about society'?",
           "options": [
-            "The economy will grow, but slower than forecasters predicted.",
-            "Society will gain even though the economy itself suffers.",
-            "Economists and sociologists will disagree about the outcome.",
-            "Growth overall may coexist with real hardship for some groups."
+            "Growth will be slower than predicted",
+            "Society will gain, the economy won't",
+            "Growth may hide real hardship",
+            "Experts will disagree on the outcome"
           ],
-          "answer": 3,
+          "answer": 2,
           "explanation": "'Aggregate numbers can hide enormous pain... The costs of transition fall on specific people in specific places.'"
         },
         {
           "q": "What does Laura feel was missing from the talk?",
           "options": [
-            "Concrete detail on how retraining might work in practice.",
-            "Evidence on which occupations face the greatest risk.",
-            "Any discussion of how automation has unfolded historically.",
-            "Any recognition of the costs borne by older workers."
+            "Detail on how retraining would work",
+            "Evidence on which jobs are riskiest",
+            "Any discussion of historical examples",
+            "Any mention of older workers' costs"
           ],
           "answer": 0,
           "explanation": "Laura: 'what's left unanswered is what meaningful retraining would look like in practice, and I'd have liked to hear more on that.'. Menon did discuss history and costs to older workers."
@@ -763,45 +763,45 @@
         {
           "q": "What is the purpose of the first paragraph?",
           "options": [
-            "To show that security chiefs fear state-sponsored hackers most.",
-            "To argue that firewalls and encryption have proved a waste of money.",
-            "To suggest that everyday human error causes most security breaches.",
-            "To explain why sticky notes are more dangerous than malware."
+            "To name the main hacking threats",
+            "To criticise spending on firewalls",
+            "To explain the risk of sticky notes",
+            "To show human error causes breaches"
           ],
-          "answer": 2,
+          "answer": 3,
           "explanation": "Despite spending on firewalls, breaches 'still begin with a human being doing something perfectly understandable'."
         },
         {
           "q": "Why does the writer quote 'Summer2024!' followed by 'Summer2025!'?",
           "options": [
-            "To show how rigid rules push people towards predictable, weak choices.",
-            "To prove that attackers can guess any password within seconds.",
-            "To criticise staff for choosing passwords out of laziness.",
-            "To argue that seasonal passwords are safer than random ones."
+            "To prove hackers guess any password",
+            "To show rules breed weak passwords",
+            "To blame staff for being lazy",
+            "To praise seasonal password systems"
           ],
-          "answer": 0,
+          "answer": 1,
           "explanation": "Organisations 'forced monthly changes and then professed surprise' when staff produced near-identical passwords. The writer blames the rules, not lazy staff."
         },
         {
           "q": "According to security trainers, what is the most dependable defence against phishing?",
           "options": [
-            "Checking messages carefully for errors in grammar and spelling.",
-            "Running software that can detect machine-generated text.",
-            "Ignoring every message that mentions money or credentials.",
-            "Confirming urgent requests through a separate, known channel."
+            "Calling back on a known number",
+            "Checking messages for poor grammar",
+            "Using software that spots AI text",
+            "Deleting emails that mention money"
           ],
-          "answer": 3,
+          "answer": 0,
           "explanation": "'never act on an urgent request... through the channel it arrived by. Ring the person back on a number you already hold.'. Checking grammar is called 'increasingly obsolete'."
         },
         {
           "q": "What does the smoke alarm comparison suggest about reporting mistakes?",
           "options": [
-            "Mistakes are better handled by trained inspectors than by staff.",
-            "Staff who flag problems deserve thanks, even if they bring bad news.",
-            "Employees should be monitored closely so that all errors come to light.",
-            "Loud, frequent warnings work better than quiet ones in an emergency."
+            "Trained inspectors should handle errors",
+            "Staff should be closely monitored",
+            "Staff who report errors deserve thanks",
+            "Loud warnings beat quiet ones"
           ],
-          "answer": 1,
+          "answer": 2,
           "explanation": "The alarm is 'valued precisely because it makes a noise', unlike the inspector who is 'resented for finding fault'; firms thank staff who report errors."
         }
       ]
@@ -815,10 +815,10 @@
         {
           "q": "Why does the writer say the essays could have been 'laminated'?",
           "options": [
-            "To suggest the essays were good enough to be preserved.",
-            "To stress how lifeless and alike the essays were.",
-            "To imply the teacher intended to display them proudly.",
-            "To mock the students' obsession with neat presentation."
+            "To suggest they deserved preserving",
+            "To stress how bland they all were",
+            "To imply she would display them",
+            "To mock the students' tidy presentation"
           ],
           "answer": 1,
           "explanation": "Thirty submissions of 'uniform, bloodless competence' - the image underlines their sameness and lack of life."
@@ -826,21 +826,21 @@
         {
           "q": "What is the writer's second objection to banning AI?",
           "options": [
-            "It treats the symptom without asking what the task really tests.",
-            "It is impossible to apply fairly, since detectors often make errors.",
-            "It punishes second-language writers whose English looks simple.",
-            "It stops pupils from learning skills they will later need."
+            "Detectors wrongly accuse students",
+            "Second-language writers get flagged",
+            "It only treats the symptom",
+            "It stops pupils learning skills"
           ],
-          "answer": 0,
+          "answer": 2,
           "explanation": "'a ban treats the symptom. If a task can be completed convincingly by a chatbot in eight seconds, we should ask what exactly we thought we were measuring.'. The fairness and second-language points belong to the first objection."
         },
         {
           "q": "What does the writer imply by the calculator comparison?",
           "options": [
-            "Written essays will eventually become unnecessary for students.",
-            "AI will prove as easy for schools to regulate as calculators have been.",
-            "Technology has done lasting damage to how mathematics is taught.",
-            "New tools shift where the difficulty lies rather than removing it."
+            "Essays will soon be unnecessary",
+            "AI will be easy to regulate",
+            "Technology has harmed maths teaching",
+            "Tools move the difficulty elsewhere"
           ],
           "answer": 3,
           "explanation": "'Calculators did not abolish mathematics; they moved the difficulty somewhere else.'"
@@ -848,12 +848,12 @@
         {
           "q": "What is the writer's attitude to the alternatives she describes?",
           "options": [
-            "Sceptical that any of them could really work in practice.",
-            "Confident that schools could introduce them without much delay.",
-            "Hopeful about their promise but honest about costs.",
-            "Relaxed about them provided that cheating is still detected."
+            "Hopeful yet realistic about cost",
+            "Doubtful that any would work",
+            "Sure they could start quickly",
+            "Calm provided cheats are caught"
           ],
-          "answer": 2,
+          "answer": 0,
           "explanation": "'Some of the most promising experiments...' but 'None of this is cheap. It demands smaller classes, more teacher time...'"
         }
       ]
@@ -875,10 +875,10 @@
         {
           "q": "Why does the writer of Text A open with the scene in the distribution centre?",
           "options": [
-            "To show that warehouse work has become safer and calmer.",
-            "To illustrate management with no visible human supervisor.",
-            "To criticise one named company for how it treats staff.",
-            "To prove that handheld scanners slow down warehouse picking."
+            "To show warehouses are safer now",
+            "To show software replacing managers",
+            "To criticise one named employer",
+            "To prove scanners slow picking"
           ],
           "answer": 1,
           "explanation": "'Nobody was shouting. There was no supervisor in sight. Management... had been replaced by a dashboard.'"
@@ -886,32 +886,32 @@
         {
           "q": "What is implied by 'the moral accountability of a vending machine'?",
           "options": [
-            "Such systems are inexpensive to run but frequently unreliable in practice.",
-            "Such systems merely react mechanically to what customers demand.",
-            "Such systems are too simple to cause serious harm to workers.",
-            "Such systems wield power yet nobody answers for their decisions."
+            "Powerful yet answerable to no one",
+            "Cheap to run but unreliable",
+            "Too simple to do much harm",
+            "Only reacting to customer demands"
           ],
-          "answer": 3,
+          "answer": 0,
           "explanation": "A vending machine can't be held to account; likewise the model 'cannot explain itself' and the human who might 'has been streamlined away'."
         },
         {
           "q": "Which view do both writers share?",
           "options": [
-            "Workers should be able to understand automated decisions about them.",
-            "Algorithmic management ought to be banned from the workplace.",
-            "Monitoring software generally makes staff happier in their jobs.",
-            "Most staff accept new workplace technology without complaint."
+            "Algorithms should be banned at work",
+            "Monitoring makes staff happier",
+            "Staff accept new tools readily",
+            "Workers need explanations of decisions"
           ],
-          "answer": 0,
+          "answer": 3,
           "explanation": "A: criteria should be 'visible and open to challenge'; B: 'a right to a human explanation for any automated decision'. Text B in fact says one team initially refused a tool, and neither writer calls for a ban."
         },
         {
           "q": "How would the writer of Text B probably react to the deactivated driver in Text A?",
           "options": [
-            "By saying the driver ought to have been consulted first.",
-            "By dismissing it as a rare technical fault of no real weight.",
-            "By conceding the point while denying it is typical of AI.",
-            "By suggesting the driver had misunderstood how the system works."
+            "By calling it a rare glitch",
+            "By blaming the driver's confusion",
+            "By conceding it while defending AI",
+            "By saying he should be consulted"
           ],
           "answer": 2,
           "explanation": "B grants 'Critics are right that algorithmic oversight can be dehumanising' but rejects 'that the technology is inherently coercive'."
@@ -919,12 +919,12 @@
         {
           "q": "Why does the writer of Text B mention that error rates rose?",
           "options": [
-            "To argue that AI tools are too unreliable for legal work.",
-            "To show that gains come with a learning period needing human checks.",
-            "To explain why satisfaction scores went up among associates.",
-            "To warn that associates have not been properly trained."
+            "To argue AI is too unreliable",
+            "To explain rising satisfaction scores",
+            "To warn that training was poor",
+            "To show gains need a learning period"
           ],
-          "answer": 1,
+          "answer": 3,
           "explanation": "Errors rose 'as people learn to double-check what the tool produces' - firms treat tools 'as colleagues of uncertain reliability rather than oracles'."
         }
       ]
@@ -946,21 +946,21 @@
         {
           "q": "What does the blogger mean by courses that 'sat in my library like unread novels'?",
           "options": [
-            "They were too difficult for her to follow without help.",
-            "They were enjoyable to browse but irrelevant to her goals.",
-            "They were suggested by people whose judgement she doubted.",
-            "She bought them in good faith but never opened them."
+            "They were too hard to follow",
+            "They were fun but irrelevant",
+            "They were bought but never used",
+            "They were recommended by people she distrusted"
           ],
-          "answer": 3,
+          "answer": 2,
           "explanation": "Plenty of courses she bought 'sat in my library' - bought, but unopened."
         },
         {
           "q": "According to the blogger, what made the biggest difference to her progress?",
           "options": [
-            "A routine she imposed and the accountability of fellow learners.",
-            "The high quality of the content on the platforms she used.",
-            "The instant results from the automated quizzes she took.",
-            "The modest monthly cost of the subscriptions she held."
+            "Her routine and study group",
+            "The quality of platform content",
+            "Instant feedback from quizzes",
+            "The low price of subscriptions"
           ],
           "answer": 0,
           "explanation": "'What worked was a structure I imposed... a chat group of four strangers who held each other to account.'. She says the platforms 'supplied the content', but the humans supplied the reason to turn up."
@@ -968,10 +968,10 @@
         {
           "q": "What is the report writer's view of low completion figures?",
           "options": [
-            "They show conclusively that online courses fail to deliver.",
-            "They partly mislead, although a real problem lies behind them.",
-            "They are explained entirely by learners' lack of commitment.",
-            "They matter only for learners who already hold university degrees."
+            "They prove online courses fail",
+            "They mislead in part but matter",
+            "They reflect lack of commitment",
+            "They matter only for graduates"
           ],
           "answer": 1,
           "explanation": "'That conclusion... rests on a questionable premise... More troubling is the pattern behind genuine drop-out.'"
@@ -979,10 +979,10 @@
         {
           "q": "Which idea is common to both texts?",
           "options": [
-            "Online courses ought to cost less than they currently do.",
-            "Content quality matters more than the way it is delivered.",
-            "Online learners need human contact and real feedback.",
-            "Learners achieve most when they study early in the day."
+            "Online courses should be cheaper",
+            "Content outweighs delivery method",
+            "Learners need human contact",
+            "Early study is most effective"
           ],
           "answer": 2,
           "explanation": "A: 'the humans supplied the reason to turn up' and needed a person for feedback; B: drop-out linked to 'isolation and a lack of responsive feedback'."
@@ -990,10 +990,10 @@
         {
           "q": "How would the report writer probably regard the blogger's success?",
           "options": [
-            "As typical of a motivated learner who built her own support.",
-            "As proof that reported completion rates are greatly exaggerated.",
-            "As evidence that platforms should abandon cohort schedules.",
-            "As a rare case of an unmotivated learner who succeeded."
+            "A motivated learner finding support",
+            "Proof completion rates are exaggerated",
+            "A reason to drop cohort schedules",
+            "A rare unmotivated learner succeeding"
           ],
           "answer": 0,
           "explanation": "The report says platforms 'work best for motivated, already well-resourced learners' and that support retains participants; the blogger built her own support network."

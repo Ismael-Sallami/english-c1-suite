@@ -1,0 +1,1053 @@
+{
+ "id": "exam-7",
+ "title": "Exigente 2",
+ "theme": "Economics, society and politics (demanding level): housing markets and inheritance, universal basic income pilots, behavioural economics and nudges, inequality and positional goods, trust in institutions and official statistics, compulsory voting, cashless societies",
+ "levelling": [
+  {
+   "type": "synonym",
+   "prompt": "obfuscate",
+   "options": [
+    "clarify",
+    "obscure",
+    "exaggerate",
+    "postpone"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "synonym",
+   "prompt": "parsimonious",
+   "options": [
+    "miserly",
+    "cautious",
+    "generous",
+    "pompous"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "synonym",
+   "prompt": "egregious",
+   "options": [
+    "sociable",
+    "minor",
+    "flagrant",
+    "deliberate"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "complete",
+   "prompt": "It is essential that every applicant ___ proof of income before the deadline.",
+   "options": [
+    "submits",
+    "will submit",
+    "submitted",
+    "submit"
+   ],
+   "answer": 3
+  },
+  {
+   "type": "synonym",
+   "prompt": "tenuous",
+   "options": [
+    "tense",
+    "flimsy",
+    "lasting",
+    "hidden"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "complete",
+   "prompt": "Not until the revised figures were published ___ how deep the recession had been.",
+   "options": [
+    "did anyone realise",
+    "anyone realised",
+    "had anyone realise",
+    "anyone did realise"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "synonym",
+   "prompt": "inimical",
+   "options": [
+    "friendly",
+    "identical",
+    "intimate",
+    "harmful"
+   ],
+   "answer": 3
+  },
+  {
+   "type": "complete",
+   "prompt": "So ___ was the public backlash that the tax was withdrawn within a week.",
+   "options": [
+    "fiercely",
+    "fierce",
+    "fiercer",
+    "fierceness"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "synonym",
+   "prompt": "perfunctory",
+   "options": [
+    "thorough",
+    "punctual",
+    "cursory",
+    "official"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "complete",
+   "prompt": "___ well-intentioned the reforms may have been, they did little to narrow the gap.",
+   "options": [
+    "Albeit",
+    "Although",
+    "Much",
+    "However"
+   ],
+   "answer": 3
+  },
+  {
+   "type": "synonym",
+   "prompt": "recalcitrant",
+   "options": [
+    "obstinate",
+    "repentant",
+    "hesitant",
+    "tolerant"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "complete",
+   "prompt": "Little ___ that the scheme would end up costing twice the original estimate.",
+   "options": [
+    "they suspected",
+    "had suspected they",
+    "did they suspect",
+    "they did suspect"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "synonym",
+   "prompt": "ameliorate",
+   "options": [
+    "aggravate",
+    "improve",
+    "assess",
+    "replace"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "complete",
+   "prompt": "The minister's proposal was met with a ___ of criticism from both sides of the House.",
+   "options": [
+    "barrage",
+    "flock",
+    "pile",
+    "swarm"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "complete",
+   "prompt": "Far from closing the gap, the policy has, ___, widened the very inequality it was meant to reduce.",
+   "options": [
+    "by any means",
+    "at any rate",
+    "if anything",
+    "in any case"
+   ],
+   "answer": 2
+  }
+ ],
+ "speaking": {
+  "t1": {
+   "questions": [
+    "When you have to make a big decision about money, such as what to spend or save, how do you usually go about it, and has that changed over the years?",
+    "Do you think young people in your country have a fair chance of owning their own home one day? Why, or why not?",
+    "You've talked about young people and home ownership. If renting for life became the norm, would that actually matter? Why, or why not?"
+   ]
+  },
+  "t2": {
+   "followups": [
+    "Which part of your topic do you think people most often oversimplify, and why?",
+    "Who do you think benefits most from the current situation you described, and who loses out?",
+    "If you had to persuade someone who strongly disagrees with you, which argument would you lead with?"
+   ]
+  },
+  "t3": {
+   "partner": "the chair of the Student Union finance committee",
+   "situation": "You are a member of your Student Union's finance committee. The union runs a hardship fund for students struggling with living costs. At present, students receive supermarket vouchers. Some members want to switch to direct cash payments, which students could spend on anything, including rent and transport. You have been asked to meet the committee chair to give your view before next week's vote.",
+   "partnerLine": "Thanks for coming in. So, the big question: should we keep the vouchers or move to cash? I'd like your honest view, and your reasons.",
+   "newInfo": "That's helpful, thank you. But things have just got more complicated. The university has told us the fund will be cut by a third next year, and our largest private donor says she'll only keep contributing if the money can't be spent on what she calls non-essentials. We still have to vote next Thursday.",
+   "newTask": "React to this new information and suggest how the committee should proceed."
+  },
+  "t4": {
+   "title": "The cashless society",
+   "instructions": "Listen to two people talking about the move away from cash. Summarise the main points: Why are some people worried about the disappearance of cash? What compromise do the speakers suggest?",
+   "speakers": [
+    {
+     "name": "Hannah",
+     "voice": "female"
+    },
+    {
+     "name": "Raj",
+     "voice": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "Hannah",
+     "text": "Did you see that the café on the corner has gone card-only? There's a little sign saying 'We no longer accept cash, thank you for understanding'. I'm not sure I do understand, actually."
+    },
+    {
+     "speaker": "Raj",
+     "text": "Really? I haven't carried cash in about three years. It's quicker, it's cleaner, and for the café it's less risk of being robbed. I'd have thought it was a win all round."
+    },
+    {
+     "speaker": "Hannah",
+     "text": "For you, maybe. But my gran budgets entirely in cash. She puts notes in envelopes each week, one for food, one for bills. She says that when the envelope's empty, she stops spending. On a card she has no idea where she stands."
+    },
+    {
+     "speaker": "Raj",
+     "text": "Hmm, OK, that's fair. Though there are apps that do exactly that now, separate pots and so on."
+    },
+    {
+     "speaker": "Hannah",
+     "text": "There are, if you've got a smartphone and you trust the app. She has neither. And it's not just older people. Some people don't have a bank account at all, or they're in debt and their bank takes whatever goes in. Cash is the only money they actually control."
+    },
+    {
+     "speaker": "Raj",
+     "text": "Right. I hadn't really thought about the debt side. Although, playing devil's advocate, cash is also what makes tax evasion and money laundering so easy."
+    },
+    {
+     "speaker": "Hannah",
+     "text": "True, and there's privacy too, in the other direction. Every card payment leaves a record. I'm not doing anything dodgy, but I'm not sure I want a bank, or a government, knowing every single thing I buy."
+    },
+    {
+     "speaker": "Raj",
+     "text": "So where does that leave us? I can't see shops going back to handling piles of coins."
+    },
+    {
+     "speaker": "Hannah",
+     "text": "No, nor can I. But perhaps essential services, chemists, supermarkets, public transport, should be required to accept cash, even if a trendy café doesn't."
+    },
+    {
+     "speaker": "Raj",
+     "text": "That I could live with. Protect cash where people genuinely depend on it, and let everyone else go digital if they want to. Mind you, my gran would still say you can't put an app in an envelope."
+    }
+   ],
+   "followup": "Should governments protect people's right to pay with cash, or is it inevitable that it will disappear? Why?"
+  }
+ },
+ "listening": [
+  {
+   "type": "conversation",
+   "title": "A deposit with strings attached",
+   "context": "Two friends, Jess and Owen, are talking about her parents' offer to help her buy a flat.",
+   "plays": 2,
+   "previewSeconds": 25,
+   "speakers": [
+    {
+     "name": "Jess",
+     "voice": "female"
+    },
+    {
+     "name": "Owen",
+     "voice": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "Jess",
+     "text": "So, guess what. Mum and Dad have offered to help with a deposit. Like, properly help, not a token gesture."
+    },
+    {
+     "speaker": "Owen",
+     "text": "Seriously? That's huge. So you're buying, then?"
+    },
+    {
+     "speaker": "Jess",
+     "text": "Well, that's the thing. I'm honestly not sure I want to. I mean, I know everyone says renting is dead money..."
+    },
+    {
+     "speaker": "Owen",
+     "text": "Which it isn't, by the way. That phrase drives me up the wall. You're paying for somewhere to live. That's not dead money, that's, you know, a roof."
+    },
+    {
+     "speaker": "Jess",
+     "text": "OK, fair enough. But you see my point. Prices round here have gone up something like forty per cent in six years. If I buy now, I'm buying at the top, aren't I?"
+    },
+    {
+     "speaker": "Owen",
+     "text": "Maybe. Although people have been calling the top for about fifteen years. My uncle sold up in 2014 to wait for the crash. He's renting a smaller place now and, well, still waiting."
+    },
+    {
+     "speaker": "Jess",
+     "text": "Ha. Right. But it's not just the price. It'd be their money. They'd be dipping into what they've saved for retirement, and I'd feel, I don't know, permanently in debt to them."
+    },
+    {
+     "speaker": "Owen",
+     "text": "I get that. Though, to be fair, isn't that exactly what they want to do with it?"
+    },
+    {
+     "speaker": "Jess",
+     "text": "That's what they say. But my brother got nothing like this when he was my age, because they simply didn't have it back then. So it feels a bit, well, unfair on Tom."
+    },
+    {
+     "speaker": "Owen",
+     "text": "Hmm. That's actually a far thornier problem than whether prices fall. Have you talked to him?"
+    },
+    {
+     "speaker": "Jess",
+     "text": "Not yet. I've been sort of avoiding it, to be honest."
+    },
+    {
+     "speaker": "Owen",
+     "text": "Look, I'm not saying buy and I'm not saying don't. But if what's really bothering you is Tom, a crash won't fix that. Talk to him first. The market'll still be there in a month."
+    },
+    {
+     "speaker": "Jess",
+     "text": "You're right. Annoyingly. Although, actually, now I think about it, I'd more or less decided to turn them down before I even rang you. I think I just wanted someone to tell me that was the grown-up thing to do."
+    },
+    {
+     "speaker": "Owen",
+     "text": "And instead I've talked you into a family summit. Sorry about that."
+    },
+    {
+     "speaker": "Jess",
+     "text": "No, honestly, it's better. I'll ring Tom tonight. And then we'll see whether I'm still renting by Christmas."
+    }
+   ],
+   "questions": [
+    {
+     "q": "How does Owen feel about the phrase 'renting is dead money'?",
+     "options": [
+      "entertained",
+      "sympathetic",
+      "indifferent",
+      "irritated"
+     ],
+     "answer": 3,
+     "explanation": "'That phrase drives me up the wall... That's not dead money, that's... a roof.'"
+    },
+    {
+     "q": "Why does Owen mention his uncle?",
+     "options": [
+      "to recommend waiting longer",
+      "to doubt talk of a peak",
+      "to warn people against renting",
+      "to show prices will soon fall"
+     ],
+     "answer": 1,
+     "explanation": "'people have been calling the top for about fifteen years. My uncle sold up in 2014 to wait for the crash... still waiting.'"
+    },
+    {
+     "q": "What does Owen consider the harder problem?",
+     "options": [
+      "the market's timing",
+      "her parents' pensions",
+      "fairness to her brother",
+      "the size of the deposit"
+     ],
+     "answer": 2,
+     "explanation": "When Jess mentions Tom, Owen says: 'That's actually a far thornier problem than whether prices fall.'"
+    },
+    {
+     "q": "What does Jess admit at the end?",
+     "options": [
+      "She'd almost decided to refuse.",
+      "She has already spoken to Tom.",
+      "She now intends to buy soon.",
+      "She regrets asking Owen's view."
+     ],
+     "answer": 0,
+     "explanation": "'I'd more or less decided to turn them down before I even rang you.'"
+    }
+   ]
+  },
+  {
+   "type": "discussion",
+   "title": "Universal basic income: what the pilot found",
+   "context": "A radio presenter discusses the results of a basic income pilot with an economist and a social researcher.",
+   "plays": 2,
+   "previewSeconds": 30,
+   "speakers": [
+    {
+     "name": "Ruth",
+     "voice": "female"
+    },
+    {
+     "name": "Kwame",
+     "voice": "male"
+    },
+    {
+     "name": "Clara",
+     "voice": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "Ruth",
+     "text": "Good evening and welcome to The Ledger. Tonight, universal basic income, an idea that seems permanently on the verge of happening. A two-year pilot in three northern towns has just reported, and with me are the economist Kwame Adebayo and Clara Jensen, who led the interviews with participants. Kwame, the headline is that employment didn't fall. Does that settle the old argument that people paid for nothing will stop working?"
+    },
+    {
+     "speaker": "Kwame",
+     "text": "It settles it for this pilot, which isn't quite the same thing. I'd be the first to call the result encouraging. But a pilot is, by definition, temporary. If you know the money stops in two years, you'd be foolish to give up your job. A permanent scheme might change behaviour in ways a trial simply can't detect."
+    },
+    {
+     "speaker": "Clara",
+     "text": "I'd push back on that a little, though not entirely. What we heard in interviews wasn't people clinging to jobs out of fear. Quite a few actually moved, from zero-hours contracts into something steadier, precisely because the payment gave them a cushion while they looked. That's not people working less. It's people working better."
+    },
+    {
+     "speaker": "Kwame",
+     "text": "Which I accept. Though 'working better' is rather harder to put a number on than 'working'."
+    },
+    {
+     "speaker": "Ruth",
+     "text": "Clara, what surprised you most?"
+    },
+    {
+     "speaker": "Clara",
+     "text": "Honestly, how little went on anything you'd call a luxury. The cliché is the widescreen television. What we found was dental appointments, car repairs, school shoes, the unglamorous things people had been putting off. One woman described it as 'being allowed to stop doing sums in my head all day'."
+    },
+    {
+     "speaker": "Ruth",
+     "text": "That line has been quoted rather a lot this week."
+    },
+    {
+     "speaker": "Kwame",
+     "text": "It has, and rightly. There's a growing body of research suggesting that financial scarcity eats up mental bandwidth, that it quite literally crowds out other kinds of thinking. If a modest payment frees that up, the benefits may surface in places a labour economist wouldn't think to look. Health, say, or children's attendance at school."
+    },
+    {
+     "speaker": "Ruth",
+     "text": "So you're more persuaded than you sounded a minute ago?"
+    },
+    {
+     "speaker": "Kwame",
+     "text": "I'm persuaded the effects on wellbeing are real. What I'm not persuaded of is that we can afford it nationally. Scale this up to the whole adult population and you're looking at a sum comparable to the entire health budget. Either taxes rise substantially, or the payment is so small it stops being transformative."
+    },
+    {
+     "speaker": "Clara",
+     "text": "Though that assumes it sits on top of the existing system. A good deal of the cost would be offset by the benefits it replaced, and by administration you'd no longer need. Means-testing is enormously expensive to run."
+    },
+    {
+     "speaker": "Kwame",
+     "text": "Partly offset. I've seen those calculations and, frankly, they tend towards the optimistic. But I'll concede the gap is narrower than critics usually make out."
+    },
+    {
+     "speaker": "Ruth",
+     "text": "Final thoughts. Clara?"
+    },
+    {
+     "speaker": "Clara",
+     "text": "Simply that the debate has moved on. Ten years ago the question was whether people would stop working. The evidence says they don't. The question now is political rather than behavioural."
+    },
+    {
+     "speaker": "Kwame",
+     "text": "And political questions, unfortunately, are precisely the ones evidence settles least well."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What is Kwame's reservation about the employment finding?",
+     "options": [
+      "It relied on too few towns.",
+      "It may not apply long-term.",
+      "It contradicts earlier trials.",
+      "It was easy to predict."
+     ],
+     "answer": 1,
+     "explanation": "'a pilot is, by definition, temporary... A permanent scheme might change behaviour in ways a trial simply can't detect.'"
+    },
+    {
+     "q": "According to Clara, some participants used the payment to",
+     "options": [
+      "reduce their hours",
+      "start a business",
+      "retrain completely",
+      "find steadier work"
+     ],
+     "answer": 3,
+     "explanation": "'Quite a few actually moved, from zero-hours contracts into something steadier... because the payment gave them a cushion.'"
+    },
+    {
+     "q": "How does Kwame respond to Clara's point about job changes?",
+     "options": [
+      "with outright rejection",
+      "with qualified agreement",
+      "with open enthusiasm",
+      "with polite indifference"
+     ],
+     "answer": 1,
+     "explanation": "'Which I accept. Though \"working better\" is rather harder to put a number on...' He agrees, but with a reservation."
+    },
+    {
+     "q": "Kwame uses the woman's quoted words to support the idea that",
+     "options": [
+      "benefit rules are too complex",
+      "people need financial training",
+      "scarcity taxes the mind",
+      "rising prices cause stress"
+     ],
+     "answer": 2,
+     "explanation": "'financial scarcity eats up mental bandwidth... crowds out other kinds of thinking.'"
+    },
+    {
+     "q": "What does Kwame concede about the cost?",
+     "options": [
+      "Taxes need not rise.",
+      "Means-testing is cheap.",
+      "It equals the health budget.",
+      "The gap is overstated."
+     ],
+     "answer": 3,
+     "explanation": "'I'll concede the gap is narrower than critics usually make out.' The health-budget comparison is his own argument, not a concession."
+    },
+    {
+     "q": "What does Kwame's final comment suggest?",
+     "options": [
+      "The pilot was badly designed.",
+      "Politicians ignore economists.",
+      "Evidence won't settle it.",
+      "The debate hasn't moved on."
+     ],
+     "answer": 2,
+     "explanation": "'political questions... are precisely the ones evidence settles least well.' He does not say politicians ignore economists."
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "title": "Seasoning, not the meal: the limits of nudges",
+   "context": "A behavioural economist gives a talk to public officials, followed by a summary from the session chair.",
+   "plays": 1,
+   "previewSeconds": 30,
+   "speakers": [
+    {
+     "name": "Dr Hale",
+     "voice": "female"
+    },
+    {
+     "name": "Ben",
+     "voice": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "Dr Hale",
+     "text": "Good morning. Fifteen years ago, 'nudge' was the most fashionable word in government. The idea was elegant: rather than banning or taxing, you redesign the choice. Put the fruit at eye level, make pension saving the default, send a letter telling people that most of their neighbours have already paid their tax. Cheap, gentle and, crucially, it seemed to work."
+    },
+    {
+     "speaker": "Dr Hale",
+     "text": "I want to complicate that story, though not demolish it. The first problem is what statisticians call publication bias. Studies with striking results got published; studies that found nothing tended to stay in drawers. When researchers recently pooled everything, including trials run quietly by government units themselves, the average effect shrank to roughly a sixth of what the academic literature had implied. Real, then, but modest."
+    },
+    {
+     "speaker": "Dr Hale",
+     "text": "The second problem is subtler. Auto-enrolment in pensions is the celebrated success: participation soared. Yet the default contribution rate was set low, and millions simply stayed there, saving less than they would have chosen had they ever actively thought about it. The nudge succeeded on its own terms and partly failed on ours."
+    },
+    {
+     "speaker": "Dr Hale",
+     "text": "Finally, there's a risk of nudges becoming an alibi. If a government can point to a clever letter about saving energy, it may feel rather less pressure to insulate people's homes. The tweak substitutes for the structural fix instead of supplementing it."
+    },
+    {
+     "speaker": "Dr Hale",
+     "text": "None of this means abandoning the approach. It means treating nudges as seasoning, not as the meal."
+    },
+    {
+     "speaker": "Ben",
+     "text": "Thank you. So, if I've followed, Dr Hale isn't saying nudges don't work; she's saying they work less than we were told, partly because mainly the successes got published. Her pension example was the striking one: far more people joined, but many ended up saving too little because they never moved off the default. And her real warning, I think, was political, that small behavioural fixes can become an excuse for dodging expensive ones, like insulation. Seasoning, not the meal. I suspect that line will stay with a few of the officials in this room."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What is the main aim of Dr Hale's talk?",
+     "options": [
+      "to reject behavioural policy",
+      "to temper faith in nudges",
+      "to trace the history of nudges",
+      "to promote pension reforms"
+     ],
+     "answer": 1,
+     "explanation": "'I want to complicate that story, though not demolish it.'"
+    },
+    {
+     "q": "What happened when unpublished trials were included?",
+     "options": [
+      "Effects shrank markedly.",
+      "Effects vanished entirely.",
+      "The results were reversed.",
+      "Effects varied by country."
+     ],
+     "answer": 0,
+     "explanation": "'the average effect shrank to roughly a sixth... Real, then, but modest.' They did not disappear."
+    },
+    {
+     "q": "Why does Dr Hale mention the default contribution rate?",
+     "options": [
+      "to show success can be partial",
+      "to praise auto-enrolment",
+      "to explain why few people joined",
+      "to blame savers for inertia"
+     ],
+     "answer": 0,
+     "explanation": "'The nudge succeeded on its own terms and partly failed on ours.' Participation rose but saving stayed low."
+    },
+    {
+     "q": "What does she mean by calling nudges an 'alibi'?",
+     "options": [
+      "proof of goodwill",
+      "a sign of innovation",
+      "an excuse for inaction",
+      "a hidden form of tax"
+     ],
+     "answer": 2,
+     "explanation": "A clever letter may make a government feel 'less pressure to insulate people's homes'."
+    },
+    {
+     "q": "Which word best describes Dr Hale's overall view of nudges?",
+     "options": [
+      "dismissive",
+      "measured",
+      "enthusiastic",
+      "indifferent"
+     ],
+     "answer": 1,
+     "explanation": "'None of this means abandoning the approach... seasoning, not the meal.'"
+    },
+    {
+     "q": "What does Ben suggest about the audience?",
+     "options": [
+      "Most are academics.",
+      "Many disagreed with Hale.",
+      "They had heard it before.",
+      "Some work in government."
+     ],
+     "answer": 3,
+     "explanation": "'I suspect that line will stay with a few of the officials in this room.'"
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "title": "Trusted or trustworthy?",
+   "context": "A political scientist gives a talk on trust in institutions, followed by a response from the event host.",
+   "plays": 1,
+   "previewSeconds": 30,
+   "speakers": [
+    {
+     "name": "Professor Lindqvist",
+     "voice": "male"
+    },
+    {
+     "name": "Amara",
+     "voice": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "Professor Lindqvist",
+     "text": "Thank you. Every year a familiar headline announces that trust in institutions has hit a new low. I'd like to argue that the headline isn't exactly wrong, but that it misreads what it's measuring."
+    },
+    {
+     "speaker": "Professor Lindqvist",
+     "text": "Surveys typically ask whether people trust parliament, the courts, the press, as though trust were a single quantity, like fuel in a tank, that can only go up or down. Ask more specific questions, though, and a different picture emerges. People who say they distrust 'the government' will often express considerable confidence in their local hospital, or in the officials who run elections. Distrust, in other words, tends to be aimed at power that feels distant and unaccountable, not at institutions as such."
+    },
+    {
+     "speaker": "Professor Lindqvist",
+     "text": "There's also an uncomfortable point to make about my own profession. We tend to treat high trust as straightforwardly good. It isn't. A population that trusts its institutions unconditionally is one that has stopped checking them. What a healthy democracy needs is what I'd call calibrated trust: trust that rises when institutions behave well and falls when they don't."
+    },
+    {
+     "speaker": "Professor Lindqvist",
+     "text": "Which brings me to misinformation. It's tempting to blame falling trust on false stories online. But the causation may well run the other way. People who already feel ignored are more receptive to stories that confirm their suspicions. Fact-checking a story treats the symptom; it does little for the grievance underneath."
+    },
+    {
+     "speaker": "Professor Lindqvist",
+     "text": "So institutions should perhaps worry less about being trusted and more about being trustworthy, which is, admittedly, a good deal harder to put in a press release."
+    },
+    {
+     "speaker": "Amara",
+     "text": "Thank you, Professor. What struck me was the claim that trust isn't one thing: people can distrust Westminster and still believe in their GP. And the notion that a degree of suspicion is actually healthy rather turns the usual headlines on their head. I'm less sure about the point on misinformation. I take the argument that grievance comes first, but in my years as a journalist I've watched false stories create grievances that simply weren't there before. Perhaps it works in both directions."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does the speaker say about the 'new low' headlines?",
+     "options": [
+      "They are simply false.",
+      "They ignore older surveys.",
+      "They misread the data.",
+      "They overstate the decline."
+     ],
+     "answer": 2,
+     "explanation": "'the headline isn't exactly wrong, but... it misreads what it's measuring.'"
+    },
+    {
+     "q": "Why does he compare trust to fuel in a tank?",
+     "options": [
+      "to explain how trust is lost",
+      "to show trust can be restored",
+      "to describe survey techniques",
+      "to challenge a simple model"
+     ],
+     "answer": 3,
+     "explanation": "Surveys treat trust 'as though [it] were a single quantity'; he then shows a different picture emerges."
+    },
+    {
+     "q": "According to the speaker, distrust is mainly directed at",
+     "options": [
+      "local public services",
+      "the courts and police",
+      "election officials",
+      "remote authority"
+     ],
+     "answer": 3,
+     "explanation": "'Distrust... tends to be aimed at power that feels distant and unaccountable.'"
+    },
+    {
+     "q": "What does he mean by 'calibrated trust'?",
+     "options": [
+      "trust that never wavers",
+      "trust in local services",
+      "trust that tracks conduct",
+      "trust based on surveys"
+     ],
+     "answer": 2,
+     "explanation": "'trust that rises when institutions behave well and falls when they don't.'"
+    },
+    {
+     "q": "How does the speaker view fact-checking?",
+     "options": [
+      "counterproductive",
+      "indispensable",
+      "insufficient",
+      "irrelevant"
+     ],
+     "answer": 2,
+     "explanation": "'Fact-checking a story treats the symptom; it does little for the grievance underneath.' Limited, not useless."
+    },
+    {
+     "q": "How does Amara react to the point on misinformation?",
+     "options": [
+      "completely persuaded",
+      "partly convinced",
+      "openly dismissive",
+      "thoroughly confused"
+     ],
+     "answer": 1,
+     "explanation": "'I take the argument that grievance comes first, but... Perhaps it works in both directions.'"
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "type": "single",
+   "title": "The arithmetic of envy",
+   "genre": "opinion column",
+   "text": "Ask economists whether a society in which everyone grows richer, but the rich grow richer faster, has improved, and most will say yes. Ask almost anyone else and the answer becomes oddly qualified. This gap between the textbook and the dinner table is usually dismissed as envy. I suspect it is something more interesting.\n\nThe textbook position rests on the notion of a Pareto improvement: a change that leaves at least one person better off and nobody worse off. By that standard, a rising tide that lifts the yachts further than the rowing boats is unambiguously welcome. The difficulty is that the definition of 'worse off' quietly assumes that our well-being depends only on what we possess, not on what we possess relative to others. That assumption suits the mathematics; it is less convincing as a description of people.\n\nDecades of research suggest otherwise. Once basic needs are met, people's reported satisfaction tracks their position more closely than their income. A pay rise that goes to every colleague barely registers; one that only you receive is remembered for years. It is tempting to call this vanity. Yet much of what we buy is positional: a house in a sought-after school's catchment area, a place at a selective university. Such goods are scarce by design. When others can bid more for them, your absolute income may rise while your actual prospects shrink.\n\nNone of which makes envy admirable. But it does suggest that the moral sneer usually directed at people who resent widening gaps is misplaced. They are not miscalculating; they are calculating with a variable the textbook leaves out.\n\nThe policy implications are less obvious than either side likes to pretend. Redistribution narrows gaps but does nothing to increase the supply of good schools. Building more of what is scarce, by contrast, helps everyone without requiring anybody to feel aggrieved. Perhaps the more useful question is not how unequal we are, but which inequalities actually decide how our children's lives turn out.",
+   "questions": [
+    {
+     "q": "What is the writer's main purpose?",
+     "options": [
+      "to condemn envy as irrational",
+      "to explain an economic theory",
+      "to argue for higher taxes",
+      "to defend a scorned instinct"
+     ],
+     "answer": 3,
+     "explanation": "The writer suggests resentment of widening gaps is 'something more interesting' than envy and that 'the moral sneer... is misplaced'."
+    },
+    {
+     "q": "What does the writer suggest is wrong with the Pareto definition?",
+     "options": [
+      "It favours the very wealthy.",
+      "It ignores relative status.",
+      "It is too vague to be useful.",
+      "It is rarely used today."
+     ],
+     "answer": 1,
+     "explanation": "It 'quietly assumes that our well-being depends only on what we possess, not on what we possess relative to others.'"
+    },
+    {
+     "q": "Why does the writer mention school catchment areas?",
+     "options": [
+      "to illustrate positional goods",
+      "to criticise selective entry",
+      "to show houses are overpriced",
+      "to explain rising incomes"
+     ],
+     "answer": 0,
+     "explanation": "'much of what we buy is positional: a house in a sought-after school's catchment area...'"
+    },
+    {
+     "q": "How does the writer regard redistribution as a solution?",
+     "options": [
+      "incomplete",
+      "useless",
+      "essential",
+      "counterproductive"
+     ],
+     "answer": 0,
+     "explanation": "'Redistribution narrows gaps but does nothing to increase the supply of good schools.' It helps, but not fully."
+    }
+   ]
+  },
+  {
+   "type": "single",
+   "title": "When money changes the meaning",
+   "genre": "book review",
+   "text": "There is a study, now retold so often that it has acquired the status of a parable, in which a group of nurseries began fining parents who collected their children late. Late collections promptly increased. The fine, it turned out, had converted a moral obligation into a fee, and a modest one at that. Parents who had once felt guilty now felt they were paying for a service.\n\nHannah Mercer's Priced Out of Virtue builds an entire argument on that small, much-told story. Her claim is that markets do not merely allocate goods; they alter what those goods mean. Pay children to read and they read, until the payments stop, at which point many read less than before. Offer blood donors cash and, in some studies, donations fall, as the act loses its altruistic glow.\n\nMercer writes with real verve, and her chapters on 'motivation crowding', the economist's unlovely term for this effect, are the clearest account I have encountered. She is especially good on the way small charges can quietly redefine relationships between neighbours, colleagues and citizens. Her prose rarely slips into jargon, which is no small achievement in this field.\n\nWhere the book is less persuasive is in its reach. Having established that money can corrode certain motivations, Mercer proceeds as though it invariably does. Yet the evidence is notably mixed: in several replications, payments for blood made no measurable difference, and in some countries they increased supply without any obvious moral damage. Context, it seems, matters rather more than her thesis allows. One might also wonder why a book so alert to subtle effects is so confident in its own prescriptions, which occasionally read like a manifesto in search of an election.\n\nStill, these are the reservations of someone who finished the book in a single weekend and has been arguing with it ever since. That, perhaps, is the highest compliment one can pay a work of ideas, and I suspect Mercer would rather be argued with than agreed with politely.",
+   "questions": [
+    {
+     "q": "What does the reviewer imply by calling the nursery study 'a parable'?",
+     "options": [
+      "It was never properly tested.",
+      "It comes from a religious text.",
+      "It is too simple to matter.",
+      "It has become a moral tale."
+     ],
+     "answer": 3,
+     "explanation": "'now retold so often that it has acquired the status of a parable': it is repeated as a story with a lesson."
+    },
+    {
+     "q": "What is the reviewer's attitude to the term 'motivation crowding'?",
+     "options": [
+      "deeply hostile",
+      "mildly mocking",
+      "warmly admiring",
+      "strictly neutral"
+     ],
+     "answer": 1,
+     "explanation": "He calls it 'the economist's unlovely term', a light ironic jab while praising the chapters."
+    },
+    {
+     "q": "What is the reviewer's main criticism of the book?",
+     "options": [
+      "It ignores key studies.",
+      "It is poorly written.",
+      "It overgeneralises.",
+      "It lacks proposals."
+     ],
+     "answer": 2,
+     "explanation": "'Having established that money can corrode certain motivations, Mercer proceeds as though it invariably does.'"
+    },
+    {
+     "q": "Which word best describes the reviewer's overall response?",
+     "options": [
+      "disappointed",
+      "stimulated",
+      "unmoved",
+      "outraged"
+     ],
+     "answer": 1,
+     "explanation": "He 'has been arguing with it ever since', which he calls 'the highest compliment'."
+    }
+   ]
+  },
+  {
+   "type": "paired",
+   "title": "Housing: home or asset?",
+   "textA": {
+    "title": "A home is not a pension plan",
+    "genre": "newspaper column",
+    "text": "For most of my parents' generation, a house was something you lived in that happened, over thirty years, to become valuable. For mine, it is increasingly something valuable that you happen, if you are lucky, to live in. The shift sounds semantic. It is not.\n\nWhen housing becomes the main way households store wealth, every political incentive bends towards keeping prices rising. Homeowners, who vote in far greater numbers than renters, experience each rise as a reward for prudence, and any policy that might flatten prices as confiscation. Planning objections, tax reliefs and mortgage subsidies are rarely described as defences of asset values, but that is frequently what they are.\n\nThe consequences fall unevenly. A nurse who bought in 1998 and a nurse who started work in 2018 do the same job for broadly the same pay, yet one has accumulated a six-figure sum without lifting a finger, while the other hands a third of her salary to a landlord who may well be the first nurse. Inheritance then compounds the gap: increasingly, the strongest predictor of whether a young adult owns a home is not their income but their parents' postcode.\n\nNor is this merely a story about generations. Within every age group, those who rent are poorer, more mobile and less likely to vote, which means that the people with the most to gain from cheaper housing are precisely those with the least political weight. The arithmetic of democracy, in other words, favours the incumbent.\n\nI should declare an interest. I own my flat, and its value has risen by more in some years than I earned. I did nothing to deserve this. It would be pleasant to believe it reflects my sound judgement, but it mostly reflects interest rates set by people I have never met.\n\nUntil we stop treating the family home as a pension pot, we will keep producing a politics in which half the country has a stake in the other half's exclusion."
+   },
+   "textB": {
+    "title": "Why have prices risen? Assessing the evidence",
+    "genre": "policy report",
+    "text": "Public debate about housing affordability tends to divide into two camps. One holds that prices have risen because too few homes have been built; the other attributes the rise primarily to cheap credit. This section assesses the evidence for each.\n\nThe supply explanation has intuitive appeal and some empirical support. Regions with restrictive planning regimes have, on average, seen steeper price growth than those where permission is easier to obtain. However, national housebuilding has broadly kept pace with household formation over the period examined, which suggests that a shortfall in overall numbers cannot by itself account for the scale of the increases. Supply constraints appear to matter most locally, in areas of high demand, rather than nationally.\n\nA further complication concerns who buys. Over the same period, a growing share of purchases was made by investors rather than owner-occupiers, encouraged in part by favourable tax treatment of rental income. Whether this raised prices or merely changed who owned the existing stock remains contested in the literature.\n\nThe credit explanation fits the timing of price movements more closely. The sustained fall in real interest rates from the late 1990s onwards substantially increased the sum buyers could borrow against a given income. Since the stock of homes in desirable locations is relatively fixed in the short term, additional borrowing capacity was largely capitalised into higher prices rather than into more homes. On this reading, lower rates did not make housing more affordable; they made it costlier to enter while making existing owners wealthier.\n\nNeither explanation is sufficient alone. The most plausible account is that cheap credit inflated demand in places where supply could not respond. This has implications for policy. Building more homes remains necessary, particularly in high-demand areas, but it is unlikely to restore affordability quickly unless accompanied by measures addressing the role of credit and the tax treatment of property."
+   },
+   "questions": [
+    {
+     "q": "What does the writer of Text A mean by 'The shift sounds semantic'?",
+     "options": [
+      "It seems merely verbal.",
+      "It is hard to define.",
+      "It is widely held.",
+      "It has legal effects."
+     ],
+     "answer": 0,
+     "explanation": "The change looks like a mere change of words ('something you lived in' vs 'something valuable'), but 'It is not.'"
+    },
+    {
+     "q": "Why does the writer of Text A 'declare an interest'?",
+     "options": [
+      "to admit unearned personal gain",
+      "to boast about investing well",
+      "to explain selling his flat",
+      "to defend homeowners' profits"
+     ],
+     "answer": 0,
+     "explanation": "'I own my flat... I did nothing to deserve this.'"
+    },
+    {
+     "q": "Which factor is mentioned in both texts?",
+     "options": [
+      "inheritance",
+      "homeowners' votes",
+      "interest rates",
+      "household formation"
+     ],
+     "answer": 2,
+     "explanation": "Text A: 'it mostly reflects interest rates'; Text B: 'The sustained fall in real interest rates...'. Inheritance and homeowners' votes appear only in Text A, household formation only in Text B."
+    },
+    {
+     "q": "According to Text B, what weakens the supply explanation?",
+     "options": [
+      "Planning rules are too lax.",
+      "Credit data are unreliable.",
+      "National building kept pace.",
+      "Demand fell in many areas."
+     ],
+     "answer": 2,
+     "explanation": "'national housebuilding has broadly kept pace with household formation... cannot by itself account for the scale.'"
+    },
+    {
+     "q": "What does Text B conclude about building more homes?",
+     "options": [
+      "It would quickly cut prices.",
+      "It is no longer needed.",
+      "It should be left to councils.",
+      "It is needed but not enough."
+     ],
+     "answer": 3,
+     "explanation": "'Building more homes remains necessary... but it is unlikely to restore affordability quickly unless accompanied by measures...'"
+    }
+   ]
+  },
+  {
+   "type": "paired",
+   "title": "Numbers, experts and doubt",
+   "textA": {
+    "title": "The figure nobody believed",
+    "genre": "autobiography",
+    "text": "I spent nineteen years producing official statistics, and for most of them I assumed the hardest part of the job was getting the numbers right. It took me an embarrassingly long time to realise that getting them believed was harder.\n\nThe turning point came during a row over inflation. Our measure, calculated with a care that would have bored most people to tears, showed prices rising at just under three per cent. Almost nobody I spoke to outside the office believed it. Their weekly shop, their rent and their energy bills told them otherwise. At first I privately put this down to innumeracy: people remember the price of bread going up and forget the price of televisions coming down.\n\nThen I sat in on a focus group, and the sneer died in my throat. One woman explained, quite calmly, that our average included things she would never buy and underweighted precisely the things that were crushing her budget. She was right. An average is a perfectly honest number that can describe nobody in particular. For households spending most of their income on food and heating, the inflation they lived through was considerably higher than the one we reported.\n\nI remember returning to the office that afternoon and rereading our methodology notes with fresh, and rather uncomfortable, eyes. Every decision in them was defensible. Taken together, they produced a figure that was technically impeccable and socially almost useless.\n\nWe were not lying. But we were answering a question most people had not asked, and then expressing surprise that they did not thank us for the answer.\n\nWhat changed my practice was not a new technique but a new habit: publishing alongside the headline figure a set of measures for different kinds of household. It made our releases longer and our press office unhappy. It also, slowly, made the arguments about our numbers more productive. People rarely trust a figure that contradicts their experience. They are surprisingly willing to trust one that explains it."
+   },
+   "textB": {
+    "title": "A case for healthy doubt",
+    "genre": "magazine opinion piece",
+    "text": "It has become customary to treat public scepticism towards experts as a disease, something to be cured with better communication or, failing that, with fact-checking. I want to suggest that at least some of it is a rational response to a track record.\n\nConsider economic forecasting. Few professions have been more confidently wrong in public. Major institutions largely failed to anticipate the financial crisis of 2008, and their growth forecasts since have routinely been revised beyond recognition. One does not need a degree in economics to notice that a prediction made with great confidence in January has been quietly abandoned by June. Members of the public who discount such predictions are not displaying ignorance; they are, in effect, conducting an informal audit and reaching a defensible verdict.\n\nThe difficulty is that this healthy discounting rarely stays where it was earned. Someone who has learned to doubt economic forecasts may extend that doubt to vaccine data or climate measurements, where the evidence is far more robust. Scepticism, once acquired, is not easily aimed. A citizen burned by one profession may conclude that all expert claims are equally soft.\n\nExperts could help themselves considerably by distinguishing more clearly between what they know and what they are guessing. A forecast presented as a range, with an honest account of what might make it wrong, invites less ridicule when events diverge from it than a single confident figure does. Yet the incentives push the other way. Journalists want a number; ministers want certainty; institutions fear that hedging will look like incompetence.\n\nNone of this excuses deliberate falsehoods, nor the industry that profits from them. But treating every doubter as a victim of misinformation is both inaccurate and, I suspect, counterproductive. People who feel patronised are not easily persuaded."
+   },
+   "questions": [
+    {
+     "q": "How did the writer of Text A first explain public disbelief?",
+     "options": [
+      "political bias",
+      "poor numeracy",
+      "media distortion",
+      "rising rents"
+     ],
+     "answer": 1,
+     "explanation": "'At first I privately put this down to innumeracy.'"
+    },
+    {
+     "q": "What does 'the sneer died in my throat' suggest?",
+     "options": [
+      "He was too nervous to speak.",
+      "He lost his temper briefly.",
+      "He began arguing back at once.",
+      "He abandoned his scorn."
+     ],
+     "answer": 3,
+     "explanation": "After listening to the woman he stopped looking down on the public: 'She was right.'"
+    },
+    {
+     "q": "How does Text B describe public doubt about economic forecasts?",
+     "options": [
+      "a sound judgement",
+      "a dangerous delusion",
+      "a passing trend",
+      "a sign of ignorance"
+     ],
+     "answer": 0,
+     "explanation": "'they are... conducting an informal audit and reaching a defensible verdict.'"
+    },
+    {
+     "q": "Which idea is found in both texts?",
+     "options": [
+      "Openness breeds trust.",
+      "Averages always mislead.",
+      "Forecasters are often wrong.",
+      "Fact-checking is useless."
+     ],
+     "answer": 0,
+     "explanation": "Text A: publishing measures for different households made arguments 'more productive'; Text B: ranges and honest uncertainty invite 'less ridicule'."
+    },
+    {
+     "q": "What obstacle does Text B identify?",
+     "options": [
+      "pressure for certainty",
+      "a lack of funding",
+      "public apathy",
+      "political meddling"
+     ],
+     "answer": 0,
+     "explanation": "'Journalists want a number; ministers want certainty; institutions fear that hedging will look like incompetence.'"
+    }
+   ]
+  }
+ ],
+ "writing": {
+  "t1": {
+   "version": "chat",
+   "platform": "Group chat: Economics Society committee",
+   "instructions": "You are on the committee of your university's Economics Society. The committee is organising a public debate on rent controls and is discussing which speakers to invite. Read the group chat and write a reply to the group. In your reply you should respond to both bullet points below. Write approximately 70 words (maximum 90 words).",
+   "bullets": [
+    "say whether you think the society should invite the property investor, and why",
+    "suggest how the committee could make sure the debate feels fair to students who rent"
+   ],
+   "thread": [
+    {
+     "author": "Leah",
+     "role": "President",
+     "text": "Quick one: the rent controls debate is confirmed for the 14th. We've got a tenants' union organiser for the 'for' side. For 'against', a local property investor has offered to come. He's articulate but, let's say, not popular on campus."
+    },
+    {
+     "author": "Dev",
+     "role": "Treasurer",
+     "text": "Honestly that's the point of a debate, isn't it? If we only invite people students already agree with, it's a rally, not a debate."
+    },
+    {
+     "author": "Sofia",
+     "role": "Events officer",
+     "text": "I see that, but half our members are paying silly rents to people like him. I'd rather have an academic economist argue the 'against' case. Less personal. What does everyone else think?"
+    }
+   ]
+  },
+  "t2": {
+   "genre": "essay",
+   "title": "Should voting be compulsory?",
+   "instructions": "Your politics class has been discussing falling turnout at elections. Read the three texts below and write an essay for your tutor discussing whether voting should be made compulsory. Write approximately 250 words (maximum 300 words). You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
+   "sources": [
+    {
+     "label": "A",
+     "title": "Lessons from Australia",
+     "type": "article",
+     "text": "Australia has required citizens to vote since 1924, and turnout has rarely fallen below ninety per cent. Supporters argue that this does more than inflate the numbers. When everyone votes, parties cannot win simply by mobilising their most enthusiastic supporters; they must appeal to the median citizen, including groups such as young renters and low-income workers who elsewhere stay at home. Turnout gaps between rich and poor, which elsewhere can exceed twenty percentage points, largely vanish. Several studies suggest compulsory voting has nudged policy towards the interests of these groups. The penalty, a small fine, is modest, and voters may spoil their ballot if they wish. What is compelled, defenders point out, is attendance, not choice."
+    },
+    {
+     "label": "B",
+     "title": "A duty, or a freedom?",
+     "type": "blog post",
+     "text": "I vote in every election, but I would resent being forced to. Choosing not to vote can itself be a political statement, a refusal to endorse a menu of options that all seem the same. Compulsion also risks filling ballot boxes with uninformed or random choices, sometimes called the 'donkey vote', which may distort close results. If turnout is falling, surely the problem lies with parties and politicians who have stopped giving people reasons to turn up. Fining citizens treats the symptom and lets the political class off the hook. There is also a principle at stake: a democracy that compels participation sits uneasily with the freedoms it claims to protect."
+    },
+    {
+     "label": "C",
+     "title": "Who votes? Survey summary",
+     "type": "survey summary",
+     "text": "A national survey of 3,000 adults found that 78% of over-65s said they always vote, compared with 41% of those aged 18 to 24. Among non-voters, the most common reasons given were 'it makes no difference' (37%), 'I don't know enough about the parties' (26%) and 'I was too busy' (18%). Asked whether voting should be compulsory, 44% agreed, 46% disagreed and 10% were unsure. Only 12% of non-voters said they would be more likely to vote if polling stations opened at weekends. Support for compulsion was highest among those who already vote regularly."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,1041 @@
+{
+ "id": "exam-8",
+ "title": "Exigente 3",
+ "theme": "Culture, language and mind: linguistic relativity, museum replicas after restitution, the attention economy, memory and nostalgia, literary translation and AI, the value of boredom",
+ "levelling": [
+  {
+   "type": "synonym",
+   "prompt": "perfunctory",
+   "options": [
+    "hostile",
+    "cursory",
+    "generous",
+    "prolonged"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "synonym",
+   "prompt": "equivocal",
+   "options": [
+    "ambiguous",
+    "balanced",
+    "emphatic",
+    "identical"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "synonym",
+   "prompt": "sanguine",
+   "options": [
+    "bloodthirsty",
+    "gloomy",
+    "furious",
+    "optimistic"
+   ],
+   "answer": 3
+  },
+  {
+   "type": "complete",
+   "prompt": "Were the committee ___ reconsider its decision, the outcome might yet be different.",
+   "options": [
+    "will",
+    "to",
+    "have",
+    "be"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "synonym",
+   "prompt": "laconic",
+   "options": [
+    "lazy",
+    "evasive",
+    "terse",
+    "cheerful"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "complete",
+   "prompt": "No sooner ___ the findings been published than critics began to question the methodology.",
+   "options": [
+    "have",
+    "did",
+    "were",
+    "had"
+   ],
+   "answer": 3
+  },
+  {
+   "type": "synonym",
+   "prompt": "obdurate",
+   "options": [
+    "unyielding",
+    "obscure",
+    "outdated",
+    "obedient"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "complete",
+   "prompt": "Her argument, ___ persuasive at first glance, collapses under closer scrutiny.",
+   "options": [
+    "despite",
+    "whereas",
+    "though",
+    "unless"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "synonym",
+   "prompt": "salient",
+   "options": [
+    "salty",
+    "prominent",
+    "hidden",
+    "lengthy"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "complete",
+   "prompt": "Such ___ the demand for tickets that the exhibition's run had to be extended.",
+   "options": [
+    "was",
+    "had",
+    "did",
+    "being"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "synonym",
+   "prompt": "egregious",
+   "options": [
+    "sociable",
+    "minor",
+    "deliberate",
+    "flagrant"
+   ],
+   "answer": 3
+  },
+  {
+   "type": "complete",
+   "prompt": "The minister was accused of ___ the figures to fit her preferred narrative.",
+   "options": [
+    "kneading",
+    "pressing",
+    "massaging",
+    "rubbing"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "synonym",
+   "prompt": "inveterate",
+   "options": [
+    "habitual",
+    "reluctant",
+    "invented",
+    "occasional"
+   ],
+   "answer": 0
+  },
+  {
+   "type": "complete",
+   "prompt": "The proposal was rejected out of ___, without any serious discussion.",
+   "options": [
+    "mind",
+    "hand",
+    "sight",
+    "turn"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "complete",
+   "prompt": "It is high time the university ___ a clear policy on the use of AI in assessment.",
+   "options": [
+    "adopts",
+    "will adopt",
+    "adopt",
+    "adopted"
+   ],
+   "answer": 3
+  }
+ ],
+ "speaking": {
+  "t1": {
+   "questions": [
+    "Is there an object you have kept for many years mainly because of the memories attached to it? Why does it matter to you?",
+    "Do you often read books, watch films or use websites in translation or with subtitles? How much do you think is lost along the way?",
+    "Would you trust an automatic translation for something really important, such as a contract or a medical letter? Why, or why not?"
+   ]
+  },
+  "t2": {
+   "followups": [
+    "Which aspect of your topic do you think people most often misunderstand, and why?",
+    "To what extent has technology changed the way people think about the subject you presented?",
+    "If you could change one thing about how your topic is discussed in public, what would it be?"
+   ]
+  },
+  "t3": {
+   "partner": "the head of collections at the university museum",
+   "situation": "You are a student volunteer at your university museum, helping to prepare an exhibition on the history of writing. The centrepiece is an ancient clay tablet on loan from a museum abroad. The head of collections has asked you to propose ways of making the exhibition attractive to students who rarely visit museums. You are now meeting to discuss your ideas.",
+   "partnerLine": "Thanks for coming in. As you know, we open in three weeks and, frankly, most students walk straight past this building. What ideas have you got for getting them through the door, and for keeping them interested once they're inside?",
+   "newInfo": "Those are interesting ideas. I'm afraid there's been a development, though. The lending museum has received a formal request to return the tablet to its country of origin, and they want it back before our opening. We could borrow a high-quality replica instead, but some colleagues think an exhibition without the original isn't worth holding. I need a recommendation by tomorrow.",
+   "newTask": "React to this new information and recommend how the museum should proceed."
+  },
+  "t4": {
+   "title": "Why we photograph everything",
+   "instructions": "Listen to two friends talking about taking photos and remembering experiences. Summarise the main points: Why does Owen take so many photos, and what problems do the speakers identify with this habit? What do they suggest doing differently?",
+   "speakers": [
+    {
+     "name": "Owen",
+     "voice": "male"
+    },
+    {
+     "name": "Hannah",
+     "voice": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "Hannah",
+     "text": "How many photos did you take at the concert last night? I saw you with your phone up for about half of it."
+    },
+    {
+     "speaker": "Owen",
+     "text": "Four hundred and something. I know, I know. But I want to remember it. If I don't take pictures, it just sort of evaporates, and a week later I can't remember which songs they played."
+    },
+    {
+     "speaker": "Hannah",
+     "text": "Have you looked at any of them since?"
+    },
+    {
+     "speaker": "Owen",
+     "text": "Well, no. And to be honest, I never really go back to them. I've got thirty thousand photos on my phone, and most of them I've seen exactly once, at the moment I took them."
+    },
+    {
+     "speaker": "Hannah",
+     "text": "There's actually research on this. People who photograph objects in a museum tend to remember fewer details than people who just look, as if the camera does the remembering for them. They call it outsourcing."
+    },
+    {
+     "speaker": "Owen",
+     "text": "That's slightly depressing. Although I'd argue that a photo brings back things I'd otherwise have lost completely. Like holidays from when I was a kid. I only remember them because of the album."
+    },
+    {
+     "speaker": "Hannah",
+     "text": "But that's the point, isn't it? Your parents took maybe twenty photos per holiday, so each one mattered, and you looked at them again and again. Four hundred photos of one concert aren't an album. They're a landfill. Nobody's ever going to sift through it, least of all you."
+    },
+    {
+     "speaker": "Owen",
+     "text": "Fair, harsh, but fair. So what, I stop taking pictures?"
+    },
+    {
+     "speaker": "Hannah",
+     "text": "No, just fewer, and on purpose. Some people limit themselves to five photos an event. And then actually choose one and print it, or send it to someone who was there, so you actually talk about it."
+    },
+    {
+     "speaker": "Owen",
+     "text": "Five. I could try that. Though I suspect I'll cheat by taking videos. Mind you, it might be nice to actually watch the band for once."
+    }
+   ],
+   "followup": "Do you think technology helps us remember our lives better, or does it make us pay less attention to them?"
+  }
+ },
+ "listening": [
+  {
+   "type": "conversation",
+   "title": "A copy in the case",
+   "context": "Two friends, Leah and Sam, are talking after visiting a museum where a set of bronze figures, recently returned to their country of origin, has been replaced by 3D-printed replicas.",
+   "plays": 2,
+   "previewSeconds": 25,
+   "speakers": [
+    {
+     "name": "Leah",
+     "voice": "female"
+    },
+    {
+     "name": "Sam",
+     "voice": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "Leah",
+     "text": "So, go on then. Honest verdict. Could you tell?"
+    },
+    {
+     "speaker": "Sam",
+     "text": "Tell they were copies? Only because there's a sign the size of a bus shelter saying so. Otherwise, no, not a chance. Which is either a triumph or slightly depressing, depending on your mood."
+    },
+    {
+     "speaker": "Leah",
+     "text": "Depressing how? The whole point is that the originals went home. I'd have thought you'd be delighted. You were the one signing petitions about it last year."
+    },
+    {
+     "speaker": "Sam",
+     "text": "I am delighted. Genuinely. I just didn't expect to feel so... flat, standing in front of them. It's like hearing a song you love through a phone speaker. Technically, it's all there."
+    },
+    {
+     "speaker": "Leah",
+     "text": "Oh, come off it. Half the people in there were taking selfies with them. Nobody was having a spiritual crisis."
+    },
+    {
+     "speaker": "Sam",
+     "text": "Well, quite. That's sort of my point. If nobody notices the difference, what were we all queueing to see in the first place? The metal, or the story?"
+    },
+    {
+     "speaker": "Leah",
+     "text": "The story, obviously. Although, hang on, I'm not sure that's true for me either. When I was little my gran brought me to see them, and what I remember is the dent on the side of the horse, where somebody had dropped it in the nineteenth century. And the copy has the dent."
+    },
+    {
+     "speaker": "Sam",
+     "text": "Of course it does. They scanned it to a tenth of a millimetre."
+    },
+    {
+     "speaker": "Leah",
+     "text": "Right, but a copied dent isn't an accident, is it? It's a sort of... quotation of an accident. Oh, that's annoying. I think I've just argued myself onto your side."
+    },
+    {
+     "speaker": "Sam",
+     "text": "Welcome aboard. Although, irritatingly, I'm now drifting the other way. If the copies get people asking where the originals went, and why, that's more than the originals ever managed. The old label just said 'acquired, 1897'. Very discreet."
+    },
+    {
+     "speaker": "Leah",
+     "text": "'Acquired.' That word's doing a lot of work."
+    },
+    {
+     "speaker": "Sam",
+     "text": "An Olympic amount of work. So maybe the copy is the more honest object of the two."
+    },
+    {
+     "speaker": "Leah",
+     "text": "Maybe. I'd still like to see the real ones one day. Where they are now, I mean, not here."
+    },
+    {
+     "speaker": "Sam",
+     "text": "Then start saving. It's rather more than a bus fare."
+    }
+   ],
+   "questions": [
+    {
+     "q": "How does Sam feel when he looks at the replicas?",
+     "options": [
+      "deflated",
+      "embarrassed",
+      "vindicated",
+      "resentful"
+     ],
+     "answer": 0,
+     "explanation": "Sam says 'I just didn't expect to feel so... flat, standing in front of them', although he is 'delighted' the originals went home. He is not deceived: the sign told him they were copies."
+    },
+    {
+     "q": "Why does Sam mention hearing a song through a phone speaker?",
+     "options": [
+      "to mock the museum's technology",
+      "to show the copies are inaccurate",
+      "to explain what feels missing",
+      "to suggest copies are now common"
+     ],
+     "answer": 2,
+     "explanation": "'Technically, it's all there': the copy is accurate, yet something of the experience is lacking. He is not saying the replicas are inaccurate."
+    },
+    {
+     "q": "What does Leah realise about the dent on the copy?",
+     "options": [
+      "It was copied too precisely.",
+      "It is missing from the copy.",
+      "It imitates an accident.",
+      "It was made in the 1890s."
+     ],
+     "answer": 2,
+     "explanation": "'A copied dent isn't an accident, is it? It's a sort of... quotation of an accident.' The precision of the scan is Sam's point, not her realisation."
+    },
+    {
+     "q": "What is Sam's view of the replicas by the end of the conversation?",
+     "options": [
+      "They should be removed quite soon.",
+      "They are less honest than originals.",
+      "They will attract fewer visitors.",
+      "They may well provoke useful questions."
+     ],
+     "answer": 3,
+     "explanation": "Sam changes his mind: 'If the copies get people asking where the originals went, and why, that's more than the originals ever managed... maybe the copy is the more honest object.'"
+    }
+   ]
+  },
+  {
+   "type": "discussion",
+   "title": "Who translates the novel?",
+   "context": "A radio presenter talks to a literary translator and an independent publisher about using machine translation for fiction.",
+   "plays": 2,
+   "previewSeconds": 30,
+   "speakers": [
+    {
+     "name": "Helen",
+     "voice": "female"
+    },
+    {
+     "name": "Tomás",
+     "voice": "male"
+    },
+    {
+     "name": "Ingrid",
+     "voice": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "Helen",
+     "text": "Good evening. Our question tonight is whether literary translation can, or should, be handed over to machines. With me are Tomás Reyes, who translates Spanish and Portuguese fiction, and Ingrid Lowe, who runs an independent publishing house. Ingrid, you've experimented with machine translation. Why?"
+    },
+    {
+     "speaker": "Ingrid",
+     "text": "Frankly, arithmetic. A human translation of a long novel can cost more than the advance we pay the author, and for a small house that often means the book simply isn't translated at all. So last year we tried a hybrid: a machine draft, then a translator revising it. I'd stress the word 'tried'. I'm not here to evangelise."
+    },
+    {
+     "speaker": "Helen",
+     "text": "Tomás, you were one of the revisers, I believe."
+    },
+    {
+     "speaker": "Tomás",
+     "text": "I was, and I went in fully expecting to hate it. In fairness, the draft was fluent, uncannily so. That turned out to be the problem. A clumsy sentence announces itself; a fluent one that is subtly wrong slips straight past you. The author had a habit of repeating a word three times in a paragraph, deliberately, almost like a drumbeat, and the machine had tidied it away with synonyms, as any well-behaved style guide would. Each individual choice was defensible. The cumulative effect was a different writer."
+    },
+    {
+     "speaker": "Ingrid",
+     "text": "Which is fair, although I'd point out that human translators smooth things over too. Editors have been 'correcting' foreign authors into blandness for decades. The machine didn't invent that sin; it just commits it faster."
+    },
+    {
+     "speaker": "Tomás",
+     "text": "I'll grant that, up to a point. But a human who flattens a text can be argued with. You can ask why. With the draft there is no 'why', only probability. And revising took almost as long as translating from scratch, because I had to read against the grain of every sentence. The savings Ingrid hoped for were... modest, shall we say."
+    },
+    {
+     "speaker": "Helen",
+     "text": "Ingrid, does that match your figures?"
+    },
+    {
+     "speaker": "Ingrid",
+     "text": "Broadly, yes, though less so for genre fiction, where the prose is more functional. Where I've genuinely changed my mind is on what we're buying. I used to think we paid translators for words. I now think we pay them for judgement, and judgement doesn't get any cheaper just because the first draft does."
+    },
+    {
+     "speaker": "Helen",
+     "text": "There's also the question of credit. If a machine produces the draft, whose name goes on the cover?"
+    },
+    {
+     "speaker": "Tomás",
+     "text": "Mine, I'd hope, given the hours. But, more seriously, readers deserve to know. Not as a warning label; as information. Nobody is scandalised that a novel was typed on a computer."
+    },
+    {
+     "speaker": "Ingrid",
+     "text": "I'm less sure readers care, to be honest. Our surveys suggest they care about price and whether the book is any good. Disclosure is right in principle, but I wouldn't expect it to change sales."
+    },
+    {
+     "speaker": "Helen",
+     "text": "So, neither of you sees the machine as the villain, but neither of you sees it as the saviour either."
+    },
+    {
+     "speaker": "Tomás",
+     "text": "Let's say a very confident apprentice who never asks questions."
+    },
+    {
+     "speaker": "Ingrid",
+     "text": "And who never sends an invoice. That's the temptation."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Why did Ingrid's company first try machine translation?",
+     "options": [
+      "to speed up publication",
+      "to reduce translation costs",
+      "to attract foreign authors",
+      "to test reader reactions"
+     ],
+     "answer": 1,
+     "explanation": "'Frankly, arithmetic. A human translation of a long novel can cost more than the advance we pay the author.'"
+    },
+    {
+     "q": "What was Tomás's main problem with the machine draft?",
+     "options": [
+      "It contained obvious mistakes.",
+      "It changed the novel's plot.",
+      "It used outdated vocabulary.",
+      "Its fluency concealed errors."
+     ],
+     "answer": 3,
+     "explanation": "'A clumsy sentence announces itself; a fluent one that is subtly wrong slips straight past you.'"
+    },
+    {
+     "q": "What had the machine done with the author's repeated words?",
+     "options": [
+      "kept them",
+      "deleted them",
+      "underlined them",
+      "varied them"
+     ],
+     "answer": 3,
+     "explanation": "'The machine had tidied it away with synonyms': it replaced the deliberate repetition with variety."
+    },
+    {
+     "q": "How does Ingrid respond to Tomás's point about smoothing the text?",
+     "options": [
+      "She says humans do it as well.",
+      "She calls it an exaggeration.",
+      "She blames her own editors.",
+      "She promises to change it."
+     ],
+     "answer": 0,
+     "explanation": "'Human translators smooth things over too... The machine didn't invent that sin; it just commits it faster.' She accepts the criticism ('Which is fair')."
+    },
+    {
+     "q": "What has Ingrid changed her mind about?",
+     "options": [
+      "what translators are truly paid for",
+      "the quality of genre fiction",
+      "the need for human editors",
+      "the price readers will accept"
+     ],
+     "answer": 0,
+     "explanation": "'I used to think we paid translators for words. I now think we pay them for judgement.'"
+    },
+    {
+     "q": "What is Ingrid's view of telling readers a machine was used?",
+     "options": [
+      "unnecessary and off-putting",
+      "essential for protecting sales",
+      "the translator's decision",
+      "right but commercially minor"
+     ],
+     "answer": 3,
+     "explanation": "'Disclosure is right in principle, but I wouldn't expect it to change sales.'"
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "title": "Does language shape thought?",
+   "context": "A linguist gives a talk on linguistic relativity, followed by a comment from a member of the audience.",
+   "plays": 1,
+   "previewSeconds": 30,
+   "speakers": [
+    {
+     "name": "Dr Rao",
+     "voice": "female"
+    },
+    {
+     "name": "Martin",
+     "voice": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "Dr Rao",
+     "text": "Good morning. The claim that the language we speak shapes the way we think has had a curious career. In the mid-twentieth century it was fashionable; by the eighties it was almost embarrassing to mention; and in the last twenty years it has returned, in a much humbler form. I want to suggest that both the fashion and the embarrassment were, in a sense, deserved."
+    },
+    {
+     "speaker": "Dr Rao",
+     "text": "The strong version, usually called linguistic determinism, held that language sets the limits of thought, so that speakers whose language lacks a word for a concept cannot grasp it. That version has not survived. People acquire new concepts all the time, and generally borrow or invent the words afterwards."
+    },
+    {
+     "speaker": "Dr Rao",
+     "text": "What has survived is subtler. Consider languages that describe space not with 'left' and 'right' but with compass directions: the cup is north of the plate. Speakers stay oriented in a way that astonishes visitors, even indoors, even in unfamiliar buildings. Their language doesn't prevent them from understanding 'left'; it trains a habit of attention, because you cannot speak correctly without knowing where north is."
+    },
+    {
+     "speaker": "Dr Rao",
+     "text": "Colour offers a similar picture. Russian obliges speakers to choose between separate words for light and dark blue, and in laboratory tasks Russian speakers distinguish those shades fractionally faster. 'Fractionally' is the honest word: we are talking about milliseconds, and the effect largely disappears when participants simultaneously perform a verbal task that keeps their language busy."
+    },
+    {
+     "speaker": "Dr Rao",
+     "text": "So the current position is this: language does not imprison thought, but it nudges what we habitually notice. Whether a nudge repeated a million times becomes something larger is, I think, the genuinely open question."
+    },
+    {
+     "speaker": "Martin",
+     "text": "Thank you. Let me check I've followed. Dr Rao isn't defending the old idea that you can't think what you can't say; she thinks that was rightly abandoned. Her claim is that language trains habits of attention, as with the compass speakers, and the colour research shows a real but tiny effect. I'd assumed that finding was far more dramatic, so 'milliseconds' was a useful corrective. I'm less convinced the closing question is open, though. A habit practised a million times is, surely, simply how you see."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What is Dr Rao's main purpose in her introduction?",
+     "options": [
+      "to defend the strong version",
+      "to criticise more recent studies",
+      "to trace a theory's reputation",
+      "to define key technical terms"
+     ],
+     "answer": 2,
+     "explanation": "She describes how the idea was 'fashionable', then 'embarrassing', then 'returned, in a much humbler form'."
+    },
+    {
+     "q": "Why, according to Dr Rao, was the strong version abandoned?",
+     "options": [
+      "Concepts can precede words.",
+      "It was never properly tested.",
+      "Its supporters lost interest.",
+      "Colour studies contradicted it."
+     ],
+     "answer": 0,
+     "explanation": "'People acquire new concepts all the time, and generally borrow or invent the words afterwards.'"
+    },
+    {
+     "q": "What does the example of compass directions illustrate?",
+     "options": [
+      "a limit on understanding",
+      "a habit of attention",
+      "a gap in vocabulary",
+      "a cultural difference"
+     ],
+     "answer": 1,
+     "explanation": "'Their language doesn't prevent them from understanding 'left'; it trains a habit of attention.'"
+    },
+    {
+     "q": "Why does Dr Rao comment on the word 'fractionally'?",
+     "options": [
+      "to reject the colour research",
+      "to explain a measuring method",
+      "to praise the study's precision",
+      "to avoid overstating a finding"
+     ],
+     "answer": 3,
+     "explanation": "''Fractionally' is the honest word: we are talking about milliseconds.' She accepts the effect is real but small."
+    },
+    {
+     "q": "What happens when participants also do a verbal task?",
+     "options": [
+      "The effect mostly fades.",
+      "They respond much faster.",
+      "They confuse the two blues.",
+      "The effect grows stronger."
+     ],
+     "answer": 0,
+     "explanation": "'The effect largely disappears when participants simultaneously perform a verbal task.'"
+    },
+    {
+     "q": "On which point does Martin disagree with Dr Rao?",
+     "options": [
+      "how large the colour effect is",
+      "whether the question is open",
+      "why the strong version failed",
+      "what the compass example shows"
+     ],
+     "answer": 1,
+     "explanation": "'I'm less convinced the closing question is open, though.' On the colour effect he accepts her correction."
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "title": "Rethinking nostalgia",
+   "context": "A psychologist gives a talk on nostalgia, followed by a summary from the event chair.",
+   "plays": 1,
+   "previewSeconds": 30,
+   "speakers": [
+    {
+     "name": "Professor Okafor",
+     "voice": "male"
+    },
+    {
+     "name": "Clara",
+     "voice": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "Professor Okafor",
+     "text": "For most of its history, nostalgia was a diagnosis. The word was coined by a Swiss physician in the late seventeenth century to describe soldiers so homesick that they stopped eating, and for two centuries it sat in medical textbooks alongside fevers. Even after it lost its clinical status, it kept a faint smell of the sickroom: the nostalgic person was assumed to be weak and unable to cope with the present."
+    },
+    {
+     "speaker": "Professor Okafor",
+     "text": "Research over the last two decades has complicated that picture. When people recall a nostalgic memory, they typically report feeling more connected to others afterwards and, rather surprisingly, more optimistic about the future. Nostalgia seems to be triggered by loneliness, and in one set of studies, quite literally, by a cold room. It appears to work as a kind of internal thermostat, restoring warmth when we are short of it."
+    },
+    {
+     "speaker": "Professor Okafor",
+     "text": "Now, I want to be careful, because 'nostalgia is good for you' is exactly the headline this research tends to generate, and it is wrong. The benefits apply to personal nostalgia: your grandmother's kitchen, a summer with friends. Collective nostalgia, a longing for a national past the person may never have experienced, behaves quite differently. It correlates with hostility towards outsiders and is, unsurprisingly, a favourite tool of political campaigns."
+    },
+    {
+     "speaker": "Professor Okafor",
+     "text": "Finally, nostalgic memories are edited, and the editing tends to remove the boredom and the anxiety. That doesn't make them worthless. But a society that plans its future by its nostalgia is navigating with a map from which the hazards have been rubbed out."
+    },
+    {
+     "speaker": "Clara",
+     "text": "Thank you, Professor. So, briefly: nostalgia began as an illness and that reputation lingered, but recent studies suggest that recalling our personal past makes us feel less lonely and more hopeful. He separates that from collective nostalgia, which he links to suspicion of outsiders. I found the thermostat image persuasive, although I wonder whether personal and collective nostalgia are as separable as he suggests. Family stories are usually full of national history."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Why does the speaker mention the Swiss physician?",
+     "options": [
+      "to praise early medical research",
+      "to describe soldiers' eating habits",
+      "to reveal nostalgia's medical origins",
+      "to date the first modern studies"
+     ],
+     "answer": 2,
+     "explanation": "The word was 'coined by a Swiss physician' and 'sat in medical textbooks alongside fevers': nostalgia began as a diagnosis."
+    },
+    {
+     "q": "What does the image of an 'internal thermostat' suggest?",
+     "options": [
+      "Nostalgia compensates for a lack.",
+      "Nostalgia makes people feel cold.",
+      "Nostalgia varies with the seasons.",
+      "Nostalgia is difficult to control."
+     ],
+     "answer": 0,
+     "explanation": "It is triggered by loneliness or cold and works by 'restoring warmth when we are short of it'."
+    },
+    {
+     "q": "What is the speaker's attitude to the headline 'nostalgia is good for you'?",
+     "options": [
+      "critical",
+      "amused",
+      "supportive",
+      "indifferent"
+     ],
+     "answer": 0,
+     "explanation": "'It is exactly the headline this research tends to generate, and it is wrong.'"
+    },
+    {
+     "q": "What does the speaker say about collective nostalgia?",
+     "options": [
+      "It is linked to hostility.",
+      "It strengthens social bonds.",
+      "It is rarer than people think.",
+      "It is hard to measure."
+     ],
+     "answer": 0,
+     "explanation": "'It correlates with hostility towards outsiders.' Stronger social bonds are linked to personal nostalgia."
+    },
+    {
+     "q": "What does the speaker mean by a map 'from which the hazards have been rubbed out'?",
+     "options": [
+      "Old maps were often inaccurate.",
+      "Societies forget their history.",
+      "Planning the future is pointless.",
+      "Nostalgia hides past dangers."
+     ],
+     "answer": 3,
+     "explanation": "Nostalgic memories are edited to 'remove the boredom and the anxiety', so they are a misleading guide."
+    },
+    {
+     "q": "What reservation does Clara express?",
+     "options": [
+      "The studies were too small.",
+      "The thermostat idea is weak.",
+      "The two types may overlap.",
+      "Memories are rarely edited."
+     ],
+     "answer": 2,
+     "explanation": "'I wonder whether personal and collective nostalgia are as separable as he suggests.' She found the thermostat image persuasive."
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "type": "single",
+   "title": "Paying in glances",
+   "genre": "article",
+   "text": "Economists have long insisted that there is no such thing as a free lunch, yet most of us spend several hours a day consuming services for which we never receive a bill. The explanation is by now familiar: if you are not paying for the product, you are the product. What is less often noticed is that this slogan, for all its cynicism, flatters us. It implies that what is being sold is something we already possess, a stable quantity of attention which platforms merely harvest, as a farmer harvests wheat.\n\nThe reality is less comfortable. Attention is not a crop that grows independently of the harvest; it is shaped by it. Interfaces built around infinite scrolling and the small, unpredictable thrill of a notification do not simply collect a resource that already exists. They train a particular kind of attention, quick, reactive and easily diverted, and then sell access to the very disposition they have cultivated. Psychologists call stimuli of this kind 'exogenous cues', signals that capture attention from outside rather than being chosen from within, and the smartphone is perhaps the most efficient delivery system for them ever devised.\n\nNone of this requires a conspiracy. Designers optimise for engagement because engagement is what advertisers pay for; that the resulting habits are corrosive to sustained thought is, from the platform's point of view, an externality, a cost borne by someone else, as a factory's smoke is borne by the town downwind.\n\nIt is tempting to respond with personal discipline: delete the apps, buy a basic phone, read a novel. Such measures are not useless, but they recast a structural problem as a failure of willpower, and they are least available to those with least control over their time. A more serious response would treat attention, like clean air, as something whose degradation can be regulated, which might mean restricting certain design features rather than lecturing individual users.\n\nWhether regulators have the appetite for that is, of course, another matter.",
+   "questions": [
+    {
+     "q": "Why does the writer say the slogan 'flatters us'?",
+     "options": [
+      "It praises users' intelligence.",
+      "It assumes our attention is fixed.",
+      "It hides platforms' real profits.",
+      "It exaggerates our influence."
+     ],
+     "answer": 1,
+     "explanation": "It 'implies that what is being sold is something we already possess, a stable quantity of attention', whereas the writer argues attention is shaped by the platforms."
+    },
+    {
+     "q": "What does the term 'exogenous cues' refer to?",
+     "options": [
+      "rewards chosen by users",
+      "signals that seize our attention",
+      "advertisers' hidden payments",
+      "habits formed in childhood"
+     ],
+     "answer": 1,
+     "explanation": "'Signals that capture attention from outside rather than being chosen from within.'"
+    },
+    {
+     "q": "Why does the writer mention a factory's smoke?",
+     "options": [
+      "to criticise heavy industry",
+      "to reveal designers' motives",
+      "to show who bears the cost",
+      "to predict new regulation"
+     ],
+     "answer": 2,
+     "explanation": "It illustrates an 'externality, a cost borne by someone else': the damage to attention falls on users, not platforms."
+    },
+    {
+     "q": "What is the writer's view of personal discipline as a response?",
+     "options": [
+      "useless and rather naive",
+      "helpful but misdirected",
+      "the most effective answer",
+      "equally open to everyone"
+     ],
+     "answer": 1,
+     "explanation": "'Such measures are not useless, but they recast a structural problem as a failure of willpower.' They are 'least available' to some people."
+    }
+   ]
+  },
+  {
+   "type": "single",
+   "title": "The myth of the untranslatable word",
+   "genre": "blog",
+   "text": "Every few months a new list circulates promising 'untranslatable words' from the world's languages: the Portuguese saudade, the Danish hygge, a Japanese term for sunlight filtering through leaves. The lists are charming, often beautifully illustrated, and I have no wish to spoil anyone's pleasure in them. But they rest on a confusion worth untangling, because it distorts how we think about language and, by extension, about the people who speak it.\n\nTake saudade, usually glossed as a melancholy longing for something absent. The entry generally ends with an implication: English speakers cannot quite feel this. Yet I have just translated it, in six words, and anyone who has missed a person or a place recognises the experience instantly. What is genuinely difficult to carry across is not the meaning but the economy: the fact that Portuguese packs into one familiar word what English must unfold into a phrase, and the weight that word has accumulated through centuries of songs and poems.\n\nThe distinction matters. To call a word untranslatable in the strong sense is to suggest that its speakers inhabit a separate emotional world, closed to outsiders. This is the romantic face of an older and uglier idea, that some peoples think in ways others cannot follow. The lists invert the hierarchy, celebrating difference rather than disparaging it, but they leave the underlying premise intact.\n\nTranslators, tellingly, are among the least enchanted by the notion, perhaps because they spend their days doing what it declares impossible. Their working assumption is that everything can be translated, though never without loss and never in only one way. A good translator of saudade does not reach for a dictionary; she asks what the word is doing in that particular sentence, whether it is wistful or bitter, sung or muttered, and chooses accordingly.\n\nSo enjoy the lists, by all means. Just read them as a celebration of how languages compress experience, not as proof that the experience itself is locked inside them, available only to native speakers.",
+   "questions": [
+    {
+     "q": "What is the writer's attitude to lists of 'untranslatable words'?",
+     "options": [
+      "openly contemptuous",
+      "tolerant but critical",
+      "wholly enthusiastic",
+      "largely indifferent"
+     ],
+     "answer": 1,
+     "explanation": "She does not want 'to spoil anyone's pleasure in them', but says they 'rest on a confusion worth untangling'."
+    },
+    {
+     "q": "Why does the writer mention translating saudade 'in six words'?",
+     "options": [
+      "to display personal expertise",
+      "to challenge a common claim",
+      "to criticise dictionaries",
+      "to praise Portuguese poetry"
+     ],
+     "answer": 1,
+     "explanation": "The lists imply 'English speakers cannot quite feel this'; the writer's quick translation shows the meaning can be conveyed."
+    },
+    {
+     "q": "According to the writer, what is genuinely difficult to translate?",
+     "options": [
+      "the feeling it refers to",
+      "its pronunciation and rhythm",
+      "a word's density and history",
+      "the grammar surrounding it"
+     ],
+     "answer": 2,
+     "explanation": "'Not the meaning but the economy... and the weight that word has accumulated through centuries of songs and poems.'"
+    },
+    {
+     "q": "What does the writer suggest about the lists in the third paragraph?",
+     "options": [
+      "They insult other cultures.",
+      "They were written by translators.",
+      "They reject cultural difference.",
+      "They share an older premise."
+     ],
+     "answer": 3,
+     "explanation": "They 'invert the hierarchy... but they leave the underlying premise intact': that some peoples think in ways others cannot follow."
+    }
+   ]
+  },
+  {
+   "type": "paired",
+   "title": "Remembering and misremembering",
+   "textA": {
+    "title": "Review: The Unreliable Archive by Miriam Coles",
+    "genre": "review",
+    "text": "Miriam Coles's new book opens with an experiment that has become a staple of memory research. Volunteers are shown a photograph of themselves as children in a hot-air balloon, a ride they never took, the image having been doctored. Questioned over several sessions, roughly half eventually 'remember' the flight, some in vivid detail: the wind, a parent's hand, the fear of looking down.\n\nColes uses this to introduce her central idea, familiar to specialists but deserving a wider audience. Memory, she argues, is not a storehouse but a performance. Each time we recall an event, the memory becomes briefly unstable and is then saved again, a process neuroscientists call reconsolidation, and in the re-saving it can be altered by our present mood, by what we have since learned, by whoever happens to be listening. The memories we revisit most often are therefore not the most reliable but the most rewritten.\n\nThis is well-trodden ground, and Coles knows it. The book becomes original in its second half, which turns from laboratories to institutions. Photograph albums, school reunions, museums and national anniversaries are, she suggests, devices for synchronising memories, ensuring that a group rewrites its past in the same direction. A shared memory is less a record than an agreement, renegotiated each time the album comes out.\n\nThe argument is provocative and mostly well supported, although Coles occasionally slides from 'memory can be altered' to 'memory is fiction', a step her own evidence does not justify. Most of us, after all, correctly remember where we live and whom we married. Her chapter on nostalgia, which dismisses it as a mere symptom of rewriting, is the weakest in the book and reads as though written in haste.\n\nStill, readers will finish it looking at their own albums with fresh suspicion, which is presumably the point."
+   },
+   "textB": {
+    "title": "The corner that wasn't there",
+    "genre": "personal essay",
+    "text": "Last spring I went back to the town where I grew up, for the first time in nearly thirty years. I had been dreading it slightly, the way one dreads meeting an old friend who may have become a stranger, and I had a plan: walk from the station to my old school, past the bakery, the canal and the corner where my brother broke his arm.\n\nThe plan failed at the first step. The station was where I had left it, but everything else had apparently moved. The bakery stood on the wrong side of the road. The canal, which in my memory ran alongside the school like a moat, was a ten-minute walk away. And the corner did not exist: two streets that in my mind met at a sharp angle ran stubbornly parallel. The school itself was smaller, which everybody warns you about, and painted a colour I would have sworn it had never been.\n\nI rang my brother from a bench. He was unsympathetic. 'It wasn't a corner,' he said. 'It was the library steps. And it was my wrist.'\n\nWhat surprised me was not that I had been wrong but how little the correction changed. I could stand by the library steps, know with certainty that this was the place, and feel nothing, while the non-existent corner still produced the old jolt of alarm and pride. I had not been remembering the town, it seems, but the story of the town, polished by years of telling at dinner parties.\n\nI would like to say I came away cured of nostalgia. I didn't. If anything, I am fonder of the imaginary town now that I know it is imaginary, the way you can love a novel without believing it happened. I simply no longer confuse it with a place you can buy a train ticket to."
+   },
+   "questions": [
+    {
+     "q": "Why does the reviewer describe the hot-air balloon experiment?",
+     "options": [
+      "to question the book's methods",
+      "to show the research is recent",
+      "to explain why children forget",
+      "to introduce Coles's thesis"
+     ],
+     "answer": 3,
+     "explanation": "'Coles uses this to introduce her central idea': memory is 'not a storehouse but a performance'. The reviewer says the research is 'well-trodden', not new."
+    },
+    {
+     "q": "What does the reviewer mean by 'A shared memory is less a record than an agreement'?",
+     "options": [
+      "Groups align their versions.",
+      "Groups record events accurately.",
+      "Memories are legally binding.",
+      "Individuals resist group memory."
+     ],
+     "answer": 0,
+     "explanation": "Institutions are 'devices for synchronising memories, ensuring that a group rewrites its past in the same direction'."
+    },
+    {
+     "q": "What is the reviewer's main criticism of Coles?",
+     "options": [
+      "She overstates her conclusions.",
+      "She ignores institutional memory.",
+      "Her research is out of date.",
+      "Her style is too technical."
+     ],
+     "answer": 0,
+     "explanation": "She 'slides from 'memory can be altered' to 'memory is fiction', a step her own evidence does not justify'."
+    },
+    {
+     "q": "How does the writer of Text B react to the brother's correction?",
+     "options": [
+      "with embarrassment and anger",
+      "by vowing never to return",
+      "by doubting the brother's version",
+      "with little change in feeling"
+     ],
+     "answer": 3,
+     "explanation": "'What surprised me was... how little the correction changed': the imaginary corner 'still produced the old jolt'."
+    },
+    {
+     "q": "How would the writer of Text A probably see Text B's view of nostalgia?",
+     "options": [
+      "identical to Coles's view",
+      "too scientific to be useful",
+      "more generous than Coles's",
+      "proof that Coles was right"
+     ],
+     "answer": 2,
+     "explanation": "Coles 'dismisses' nostalgia 'as a mere symptom of rewriting', which the reviewer finds weak; Text B's writer knows his memory is rewritten but remains fond of it, a more generous view."
+    }
+   ]
+  },
+  {
+   "type": "paired",
+   "title": "The uses of boredom",
+   "textA": {
+    "title": "What boredom does: a summary of the research",
+    "genre": "report",
+    "text": "Boredom was long treated by psychologists as a minor irritant, too ordinary to study, the psychological equivalent of the common cold. That has changed over the past fifteen years, and the emerging research presents a more ambivalent picture than either its critics or its admirers tend to acknowledge.\n\nThe most widely reported finding concerns creativity. In a frequently cited study, participants who first spent fifteen minutes copying numbers from a telephone directory went on to produce more ideas in a divergent-thinking task, such as listing uses for a pair of plastic cups, than a control group. Several replications have found a similar, if smaller, effect. Crucially, however, the benefit appears only when the boring task is followed by an open-ended one; boredom does not make people better at work that is itself routine.\n\nA second line of research is less reassuring. In one notorious experiment, a substantial proportion of participants left alone in an empty room for fifteen minutes chose to give themselves a mild electric shock rather than sit with their thoughts. Chronic proneness to boredom, as distinct from occasional boredom, is associated with impulsive eating, risk-taking and, in some samples, depression, although the direction of causation remains unclear.\n\nResearchers increasingly describe boredom as a signal rather than a state: an uncomfortable message that our current activity is failing to engage us, which prompts a search for something better. Whether that search is productive seems to depend less on the boredom itself than on the alternatives available. A person with a notebook may daydream; a person with a phone will usually reach for it, and the signal is silenced before it has done any work, rather like an alarm switched off before anyone has asked what set it off.\n\nThe evidence, then, supports neither the claim that boredom is good for us nor that it is harmful, only the more modest conclusion that it is useful when it has somewhere to go."
+   },
+   "textB": {
+    "title": "Let them be bored",
+    "genre": "newspaper column",
+    "text": "I have taught teenagers for twenty-two years, and the most significant change I have seen is not in their intelligence, their manners or their spelling, which are much as they were, but in their tolerance of an empty minute, of time with nothing in it. Ask a class to sit quietly for sixty seconds before writing and you will see hands drift towards pockets as if pulled by a magnet, even when the phones have been handed in at the door.\n\nParents often tell me, with some pride, that their children are never bored. I understand the impulse; nobody enjoys a sulking child on a wet Sunday. But I have come to believe that boredom is where much of a young person's inner life gets built. It is in the dead time, on the bus or staring at a ceiling, that you rehearse a conversation, invent a story, or notice that you are angry about something and wonder why. Those are not trivial activities; they are how a self is assembled.\n\nI am not nostalgic for the endless afternoons of my own childhood, most of which I spent wishing over. Nor do I think screens are the root of all evil; my students use them brilliantly. My worry is narrower. A generation that has never had to wait for its own thoughts may never discover it has any worth waiting for.\n\nSo this term I have introduced something modest: five minutes at the start of each lesson with nothing to do. No phones, no task, no instructions. The first week was agony, for them and for me. By the fourth, a boy who rarely speaks asked whether we could make it ten."
+   },
+   "questions": [
+    {
+     "q": "According to Text A, when does boredom appear to boost creativity?",
+     "options": [
+      "during long routine work",
+      "before an open-ended task",
+      "when people work in groups",
+      "when it happens regularly"
+     ],
+     "answer": 1,
+     "explanation": "'The benefit appears only when the boring task is followed by an open-ended one.'"
+    },
+    {
+     "q": "What does the electric shock experiment in Text A suggest?",
+     "options": [
+      "Pain improves concentration.",
+      "Boredom causes depression.",
+      "Men are less patient than women.",
+      "Solitude can be hard to bear."
+     ],
+     "answer": 3,
+     "explanation": "Participants preferred a shock 'rather than sit with their thoughts'. Text A says the link with depression has unclear causation."
+    },
+    {
+     "q": "Why does the writer of Text B say that hands 'drift towards pockets'?",
+     "options": [
+      "to show students are cold",
+      "to show notes being hidden",
+      "to show a reflex for phones",
+      "to show nerves before tests"
+     ],
+     "answer": 2,
+     "explanation": "The phones 'have been handed in at the door', yet students still reach for them: the habit is automatic."
+    },
+    {
+     "q": "What is the attitude of the writer of Text B towards screens?",
+     "options": [
+      "hostile",
+      "indifferent",
+      "appreciative",
+      "dismissive"
+     ],
+     "answer": 2,
+     "explanation": "'Nor do I think screens are the root of all evil; my students use them brilliantly.' The writer's worry is 'narrower': not screens as such, but never having to wait for one's own thoughts."
+    },
+    {
+     "q": "Which idea is found in both texts?",
+     "options": [
+      "Boredom harms young men.",
+      "Phones cut boredom short.",
+      "Teenagers are less creative.",
+      "Routine work needs boredom."
+     ],
+     "answer": 1,
+     "explanation": "Text A: a person with a phone 'will usually reach for it, and the signal is silenced'; Text B: hands drift towards pockets and children are 'never bored'."
+    }
+   ]
+  }
+ ],
+ "writing": {
+  "t1": {
+   "version": "chat",
+   "platform": "Group chat: Language, Culture and Mind module, presentation group 3",
+   "instructions": "You are in a group chat with classmates from your Language, Culture and Mind module. Your group must choose a topic for a ten-minute presentation. Read the messages and write a reply of about 70 words (maximum 90 words). In your reply you should: say which of the two proposed topics you prefer and why; suggest how the group could divide the work.",
+   "bullets": [
+    "say which of the two proposed topics you prefer and why",
+    "suggest how the group could divide the work"
+   ],
+   "thread": [
+    {
+     "author": "Maya",
+     "role": "Classmate",
+     "text": "OK, we need to submit our topic by Friday. My vote: does the language you speak change how you see colour? Loads of studies, and we could do a quick experiment with the class."
+    },
+    {
+     "author": "Joel",
+     "role": "Classmate",
+     "text": "Colour's been done to death, though. What about museums replacing returned objects with 3D replicas? Real debate, and the city museum has just done it."
+    },
+    {
+     "author": "Maya",
+     "role": "Classmate",
+     "text": "Fair, but who'd do what? Last time two of us did everything. Thoughts?"
+    }
+   ]
+  },
+  "t2": {
+   "genre": "report",
+   "title": "Protecting students' attention",
+   "instructions": "The Student Union is concerned that constant digital distraction is affecting students' ability to study, and has asked for a report. Read the three texts below. Write a report of about 250 words (maximum 300 words) for the Student Union committee describing the problem and recommending what the university and students could do about it. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
+   "sources": [
+    {
+     "label": "A",
+     "title": "How students study now",
+     "type": "survey summary",
+     "text": "A survey of 1,800 undergraduates found that the average student checked their phone every eleven minutes while studying, and 64% said they could rarely read for more than twenty minutes without interruption. Only 18% had tried an app that blocks notifications, and most abandoned it within a week. Interestingly, students who studied in the library reported far fewer interruptions than those studying in their rooms, although they used the same devices. Asked what would help most, the largest group chose quiet, phone-free study spaces, ahead of training in study techniques and limits on university emails sent in the evening. Fewer than one in ten mentioned willpower as the problem."
+    },
+    {
+     "label": "B",
+     "title": "It isn't a character flaw",
+     "type": "interview",
+     "text": "Dr Leila Haddad, a cognitive psychologist, rejects the idea that distracted students simply lack willpower. 'Apps are designed by large teams whose job is to capture attention. Asking a nineteen-year-old to resist that alone is like asking someone to diet while living in a sweet shop.' She argues that institutions shape attention too: lectures recorded and watched at double speed, constant messages from virtual learning platforms, and deadlines that cluster in the same week. 'If universities want deep reading, they have to design for it, not just recommend it.' Spreading deadlines more evenly, she says, would cost nothing at all."
+    },
+    {
+     "label": "C",
+     "title": "My month without notifications",
+     "type": "blog post",
+     "text": "I'm a third-year history student, and last term I turned off every notification on my phone for a month. The first few days were strange; I kept picking it up out of habit. But by week two I was reading whole chapters in one sitting for the first time since school. My grades went up slightly, though I can't prove the two were connected. It wasn't all positive: I missed a group-project message and a friend thought I was ignoring her. I don't think bans are the answer. What worked for me was choosing when to be reachable, and telling people."
+    }
+   ]
+  }
+ }
+}
