@@ -57,6 +57,7 @@ async function hub() {
   $("#app").innerHTML = `<div class="wrap">
     <div class="topbar"><a class="brand" href="../"><span class="brand-mark">ISE</span>English C1 Suite</a>
       <div class="top-actions">${chip(h.local, h.local ? "Servidor local" : "Modo web (sin corrección IA)")}${h.local ? chip(h.agy, "Antigravity · Hydrogen") + chip(h.whisper, "Whisper") : ""}
+      <a class="btn small ghost" href="recursos.html" target="_blank" rel="noopener" title="Enlaces oficiales de Trinity: simulacro C1–C2, demos, booklet, criterios">Recursos oficiales ↗</a>
       <button class="btn small ghost" id="theme">◐</button></div></div>
     <section class="hero">
       <h1>Trinity ISE Digital · Simulador C1</h1>
