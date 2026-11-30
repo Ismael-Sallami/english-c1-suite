@@ -273,11 +273,11 @@
       "script": [
         {
           "speaker": "Priya",
-          "text": "So, how did your first peer-tutoring session go? You looked a bit frazzled when you came out."
+          "text": "So, how did your first peer-tutoring session go? You looked frazzled when you came out."
         },
         {
           "speaker": "Dan",
-          "text": "Honestly, I'm not sure. I'd prepared a whole handout on integration by parts, right, and the first-year I was paired with, Callum, took one look at it and said he didn't actually need the method. He needed to know why he kept getting lost halfway through."
+          "text": "Honestly, I'm not sure. I'd prepared a handout on integration by parts, and the first-year I was paired with, Callum, said he didn't need the method. He needed to know why he kept getting lost halfway through."
         },
         {
           "speaker": "Priya",
@@ -285,7 +285,7 @@
         },
         {
           "speaker": "Dan",
-          "text": "Not really. It was more that he'd memorised the steps without any sense of what they were for. Which, to be fair, is exactly what I did in my first year, so I could hardly judge him."
+          "text": "Not really. He'd memorised the steps without any sense of what they were for. Which is exactly what I did in first year, so I could hardly judge him."
         },
         {
           "speaker": "Priya",
@@ -293,35 +293,35 @@
         },
         {
           "speaker": "Dan",
-          "text": "Well, I sort of put it aside and asked him to talk me through a problem out loud. Which was painful for both of us for about ten minutes, but then he spotted his own mistake before I'd said a word. That was quite a moment, actually."
+          "text": "I put it aside and asked him to talk me through a problem out loud. That was painful for ten minutes, then he spotted his own mistake before I said a word. Quite a moment, actually."
         },
         {
           "speaker": "Priya",
-          "text": "That's the bit I love about it. When I started I thought my job was to explain things better than the lecturers. Turns out it's mostly about keeping my mouth shut."
+          "text": "That's what I love about it. I used to think my job was explaining things better than lecturers. Turns out it's mostly keeping quiet."
         },
         {
           "speaker": "Dan",
-          "text": "Easier said than done. But the training day did warn us, didn't it? The coordinator kept going on about resisting the urge to rescue people."
+          "text": "Easier said than done. Still, the coordinator warned us during training about resisting the urge to rescue people."
         },
         {
           "speaker": "Priya",
-          "text": "She did, though I thought she overdid it a bit. There are times when someone is genuinely stuck and a quick nudge is kinder than silence."
+          "text": "She did, though she overdid it a bit. Sometimes someone is genuinely stuck and a quick nudge is kinder than silence."
         },
         {
           "speaker": "Dan",
-          "text": "Fair point. Where do you draw the line, then?"
+          "text": "Fair point. Where do you draw the line?"
         },
         {
           "speaker": "Priya",
-          "text": "If they've been stuck for more than a couple of minutes and they're starting to look miserable, I give a hint, not an answer. Something like, what happens if you rewrite it as a product, rather than showing them."
+          "text": "If they've struggled for over two minutes and look miserable, I give a hint, not an answer. Like asking what happens if they rewrite it as a product."
         },
         {
           "speaker": "Dan",
-          "text": "Right. I might try that. What worries me more, honestly, is the paperwork. We're meant to log every session, and I can't see who actually reads those logs."
+          "text": "Right. What worries me more is the paperwork. Logging every session feels pointless when nobody seems to read it."
         },
         {
           "speaker": "Priya",
-          "text": "Apparently the department uses them to decide whether to keep funding the scheme, so it's worth doing, however tedious. Which reminds me, I'd better get mine in before Friday."
+          "text": "Actually, the department uses those logs to decide whether to keep funding the scheme, so it's worth doing. Which reminds me, mine are due Friday."
         },
         {
           "speaker": "Priya",
@@ -329,7 +329,7 @@
         },
         {
           "speaker": "Dan",
-          "text": "He did, yes. Booked it before he left. That's something."
+          "text": "He did, yes. Booked it before he left."
         }
       ],
       "questions": [
@@ -533,7 +533,7 @@
     {
       "type": "talk",
       "title": "Standardised testing",
-      "context": "A lecturer, Fiona Reyes, gives a talk on standardised testing; a head teacher, Jonah, then responds.",
+      "context": "A lecturer, Fiona Reyes, gives a talk on standardised testing. Afterwards, a head teacher summarises it for a colleague.",
       "plays": 1,
       "previewSeconds": 30,
       "speakers": [
@@ -549,94 +549,86 @@
       "script": [
         {
           "speaker": "Fiona",
-          "text": "Good afternoon, everyone. I want to spend the next few minutes on a topic that tends to generate more heat than light: standardised testing. Let me begin with the case in its favour. A common exam offers something rare in education, which is a shared yardstick. When thousands of pupils sit the same paper, marked to the same criteria, you can compare schools, track change over time and, crucially, spot a school that is quietly failing its pupils, however glowing its own reports. Before such tests existed, admission often depended on who you knew, so standardisation was, in part, a democratising reform."
-        },
-        {
-          "speaker": "Fiona",
-          "text": "But the picture is more complicated. Researchers have long noted what is sometimes called Campbell's law: the more weight you attach to a measure, the more it distorts the very thing it measures. In classrooms, that shows up as teaching to the test. One study I find telling followed a group of schools where results rose sharply over five years. Yet when the same pupils were given an unfamiliar, low-stakes assessment, the gains largely vanished. They hadn't learnt more; they'd learnt the format."
-        },
-        {
-          "speaker": "Fiona",
-          "text": "There's also the question of what we leave out. Tests handle recall and procedure well. They handle collaboration, curiosity and persistence rather badly. And those are precisely the qualities employers say they struggle to find. So where does that leave us? I'd argue for neither abolition nor the status quo. Tests are a blunt instrument, but blunt instruments have their uses. The sensible course is to reduce what rides on any single result, to combine tests with coursework and teacher judgement, and to be honest with families about what a score can and can't tell them. Anything else, I suspect, simply invites the distortions we're trying to avoid."
+          "text": "Good afternoon, everyone. I want to spend the next few minutes on a topic that tends to generate more heat than light: standardised testing. Let me begin with the strongest case in its favour. A common exam offers something genuinely rare in education, which is a shared yardstick. When thousands of pupils sit the exact same paper, marked to the same criteria, you can compare schools fairly, track change over time and, crucially, spot a school that is quietly failing its pupils, however glowing its own reports may sound. Before such tests existed, admission often depended on who you knew, so standardisation was, in part, a democratising reform. Yet the fuller picture is far more complicated. Researchers have long noted Campbell's law: the more weight you attach to a measure, the more it distorts the very thing it measures. In classrooms, that shows up as teaching to the test. One study I find telling followed schools where results rose sharply over five years. Yet when those same pupils took an unfamiliar, low-stakes assessment, the gains largely vanished. They hadn't learnt more; they'd simply learnt the format. There is also the question of what we leave out. Tests handle recall and procedure well, yet capture collaboration, curiosity and persistence rather badly, and those are precisely the qualities employers struggle to find. So where does that leave us? Personally, I consider neither total abolition nor the status quo makes sense. Tests are a blunt instrument, though blunt instruments have their uses. The balanced approach I support is to reduce what rides on any single result, combine exams with coursework and teacher judgement, and speak honestly with families about what scores can and cannot tell them. Thank you."
         },
         {
           "speaker": "Jonah",
-          "text": "Thanks, Fiona. So, if I've understood, standardised tests have genuine value as a common measure, and historically they helped open up access. But when too much depends on them, schools adapt to the test itself, which the study you described showed, and important skills go unassessed. Your suggestion was a middle path rather than scrapping them: lower stakes, coursework alongside, and franker communication with parents. I'd add one thing. As a head teacher, I find the hardest part of that is the communication. Parents have been taught for years to see a number as a verdict, and unlearning that takes time. But I'd certainly agree that simply leaving things as they are looks hard to defend."
+          "text": "Have you got a minute? I wanted to tell you about Fiona Reyes's lecture on standardised testing earlier today, because it really put our whole staffroom debate in perspective. She started off quite fairly by explaining why national exams exist in the first place. Having everyone sit the same paper gives educators an objective benchmark to spot struggling schools, and historically it helped stop university admissions from relying purely on personal connections or family background. That part I completely agree with, even though formal exams get plenty of criticism from teachers. Where things get messy, she argued, is when high stakes warp what actually happens in classrooms every day. She cited research where pupils' scores climbed steadily for five years, only to collapse when they were tested in an unfamiliar, low-stakes format. Basically, the students had mastered exam technique rather than genuinely understanding the subject itself. She also pointed out that written papers measure memorisation well enough, yet miss curiosity, teamwork and persistence, the exact habits modern employers value most. Instead of scrapping exams altogether, though, she argued for a middle ground: lowering the pressure on single test results, mixing in coursework and teacher assessment, and being much franker with parents about what grades actually show. As a head teacher, I back that compromise wholeheartedly, because leaving the current system untouched is hard to defend. The trickiest hurdle in my own school, honestly, is parent expectations. Families have spent years treating one grade as a final verdict on a child's future ability, so shifting that mindset will take real patience. Still, her talk gave our leadership team plenty to act on."
         }
       ],
       "questions": [
         {
-          "q": "Why does Fiona mention the period before standardised tests existed?",
+          "q": "Why does Fiona mention admissions before standardised tests?",
           "options": [
-            "To praise present admissions",
-            "To show tests were fairer",
-            "To criticise old markers",
-            "To suggest honest reporting"
-          ],
-          "answer": 1,
-          "explanation": "Before common tests admission 'often depended on who you knew', so standardisation was 'a democratising reform'."
-        },
-        {
-          "q": "What is the purpose of the study Fiona describes?",
-          "options": [
-            "To show scores reflect drilling",
-            "To prove schools teach little",
-            "To dismiss low-stakes tests",
-            "To confirm steady gains"
+            "to show tests improved fairness",
+            "to praise older school reports",
+            "to criticise university interviews",
+            "to argue pupils preferred essays"
           ],
           "answer": 0,
-          "explanation": "Gains vanished on an unfamiliar low-stakes test: 'They hadn't learnt more; they'd learnt the format.'"
+          "explanation": "She notes that before such tests, admission 'often depended on who you knew, so standardisation was, in part, a democratising reform'."
         },
         {
-          "q": "What does Fiona say about what tests fail to capture?",
+          "q": "What did the five-year study Fiona cited demonstrate?",
           "options": [
-            "Basic recall skills",
-            "Following procedure",
-            "Skills employers want",
-            "School comparisons"
-          ],
-          "answer": 2,
-          "explanation": "Tests handle recall and procedure well, but handle collaboration, curiosity and persistence badly, qualities employers struggle to find."
-        },
-        {
-          "q": "What approach does Fiona recommend?",
-          "options": [
-            "Rely on coursework only",
-            "Keep tests unchanged",
-            "Use school-set exams",
-            "Reduce test stakes"
-          ],
-          "answer": 3,
-          "explanation": "She argues for 'neither abolition nor the status quo': reduce what rides on any single result and combine tests with coursework."
-        },
-        {
-          "q": "What does Jonah see as the main difficulty in putting Fiona's ideas into practice?",
-          "options": [
-            "Teacher workload",
-            "Parents' attitudes",
-            "Funding new tests",
-            "Pupil motivation"
+            "Low-stakes tests lowered motivation.",
+            "High scores reflected exam drilling.",
+            "Pupils forgot material after holidays.",
+            "Coursework improved recall skills."
           ],
           "answer": 1,
-          "explanation": "Jonah: 'the hardest part is the communication. Parents have been taught for years to see a number as a verdict.'"
+          "explanation": "Gains vanished on an unfamiliar low-stakes test: 'They hadn't learnt more; they'd learnt the format.' Jonah says they 'mastered exam technique'."
         },
         {
-          "q": "How would you describe Jonah's response to Fiona's talk?",
+          "q": "According to Fiona, what do standard exams fail to measure?",
           "options": [
-            "Courteously opposed",
-            "Fully in agreement",
-            "Doubting the evidence",
-            "Broadly supportive"
+            "memorisation and basic procedure",
+            "differences between local schools",
+            "qualities sought by employers",
+            "progress over five years"
+          ],
+          "answer": 2,
+          "explanation": "She says tests capture 'collaboration, curiosity and persistence rather badly, and those are precisely the qualities employers struggle to find'."
+        },
+        {
+          "q": "What difficulty does Jonah highlight from his own experience?",
+          "options": [
+            "Teachers refuse extra coursework.",
+            "Funding new assessments is costly.",
+            "Employers ignore school grades.",
+            "Parents see scores as verdicts."
           ],
           "answer": 3,
-          "explanation": "He summarises her view fairly, agrees that leaving things as they are is hard to defend, and adds one practical reservation."
+          "explanation": "Jonah says the trickiest hurdle is parent expectations: 'Families have spent years treating one number as a final verdict on a child's ability.'"
+        },
+        {
+          "q": "What do both speakers agree on?",
+          "options": [
+            "Tests should not be scrapped.",
+            "Standardised exams hurt access.",
+            "Parents already understand scores.",
+            "The status quo works well."
+          ],
+          "answer": 0,
+          "explanation": "Fiona rejects 'total abolition' and favours a balanced mix; Jonah says he backs 'that compromise wholeheartedly' rather than scrapping exams."
+        },
+        {
+          "q": "What is the main aim of Fiona's lecture?",
+          "options": [
+            "to urge abolishing national exams",
+            "to compare global exam boards",
+            "to argue for balanced assessment",
+            "to defend current exam pressure"
+          ],
+          "answer": 2,
+          "explanation": "Fiona weighs the benefits and distortions of testing to propose reducing stakes and combining exams with coursework and teacher judgement."
         }
       ]
     },
     {
       "type": "talk",
       "title": "The gap year",
-      "context": "A professor, Ian Calder, gives a talk about gap years; a student, Nadia, then responds.",
+      "context": "A professor gives a talk about gap years. Afterwards, a student summarises it for a friend.",
       "plays": 1,
       "previewSeconds": 30,
       "speakers": [
@@ -652,83 +644,79 @@
       "script": [
         {
           "speaker": "Ian",
-          "text": "Hello, everyone. The gap year has a slightly curious reputation. To some, it's a rite of passage; to others, a year of avoidable idleness bankrolled by indulgent parents. I want to suggest that both caricatures miss the point, because what a gap year does depends almost entirely on how it is structured. Take the data first. A longitudinal study following several thousand students found that those who took a year out before university were, on average, more likely to complete their degrees and reported higher motivation in their first term. Now, I'd urge caution. The students who take gap years are often those with the resources and confidence to do so, so we may be looking at a selection effect rather than a benefit of the year itself. Researchers have tried to control for this, with partial success."
-        },
-        {
-          "speaker": "Ian",
-          "text": "What seems to matter is purposeful engagement. Students who spent the year in sustained work, whether paid employment or a long-term placement, described real gains in independence and in clarity about what they wanted to study. Those who drifted, or whose year consisted largely of short, expensive trips abroad, showed little difference from their peers. There's a certain irony here: the most photogenic gap years tend to be the least transformative. The cost is the obvious sticking point. A year without income, or worse, a year of costly travel, is simply unavailable to many. Some universities now offer deferred entry with funded placements, which strikes me as a promising way to widen who benefits. My own view, then, is that the question shouldn't be whether students should take a gap year, but what this year is for, and who gets to have one."
+          "text": "Hello, everyone. The gap year has a slightly curious reputation. To some, it's a vital rite of passage; to others, a year of avoidable idleness bankrolled by indulgent parents. Personally, I consider both caricatures miss the point, because what a gap year achieves depends almost entirely on how it is structured. Take the data first. A longitudinal study following several thousand undergraduates found that students who took a year out before university were, on average, more likely to complete their degrees and reported higher motivation during their first term. Now, I'd urge caution here. The students who take gap years are frequently those who already possess the financial resources and personal confidence to do so, meaning we may be observing a selection effect rather than a benefit of the year itself. Researchers have tried to control for background, with only partial success. What truly seems to matter is purposeful engagement. Students who spent the year in sustained work, whether paid employment or a long-term placement, described real gains in independence and genuine clarity about what they wanted to study. By contrast, those who drifted, or whose year consisted largely of short, expensive trips abroad, showed little measurable difference from their peers. There is a certain irony here: the most photogenic gap years tend to be the least transformative. Cost remains the obvious sticking point. A year without income, or worse, a year of costly travel, is simply unavailable to many young people. Several universities now offer deferred entry paired with funded placements, which is an initiative I strongly support to widen who benefits. Ultimately, the question shouldn't be whether students take a gap year, but what that year is for and who gets one."
         },
         {
           "speaker": "Nadia",
-          "text": "Thank you, Ian. I took a gap year myself, so I found that fascinating. If I'm following, you're not against gap years, but you're sceptical of the claim that they automatically produce better students, since those who take them may have had advantages already. And you'd say what counts is sustained, purposeful activity rather than travel for its own sake. What struck me was your last point about access. In my case, I worked in a warehouse for ten months, which was hardly glamorous, but it did exactly what you describe. It's a pity that kind of year doesn't get talked about, because it's the version most students could realistically manage."
+          "text": "Hey, let me tell you about Professor Ian Calder's lecture on gap years earlier today, because it felt refreshingly realistic and down to earth. He opened by challenging the two usual stereotypes: either a magical year of self-discovery or a lazy holiday bankrolled by wealthy parents. Instead, he argued that everything really depends on what you actually choose to do with the time. He cited a big long-term study showing gap-year students tended to finish their university degrees at higher rates and felt noticeably more motivated early on. Still, he warned listeners not to read too much into that raw headline number, since people who take a year out often come from more confident, financially comfortable backgrounds in the first place. What really stood out to me in his talk was the sharp contrast between structured commitment and drifting aimlessly. Students who worked steadily or completed a proper placement came back much more independent and certain about their degree choice, whereas people just doing brief, pricey tourist trips didn't gain nearly as much. I couldn't agree more with that point. Before starting my own course, I worked full-time in a busy warehouse for ten months, and although it wasn't glamorous at all, it gave me the exact focus and practical independence he described. It's a real shame ordinary working gap years get ignored in glossy university brochures. He also tackled the financial barrier, explaining that a year without pay locks lots of young people out, so he's keen on universities offering funded placements alongside deferred entry. I share his view completely on that: widening fair access matters far more than debating gap years in theory."
         }
       ],
       "questions": [
         {
           "q": "What is Ian's main purpose in his opening remarks?",
           "options": [
-            "To question stereotypes",
-            "To condemn gap years",
-            "To defend gap years",
-            "To reject some research"
+            "to challenge stereotypes",
+            "to condemn expensive travel",
+            "to defend wealthy students",
+            "to reject recent data"
           ],
           "answer": 0,
-          "explanation": "'Both caricatures miss the point': what a gap year does depends on how it is structured."
+          "explanation": "He says 'both caricatures miss the point, because what a gap year achieves depends almost entirely on how it is structured'."
         },
         {
-          "q": "Why does Ian urge caution about the study's findings?",
+          "q": "Why does Ian urge caution about the longitudinal study?",
           "options": [
-            "The sample was small",
-            "Motivation is hard to rate",
-            "Selection may explain it",
-            "No controls were used"
+            "The student sample was small.",
+            "Advantages may explain the results.",
+            "Motivation is impossible to measure.",
+            "Researchers ignored degree completion."
           ],
-          "answer": 2,
-          "explanation": "Students who take gap years 'have the resources and confidence', so it may be 'a selection effect'. Researchers did try to control for it."
+          "answer": 1,
+          "explanation": "Students taking gap years often already have 'financial resources and personal confidence', suggesting a 'selection effect'."
         },
         {
           "q": "What does Ian mean by 'the most photogenic gap years tend to be the least transformative'?",
           "options": [
-            "Travellers enjoy it less",
-            "Work looks dull but pays",
-            "Showy trips do little good",
-            "Photographers learn less"
+            "Travellers take too many photos.",
+            "Paid jobs look dull online.",
+            "Showy trips bring little growth.",
+            "Photography courses lack clear aims."
           ],
           "answer": 2,
-          "explanation": "'Photogenic' means good-looking: short, expensive trips abroad 'showed little difference from their peers'."
+          "explanation": "Short, expensive trips abroad 'showed little measurable difference from their peers', unlike sustained work or placements."
         },
         {
-          "q": "How does Ian suggest access to gap years could be widened?",
+          "q": "What personal experience does Nadia add in her summary?",
           "options": [
-            "Funded placements",
-            "Lower tuition fees",
-            "Travel grants",
-            "Entry rules"
-          ],
-          "answer": 0,
-          "explanation": "'Some universities now offer deferred entry with funded placements, which strikes me as a promising way to widen who benefits.'"
-        },
-        {
-          "q": "What does Nadia imply by describing her warehouse job as 'hardly glamorous'?",
-          "options": [
-            "She regrets not travelling",
-            "It was valuable anyway",
-            "It taught her nothing",
-            "Placements suit few"
-          ],
-          "answer": 1,
-          "explanation": "'Hardly glamorous, but it did exactly what you describe': worthwhile despite lacking glamour."
-        },
-        {
-          "q": "What can be inferred about Ian's closing question?",
-          "options": [
-            "He thinks all should go",
-            "He finds the data conclusive",
-            "He cannot make up his mind",
-            "He prizes purpose and access"
+            "doing a funded university placement",
+            "regretting not travelling abroad",
+            "struggling during her first term",
+            "working months in a warehouse"
           ],
           "answer": 3,
-          "explanation": "He says the question should be 'what this year is for, and who gets to have one', not yes or no."
+          "explanation": "Nadia says: 'I worked full-time in a warehouse for ten months, and although it wasn't glamorous at all, it gave me exactly the focus and independence he described.'"
+        },
+        {
+          "q": "What do both speakers agree on?",
+          "options": [
+            "Funded placements could widen access.",
+            "Tourist trips build independence.",
+            "Every student needs a year off.",
+            "University brochures describe work well."
+          ],
+          "answer": 0,
+          "explanation": "Ian strongly supports 'deferred entry paired with funded placements' to widen access, and Nadia says 'I share his view completely on that'."
+        },
+        {
+          "q": "How is Ian's talk structured?",
+          "options": [
+            "from travel stories to costs",
+            "from stereotypes to access",
+            "from school grades to careers",
+            "from complaints to university rules"
+          ],
+          "answer": 1,
+          "explanation": "Ian moves from opening stereotypes to data caveats, purposeful work versus trips, and finally financial barriers and funded access."
         }
       ]
     }

@@ -273,19 +273,19 @@
       "script": [
         {
           "speaker": "Daniel",
-          "text": "Right, so, did you see the email from HR? They want us all in three days a week from January."
+          "text": "Did you see the email from HR? They want us in three days a week from January."
         },
         {
           "speaker": "Priya",
-          "text": "I did, yeah. Honestly, I wasn't surprised. They've been dropping hints since the summer, haven't they?"
+          "text": "I did, yeah. Honestly, I wasn't surprised. They've been dropping hints since summer, haven't they?"
         },
         {
           "speaker": "Daniel",
-          "text": "Hints? It was more like a sledgehammer. 'Collaboration thrives on proximity.' I mean, come on. We've delivered the Hartley project from our kitchen tables for two years and nobody's complained about the results."
+          "text": "More like a sledgehammer. 'Collaboration thrives on proximity.' We've delivered the Hartley project from home for two years and nobody's complained about the results."
         },
         {
           "speaker": "Priya",
-          "text": "Well, to be fair, I think the results are only half the story for them. Leadership keeps going on about culture, and I can see where they're coming from. Since Callum joined in March I've barely spoken to him except through a screen, and I've no idea whether he's coping or drowning."
+          "text": "Well, results are only half the story for them. Leadership keeps talking about culture, and I see their point. Since Callum joined in March I've barely spoken to him except on screen, and I've no idea whether he's coping or drowning."
         },
         {
           "speaker": "Daniel",
@@ -293,27 +293,27 @@
         },
         {
           "speaker": "Priya",
-          "text": "Mm, but would you? It's so much easier to miss things on a video call. Someone's camera's off, they say 'fine, fine', and you move on. In an office you'd catch the sigh, the untouched lunch..."
+          "text": "Mm, would you? It's so much easier to miss things on a video call. Someone's camera's off, they say 'fine', and you move on. In an office you'd catch the sigh, the untouched lunch."
         },
         {
           "speaker": "Daniel",
-          "text": "Hmm. Okay, that's fair, I'll give you that. But what about the commute? Ninety minutes each way for me. That's three hours of my day gone, and for what? So I can sit in a room and message the person two desks away?"
+          "text": "Okay, I'll give you that. But what about the commute? Ninety minutes each way for me, three hours gone, just to sit in a room and message someone two desks away."
         },
         {
           "speaker": "Priya",
-          "text": "Ha! Okay, I'm not going to defend the commute. Mine's shorter, so I'm biased. What I'd actually like is some say in which days. If it's Monday, Wednesday, Friday for everyone, the office will be heaving on those days and deserted on the others, which rather defeats the point."
+          "text": "Ha! I'm not defending the commute. Mine's shorter, so I'm biased. What I'd actually like is some say in which days. If everyone picks Monday, Wednesday, Friday, the office will be heaving then and deserted otherwise, which rather defeats the point."
         },
         {
           "speaker": "Daniel",
-          "text": "Right, and that's the bit that really gets me. Nobody's been consulted. Apparently there's a 'feedback window' open until Friday, but I suspect the decision's already been made."
+          "text": "Right, and nobody's been consulted. There's a 'feedback window' until Friday, though I suspect the decision's already made."
         },
         {
           "speaker": "Priya",
-          "text": "Perhaps. Still, I think it's worth putting something in writing. If enough of us suggest staggered days, or anchor days for each team, they might budge. It's cheaper than losing people."
+          "text": "Perhaps. Still, it's worth putting something in writing. Suggesting staggered days or team anchor days might make them budge. It's cheaper than losing staff."
         },
         {
           "speaker": "Daniel",
-          "text": "You're more optimistic than I am. But all right, I'll draft something tonight. You'll look it over?"
+          "text": "You're more optimistic than me. All right, I'll draft something tonight. You'll look it over?"
         },
         {
           "speaker": "Priya",
@@ -338,7 +338,7 @@
             "They are more tiring than meetings",
             "Staff hide poor work on camera",
             "They make building trust harder",
-            "Struggling staff are easier to miss"
+            "Problems are easier to miss"
           ],
           "answer": 3,
           "explanation": "Priya: 'It's so much easier to miss things on a video call... In an office you'd catch the sigh, the untouched lunch.'"
@@ -348,11 +348,11 @@
           "options": [
             "Staff would refuse to attend",
             "Attendance would cost too much",
-            "It would undermine togetherness",
-            "Nobody could work in the crowd"
+            "Togetherness would suffer",
+            "Managers could not monitor anyone"
           ],
           "answer": 2,
-          "explanation": "If everyone attends the same days, 'the office will be heaving on those days and deserted on the others', so the benefits of being together are lost on the other days."
+          "explanation": "If everyone picks the same days, 'the office will be heaving then and deserted otherwise', so the benefits of being together are lost on the other days."
         },
         {
           "q": "What does Priya recommend doing about the policy?",
@@ -363,7 +363,7 @@
             "Send a constructive written reply"
           ],
           "answer": 3,
-          "explanation": "Priya: 'it's worth putting something in writing... staggered days, or anchor days... Just keep it constructive. If it reads like a rant, it'll go straight in the bin.'"
+          "explanation": "Priya: 'it's worth putting something in writing. Suggesting staggered days or team anchor days... Just keep it constructive. If it reads like a rant, it'll go straight in the bin.'"
         }
       ]
     },
@@ -390,11 +390,11 @@
       "script": [
         {
           "speaker": "Helen",
-          "text": "Welcome to Working Lives. Today, the gig economy, a term that's been stretched so far it now covers everything from food couriers to freelance copywriters. With me are Marcus Okafor, who researches labour markets, and Sofia Reyes, who spent six years delivering by bike and now coordinates a couriers' association. Marcus, let's begin with you. Is 'flexibility' the right word for what these platforms offer?"
+          "text": "Welcome to Working Lives. Today, the gig economy, a term stretched so far it now covers everything from food couriers to freelance copywriters. With me are Marcus Okafor, who researches labour markets, and Sofia Reyes, who spent six years delivering by bike and now coordinates a couriers' association. Marcus, is 'flexibility' the right word for what these platforms offer?"
         },
         {
           "speaker": "Marcus",
-          "text": "It's the right word, but it's often only half the sentence. Flexibility for whom? Yes, a driver can log on at ten at night or at six in the morning, and surveys consistently show people value that. But the platform's algorithm flexes too. It adjusts pay, allocates jobs, penalises declined orders, all in ways the worker can't see. So the freedom is real, it's just lopsided."
+          "text": "It's the right word, but often only half the sentence. Flexibility for whom? Yes, a driver can log on at ten at night or six in the morning, and surveys show people value that. Yet the platform's algorithm flexes too. It adjusts pay, allocates jobs, penalises declined orders, all in ways the worker can't see. So the freedom is real, it's just lopsided."
         },
         {
           "speaker": "Helen",
@@ -402,23 +402,23 @@
         },
         {
           "speaker": "Sofia",
-          "text": "Entirely. I'd add that the freedom to choose your hours is a bit hollow when the busiest, best-paid slots go to people with the highest ratings. So you end up working Friday night in the rain to protect your score. Nobody orders you to, but, well, you do it."
+          "text": "Entirely. I'd add that the freedom to choose your hours feels hollow when the busiest, best-paid slots go to people with the highest ratings. So you end up working Friday night in the rain to protect your score. Nobody orders you to, but, well, you do it."
         },
         {
           "speaker": "Marcus",
-          "text": "That's what we'd call managed autonomy. Nominally independent, practically supervised."
+          "text": "That's what we call managed autonomy. Nominally independent, practically supervised."
         },
         {
           "speaker": "Helen",
-          "text": "Which brings us to the legal question. Several courts in Europe have ruled that some of these workers are, in effect, employees. Marcus, is reclassification the answer?"
+          "text": "Which brings us to the legal question. Several European courts have ruled that some workers are, in effect, employees. Marcus, is reclassification the answer?"
         },
         {
           "speaker": "Marcus",
-          "text": "It's an answer, not the answer. Reclassification brings sick pay, a minimum wage, pension contributions, all of which matter enormously. But the platforms warn it will mean fewer jobs, and I don't think we should dismiss that outright. After Spain's rider law, a number of firms did trim their workforce. On the other hand, the evidence is nowhere near conclusive, and some of those firms were simply shifting costs onto workers' shoulders."
+          "text": "It's an answer, not the answer. Reclassification brings sick pay, minimum wage, pension contributions, which matter enormously. Platforms warn it means fewer jobs, and we shouldn't dismiss that outright. After Spain's rider law, several firms trimmed their workforce. Yet the evidence is nowhere near conclusive, and some firms were simply shifting costs onto workers' shoulders."
         },
         {
           "speaker": "Sofia",
-          "text": "Can I come in here? I get tired of hearing 'fewer jobs' as though they were jobs worth having. Once you subtract fuel, repairs and the unpaid waiting between orders, many of us were earning below the minimum. A smaller number of properly paid roles isn't obviously worse."
+          "text": "Can I come in here? I get tired of hearing 'fewer jobs' as though they were jobs worth having. Once you subtract fuel, repairs and unpaid waiting between orders, many of us were earning below the minimum. Fewer properly paid roles isn't obviously worse."
         },
         {
           "speaker": "Helen",
@@ -426,11 +426,11 @@
         },
         {
           "speaker": "Sofia",
-          "text": "Of course, and that's what many campaigners overlook. Plenty of students and parents use the apps as a stopgap and don't want a contract. What they want is transparency. Tell me how you calculate my pay, tell me why I was deactivated, and let me appeal to a human being."
+          "text": "Of course, and campaigners often overlook that. Plenty of students and parents use apps as a stopgap and don't want a contract. What they want is transparency: tell me how you calculate pay, why I was deactivated, and let me appeal to a human being."
         },
         {
           "speaker": "Marcus",
-          "text": "I'd go further. A middle category, a sort of 'dependent contractor' status with basic protections but retained flexibility, exists in Canada and has been floated in the UK."
+          "text": "I'd go further. A middle 'dependent contractor' category, with basic protections and retained flexibility, exists in Canada and has been floated in the UK."
         },
         {
           "speaker": "Helen",
@@ -438,23 +438,23 @@
         },
         {
           "speaker": "Marcus",
-          "text": "There's always a risk. Firms will test the boundaries, which is why enforcement matters at least as much as the definition itself."
+          "text": "There's always a risk. Firms will test boundaries, which is why enforcement matters at least as much as the definition itself."
         },
         {
           "speaker": "Sofia",
-          "text": "And why workers need to organise. Legislation is just paper if nobody holds the platforms to it."
+          "text": "And why workers need to organise. Legislation is just paper if nobody holds platforms to it."
         },
         {
           "speaker": "Helen",
-          "text": "A final thought from each of you. Where do you see this in ten years?"
+          "text": "A final thought: where do you see this in ten years?"
         },
         {
           "speaker": "Marcus",
-          "text": "Honestly? I think the model spreads. Not just couriers, but nursing agencies, legal work, even teaching. So the rules we write now will set the precedent."
+          "text": "Honestly? I think the model spreads, from couriers to nursing agencies, legal work, even teaching. So the rules we write now set the precedent."
         },
         {
           "speaker": "Sofia",
-          "text": "I hope it's properly regulated by then. Otherwise we'll have a generation who've never had a single day of paid holiday."
+          "text": "I hope it's properly regulated by then. Otherwise we'll have a generation who've never had paid holiday."
         },
         {
           "speaker": "Helen",
@@ -465,10 +465,10 @@
         {
           "q": "What is Marcus's main point about the flexibility platforms offer?",
           "options": [
-            "It is lopsided towards platforms",
+            "It benefits platforms more",
             "Workers see it as an illusion",
             "Surveys overstate its value",
-            "Only workers with other income like it"
+            "Only part-timers really like it"
           ],
           "answer": 0,
           "explanation": "'the platform's algorithm flexes too... So the freedom is real, it's just lopsided.'"
@@ -504,7 +504,7 @@
             "Serious, though far from proven"
           ],
           "answer": 3,
-          "explanation": "'I don't think we should dismiss that outright... the evidence is nowhere near conclusive.'. He adds that some firms were just shifting costs, so Spain does not prove it."
+          "explanation": "'we shouldn't dismiss that outright... the evidence is nowhere near conclusive.' He adds that some firms were simply shifting costs, so Spain does not prove it."
         },
         {
           "q": "What is Sofia's objection to the argument that reclassification means fewer jobs?",
@@ -515,7 +515,7 @@
             "Fewer jobs mean less competition"
           ],
           "answer": 2,
-          "explanation": "'Once you subtract fuel, repairs and the unpaid waiting... many of us were earning below the minimum.'"
+          "explanation": "'Once you subtract fuel, repairs and unpaid waiting... many of us were earning below the minimum.'"
         },
         {
           "q": "What do Sofia and Marcus agree on towards the end?",
@@ -526,14 +526,14 @@
             "Campaigners overrate transparency"
           ],
           "answer": 0,
-          "explanation": "Marcus: 'enforcement matters at least as much as the definition'; Sofia: 'Legislation is just paper if nobody holds the platforms to it.'. Marcus predicts the model will spread, not disappear."
+          "explanation": "Marcus: 'enforcement matters at least as much as the definition'; Sofia: 'Legislation is just paper if nobody holds platforms to it.' Marcus predicts the model will spread, not disappear."
         }
       ]
     },
     {
       "type": "talk",
       "title": "Rethinking the digital detox",
-      "context": "A psychologist gives a talk on digital detoxes, followed by a comment from the event chair.",
+      "context": "A psychologist gives a talk on digital detoxes. Afterwards, a colleague summarises the talk for a friend.",
       "plays": 1,
       "previewSeconds": 30,
       "speakers": [
@@ -549,102 +549,86 @@
       "script": [
         {
           "speaker": "Dr Brandt",
-          "text": "Good afternoon. I'd like to talk about the digital detox, a phrase so fashionable that it is now sold to us as weekend packages at lakeside retreats. My argument today is that the idea captures something real, but frames it in a misleading way."
-        },
-        {
-          "speaker": "Dr Brandt",
-          "text": "Studies in which people abstain from social media for a few weeks generally report modest improvements in mood and a reduction in anxiety. But notice the word 'modest'. Several larger trials found effects so small that they barely survived statistical scrutiny, and a notable proportion of participants reported feeling left out, which cancels some of the benefit."
-        },
-        {
-          "speaker": "Dr Brandt",
-          "text": "The deeper problem, I'd suggest, is the metaphor. 'Detox' implies that technology is a toxin, something to be purged from the body. But what actually distinguishes people who feel in control of their devices from those who don't is not quantity of use, but intention. Someone who spends three hours video-calling a distant grandmother is in a very different position from someone who spends three hours scrolling, half-asleep, through content they will have forgotten by breakfast."
-        },
-        {
-          "speaker": "Dr Brandt",
-          "text": "This is why I'm sceptical of heroic, one-off abstinence. It resembles crash dieting: dramatic, short-lived, and followed by a rebound. Participants in one study returned to their previous screen time within a fortnight. Far more promising are small structural changes: switching off non-essential notifications, keeping the phone out of the bedroom. Employers have a role here too. If a company expects replies at ten p.m., an individual's willpower hardly stands a chance."
-        },
-        {
-          "speaker": "Dr Brandt",
-          "text": "So, to conclude: instead of asking 'how do I escape my phone?', ask 'what do I want my phone to do for me, and what has it quietly been doing instead?' Thank you."
+          "text": "Good afternoon. I'd like to talk about the digital detox, a phrase so fashionable that it is now sold to us as weekend packages at lakeside retreats. Personally, I consider the concept captures something genuine, yet frames it in a misleading way. Studies in which people abstain from social media for a few weeks generally report modest improvements in mood and reduced anxiety. But notice the word 'modest'. Several larger trials found benefits so slight that they barely survived statistical scrutiny, and a notable proportion of participants reported feeling left out, which cancels much of the gain. The deeper problem, I'd suggest, lies in the metaphor itself. 'Detox' implies that technology is a toxin to be purged from the body. Yet what distinguishes people who feel in control of their devices from those who don't is not quantity of use, but intention. Someone who spends three hours video-calling a distant grandmother is in a very different position from someone who spends three hours scrolling, half-asleep, through content forgotten by breakfast. That is why I remain sceptical of heroic, one-off abstinence. It resembles crash dieting: dramatic, short-lived, and almost always followed by a rebound. In fact, participants in one study returned to their previous screen time within a fortnight. One approach I support far more strongly involves small structural changes: switching off non-essential notifications, or keeping phones out of the bedroom. Employers carry responsibility here as well. If a company expects replies at ten p.m., an individual's willpower hardly stands a chance. So, to conclude: rather than asking 'how do I escape my phone?', ask 'what do I want my phone to do for me, and what has it quietly been doing instead?' Thank you."
         },
         {
           "speaker": "Tom",
-          "text": "Thanks. So if I've understood correctly, Dr Brandt isn't denying that people feel better with less screen time, but she's saying the evidence for dramatic detoxes is thin, and that the toxin metaphor misses the point, which is whether use is deliberate or compulsive. She compares a retreat to a crash diet, because people slip straight back into old habits. What she'd prefer is modest, lasting adjustments, with employers sharing responsibility. I'd add that I'm slightly less convinced by the notifications advice; for some jobs, being reachable is simply the job. But her closing question is one I'll be asking myself tonight."
+          "text": "Hey, let me fill you in on that psychology lecture I went to this afternoon. It was on digital detoxes, and honestly, it made a lot of sense. So, Dr Brandt started by pointing out that going completely offline for a weekend has become a trendy commercial product, even though the research behind it is pretty thin. When people give up social media for a few weeks, any mood boost is usually minor, and larger studies found that plenty of participants actually felt isolated and left out, which undermined the whole benefit. What I found really convincing was her criticism of the word 'detox'. Treating tech like poison misses the real issue, which isn't simply how many hours you spend online, but why you're using your phone in the first place. For example, spending an evening video-calling family abroad is completely different from mindlessly scrolling half-asleep before bed. I completely agree with her on that, because I've definitely wasted late nights doing the second one. She also compared big weekend unplugging breaks to crash diets, pointing out that people bounce straight back to their old screen habits within two weeks. Instead, she favours practical daily tweaks, like leaving your phone outside the bedroom overnight, which I've actually started doing myself and it genuinely helps my sleep. Where I'm slightly less convinced is her advice on turning off notifications; in some client-facing jobs, staying reachable is simply part of the role, so it isn't always realistic. Still, I definitely share her view that employers shouldn't expect late-night replies. Overall, her core message was about using devices deliberately rather than trying to escape them."
         }
       ],
       "questions": [
         {
-          "q": "What does Dr Brandt find misleading about the word 'detox'?",
+          "q": "What did larger studies on quitting social media show?",
           "options": [
-            "It suggests effects are temporary",
-            "It exaggerates time spent online",
-            "It makes quitting sound easy",
-            "It implies technology is poison"
-          ],
-          "answer": 3,
-          "explanation": "'Detox implies that technology is a toxin... What actually distinguishes people... is not quantity of use, but intention.'"
-        },
-        {
-          "q": "Why does she mention video-calling a grandmother?",
-          "options": [
-            "To show equal hours differ in use",
-            "To show elderly benefit most",
-            "To argue calls beat social media",
-            "To show habits form in childhood"
+            "Gains were small and mixed.",
+            "Anxiety rose sharply for users.",
+            "Users slept much better.",
+            "People stayed offline for months."
           ],
           "answer": 0,
-          "explanation": "She contrasts three hours with a grandmother with three hours of half-asleep scrolling to make the point that intention matters."
+          "explanation": "Dr Brandt says larger trials found 'benefits so slight' and many felt 'left out', which Tom echoes: 'any mood boost is usually minor' and people 'felt isolated'."
         },
         {
-          "q": "What did the larger trials of social media abstinence find?",
+          "q": "Why does Dr Brandt mention video-calling a grandmother?",
           "options": [
-            "Anxiety rose during abstinence",
-            "Inconsistent results, no conclusion",
-            "Small benefits, partly cancelled",
-            "Marked mood gains in heavy users"
-          ],
-          "answer": 2,
-          "explanation": "'effects so small that they barely survived statistical scrutiny, and a notable proportion... reported feeling left out.'"
-        },
-        {
-          "q": "Why does she compare detoxes to crash dieting?",
-          "options": [
-            "Both are sold by profiting firms",
-            "Both fade quickly, then rebound",
-            "Both harm health if prolonged",
-            "Both need expert supervision"
+            "to show older people like tech",
+            "to contrast purposeful and idle use",
+            "to argue calls beat text messages",
+            "to prove that three hours is excessive"
           ],
           "answer": 1,
-          "explanation": "'dramatic, short-lived, and followed by a rebound... returned to their previous screen time within a fortnight.'"
+          "explanation": "She contrasts three hours calling a grandmother with three hours of half-asleep scrolling to show 'what distinguishes people... is not quantity of use, but intention'."
         },
         {
-          "q": "What does she say about the responsibility of employers?",
+          "q": "What is Dr Brandt's view on strict digital detoxes?",
           "options": [
-            "They should ban evening messages",
-            "They can make willpower futile",
-            "They should fund detox retreats",
-            "They ignore staff phone use"
-          ],
-          "answer": 1,
-          "explanation": "'If a company expects replies at ten p.m., an individual's willpower hardly stands a chance.'"
-        },
-        {
-          "q": "What reservation does Tom express?",
-          "options": [
-            "She underrates social media addiction",
-            "The diet comparison is unfair",
-            "Notification advice suits few jobs",
-            "Employers will never share blame"
+            "Firms should fund retreats.",
+            "People should take them monthly.",
+            "They are short-lived and ineffective.",
+            "They build lasting willpower."
           ],
           "answer": 2,
-          "explanation": "Tom: 'I'm slightly less convinced by the notifications advice; for some jobs, being reachable is simply the job.'"
+          "explanation": "She says she is 'sceptical of heroic, one-off abstinence' and compares it to 'crash dieting: dramatic, short-lived, and almost always followed by a rebound'."
+        },
+        {
+          "q": "What reservation does Tom express about Dr Brandt's advice?",
+          "options": [
+            "Her closing question is unclear.",
+            "Phone-free bedrooms rarely work.",
+            "The diet comparison feels unfair.",
+            "Some jobs demand availability."
+          ],
+          "answer": 3,
+          "explanation": "Tom says: 'Where I'm slightly less convinced is her advice on turning off notifications; in some client-facing jobs, staying reachable is simply part of the role.'"
+        },
+        {
+          "q": "What do both speakers agree on?",
+          "options": [
+            "Retreats reduce daily stress.",
+            "Purpose matters more than time.",
+            "Firms should ban work phones.",
+            "Notifications always ruin sleep."
+          ],
+          "answer": 1,
+          "explanation": "Dr Brandt argues 'intention' matters rather than 'quantity of use', and Tom says 'I completely agree with her on that'."
+        },
+        {
+          "q": "What is the main aim of the lecture?",
+          "options": [
+            "to question long digital fasts",
+            "to propose workplace email laws",
+            "to criticise social media firms",
+            "to compare screen-time apps"
+          ],
+          "answer": 0,
+          "explanation": "Dr Brandt questions the 'digital detox' metaphor and 'one-off abstinence', arguing instead for deliberate use and small structural changes."
         }
       ]
     },
     {
       "type": "talk",
       "title": "Will robots take our jobs?",
-      "context": "An economist gives a talk on automation and employment, followed by a response from a conference organiser.",
+      "context": "An economist gives a talk on automation and employment. Afterwards, an attendee summarises it for a friend.",
       "plays": 1,
       "previewSeconds": 30,
       "speakers": [
@@ -660,95 +644,79 @@
       "script": [
         {
           "speaker": "Professor Menon",
-          "text": "Every few years a headline announces that robots are coming for half of all jobs, and every few years the prediction is quietly revised. I'd like to suggest that this oscillation tells us something: that we are consistently better at imagining what technology will destroy than what it will create."
-        },
-        {
-          "speaker": "Professor Menon",
-          "text": "Take the much-cited study from 2013 which estimated that nearly half of occupations in the United States were at high risk of computerisation. It was widely quoted and rarely read. What it actually assessed was whether tasks could technically be automated, not whether employers would find it profitable, legal or socially acceptable to do so. Later analyses, looking at tasks rather than whole occupations, arrived at a figure closer to one in ten."
-        },
-        {
-          "speaker": "Professor Menon",
-          "text": "That's my first point: jobs are bundles of tasks. A radiologist doesn't only read scans. She consults with surgeons, reassures anxious patients, and decides what to do when an image is ambiguous. Software may absorb the first activity while the job itself shifts and, in some cases, expands. Think of bank tellers. When cash machines arrived, many predicted their disappearance. In fact, for two decades the number of tellers in the United States held steady, because cheaper branches meant more branches, and the work moved towards advice and sales."
-        },
-        {
-          "speaker": "Professor Menon",
-          "text": "I don't want to be glib, though. My second point is distribution. Aggregate numbers can hide enormous pain. A warehouse worker in her fifties whose role is automated does not become a data analyst simply because the economy has, on average, created analyst roles. The costs of transition fall on specific people in specific places, and history, from the handloom weavers onwards, suggests those costs can last a generation."
-        },
-        {
-          "speaker": "Professor Menon",
-          "text": "So the policy question isn't whether work will vanish. It's who pays for the shift, and how quickly retraining can be made real rather than rhetorical. If we get that wrong, the optimists will have been right about the economy and wrong about society. Thank you."
+          "text": "Every few years a headline announces that robots are coming for half of all jobs, and every few years the prediction is quietly revised. Personally, I consider this oscillation tells us something important: we are consistently better at imagining what technology will destroy than what it will create. Take the much-cited 2013 study estimating that nearly half of United States occupations were at high risk of computerisation. It was widely quoted yet rarely read. What it actually assessed was whether tasks could technically be automated, not whether employers would find it profitable, legal or socially acceptable to do so. Later analyses, looking at tasks rather than whole occupations, arrived at a figure closer to one in ten. That brings me to my first point: jobs are bundles of tasks. A radiologist doesn't only read scans. She consults with surgeons, reassures anxious patients, and decides what to do when an image is ambiguous. Software may absorb the first activity while the job itself shifts and even expands. Think of bank tellers. When cash machines arrived, many predicted their disappearance. Yet for two decades teller numbers in the United States held steady, because cheaper branches meant more branches, and the work shifted towards advice and sales. I don't want to sound glib, however. My second point, and one I support emphasising strongly, is distribution. Aggregate numbers can hide enormous pain. A warehouse worker in her fifties whose role is automated doesn't become a data analyst simply because the economy has, on average, created analyst roles. Transition costs fall on specific people in specific places, and history suggests those costs can last a generation. So the real policy question isn't whether work will vanish, but who pays for the shift and how quickly retraining becomes real. Thank you."
         },
         {
           "speaker": "Laura",
-          "text": "Thank you, Professor Menon. That was a useful corrective. What I took from it is that the frightening numbers come from confusing what's technically possible with what will actually happen, and that thinking in terms of tasks rather than whole jobs gives a much less dramatic picture. The bank tellers example was interesting, since the machines changed the job rather than ending it. But he was careful to add that averages are cold comfort for individuals, particularly older workers, who bear the cost of change. I suppose what's left unanswered is what meaningful retraining would look like in practice, and I'd have liked to hear more on that."
+          "text": "I've just come from Professor Menon's talk on automation and employment, and it really made me rethink those scary headlines. He began by noting that forecasts about robots wiping out half of all jobs get quietly revised every few years, simply because we're much worse at picturing new roles than lost ones. For instance, he criticised that famous 2013 report everyone quotes. Apparently, it only tested whether tasks were technically doable by machines, ignoring whether automating them would even make financial, legal or social sense. Newer research focusing on individual tasks puts the actual risk closer to ten per cent. That perspective, treating a job as a mix of separate activities rather than one fixed block, makes complete sense to me. He used radiologists reading scans and bank tellers as examples: cash machines didn't eliminate tellers, because cheaper branches meant banks opened more of them and staff moved into customer advice. We've seen something quite similar in my own university department, where automated scheduling simply freed up administrators for proper student support. Still, I was relieved he didn't paint an overly rosy picture. He stressed that national averages can disguise genuine hardship for specific communities, especially older workers in physical jobs who can't just retrain overnight into tech careers. I completely share his concern there, because history shows those economic transitions can hurt families for decades. What I felt was missing from the lecture, though, was any concrete detail on what effective retraining programmes should actually look like in practice. Overall, his main message was that policy shouldn't panic about work disappearing, but focus fairly on who bears the cost of change."
         }
       ],
       "questions": [
         {
-          "q": "Why does the speaker mention the repeatedly revised headlines?",
+          "q": "What flaw did the 2013 automation study have?",
           "options": [
-            "To suggest forecasts miss new jobs",
-            "To show reporters exaggerate findings",
-            "To claim automation never harms jobs",
-            "To show governments ignore experts"
+            "It ignored cost and legality.",
+            "It examined too few industries.",
+            "It underestimated software speed.",
+            "It looked at one profession only."
           ],
           "answer": 0,
-          "explanation": "'we are consistently better at imagining what technology will destroy than what it will create.'"
+          "explanation": "Professor Menon says it assessed 'whether tasks could technically be automated, not whether employers would find it profitable, legal or socially acceptable'."
         },
         {
-          "q": "What criticism does he make of the 2013 study?",
+          "q": "Why does Professor Menon mention bank tellers?",
           "options": [
-            "Its occupation sample was too small",
-            "Its machine assumptions were outdated",
-            "Its figures were deliberately inflated",
-            "It confused possible with likely"
-          ],
-          "answer": 3,
-          "explanation": "It 'assessed whether tasks could technically be automated, not whether employers would find it profitable, legal or socially acceptable.'"
-        },
-        {
-          "q": "What is the purpose of the radiologist example?",
-          "options": [
-            "To prove doctors cannot be replaced",
-            "To show jobs contain many tasks",
-            "To show scan software is unreliable",
-            "To show patients prefer human doctors"
+            "to warn of machine errors",
+            "to show tasks shift within jobs",
+            "to explain branch closures",
+            "to praise bank training"
           ],
           "answer": 1,
-          "explanation": "'A radiologist doesn't only read scans... Software may absorb the first activity while the job itself shifts.'"
+          "explanation": "When cash machines arrived, teller numbers held steady because 'cheaper branches meant more branches, and the work shifted towards advice and sales'."
         },
         {
-          "q": "Why did the number of bank tellers hold steady?",
+          "q": "What concerns Professor Menon most about economic transition?",
           "options": [
-            "The law required tellers be kept",
-            "Customers distrusted cash machines",
-            "Tellers moved to other industries",
-            "More branches and changed work"
-          ],
-          "answer": 3,
-          "explanation": "'cheaper branches meant more branches, and the work moved towards advice and sales.'"
-        },
-        {
-          "q": "What does he mean by saying optimists could be 'right about the economy and wrong about society'?",
-          "options": [
-            "Growth will be slower than predicted",
-            "Society will gain, the economy won't",
-            "Growth may hide real hardship",
-            "Experts will disagree on the outcome"
+            "productivity slowing down",
+            "firms refusing software",
+            "groups bearing lasting hardship",
+            "graduates lacking digital skills"
           ],
           "answer": 2,
-          "explanation": "'Aggregate numbers can hide enormous pain... The costs of transition fall on specific people in specific places.'"
+          "explanation": "He says 'Aggregate numbers can hide enormous pain' and 'Transition costs fall on specific people in specific places... those costs can last a generation'."
         },
         {
-          "q": "What does Laura feel was missing from the talk?",
+          "q": "What did Laura feel was missing from the talk?",
           "options": [
-            "Detail on how retraining would work",
-            "Evidence on which jobs are riskiest",
-            "Any discussion of historical examples",
-            "Any mention of older workers' costs"
+            "examples from universities",
+            "evidence from the health sector",
+            "older workers' difficulties",
+            "practical retraining details"
+          ],
+          "answer": 3,
+          "explanation": "Laura says: 'What I felt was missing from the lecture, though, was any concrete detail on what effective retraining programmes should actually look like in practice.'"
+        },
+        {
+          "q": "What do both speakers agree on?",
+          "options": [
+            "Viewing jobs as tasks helps.",
+            "Automation harms younger staff.",
+            "Machines cut branch numbers.",
+            "Retraining rarely works well."
           ],
           "answer": 0,
-          "explanation": "Laura: 'what's left unanswered is what meaningful retraining would look like in practice, and I'd have liked to hear more on that.'. Menon did discuss history and costs to older workers."
+          "explanation": "Menon argues 'jobs are bundles of tasks', and Laura says 'treating a job as a mix of separate activities... makes complete sense to me'."
+        },
+        {
+          "q": "How is the lecture organised?",
+          "options": [
+            "comparing national policies",
+            "from tasks to social impact",
+            "from factories to software",
+            "listing endangered careers"
+          ],
+          "answer": 1,
+          "explanation": "Menon moves from the 2013 forecasts and task-based view ('my first point: jobs are bundles of tasks') to 'distribution' and transition pain ('my second point')."
         }
       ]
     }

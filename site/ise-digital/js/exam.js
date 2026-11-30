@@ -1,9 +1,9 @@
 // Motor de examen: interfaz tipo Trinity (barra morada, reloj, "Items Attempted", Next solo hacia delante)
 // y los cinco módulos: Levelling, Speaking, Listening, Reading, Writing.
 
-import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202611301749";
-import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js?v=202611301749";
-import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll } from "./audio.js?v=202611301749";
+import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202611302109";
+import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js?v=202611302109";
+import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll } from "./audio.js?v=202611302109";
 
 export const CANDIDATE = () => store.get("candidate", "Ismael Sallami Moreno");
 
@@ -179,10 +179,11 @@ export async function runReading(exam, ui, only = null, { onTaskDone, gloss = fa
   for (const t of tasks) {
     const textHTML = t.type === "paired"
       ? `<div class="tabs"><button class="tab active" data-t="A">Text A</button><button class="tab" data-t="B">Text B</button><button class="tab" data-t="AB">Both</button></div>
-         <div data-text="A" class="reading-text"><div class="genre">${esc(t.textA.genre || "")}</div><h3>${esc(t.textA.title)}</h3>${paras(t.textA.text)}</div>
-         <div data-text="B" class="reading-text hidden"><div class="genre">${esc(t.textB.genre || "")}</div><h3>${esc(t.textB.title)}</h3>${paras(t.textB.text)}</div>`
-      : `<div class="reading-text"><div class="genre">${esc(t.genre || "")}</div><h3>${esc(t.title)}</h3>${paras(t.text)}</div>`;
-    ui.page(`<h2 class="task-head">${t.type === "paired" ? "Reading paired texts" : "Reading a single text"}${t.type === "paired" ? `: ${esc(t.title)}` : ""}</h2>
+         <div data-text="A" class="reading-text"><div class="r-bar">Reading Text A</div><h3>${esc(t.textA.title)}</h3>${paras(t.textA.text)}</div>
+         <div data-text="B" class="reading-text hidden"><div class="r-bar">Reading Text B</div><h3>${esc(t.textB.title)}</h3>${paras(t.textB.text)}</div>`
+      : `<div class="reading-text"><div class="r-bar">Reading Text</div><h3>${esc(t.title)}</h3>${paras(t.text)}</div>`;
+    ui.page(`<h2 class="task-head">${t.type === "paired" ? "Reading a paired text" : "Reading a single text"} 📖</h2>
+      <div class="r-inst"><b>Instructions</b><ul><li>${t.type === "paired" ? "Read the texts and answer the questions." : "Read the text and answer the questions."}</li></ul></div>
       <span class="scroll-hint">This page requires scrolling</span>
       <div class="split"><div class="panel sticky">${textHTML}</div>
       <div class="panel"><div class="q-help"><b>Questions</b><ul><li>Click on an answer option to choose your answer.</li><li>Click on a different answer option to change your answer.</li><li>Right click on an answer option to cross it out.</li></ul></div>${t.questions.map((q, k) => mcHTML(q, k + 1, `${t.i}-${k}`)).join("")}</div></div>`);
@@ -228,6 +229,12 @@ function gradeMC(module, tasks, answers) {
 
 // ---------------------------------------------------------------- LISTENING
 
+const L_INST = {
+  conversation: "You will hear a conversation. Answer the questions while you listen. You will hear the conversation twice. You now have 25 seconds to read the questions. The recording will begin after the tone.",
+  discussion: "You will hear a discussion. Answer the questions while you listen. You will hear the discussion twice. You now have 30 seconds to read the questions. The recording will begin after the tone.",
+  talk: "You will hear a talk. Then you will hear another person summarise the talk. Answer the questions while you listen. You will hear each person only once. You now have 30 seconds to read the questions. The recording will begin after the tone.",
+};
+
 const L_NAMES = { conversation: "Listening to a conversation", discussion: "Listening to a discussion", talk: "Listening to a talk", description: "Listening to a description" };
 
 export async function runListening(exam, ui, only = null, { onTaskDone } = {}) {
@@ -238,11 +245,18 @@ export async function runListening(exam, ui, only = null, { onTaskDone } = {}) {
   const answers = {};
   for (const t of tasks) {
     const plays = t.plays || (t.type === "talk" ? 1 : 2);
-    ui.page(`<h2 class="task-head">${esc(L_NAMES[t.type] || "Listening")}: ${esc(t.title)}</h2>
-      <div class="instructions">${esc(t.context || "")}<div class="small muted" style="margin-top:6px">${t.type === "talk" ? "Listen to the two speakers. You will hear each speaker once." : `You will hear the recording ${plays === 1 ? "once" : "twice"}.`} You have ${t.previewSeconds || 25} seconds to read the questions. The recording will begin after the tone.</div></div>
-      <div class="audio-box"><span class="status" id="st">Read the questions</span><span class="big-count" id="cd"></span><div class="bar"><i id="ab"></i></div></div>
-      <div class="split"><div class="panel">${t.questions.map((q, k) => mcHTML(q, k + 1, `${t.i}-${k}`)).join("")}</div>
-      <div class="panel"><div class="platform">📝 Notepad</div><textarea class="notepad" placeholder="Click here to take notes"></textarea></div></div>`);
+    // Pantalla como la oficial: instrucciones, lista previa de preguntas, Notepad plegable, reproductor sin pausa y preguntas en una columna.
+    const inst = (L_INST[t.type] || "").split(/(?<=\.)\s+/);
+    ui.page(`<div class="l-page"><h2 class="task-head">${esc(L_NAMES[t.type] || "Listening")} 🎧</h2>
+      <div class="l-inst"><b>Instructions</b><p>${esc(inst.filter((x) => !/seconds to read|after the tone/.test(x)).join(" "))}</p>
+        <ul>${inst.filter((x) => /seconds to read|after the tone/.test(x)).map((x) => `<li>${esc(x).replace(/(\d+ seconds)/, "<b>$1</b>")}</li>`).join("")}</ul></div>
+      <p class="l-scroll">⚠️ <b>Please scroll down ↓ to answer the questions.</b></p>
+      <ul class="l-stems">${t.questions.map((q) => `<li>${esc(q.q)}</li>`).join("")}</ul>
+      <button type="button" class="l-note-btn" id="note-btn">📝 Notepad: Click here to take notes</button>
+      <textarea class="notepad hidden" id="note" placeholder="Notes"></textarea>
+      <div class="l-player"><button type="button" disabled title="Pause (not available)">⏸</button><div class="bar"><i id="ab"></i></div><span class="small" id="st">Read the questions</span><span class="l-cd" id="cd"></span></div>
+      <div class="l-questions">${t.questions.map((q, k) => mcHTML(q, k + 1, `${t.i}-${k}`)).join("")}</div></div>`);
+    $("#note-btn", ui.body).onclick = () => $("#note", ui.body).classList.toggle("hidden");
     const upd = () => ui.progress(Object.keys(answers).length, total);
     bindMC(ui.body, answers, upd); upd();
     const st = $("#st", ui.body), cd = $("#cd", ui.body), ab = $("#ab", ui.body);
@@ -252,6 +266,10 @@ export async function runListening(exam, ui, only = null, { onTaskDone } = {}) {
     const unanswered = () => t.questions.filter((q, k) => answers[`${t.i}-${k}`] == null).length;
     const nextP = ui.waitNext({ label: isLast ? "Finish ›" : "Next ›", unanswered }).then(() => { skipped = true; waiting?.skip?.(); stopAudio(); });
     const flow = (async () => {
+      // Como en el audio oficial: instrucciones habladas, tiempo de lectura, tono y grabación.
+      if (L_INST[t.type] && !skipped) { st.textContent = "🔊 Listen to the instructions"; await say(`common/inst-${t.type}`, L_INST[t.type]); }
+      if (skipped) return;
+      st.textContent = "Read the questions";
       waiting = countdown(t.previewSeconds || 25, (l) => (cd.textContent = Math.ceil(l)));
       await waiting;
       cd.textContent = "";
@@ -261,27 +279,24 @@ export async function runListening(exam, ui, only = null, { onTaskDone } = {}) {
         ab.style.width = "0";
         await play(`${exam.id}/listening-${t.i + 1}`, t.script, t.speakers, (x) => (ab.style.width = `${x * 100}%`));
         if (p < plays && !skipped) {
-          st.textContent = "Second listening in…";
-          waiting = countdown(5, (l) => (cd.textContent = Math.ceil(l)));
-          await waiting;
-          cd.textContent = "";
+          st.textContent = "Now listen again";
+          await sleep(1500);
+          if (!skipped) await say("common/listen-again", "Now listen again.");
+          await sleep(800);
         }
       }
-      // Como en el examen: al terminar el audio, la tarea avanza sola.
+      // Como en la demo oficial: al terminar, el audio no se puede repetir y la tarea espera a que pulses Next.
       if (!skipped) {
         const left = unanswered();
-        const grace = left ? 20 : 5;
+        ab.style.width = "100%";
         st.innerHTML = left
-          ? `<b style="color:var(--bad)">⚠ ${left === 1 ? "1 question is" : `${left} questions are`} still unanswered.</b> Choose your answers now: the task moves on in`
-          : "Recording finished. Moving on in";
-        if (left) $(".audio-box", ui.body).classList.add("warn");
-        waiting = countdown(grace, (l) => (cd.textContent = Math.ceil(l)));
-        await waiting;
-        cd.textContent = "";
+          ? `<b>⚠ ${left === 1 ? "1 question is" : `${left} questions are`} still unanswered.</b> Choose your answers, then click Next.`
+          : "Recording finished. Click Next to continue.";
+        if (left) $(".l-player", ui.body).classList.add("warn");
       }
     })();
     try {
-      await Promise.race([nextP, flow.then(() => { if (!skipped) { skipped = true; $("#modal-root").innerHTML = ""; } })]);
+      await nextP;
       ui.showNext(false);
     } catch (e) { skipped = true; waiting?.skip?.(); stopAudio(); if (e instanceof TimeUp) break; throw e; }
     if (onTaskDone && t !== tasks[tasks.length - 1]) await onTaskDone(t, answers, "listening");

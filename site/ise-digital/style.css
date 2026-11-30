@@ -350,3 +350,30 @@ label.check input { width: 18px; height: 18px; accent-color: var(--tr-purple-2);
 .q-help ul { margin: 4px 0 0; padding-left: 18px; }
 .audio-box.warn { border-color: var(--bad); background: #fdecea; }
 :root[data-theme="dark"] .audio-box.warn { background: #3a1714; }
+
+/* ---------- Listening como la pantalla oficial ---------- */
+.l-page { max-width: 980px; margin: 0 auto; }
+.l-inst { border: 2px solid var(--tr-purple-2); border-radius: 10px; padding: 12px 16px; margin: 10px 0 14px; max-width: 640px; }
+.l-inst b:first-child { color: var(--tr-purple-2); font-size: 17px; }
+.l-inst p { margin: 6px 0; }
+.l-inst ul { margin: 0; padding-left: 18px; }
+.l-scroll { margin: 8px 0 4px; }
+.l-stems { margin: 0 0 14px; padding-left: 0; list-style: none; }
+.l-stems li { margin: 3px 0; }
+.l-note-btn { background: none; border: 0; color: inherit; cursor: pointer; padding: 6px 0; font: inherit; }
+.l-note-btn:hover { text-decoration: underline; }
+#note { width: 100%; min-height: 140px; margin-bottom: 10px; }
+.l-player { display: flex; align-items: center; gap: 12px; background: #39434a; color: #fff; border-radius: 4px; padding: 8px 12px; max-width: 520px; margin: 4px 0 22px; }
+.l-player button { background: none; border: 0; color: #9aa3a8; font-size: 14px; }
+.l-player .bar { flex: 1; height: 6px; background: #5b666d; border-radius: 3px; overflow: hidden; }
+.l-player .bar i { display: block; height: 100%; width: 0; background: #e8eef0; }
+.l-player .l-cd { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 22px; text-align: right; }
+.l-player.warn { background: #8f2a22; }
+.l-player #st { white-space: nowrap; }
+.l-questions .q { max-width: 980px; }
+.l-player.warn #st { white-space: normal; }
+.r-bar { background: #a64d9b; color: #fff; font-weight: 700; border-radius: 6px; padding: 12px 16px; margin-bottom: 10px; }
+.reading-text h3 { text-align: center; }
+.r-inst { border: 2px solid var(--tr-purple-2); border-radius: 10px; padding: 10px 14px; margin: 8px 0 10px; max-width: 640px; }
+.r-inst b { color: var(--tr-purple-2); }
+.r-inst ul { margin: 4px 0 0; padding-left: 18px; }

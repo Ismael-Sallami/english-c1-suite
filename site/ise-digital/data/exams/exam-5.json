@@ -273,7 +273,7 @@
         },
         {
           "speaker": "Mark",
-          "text": "Ha, yes, more than I expected, actually. About sixty people, which for a Tuesday-night crowd in a tiny venue is brilliant. The odd thing is, I checked my streaming statistics afterwards and I'd had thousands of plays that week, and the payout for the whole month came to about the price of a sandwich."
+          "text": "More than I expected, actually. About sixty people, which for a tiny local venue is brilliant. Oddly enough, I checked my streaming stats afterwards: thousands of plays that week, yet the month's payout came to about the price of a sandwich."
         },
         {
           "speaker": "Julia",
@@ -281,23 +281,23 @@
         },
         {
           "speaker": "Mark",
-          "text": "I'm not exaggerating. I get something like a third of a penny per play, and then the label and the distributor take their cut before it gets to me. So really, streaming is more of a shop window than an income."
+          "text": "I'm not exaggerating. I get roughly a third of a penny per play, and then the label and distributor take their cut before it reaches me. Streaming is really more of a shop window than an income."
         },
         {
           "speaker": "Julia",
-          "text": "Well, isn't that how it's always been, though? I mean, bands in the seventies didn't make money from records either, did they? They toured."
+          "text": "Well, isn't that how it's always been, though? Bands in the seventies didn't make money from records either, did they? They toured."
         },
         {
           "speaker": "Mark",
-          "text": "Mm, some did, but not like this. Back then if somebody liked your album, they bought it, and that was a transaction. Now somebody can play my song fifty times on a run and I've earned practically nothing, whereas the platform has their subscription fee regardless."
+          "text": "Some did, but not like this. Back then if somebody liked your album, they bought it. Now somebody can play my song fifty times on a run and I earn practically nothing, while the platform keeps their subscription fee."
         },
         {
           "speaker": "Julia",
-          "text": "Right. Although you could argue the platforms have given people like you a way to be heard in the first place. You'd never have got an audience in Poland otherwise, would you?"
+          "text": "Right. Although platforms have given people like you a way to be heard in the first place. You'd never have reached Poland otherwise, would you?"
         },
         {
           "speaker": "Mark",
-          "text": "That's the bit I can't deny. Somebody in Kraków messaged me last month to say they'd found my music through a playlist, and that's lovely. I'd have had no route to that person ten years ago."
+          "text": "That's the bit I can't deny. Somebody in Kraków messaged me last month after finding my track on a playlist. I'd have had no route to that listener ten years ago."
         },
         {
           "speaker": "Julia",
@@ -305,7 +305,7 @@
         },
         {
           "speaker": "Mark",
-          "text": "It is, though I do wish people understood it. Most listeners assume the money goes straight to the artist. A few of us have started selling downloads directly through our own websites, and, well, if you want to support someone, buying one album outright does more than a year of streams."
+          "text": "It is, though I wish listeners realised how it works. Most assume the money goes straight to us. Some of us now sell downloads on our own websites, because buying one album outright beats a year of streams."
         },
         {
           "speaker": "Julia",
@@ -317,15 +317,15 @@
         },
         {
           "speaker": "Julia",
-          "text": "Then consider it done. Is it on that site you mentioned, the one where you pay what you like?"
+          "text": "Consider it done. Is it on that pay-what-you-like site you mentioned?"
         },
         {
           "speaker": "Mark",
-          "text": "That's the one. Pay what you like, with a minimum, so I can at least cover the mastering costs."
+          "text": "That's the one, with a minimum to cover mastering costs."
         },
         {
           "speaker": "Julia",
-          "text": "Perfect. Send me the link and I'll do it before I forget."
+          "text": "Perfect. Send me the link and I'll sort it before I forget."
         }
       ],
       "questions": [
@@ -345,7 +345,7 @@
           "options": [
             "to say Mark is exaggerating",
             "to imply the problem isn't new",
-            "to claim records paid better",
+            "to claim records once paid better",
             "to show fans were more loyal"
           ],
           "answer": 1,
@@ -360,7 +360,7 @@
             "It sells more of his albums."
           ],
           "answer": 0,
-          "explanation": "A listener in Kraków found him through a playlist: 'I'd have had no route to that person ten years ago.'"
+          "explanation": "A listener in Kraków found him through a playlist: 'I'd have had no route to that listener ten years ago.'"
         },
         {
           "q": "What does Mark suggest listeners should do to support artists?",
@@ -371,7 +371,7 @@
             "Buy an album outright."
           ],
           "answer": 3,
-          "explanation": "'If you want to support someone, buying one album outright does more than a year of streams.' Repeated plays earn 'practically nothing'."
+          "explanation": "'buying one album outright beats a year of streams.' Repeated plays earn 'practically nothing'."
         }
       ]
     },
@@ -398,51 +398,51 @@
       "script": [
         {
           "speaker": "Chair",
-          "text": "Good evening, and welcome to tonight's discussion on tourism in our old town. With me are Dr Elena Marsh, an urban geographer, and Tomas Reyes, who runs a family guesthouse in the historic quarter. Elena, what do you mean by overtourism?"
+          "text": "Good evening, and welcome to tonight's discussion on tourism in our old town. With me are Dr Elena Marsh, an urban geographer, and Tomas Reyes, who runs a family guesthouse in the historic quarter. Elena, what exactly do you mean by overtourism?"
         },
         {
           "speaker": "Elena",
-          "text": "Certainly. It isn't simply a matter of large numbers. Overtourism describes the point at which visitors start to degrade the place for those who live there, so you see rents rise, local shops replaced by souvenir stands, and residents leaving. The crucial indicator, in my view, is not footfall but displacement."
+          "text": "Certainly. It isn't simply a matter of large visitor numbers. Overtourism describes the point at which visitors begin to degrade the place for those who actually live there, so you see housing rents rise, everyday local shops replaced by souvenir stands, and long-term residents leaving. The crucial indicator, in my view, is not footfall at all, but displacement."
         },
         {
           "speaker": "Tomas",
-          "text": "Can I come in there? Because I accept that, but from where I stand it's a little unfair to treat us as villains. My family has run that guesthouse for forty years. Without visitors, half the street would be boarded up."
+          "text": "Can I come in there? Because I accept that distinction, yet from where I stand it feels a little unfair to treat small operators as villains. My family has run that guesthouse for forty years. Without visitors, half this street would be boarded up, and ordinary local families would lose their livelihoods."
         },
         {
           "speaker": "Elena",
-          "text": "I don't doubt that, Tomas, and I wouldn't paint small operators as the problem. The difficulty is that a great many flats have been taken off the housing market altogether and turned into short-term lets, often by investors who don't even live here."
+          "text": "I don't doubt that for a second, Tomas, and I certainly wouldn't paint small family businesses as the problem. The real difficulty is that hundreds of ordinary residential flats have been taken off the residential housing market altogether and turned into short-term holiday lets, often by outside investors who don't even live in this city."
         },
         {
           "speaker": "Tomas",
-          "text": "That I can agree with. Those aren't guesthouses, they're hotels without staff or accountability. I'd have no objection to tighter rules on them."
+          "text": "That I can completely agree with. Those places aren't proper guesthouses; they're hotels without staff, breakfast or any accountability. I'd have no objection whatsoever to tighter rules and strict licensing on them."
         },
         {
           "speaker": "Chair",
-          "text": "So are we saying that it's the type of tourism that matters rather than the quantity? Elena?"
+          "text": "So are we saying it's the type of tourism that matters rather than the sheer quantity? Elena?"
         },
         {
           "speaker": "Elena",
-          "text": "Partly. But quantity does matter at certain times. If twelve thousand people squeeze through one medieval street at noon in August, no good behaviour will prevent damage. Which is why some cities have introduced timed tickets, or small entry fees for day visitors. The evidence on fees is mixed, mind you. They raise money, but they haven't noticeably reduced numbers."
+          "text": "Partly, yes. Still, quantity does matter at certain pinch points. If twelve thousand people squeeze through one medieval street at noon in August, no amount of good behaviour will prevent real damage. That's why several European cities have introduced timed entry tickets, or modest fees for day visitors. The evidence on fees is mixed, mind you. They raise useful money, yet they haven't noticeably reduced peak numbers."
         },
         {
           "speaker": "Tomas",
-          "text": "And that worries me, because a fee puts off precisely the wrong people. Families on a budget stay away, while cruise passengers who buy nothing carry on regardless."
+          "text": "And that worries me deeply, because a flat entry fee puts off precisely the wrong people. Ordinary families on a tight budget stay away, while cruise passengers who stroll round for two hours and buy nothing carry on regardless."
         },
         {
           "speaker": "Elena",
-          "text": "That's a fair point, and it's why I'd argue for limiting cruise-ship landings rather than charging everyone."
+          "text": "That's a very fair point, and it's why I'd argue for limiting daily cruise-ship landings rather than charging every visitor at the gate."
         },
         {
           "speaker": "Chair",
-          "text": "Tomas, would you support that?"
+          "text": "Tomas, would you support capping cruise landings?"
         },
         {
           "speaker": "Tomas",
-          "text": "Honestly, yes. I'd rather lose a few cruise days than the neighbourhood. What I'd want in return is some say in how the money gets spent."
+          "text": "Honestly, yes. I'd rather lose a few busy cruise days than lose the living neighbourhood. What I'd want in return, though, is some genuine say in how any tourism revenue gets spent."
         },
         {
           "speaker": "Elena",
-          "text": "There I think we've got a genuine area of agreement. The best schemes I've studied are the ones where revenue is visibly reinvested locally, and residents are consulted before decisions are made rather than after."
+          "text": "There I think we've found a real area of agreement. The best schemes I've studied are the ones where revenue is visibly reinvested locally, in housing or public parks, and residents are consulted before decisions are made rather than afterwards."
         },
         {
           "speaker": "Chair",
@@ -470,7 +470,7 @@
             "to correct Elena's figures"
           ],
           "answer": 2,
-          "explanation": "He says it is 'a little unfair to treat us as villains' and points to his family's forty years running the guesthouse."
+          "explanation": "He says it feels 'a little unfair to treat small operators as villains' and points to his family's forty years running the guesthouse."
         },
         {
           "q": "What do Elena and Tomas agree about short-term holiday lets?",
@@ -481,7 +481,7 @@
             "They need stricter rules."
           ],
           "answer": 3,
-          "explanation": "Elena: flats 'taken off the housing market'; Tomas: 'hotels without staff or accountability', and he would not object to 'tighter rules'. Neither calls for a ban, and the investors 'don't even live here'."
+          "explanation": "Elena: flats 'taken off the residential housing market'; Tomas: 'hotels without staff, breakfast or any accountability', and he would not object to 'tighter rules'. Neither calls for a ban, and the investors 'don't even live in this city'."
         },
         {
           "q": "What reservation does Tomas have about entry fees for day visitors?",
@@ -489,7 +489,7 @@
             "Residents would resent them.",
             "They deter the wrong visitors.",
             "They would cut his bookings.",
-            "They cost too much to run."
+            "They would cost too much to run."
           ],
           "answer": 1,
           "explanation": "'A fee puts off precisely the wrong people': budget families stay away, while cruise passengers who buy nothing carry on."
@@ -503,7 +503,7 @@
             "Fees are not worth discussing."
           ],
           "answer": 2,
-          "explanation": "Fees 'raise money, but they haven't noticeably reduced numbers', so she qualifies her earlier suggestion; she does not say they raise nothing."
+          "explanation": "Fees 'raise useful money, yet they haven't noticeably reduced peak numbers', so she qualifies her earlier suggestion; she does not say they raise nothing."
         },
         {
           "q": "What do the speakers agree would make tourism schemes more successful?",
@@ -514,14 +514,14 @@
             "Using timed tickets widely"
           ],
           "answer": 0,
-          "explanation": "Elena: the best schemes show 'revenue... visibly reinvested locally' and consult residents 'before decisions are made'; Tomas wants 'some say in how the money gets spent'. Timed tickets were mentioned only as one existing measure."
+          "explanation": "Elena: the best schemes show 'revenue is visibly reinvested locally' and consult residents 'before decisions are made'; Tomas wants 'some genuine say in how any tourism revenue gets spent'. Timed tickets were mentioned only as one existing measure."
         }
       ]
     },
     {
       "type": "talk",
       "title": "What speaking two languages does to the mind",
-      "context": "A university lecturer gives a short public talk on bilingualism, followed by a comment from the host.",
+      "context": "A university lecturer gives a talk on bilingualism. Afterwards, the event host summarises the talk for a colleague.",
       "plays": 1,
       "previewSeconds": 30,
       "speakers": [
@@ -537,106 +537,86 @@
       "script": [
         {
           "speaker": "Dr Okafor",
-          "text": "Good afternoon. I'd like to talk about what multilingualism actually does to the mind, because there's a lot of popular myth here. For decades, bilingual children were thought to be at a disadvantage, and some parents were even advised to drop their home language. We now know that advice was misguided."
-        },
-        {
-          "speaker": "Dr Okafor",
-          "text": "The picture emerging from research is more subtle. Bilingual speakers do tend to be better at what psychologists call executive control, which is the ability to switch attention and ignore distractions. The explanation is fairly intuitive. If you speak two languages, both are active in your brain whenever you speak, and you constantly have to suppress the one you don't need."
-        },
-        {
-          "speaker": "Dr Okafor",
-          "text": "However, I should add a note of caution. Some early studies were small, and when larger ones were carried out the advantage in everyday tasks turned out to be modest, or in some cases impossible to detect. So I'd resist anyone who tells you that learning Spanish will make you cleverer. What is better supported is the finding that, among people who develop dementia, those who've used two languages for most of their lives show symptoms, on average, a few years later. The brain isn't protected from the disease, but it seems to compensate for longer."
-        },
-        {
-          "speaker": "Dr Okafor",
-          "text": "Now, what about adults who start from scratch? It's often assumed that after puberty the door closes. In fact, adults learn grammar and vocabulary faster than children in the early stages, because they can use analytical strategies. Where children win is in pronunciation and in the effortless, intuitive command of the sounds. But accent isn't the same as fluency."
-        },
-        {
-          "speaker": "Dr Okafor",
-          "text": "What matters most, I'd say, is not age but exposure and motivation. People who need a language to build a life tend to progress further than those who study it purely as a hobby. Which is why apps alone rarely produce fluency. They keep you practising, but they seldom push you into the uncomfortable situation of having to make yourself understood."
-        },
-        {
-          "speaker": "Dr Okafor",
-          "text": "So the message is hopeful, though not magical. Languages are good for you, but mostly because they connect you to people, not because they train your brain. Thank you."
+          "text": "Good afternoon, everyone. I'd like to talk about what multilingualism actually does to the human mind, because popular myth surrounds this topic. For decades, bilingual children were widely thought to be at a disadvantage, and some parents were even advised to drop their home language. We now know that advice was deeply misguided. The picture emerging from modern research is much subtler. Bilingual speakers tend to score slightly better on executive control, the ability to switch attention and ignore distractions. The explanation is fairly intuitive: when you speak two languages, both remain active in your brain, so you constantly suppress the one you don't currently need. However, I must add a note of caution here. Early studies were quite small, and larger trials often found the everyday advantage modest or even undetectable. Personally, I consider claims that learning Spanish makes you cleverer go far too far. What is much better supported is a finding on dementia: people who have used two languages throughout life show symptoms, on average, several years later. The brain isn't shielded from disease, yet it compensates longer. Now, what about adults starting from scratch? Many assume the door closes after puberty. In fact, adults initially learn grammar and vocabulary faster than children using analytical strategies. Where children excel is pronunciation and intuitive command of sounds, though accent is not fluency. What matters most, and this is the view I strongly support, is regular exposure and personal motivation rather than age. People needing a language to build a life progress further than hobbyists, which is why phone apps alone seldom produce fluency. They encourage practice without forcing real communication. Languages are wonderful, primarily because they connect people, not because they train your brain. Thank you."
         },
         {
           "speaker": "Host",
-          "text": "Thank you, Dr Okafor. That was refreshingly honest. Perhaps the key takeaway for parents is that there's no need to worry about raising children with two languages, while for adults it's never too late to begin, provided they put themselves in real conversations rather than relying on an app. Learning a language is as much a social act as an intellectual one."
+          "text": "Hi there! Since you couldn't make it into the main hall earlier, let me give you the quick rundown of Dr Okafor's talk on bilingualism, because it was refreshingly grounded. She kicked off by dismissing the old idea that growing up with two languages confuses young children, noting that doctors used to give terrible advice telling families to abandon their home tongue. Next, she explained how bilinguals juggle both languages mentally at once, which researchers link to slightly sharper attention switching. Still, she didn't oversell the brain-training hype at all. Once bigger studies were carried out, those everyday mental gains looked pretty tiny, so she pushed back against claims that speaking two languages raises general intelligence. What does have solid backing, though, is that lifelong bilinguals tend to delay dementia symptoms by a few years, even though the underlying illness still occurs eventually. I found her comparison between adult and child learners really encouraging too. Adults actually pick up grammar rules and vocabulary quicker at first through analytical thinking, while younger learners mainly win on natural accent, which shouldn't stop anyone starting later in life. I completely agree with her central point that real-world need and social contact matter way more than age. Honestly, I experienced that myself when I spent two whole years tapping away on a language app and still froze the moment a tourist asked me for street directions! Her core message was simple and hopeful: parents shouldn't worry about raising bilingual kids, and adults won't reach fluency through apps alone unless they step into genuine conversations. All in all, it was a very honest, practical lecture."
         }
       ],
       "questions": [
         {
-          "q": "What does the speaker say about the early advice given to bilingual families?",
+          "q": "What does Dr Okafor say about old advice to bilingual parents?",
           "options": [
-            "It is still widely followed.",
-            "It has proved mistaken.",
-            "It suited only some languages.",
-            "It was based on solid data."
+            "It is still followed today.",
+            "It has proved misguided.",
+            "It relied on large trials.",
+            "It suited adult learners."
           ],
           "answer": 1,
-          "explanation": "'We now know that advice was misguided.'"
+          "explanation": "Dr Okafor says parents were advised to drop their home language, and 'We now know that advice was deeply misguided.'"
         },
         {
-          "q": "Why does the speaker say that bilinguals develop better executive control?",
+          "q": "What does Dr Okafor say about bilingualism and dementia?",
           "options": [
-            "They study harder than others.",
-            "They memorise words faster.",
-            "They keep suppressing a language.",
-            "They have better-educated parents."
-          ],
-          "answer": 2,
-          "explanation": "Both languages are active, so 'you constantly have to suppress the one you don't need'."
-        },
-        {
-          "q": "What is the speaker's attitude to the claim that learning a language makes you cleverer?",
-          "options": [
-            "sceptical",
-            "hostile",
-            "enthusiastic",
-            "indifferent"
+            "Symptoms appear years later.",
+            "The brain prevents the disease.",
+            "Memory tests improve in youth.",
+            "Early studies found no link."
           ],
           "answer": 0,
-          "explanation": "Larger studies found the advantage 'modest, or... impossible to detect', and she says she would 'resist anyone' making the claim."
+          "explanation": "Lifelong bilinguals show symptoms 'several years later'; 'the brain isn't shielded from disease, yet it compensates longer'."
         },
         {
-          "q": "What does the speaker say is the finding better supported by evidence?",
+          "q": "Where do adult learners outperform children, according to Dr Okafor?",
           "options": [
-            "Illness is less likely.",
-            "Recovery is quicker.",
-            "Reading is much faster.",
-            "Symptoms appear later."
+            "in natural pronunciation",
+            "in avoiding distractions",
+            "in early grammar learning",
+            "in effortless sound control"
+          ],
+          "answer": 2,
+          "explanation": "She says 'adults initially learn grammar and vocabulary faster than children using analytical strategies', whereas children excel in pronunciation."
+        },
+        {
+          "q": "What personal experience does the host share?",
+          "options": [
+            "raising two bilingual children",
+            "studying Spanish at university",
+            "struggling despite using an app",
+            "teaching grammar to adult beginners"
+          ],
+          "answer": 2,
+          "explanation": "The host says he 'spent two years tapping away on a language app and still froze the moment a tourist asked me for directions!'"
+        },
+        {
+          "q": "What do both speakers agree on?",
+          "options": [
+            "Apps replace real conversation.",
+            "Languages prevent dementia.",
+            "Fluency needs a young start.",
+            "Contact drives fluency."
           ],
           "answer": 3,
-          "explanation": "Symptoms appear 'a few years later'; 'the brain isn't protected from the disease', so it is not that bilinguals are less likely to develop it."
+          "explanation": "Dr Okafor stresses 'exposure and motivation' and 'real communication'; the host says 'I completely agree... real-world need and social contact matter way more'."
         },
         {
-          "q": "In what area do children have an advantage over adult learners?",
+          "q": "What is the main aim of Dr Okafor's talk?",
           "options": [
-            "quick early progress",
-            "faster grammar learning",
-            "an intuitive accent",
-            "analytical study skills"
-          ],
-          "answer": 2,
-          "explanation": "'Where children win is in pronunciation and in the effortless, intuitive command of the sounds.' Adults are faster at grammar, vocabulary and early progress."
-        },
-        {
-          "q": "How does the host's summary differ from the talk?",
-          "options": [
-            "He gives advice to parents.",
-            "He disputes the myths.",
-            "He stresses mental benefits.",
-            "He overrates language apps."
+            "to separate myth from evidence",
+            "to promote mobile language apps",
+            "to warn against adult study",
+            "to compare European school systems"
           ],
           "answer": 0,
-          "explanation": "The host draws a practical conclusion for parents ('no need to worry about raising children with two languages'), which the speaker implied but did not state as advice. He agrees with her on myths, and he is critical of apps."
+          "explanation": "Dr Okafor opens by noting 'popular myth surrounds this topic' and evaluates what research actually supports versus exaggerations."
         }
       ]
     },
     {
       "type": "talk",
       "title": "Beyond 'fake news'",
-      "context": "A media researcher gives a talk on misinformation, followed by a response from the moderator.",
+      "context": "A media researcher gives a talk on misinformation. Afterwards, the moderator summarises it for a colleague.",
       "plays": 1,
       "previewSeconds": 30,
       "speakers": [
@@ -652,95 +632,79 @@
       "script": [
         {
           "speaker": "Dr Vance",
-          "text": "Thank you. I want to challenge the way we usually talk about fake news, because I think the phrase itself has become part of the problem. It lumps together very different things: deliberate disinformation, honest mistakes, satire taken literally, and, increasingly, any report a politician simply dislikes. If we want to respond sensibly, we have to separate them."
-        },
-        {
-          "speaker": "Dr Vance",
-          "text": "Let's begin with an uncomfortable finding. Studies tracking how falsehoods travel suggest that false stories spread faster and further than true ones. The reason is not, as many assume, that automated accounts push them. Mostly it's ordinary people, who share items that provoke surprise or outrage. Novelty and emotion are what travel well, and the truth is often rather dull by comparison."
-        },
-        {
-          "speaker": "Dr Vance",
-          "text": "This has led to a lot of enthusiasm for fact-checking, and I'm all in favour of it. But we should be realistic. A correction rarely reaches the people who saw the original claim, and, perhaps more worrying, repeating a false claim in order to debunk it can sometimes make it more memorable. What does seem to work better is what researchers call prebunking: warning people in advance about the tricks that manipulators use, such as fake experts, emotional language and cherry-picked statistics, so that they spot the technique rather than a specific lie."
-        },
-        {
-          "speaker": "Dr Vance",
-          "text": "In schools, the conventional advice has been to teach pupils to check the source, and to look at the author, the date and the website. That's not wrong, but it turns out that professional fact-checkers do something different. They rarely linger on a page; they leave it and open other tabs to see what others say about it. Lateral reading, they call it. A polished-looking site is no guarantee of anything, and spending a long time scrutinising one can actually leave you more convinced."
-        },
-        {
-          "speaker": "Dr Vance",
-          "text": "There is, finally, a danger in overcorrecting. If we teach young people to distrust everything, we don't produce critical thinkers; we produce cynics, who conclude that nothing can be known and therefore that any claim is as good as another. That, to my mind, is exactly the outcome that serious disinformation campaigns are hoping for. The goal of media literacy should be calibrated trust, not blanket suspicion. Thank you."
+          "text": "Thank you all for coming. I want to challenge how we usually discuss fake news, because I think the phrase itself has become part of the problem. Personally, I consider it lumps together completely different phenomena: deliberate disinformation, honest reporting errors, satire taken literally, and increasingly any news report a politician simply dislikes. If we want to respond sensibly, we have to separate them. Let's start with an uncomfortable research finding. Studies tracking how falsehoods travel online show that false stories spread faster and further than accurate ones. The cause isn't primarily automated bot accounts, as many commentators assume. Mostly it's ordinary people sharing items that trigger immediate surprise or moral outrage. Novelty and strong emotion travel remarkably well, while verified truth often looks dull by comparison. This has sparked widespread enthusiasm for fact-checking, which I welcome within clear limits. Realistically, corrections rarely reach everyone who saw the original claim, and repeating a falsehood in order to debunk it can sometimes make it even more memorable. One method I support more strongly is prebunking: warning audiences in advance about common manipulative techniques, such as fake experts, emotional framing and cherry-picked statistics, so people recognise the trick rather than a single lie. In schools, standard advice tells pupils to inspect the author, date and website layout. Yet professional fact-checkers work very differently. They rarely linger on one page; instead they open new tabs to check what independent sources say, a habit called lateral reading. A polished website guarantees nothing, and scrutinising it alone can mislead you. Finally, beware overcorrecting. Teaching young people to distrust everything breeds cynics who conclude nothing can be known. Media literacy should aim for calibrated trust, not blanket suspicion. Thank you."
         },
         {
           "speaker": "Moderator",
-          "text": "That was thought-provoking, thank you. I'd like to pick up the last point, because I think it's the one people often miss. We tend to assume the aim of propaganda is to make us believe something false, when its more modest ambition may be to leave us exhausted and unsure whom to believe. So media literacy courses that simply teach pupils to be suspicious could end up serving the very people they're meant to guard against. A more useful approach would show students how to find reliable information, rather than simply how to spot the unreliable."
+          "text": "Hey, let me catch you up on Dr Vance's lecture on misinformation just now, because it made several sharp points people rarely hear. He started by arguing we ought to drop the catch-all label 'fake news', since mixing up genuine mistakes, comedy and deliberate lies only muddies the water when we try to tackle them. What really surprised me was his data on why false stories go viral so easily: it isn't mostly automated bots pushing them, it's everyday readers forwarding shocking or outrageous headlines to friends. Honestly, I nearly shared a wildly misleading article myself last week before stopping to check the source! He also questioned whether traditional fact-checking goes far enough, since published corrections seldom catch up with the original rumour and sometimes accidentally reinforce it in memory. Instead, he backs 'prebunking', teaching people to spot tricks like cherry-picked stats or fake experts before they encounter them. I really liked his practical distinction on checking sources too. Rather than staring closely at a slick-looking webpage, professional fact-checkers immediately leave the site and look up what other trusted outlets say about it. Where I completely share his concern is his final warning about teaching blanket cynicism in schools. When media literacy courses train students to suspect every single source, people simply switch off and feel exhausted, unsure whom to trust at all. In fact, I'd add from my own reading that modern propaganda often doesn't aim to make us believe one specific lie, just to wear us down until we doubt everything. So I agree wholeheartedly that education must show students how to recognise reliable reporting, not just spot bad websites."
         }
       ],
       "questions": [
         {
-          "q": "Why does the speaker object to the phrase 'fake news'?",
+          "q": "Why does Dr Vance dislike the phrase 'fake news'?",
           "options": [
-            "Politicians invented it.",
-            "It exaggerates the problem.",
-            "It sounds too technical.",
-            "It mixes different things."
-          ],
-          "answer": 3,
-          "explanation": "It 'lumps together very different things' and 'we have to separate them'."
-        },
-        {
-          "q": "According to the speaker, why do false stories spread so fast?",
-          "options": [
-            "Bots promote them heavily.",
-            "People share shocking items.",
-            "Journalists skip checking.",
-            "They are better written."
+            "It sounds overly academic.",
+            "It merges unrelated problems.",
+            "Politicians banned its use.",
+            "It exaggerates online errors."
           ],
           "answer": 1,
-          "explanation": "'The reason is not... that automated accounts push them. Mostly it's ordinary people, who share items that provoke surprise or outrage.'"
+          "explanation": "He says 'it lumps together completely different phenomena: deliberate disinformation, honest reporting errors, satire... and any article a politician dislikes'."
         },
         {
-          "q": "What reservation does the speaker express about fact-checking?",
+          "q": "How do professional fact-checkers differ from standard school advice?",
           "options": [
-            "It seldom reaches viewers.",
-            "Politicians use it unfairly.",
-            "It focuses only on figures.",
-            "It costs newsrooms too much."
-          ],
-          "answer": 0,
-          "explanation": "A correction 'rarely reaches the people who saw the original claim' and repeating a falsehood 'can sometimes make it more memorable'."
-        },
-        {
-          "q": "What is distinctive about the way professional fact-checkers work?",
-          "options": [
-            "They study one site closely.",
-            "They avoid polished sites.",
-            "They check the author first.",
-            "They read what others say."
-          ],
-          "answer": 3,
-          "explanation": "They 'leave it and open other tabs to see what others say about it': lateral reading. Checking the author is the conventional advice she says they do not follow."
-        },
-        {
-          "q": "What does the speaker mean by 'calibrated trust'?",
-          "options": [
-            "doubting every source",
-            "trusting sources by merit",
-            "following the majority",
-            "relying on institutions only"
-          ],
-          "answer": 1,
-          "explanation": "It is contrasted with 'blanket suspicion': trust should be proportional, avoiding both gullibility and cynicism."
-        },
-        {
-          "q": "What point does the moderator add to the speaker's argument?",
-          "options": [
-            "Fact-checkers are unreliable.",
-            "Pupils doubt more than adults.",
-            "Propaganda aims at confusion.",
-            "Schools should end such lessons."
+            "They examine one page thoroughly.",
+            "They rely on automated bots.",
+            "They check other sources.",
+            "They ignore polished news sites."
           ],
           "answer": 2,
-          "explanation": "The moderator says propaganda's 'more modest ambition may be to leave us exhausted and unsure whom to believe'. He wants better media literacy, not none."
+          "explanation": "Fact-checkers 'open new tabs to check what independent sources say, a habit called lateral reading', rather than lingering on one page."
+        },
+        {
+          "q": "What does Dr Vance warn is the risk of teaching total distrust?",
+          "options": [
+            "People become passive cynics.",
+            "Fact-checkers lose public funding.",
+            "Satire becomes harder to spot.",
+            "Outrage stories stop spreading."
+          ],
+          "answer": 0,
+          "explanation": "He warns: 'Teaching young people to distrust everything breeds cynics who conclude nothing can be known.'"
+        },
+        {
+          "q": "What extra point does the moderator add about propaganda?",
+          "options": [
+            "It mainly targets school students.",
+            "It avoids using emotional language.",
+            "It spreads mostly through bots.",
+            "It seeks to exhaust readers."
+          ],
+          "answer": 3,
+          "explanation": "The moderator adds: 'modern propaganda often doesn't aim to make us believe one specific lie, just to wear us down until we doubt everything.'"
+        },
+        {
+          "q": "What do both speakers agree media literacy should promote?",
+          "options": [
+            "balanced judgement over cynicism",
+            "suspicion of all news sites",
+            "faster debunking of viral jokes",
+            "tougher bans on social media bots"
+          ],
+          "answer": 0,
+          "explanation": "Dr Vance calls for 'calibrated trust, not blanket suspicion', and the moderator agrees education must 'show students how to recognise reliable reporting'."
+        },
+        {
+          "q": "What is the main purpose of Dr Vance's lecture?",
+          "options": [
+            "to defend certain politicians",
+            "to rethink 'fake news'",
+            "to prove fact-checking fails",
+            "to explain how bots operate"
+          ],
+          "answer": 1,
+          "explanation": "Dr Vance unpacks why falsehoods spread and advocates prebunking, lateral reading and calibrated trust."
         }
       ]
     }

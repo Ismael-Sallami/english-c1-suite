@@ -265,23 +265,23 @@
    "script": [
     {
      "speaker": "Hannah",
-     "text": "You look rough. Did you finally go to the doctor about that chest thing?"
+     "text": "You look rough. Did you finally see the doctor about that chest thing?"
     },
     {
      "speaker": "Leo",
-     "text": "I did, and I came away with precisely nothing. Well, a leaflet. She listened to my chest for about ten seconds, said it was viral and told me to let it run its course. Three weeks I've had this."
+     "text": "I did, and I came away with precisely nothing. Well, a leaflet. She listened for ten seconds, said it was viral and told me to let it run its course. Three weeks I've had this."
     },
     {
      "speaker": "Hannah",
-     "text": "Mm. To be fair, three weeks isn't that unusual for a cough. My sister's hung around for over a month last winter, and she was fine in the end."
+     "text": "Mm. To be fair, three weeks isn't unusual for a cough. My sister's hung around for over a month last winter, and she was fine."
     },
     {
      "speaker": "Leo",
-     "text": "Sure, but I wasn't asking for miracles, just a course of something. In my parents' day you'd walk out with a prescription whatever you had."
+     "text": "Sure, I wasn't asking for miracles, just a course of something. In my parents' day you walked out with a prescription whatever you had."
     },
     {
      "speaker": "Hannah",
-     "text": "Which is sort of the problem, isn't it? I read that loads of those prescriptions did nothing at all, because antibiotics don't touch viruses. They just gave bacteria somewhere to practise."
+     "text": "Which is the problem, isn't it? Those prescriptions did nothing, because antibiotics don't touch viruses. They just gave bacteria somewhere to practise."
     },
     {
      "speaker": "Leo",
@@ -289,35 +289,35 @@
     },
     {
      "speaker": "Hannah",
-     "text": "Ha, well, sort of. Every time you take them when you don't need them, the bugs that happen to survive get to multiply. Do that across millions of people and you end up with infections nothing works on."
+     "text": "Sort of. Every time you take them unnecessarily, surviving bugs multiply. Do that across millions of people and you get infections nothing works on."
     },
     {
      "speaker": "Leo",
-     "text": "Okay, I get that in theory. But it's a bit rich to make me carry the can for it. Aren't farms the real culprits? Pumping antibiotics into perfectly healthy animals?"
+     "text": "Okay, I get that in theory. Still, it's rich making me carry the can. Aren't farms the real culprits, pumping antibiotics into healthy animals?"
     },
     {
      "speaker": "Hannah",
-     "text": "Partly, yeah, and I'm not saying your one cough is going to bring down modern medicine. But 'someone else is worse' isn't exactly an argument, is it?"
+     "text": "Partly, yeah, and your one cough won't ruin modern medicine. But 'someone else is worse' isn't an argument, is it?"
     },
     {
      "speaker": "Leo",
-     "text": "Hmm. No, I suppose not. What actually got to me, if I'm honest, was that she didn't explain any of that. If she'd spent two minutes telling me why, instead of just saying no, I'd probably have walked out happy."
+     "text": "No, I suppose not. What actually got to me was that she didn't explain any of that. Two minutes telling me why, instead of just saying no, and I'd have walked out happy."
     },
     {
      "speaker": "Hannah",
-     "text": "That's fair. Though she probably had a waiting room full of people demanding exactly the same thing."
+     "text": "Fair enough. Though she probably had a waiting room full of people asking the same thing."
     },
     {
      "speaker": "Leo",
-     "text": "True. Anyway, she did say that if I'm not better in another fortnight, or I start running a temperature, I should go back and they'll do a test."
+     "text": "True. Anyway, she said if I'm not better in another fortnight, or run a temperature, I should go back for a test."
     },
     {
      "speaker": "Hannah",
-     "text": "There you go, then. That's not nothing, that's a plan. You just didn't like the plan."
+     "text": "There you go, then. That's a plan. You just didn't like the plan."
     },
     {
      "speaker": "Leo",
-     "text": "Alright, alright. You'd have made a terrible GP, you know. Far too smug."
+     "text": "Alright, alright. You'd have made a terrible GP, far too smug."
     }
    ],
    "questions": [
@@ -341,7 +341,7 @@
       "to admit she was also ill"
      ],
      "answer": 0,
-     "explanation": "'Three weeks isn't that unusual for a cough. My sister's hung around for over a month... and she was fine in the end.'"
+     "explanation": "'three weeks isn't unusual for a cough. My sister's hung around for over a month... and she was fine.'"
     },
     {
      "q": "How does Hannah respond to Leo's point about farms?",
@@ -484,8 +484,8 @@
      "options": [
       "Screening is the safer method.",
       "Editing requires less consent.",
-      "One selects; the other designs.",
-      "Screening costs far more."
+      "One selects, one designs.",
+      "Screening is more accurate."
      ],
      "answer": 2,
      "explanation": "'Screening selects among embryos that already exist; editing designs one.'"
@@ -517,7 +517,7 @@
   {
    "type": "talk",
    "title": "Placebos without deception",
-   "context": "A medical researcher gives a talk to a conference of family doctors, followed by a comment from the session chair.",
+   "context": "A medical researcher gives a talk on honest placebos to family doctors. Afterwards, a listener summarises it for a colleague.",
    "plays": 1,
    "previewSeconds": 30,
    "speakers": [
@@ -533,98 +533,86 @@
    "script": [
     {
      "speaker": "Dr Hale",
-     "text": "For most of the last century, the placebo came with an awkward condition attached: it only worked, we assumed, if the patient was deceived. That assumption made placebos ethically untouchable in ordinary medicine. A doctor can hardly prescribe sugar pills while pretending they're something else."
-    },
-    {
-     "speaker": "Dr Hale",
-     "text": "Over the past fifteen years, however, a modest body of research has tested what are called open-label placebos. Patients are told, quite explicitly, that the pills contain no active ingredient, and are given a brief explanation of how expectation and ritual may influence symptoms. In trials involving irritable bowel syndrome and chronic lower back pain, a number of these patients reported meaningful relief, well beyond that of groups who received no pill at all. Which raises an obvious question: if the pill is inert and everyone knows it, what exactly is doing the work?"
-    },
-    {
-     "speaker": "Dr Hale",
-     "text": "I'd urge caution in reading too much into this. The trials are small, rarely blinded in any meaningful sense, and rely almost entirely on self-reported outcomes, which are precisely the measures most open to the enthusiasm of both patients and researchers. Nobody has shown that an honest placebo shrinks a tumour or lowers blood pressure."
-    },
-    {
-     "speaker": "Dr Hale",
-     "text": "What intrigues me is not the pill but what surrounds it. In several studies, the warmth and attentiveness of the clinician mattered almost as much as the tablet. If that holds, the uncomfortable implication is that some of what we call the placebo effect is simply the effect of being taken seriously, something a ten-minute appointment rarely allows."
+     "text": "Good morning, everyone. For most of the last century, the placebo came with an awkward ethical condition attached: it only worked, we assumed, if the patient was deliberately deceived. That assumption made placebos practically untouchable in ordinary routine medicine. A doctor can hardly prescribe sugar pills while pretending they contain active pharmaceutical drugs. Over the past fifteen years, however, a modest body of clinical research has tested what are called open-label placebos. Patients are told quite explicitly that their capsules contain no active medical ingredient, alongside a brief explanation of how expectation and clinical ritual can influence bodily symptoms. In trials involving irritable bowel syndrome and chronic lower back pain, many of these patients reported meaningful relief, well beyond comparison groups receiving no pills at all. Naturally, this raises an obvious scientific question: if the tablet is inert and everyone knows it, what exactly is doing the work? Personally, I consider we must urge real caution before reading too much into early results. These trials remain relatively small, are rarely blinded in any strict sense, and rely almost entirely on self-reported outcomes, which are precisely the measures most vulnerable to enthusiasm from both patients and clinicians. Nobody has ever shown that an honest placebo shrinks a tumour or lowers blood pressure. Yet what intrigues me most, and the perspective I strongly support investigating further, is not the capsule itself but everything surrounding it. Across several studies, the warmth and attentiveness of the clinician mattered nearly as much as the tablet. If that holds, the uncomfortable implication is that part of the placebo response is simply the effect of being properly heard, something a rushed ten-minute appointment rarely permits. Thank you."
     },
     {
      "speaker": "Owen",
-     "text": "Thank you, Dr Hale. If I've understood correctly, honest placebos seem to help with symptoms that people report themselves, but the evidence is still thin, and the bigger lesson may be about the consultation rather than the capsule. Which, for a room full of GPs, is perhaps a more awkward message than the one we were expecting."
+     "text": "Hi, have you got five minutes? I just came out of Dr Hale's conference session on honest placebos, and it gave our whole group plenty to think about. Basically, she explained that for decades family doctors couldn't use placebos ethically because everyone assumed they only worked if patients were tricked into believing a sugar pill was real medicine. Recently, though, clinical researchers have been testing 'open-label' placebos, where patients are told upfront that their tablets have zero active medical ingredients, plus a short explanation of how expectations can affect physical symptoms. Surprisingly, in studies on irritable bowel trouble and long-term lower back pain, people taking honest placebos improved noticeably more than comparison groups given nothing at all. Still, she didn't oversell the findings whatsoever. She warned us the trials are still pretty small and depend heavily on patients rating their own pain rather than objective medical measurements like blood pressure or diagnostic scans. That cautious stance makes complete sense to me, because you clearly can't treat serious disease with good intentions alone. What really struck both Dr Hale and me was her final point: the pill itself may matter far less than the human interaction surrounding it. Studies suggest a warm, attentive doctor boosts patient outcomes nearly as much as the dummy capsule. As a GP myself, I find that message genuinely uncomfortable, just like she said, because ten-minute slots leave almost no breathing room to listen properly. Last Tuesday I spent half a consultation staring at my computer screen! Honestly, I agree with her main takeaway: the real lesson isn't prescribing dummy pills, it's protecting proper time for communication."
     }
    ],
    "questions": [
     {
-     "q": "Why were placebos long seen as unusable in routine care?",
+     "q": "Why were placebos avoided in ordinary medicine for so long?",
      "options": [
-      "They had serious side effects.",
-      "They seemed to require lying.",
-      "They were costly to produce.",
-      "Patients refused to take them."
+      "They caused harmful side effects.",
+      "Doctors thought deceit was vital.",
+      "Pills were expensive to manufacture.",
+      "Patients refused inactive capsules."
      ],
      "answer": 1,
-     "explanation": "'It only worked, we assumed, if the patient was deceived... A doctor can hardly prescribe sugar pills while pretending they're something else.'"
+     "explanation": "Dr Hale says it was assumed a placebo 'only worked... if the patient was deceived', making it 'ethically untouchable'."
     },
     {
-     "q": "What is distinctive about open-label placebos?",
+     "q": "Why does Dr Hale urge caution about open-label placebo studies?",
      "options": [
-      "Patients know what they are.",
-      "They contain a tiny active dose.",
-      "They are only for back pain.",
-      "Doctors don't know who gets them."
-     ],
-     "answer": 0,
-     "explanation": "'Patients are told, quite explicitly, that the pills contain no active ingredient.'"
-    },
-    {
-     "q": "What kind of evidence do these trials mainly rely on?",
-     "options": [
-      "patients' own reports",
-      "blood test results",
-      "independent scans",
-      "doctors' observations"
-     ],
-     "answer": 0,
-     "explanation": "They 'rely almost entirely on self-reported outcomes'."
-    },
-    {
-     "q": "Why does Dr Hale mention tumours and blood pressure?",
-     "options": [
-      "to show where results are strongest",
-      "to mark the limits of the evidence",
-      "to suggest areas for future trials",
-      "to challenge a colleague's claims"
-     ],
-     "answer": 1,
-     "explanation": "'Nobody has shown that an honest placebo shrinks a tumour or lowers blood pressure': objective outcomes have not improved."
-    },
-    {
-     "q": "What does Dr Hale find most intriguing?",
-     "options": [
-      "the size of the trials",
-      "the colour of the pills",
-      "the clinician's manner",
-      "the patients' diagnoses"
+      "Patients felt tricked by doctors.",
+      "Pain relief lasted only days.",
+      "Trials were small and self-reported.",
+      "Back pain groups saw no gain."
      ],
      "answer": 2,
-     "explanation": "'What intrigues me is not the pill but what surrounds it... the warmth and attentiveness of the clinician.'"
+     "explanation": "She notes trials 'remain small, rarely blinded... and rely almost entirely on self-reported outcomes', showing no tumour or blood-pressure changes."
     },
     {
-     "q": "How does Owen suggest the audience may find the main lesson?",
+     "q": "What does Dr Hale find most interesting about the studies?",
      "options": [
-      "reassuring",
-      "irrelevant",
-      "exaggerated",
-      "uncomfortable"
+      "the warmth of clinicians",
+      "the size of each capsule",
+      "the cost of placebo trials",
+      "the drop in blood pressure"
+     ],
+     "answer": 0,
+     "explanation": "She says 'what intrigues me... is not the capsule itself but everything surrounding it', specifically 'the warmth and attentiveness of the clinician'."
+    },
+    {
+     "q": "What personal experience does Owen mention in his summary?",
+     "options": [
+      "prescribing dummy pills",
+      "joining a back-pain trial",
+      "refusing ten-minute slots",
+      "staring at his computer"
      ],
      "answer": 3,
-     "explanation": "'For a room full of GPs, [it] is perhaps a more awkward message than the one we were expecting.'"
+     "explanation": "Owen admits: 'Last Tuesday I spent half a consultation staring at my computer screen!' illustrating how rushed slots hinder listening."
+    },
+    {
+     "q": "What do both speakers agree is awkward for family doctors?",
+     "options": [
+      "Patients demand active painkillers.",
+      "Short slots limit listening.",
+      "Open-label pills hurt trust.",
+      "Medical scans cost too much."
+     ],
+     "answer": 1,
+     "explanation": "Dr Hale calls 'being properly heard, something a rushed ten-minute appointment rarely permits' an uncomfortable implication; Owen calls it 'genuinely uncomfortable'."
+    },
+    {
+     "q": "What is the main aim of Dr Hale's talk?",
+     "options": [
+      "to encourage prescribing sugar pills",
+      "to dismiss all pain relief trials",
+      "to highlight care beyond medication",
+      "to demand longer hospital stays"
+     ],
+     "answer": 2,
+     "explanation": "Dr Hale evaluates open-label placebos cautiously and shifts focus to 'everything surrounding' the pill: clinician warmth and listening."
     }
    ]
   },
   {
    "type": "talk",
    "title": "Beyond the animal model",
-   "context": "A pharmacologist gives a public lecture on alternatives to animal testing, followed by a response from the event host.",
+   "context": "A pharmacologist gives a public lecture on alternatives to animal testing. Afterwards, an attendee summarises it for a friend.",
    "plays": 1,
    "previewSeconds": 30,
    "speakers": [
@@ -640,95 +628,79 @@
    "script": [
     {
      "speaker": "Professor Rahman",
-     "text": "When people ask whether we can stop testing on animals, they usually expect one of two answers: 'never', from scientists, or 'tomorrow', from campaigners. I'm going to disappoint both camps."
-    },
-    {
-     "speaker": "Professor Rahman",
-     "text": "Let's start with an uncomfortable statistic. Of the drugs that look safe and effective in animals, roughly nine in ten fail once they reach human trials. Mice are not small people; their metabolism, immune systems and lifespans differ in ways that matter. So the case for alternatives isn't only ethical. It's scientific."
-    },
-    {
-     "speaker": "Professor Rahman",
-     "text": "And the alternatives are no longer hypothetical. Organ-on-a-chip devices, about the size of a memory stick, line tiny channels with human cells, so we can watch lung tissue, say, respond to a drug in real time. Organoids, miniature clusters of human tissue grown from stem cells, have already flagged liver toxicity that animal studies missed. And both are getting cheaper every year, which matters enormously for smaller laboratories."
-    },
-    {
-     "speaker": "Professor Rahman",
-     "text": "But, and it's a considerable but, a chip models an organ, not an organism. It can't yet tell you how a compound absorbed in the gut will behave in the brain three weeks later, or whether it will harm a developing foetus. Regulators know this, which is why most still require animal data before a drug reaches people."
-    },
-    {
-     "speaker": "Professor Rahman",
-     "text": "So my position is this. The realistic goal for the next decade is not abolition but substitution, test by test, wherever a validated human-based method does the job better. That's less dramatic than a ban, but far more likely to happen."
+     "text": "Good evening, everyone. When people ask whether we can stop testing new medicines on animals, they usually expect one of two blunt answers: 'never', from laboratory scientists, or 'tomorrow', from animal-welfare campaigners. Personally, I intend to disappoint both camps tonight. Let's begin with an uncomfortable scientific statistic. Of the experimental drugs that look completely safe and effective in animal studies, roughly nine in ten still fail once they reach human clinical trials. Mice are simply not small human beings; their metabolism, immune responses and lifespans differ in ways that genuinely matter. Therefore, the case for developing modern alternatives isn't merely ethical; it's fundamentally scientific. Fortunately, those alternatives are no longer distant science fiction. Organ-on-a-chip devices, roughly the size of a memory stick, line microscopic channels with living human cells, allowing researchers to watch lung or heart tissue react to a chemical compound in real time. Meanwhile, organoids, miniature clusters of human tissue grown from stem cells, have already flagged severe liver toxicity that earlier animal tests completely missed. Encouragingly, both technologies are becoming significantly cheaper each year, which matters hugely for smaller university laboratories working on tight research budgets. Yet there is a considerable caveat we must acknowledge honestly. A chip models an isolated organ, not an entire living organism. It cannot yet reveal how a compound absorbed in the gut might affect the brain three weeks later, or whether it could harm a developing foetus. Regulators understand these biological gaps, which explains why most still require animal data before human trials begin. Consequently, the realistic position I support for the next decade isn't immediate abolition, but steady substitution, test by test, wherever validated human-based methods clearly perform better. Thank you."
     },
     {
      "speaker": "Clare",
-     "text": "Thank you, Professor. So, to put it simply: animal testing is a poor predictor of what happens in people, the new human-based tools are genuinely promising, but they can't yet reproduce a whole body. The way forward is gradual replacement rather than an outright ban. I suspect not everyone in the room is entirely satisfied with that, but it's hard to argue with the logic."
+     "text": "Hey, I just got back from Professor Rahman's public lecture on alternatives to animal testing, and it was much more nuanced than I had expected. He opened with a sharp joke about annoying both sides: scientists who claim we can never quit animal studies, and activists who want them ended overnight. His strongest argument was actually practical rather than moral. Roughly nine out of ten experimental drugs that look promising in mice end up failing in human patients because animal bodies process chemicals so differently from ours. That statistic really stuck with me, honestly, because it shows why better human-based models are so urgently needed. He then walked us through two impressive tools already working in research labs. First, tiny 'organ-on-a-chip' gadgets packed with living human cells let scientists observe how lung or heart tissue reacts immediately. Second, stem-cell organoids have successfully spotted dangerous liver reactions that animal testing completely overlooked, and manufacturing costs are dropping quickly. Where I completely agree with his note of caution, though, is on what those tools still can't replace. Modelling a single organ isn't the same as tracking an entire body, like seeing how a medicine digested in the stomach affects brain chemistry weeks later or harms pregnancy. Because of those blind spots, health regulators still insist on some animal data first. I'd add that a few people sitting near me looked visibly disappointed he didn't call for an outright ban, and I understand their frustration. Still, I share his view that replacing animal tests method by method, wherever human chips prove more accurate, is far more realistic and credible than demanding an overnight halt."
     }
    ],
    "questions": [
     {
-     "q": "What does the speaker say about his talk at the start?",
+     "q": "Why does Professor Rahman quote the 'nine in ten' statistic?",
      "options": [
-      "It will favour the scientists.",
-      "It will be mainly statistical.",
-      "It will please neither side.",
-      "It will avoid ethical issues."
-     ],
-     "answer": 2,
-     "explanation": "'I'm going to disappoint both camps', meaning both scientists and campaigners."
-    },
-    {
-     "q": "Why does he quote the 'nine in ten' figure?",
-     "options": [
-      "to defend animal research",
-      "to criticise drug companies",
-      "to show trials are too strict",
-      "to build a scientific case"
-     ],
-     "answer": 3,
-     "explanation": "'So the case for alternatives isn't only ethical. It's scientific.'"
-    },
-    {
-     "q": "What have organoids already achieved?",
-     "options": [
-      "modelling lung infections",
-      "spotting missed liver damage",
-      "predicting effects on the brain",
-      "detecting harm to a foetus"
-     ],
-     "answer": 1,
-     "explanation": "Organoids 'have already flagged liver toxicity that animal studies missed'. Lungs were an example for chips; brain and foetus are limitations."
-    },
-    {
-     "q": "What is the main limitation of organ chips?",
-     "options": [
-      "They can't model a whole body.",
-      "They still rely on animal cells.",
-      "Regulators have banned them.",
-      "They are too costly to scale."
+      "to show human trials fail often",
+      "to defend testing on mice",
+      "to complain about drug costs",
+      "to prove ethics outweigh science"
      ],
      "answer": 0,
-     "explanation": "'A chip models an organ, not an organism.'"
+     "explanation": "He notes 9 in 10 drugs that look safe in animals fail in human trials, showing mice are poor models and building a scientific case for alternatives."
     },
     {
-     "q": "What is the speaker's overall position?",
+     "q": "What success have stem-cell organoids already achieved?",
      "options": [
-      "immediate abolition",
-      "a total moratorium",
-      "no change for now",
-      "gradual substitution"
-     ],
-     "answer": 3,
-     "explanation": "'Not abolition but substitution, test by test.'"
-    },
-    {
-     "q": "What does Clare imply about the audience?",
-     "options": [
-      "Most will reject the logic.",
-      "Some may be dissatisfied.",
-      "They had expected a ban.",
-      "They found it too technical."
+      "replacing all pregnancy safety checks",
+      "catching missed liver toxicity",
+      "tracking gut-to-brain drug paths",
+      "modelling entire human lifespans"
      ],
      "answer": 1,
-     "explanation": "'I suspect not everyone in the room is entirely satisfied with that.'"
+     "explanation": "He says organoids 'have already flagged severe liver toxicity that earlier animal tests completely missed'."
+    },
+    {
+     "q": "What is the main drawback of organ-on-a-chip devices?",
+     "options": [
+      "They rely on animal cells.",
+      "They are becoming too expensive.",
+      "They miss whole-body effects.",
+      "Small labs are banned from use."
+     ],
+     "answer": 2,
+     "explanation": "'A chip models an organ, not an entire living organism', so it cannot trace gut-to-brain effects or harm to a foetus."
+    },
+    {
+     "q": "What does Clare notice about some people in the audience?",
+     "options": [
+      "They doubted the nine-in-ten figure.",
+      "They found organoids hard to grasp.",
+      "They disliked his opening joke.",
+      "They wanted an immediate ban."
+     ],
+     "answer": 3,
+     "explanation": "Clare says: 'a few people sitting near me looked disappointed he didn't call for an outright ban, and I understand their frustration.'"
+    },
+    {
+     "q": "What do both speakers agree is the best way forward?",
+     "options": [
+      "gradual replacement as tools improve",
+      "halting all animal tests tomorrow",
+      "removing regulator safety rules",
+      "relying permanently on mice"
+     ],
+     "answer": 0,
+     "explanation": "Rahman supports 'steady substitution, test by test', and Clare says 'I share his view that replacing animal tests method by method... is far more realistic'."
+    },
+    {
+     "q": "How is Professor Rahman's talk organised?",
+     "options": [
+      "by comparing university lab budgets",
+      "from animal flaws to substitution",
+      "from historical laws to future bans",
+      "by listing failed lung medications"
+     ],
+     "answer": 1,
+     "explanation": "He moves from why animal models fail (9 in 10), to new human-cell tools and their whole-body limits, ending with gradual substitution."
     }
    ]
   }

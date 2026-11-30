@@ -1,4 +1,8 @@
 {
+ "common/inst-conversation": "common/inst-conversation.mp3",
+ "common/inst-discussion": "common/inst-discussion.mp3",
+ "common/inst-talk": "common/inst-talk.mp3",
+ "common/listen-again": "common/listen-again.mp3",
  "exam-1/listening-1": "exam-1/listening-1.mp3",
  "exam-1/listening-2": "exam-1/listening-2.mp3",
  "exam-1/listening-3": "exam-1/listening-3.mp3",

@@ -269,39 +269,39 @@
    "script": [
     {
      "speaker": "Jess",
-     "text": "So, guess what. Mum and Dad have offered to help with a deposit. Like, properly help, not a token gesture."
+     "text": "So, guess what. Mum and Dad have offered to help with a deposit. Properly help, not just a token gesture."
     },
     {
      "speaker": "Owen",
-     "text": "Seriously? That's huge. So you're buying, then?"
+     "text": "Seriously? That's huge news. So you're buying a flat, then?"
     },
     {
      "speaker": "Jess",
-     "text": "Well, that's the thing. I'm honestly not sure I want to. I mean, I know everyone says renting is dead money..."
+     "text": "Well, that's the thing. I'm honestly not sure I want to. Everyone says renting is dead money..."
     },
     {
      "speaker": "Owen",
-     "text": "Which it isn't, by the way. That phrase drives me up the wall. You're paying for somewhere to live. That's not dead money, that's, you know, a roof."
+     "text": "Which it isn't, by the way. That phrase drives me up the wall. You're paying for somewhere to live. That's not dead money, that's a roof over your head."
     },
     {
      "speaker": "Jess",
-     "text": "OK, fair enough. But you see my point. Prices round here have gone up something like forty per cent in six years. If I buy now, I'm buying at the top, aren't I?"
+     "text": "OK, fair enough. Still, prices round here have jumped forty per cent in six years. If I buy now, I'm buying right at the top, aren't I?"
     },
     {
      "speaker": "Owen",
-     "text": "Maybe. Although people have been calling the top for about fifteen years. My uncle sold up in 2014 to wait for the crash. He's renting a smaller place now and, well, still waiting."
+     "text": "Maybe. Although people have been calling the top for fifteen years. My uncle sold up in 2014 to wait for the crash. He's renting somewhere smaller now and still waiting."
     },
     {
      "speaker": "Jess",
-     "text": "Ha. Right. But it's not just the price. It'd be their money. They'd be dipping into what they've saved for retirement, and I'd feel, I don't know, permanently in debt to them."
+     "text": "Ha, right. Yet it's not just the price. It'd be their retirement savings, and I'd feel permanently in debt to them."
     },
     {
      "speaker": "Owen",
-     "text": "I get that. Though, to be fair, isn't that exactly what they want to do with it?"
+     "text": "I get that. Though isn't helping you out exactly what they want to do with it?"
     },
     {
      "speaker": "Jess",
-     "text": "That's what they say. But my brother got nothing like this when he was my age, because they simply didn't have it back then. So it feels a bit, well, unfair on Tom."
+     "text": "That's what they say. But my brother got nothing like this at my age because they simply didn't have it back then. So it feels unfair on Tom."
     },
     {
      "speaker": "Owen",
@@ -313,19 +313,19 @@
     },
     {
      "speaker": "Owen",
-     "text": "Look, I'm not saying buy and I'm not saying don't. But if what's really bothering you is Tom, a crash won't fix that. Talk to him first. The market'll still be there in a month."
+     "text": "Look, if what's really bothering you is Tom, a market crash won't fix that. Talk to him first. The market'll still be there in a month."
     },
     {
      "speaker": "Jess",
-     "text": "You're right. Annoyingly. Although, actually, now I think about it, I'd more or less decided to turn them down before I even rang you. I think I just wanted someone to tell me that was the grown-up thing to do."
+     "text": "You're right, annoyingly. Actually, I'd more or less decided to turn them down before I even rang you. I just wanted someone to confirm that was the grown-up thing to do."
     },
     {
      "speaker": "Owen",
-     "text": "And instead I've talked you into a family summit. Sorry about that."
+     "text": "Instead I've talked you into a family summit. Sorry about that."
     },
     {
      "speaker": "Jess",
-     "text": "No, honestly, it's better. I'll ring Tom tonight. And then we'll see whether I'm still renting by Christmas."
+     "text": "No, honestly, it's better. I'll ring Tom tonight, then see whether I'm still renting by Christmas."
     }
    ],
    "questions": [
@@ -349,7 +349,7 @@
       "to show prices will soon fall"
      ],
      "answer": 1,
-     "explanation": "'people have been calling the top for about fifteen years. My uncle sold up in 2014 to wait for the crash... still waiting.'"
+     "explanation": "'people have been calling the top for fifteen years. My uncle sold up in 2014 to wait for the crash... still waiting.'"
     },
     {
      "q": "What does Owen consider the harder problem?",
@@ -529,7 +529,7 @@
   {
    "type": "talk",
    "title": "Seasoning, not the meal: the limits of nudges",
-   "context": "A behavioural economist gives a talk to public officials, followed by a summary from the session chair.",
+   "context": "A behavioural economist gives a talk to public officials on nudges. Afterwards, a listener summarises it for a colleague.",
    "plays": 1,
    "previewSeconds": 30,
    "speakers": [
@@ -545,102 +545,86 @@
    "script": [
     {
      "speaker": "Dr Hale",
-     "text": "Good morning. Fifteen years ago, 'nudge' was the most fashionable word in government. The idea was elegant: rather than banning or taxing, you redesign the choice. Put the fruit at eye level, make pension saving the default, send a letter telling people that most of their neighbours have already paid their tax. Cheap, gentle and, crucially, it seemed to work."
-    },
-    {
-     "speaker": "Dr Hale",
-     "text": "I want to complicate that story, though not demolish it. The first problem is what statisticians call publication bias. Studies with striking results got published; studies that found nothing tended to stay in drawers. When researchers recently pooled everything, including trials run quietly by government units themselves, the average effect shrank to roughly a sixth of what the academic literature had implied. Real, then, but modest."
-    },
-    {
-     "speaker": "Dr Hale",
-     "text": "The second problem is subtler. Auto-enrolment in pensions is the celebrated success: participation soared. Yet the default contribution rate was set low, and millions simply stayed there, saving less than they would have chosen had they ever actively thought about it. The nudge succeeded on its own terms and partly failed on ours."
-    },
-    {
-     "speaker": "Dr Hale",
-     "text": "Finally, there's a risk of nudges becoming an alibi. If a government can point to a clever letter about saving energy, it may feel rather less pressure to insulate people's homes. The tweak substitutes for the structural fix instead of supplementing it."
-    },
-    {
-     "speaker": "Dr Hale",
-     "text": "None of this means abandoning the approach. It means treating nudges as seasoning, not as the meal."
+     "text": "Good morning, everyone. Fifteen years ago, 'nudge' was easily the most fashionable word in public policy. The central idea was wonderfully elegant: rather than banning behaviour or raising taxes, governments simply redesign the everyday choice architecture. Place fresh fruit at eye level in canteens, make workplace pension saving automatic, or send polite letters telling residents that most of their neighbours have already paid their tax on time. It sounded cheap, gentle and remarkably effective. Today, I want to complicate that optimistic story, though certainly not demolish it altogether. The first issue is what statisticians term publication bias. Academic studies reporting dramatic successes were eagerly published, whereas trials finding no measurable effect quietly stayed in filing drawers. When researchers recently pooled all available evidence, including unpublished tests run internally by government behavioural units themselves, the average impact shrank to roughly one sixth of what early papers implied. Personally, I consider the effect genuine, yet far more modest than advertised. The second issue is subtler. Automatic pension enrolment is widely celebrated because participation soared overnight. However, default contribution rates were set quite low, and millions of workers stayed passively on that minimum level, saving considerably less than they would have chosen had they actively thought about it. Thus, the nudge succeeded on its own narrow terms while partly failing on ours. Finally, there is the real political danger of nudges becoming an alibi. If ministers can point to a clever letter encouraging energy conservation, they may feel less pressure to fund proper home insulation. Small tweaks substitute for structural reform instead of supporting it. The balanced view I support is treating nudges as useful seasoning, never as the main meal. Thank you."
     },
     {
      "speaker": "Ben",
-     "text": "Thank you. So, if I've followed, Dr Hale isn't saying nudges don't work; she's saying they work less than we were told, partly because mainly the successes got published. Her pension example was the striking one: far more people joined, but many ended up saving too little because they never moved off the default. And her real warning, I think, was political, that small behavioural fixes can become an excuse for dodging expensive ones, like insulation. Seasoning, not the meal. I suspect that line will stay with a few of the officials in this room."
+     "text": "Hey, did you manage to catch Dr Hale's talk to the policy team this morning? Let me fill you in on the main points, because it offered a real reality check on behavioural nudges. She started by reminding us how trendy nudging became fifteen years ago, with ideas like putting healthy food at eye level or sending letters noting that neighbours pay tax promptly, all without passing new bans or taxes. Rather than dismissing nudges completely, though, she walked through three clear reasons to scale back our expectations. First, publication bias seriously distorted early enthusiasm: flashy successes got printed in academic journals while flat failures stayed hidden away. Once internal government trials were included in the mix, the real average effect dropped to about a sixth of the initial hype. That makes complete sense to me, honestly, because our own local council keeps sending polite recycling reminders while quietly cutting collection budgets! Second, she used workplace pension auto-enrolment to highlight a hidden flaw: sign-ups jumped immediately, yet millions of staff got stuck on a tiny default saving rate and ended up saving far too little for retirement. What struck me most, and where I agree with her strongest warning, is that small behavioural tricks can easily become a convenient political excuse to dodge costly structural fixes like insulating cold houses. I'm completely with her on that: a clever leaflet cannot replace proper long-term public investment. Overall, her core message was to view nudges as light seasoning rather than the whole main dinner, and I suspect that memorable phrase will linger with plenty of the senior civil servants in the room."
     }
    ],
    "questions": [
     {
-     "q": "What is the main aim of Dr Hale's talk?",
+     "q": "What happened when unpublished nudge trials were included in research?",
      "options": [
-      "to reject behavioural policy",
-      "to temper faith in nudges",
-      "to trace the history of nudges",
-      "to promote pension reforms"
+      "Average effects shrank sharply.",
+      "Tax collection letters failed completely.",
+      "Earlier academic findings reversed.",
+      "Results varied wildly across regions."
+     ],
+     "answer": 0,
+     "explanation": "Dr Hale says 'the average impact shrank to roughly one sixth of what early papers implied', calling it 'genuine, yet far more modest'."
+    },
+    {
+     "q": "Why does Dr Hale mention automatic pension enrolment?",
+     "options": [
+      "to show fewer workers saved",
+      "to illustrate partial policy success",
+      "to praise rising participation rates",
+      "to blame savers for laziness"
      ],
      "answer": 1,
-     "explanation": "'I want to complicate that story, though not demolish it.'"
+     "explanation": "Participation soared, yet millions stayed on a low default rate, so 'the nudge succeeded on its own narrow terms while partly failing on ours'."
     },
     {
-     "q": "What happened when unpublished trials were included?",
+     "q": "What does Dr Hale mean by calling nudges an 'alibi'?",
      "options": [
-      "Effects shrank markedly.",
-      "Effects vanished entirely.",
-      "The results were reversed.",
-      "Effects varied by country."
-     ],
-     "answer": 0,
-     "explanation": "'the average effect shrank to roughly a sixth... Real, then, but modest.' They did not disappear."
-    },
-    {
-     "q": "Why does Dr Hale mention the default contribution rate?",
-     "options": [
-      "to show success can be partial",
-      "to praise auto-enrolment",
-      "to explain why few people joined",
-      "to blame savers for inertia"
-     ],
-     "answer": 0,
-     "explanation": "'The nudge succeeded on its own terms and partly failed on ours.' Participation rose but saving stayed low."
-    },
-    {
-     "q": "What does she mean by calling nudges an 'alibi'?",
-     "options": [
-      "proof of goodwill",
-      "a sign of innovation",
-      "an excuse for inaction",
-      "a hidden form of tax"
+      "proof of creative policymaking",
+      "a hidden form of taxation",
+      "an excuse to avoid investment",
+      "a way to improve insulation"
      ],
      "answer": 2,
-     "explanation": "A clever letter may make a government feel 'less pressure to insulate people's homes'."
+     "explanation": "A clever energy letter lets ministers feel 'less pressure to fund proper home insulation': 'Small tweaks substitute for structural reform'."
     },
     {
-     "q": "Which word best describes Dr Hale's overall view of nudges?",
+     "q": "What example does Ben add from his own local council?",
      "options": [
-      "dismissive",
-      "measured",
-      "enthusiastic",
-      "indifferent"
-     ],
-     "answer": 1,
-     "explanation": "'None of this means abandoning the approach... seasoning, not the meal.'"
-    },
-    {
-     "q": "What does Ben suggest about the audience?",
-     "options": [
-      "Most are academics.",
-      "Many disagreed with Hale.",
-      "They had heard it before.",
-      "Some work in government."
+      "changing workplace pension defaults",
+      "placing healthy snacks at eye level",
+      "funding home insulation grants",
+      "sending reminders while cutting budgets"
      ],
      "answer": 3,
-     "explanation": "'I suspect that line will stay with a few of the officials in this room.'"
+     "explanation": "Ben says: 'our own local council keeps sending polite recycling reminders while quietly cutting collection budgets!'"
+    },
+    {
+     "q": "What do both speakers agree is the biggest risk of nudges?",
+     "options": [
+      "replacing structural reform",
+      "raising taxes too steeply",
+      "making academic journals biased",
+      "confusing civil servants"
+     ],
+     "answer": 0,
+     "explanation": "Dr Hale warns tweaks 'substitute for structural reform', and Ben says 'I'm completely with her on that: a clever leaflet cannot replace proper investment.'"
+    },
+    {
+     "q": "What is the main aim of Dr Hale's talk?",
+     "options": [
+      "to ban behavioural economics",
+      "to urge higher pension defaults",
+      "to temper expectations of nudges",
+      "to trace tax policy history"
+     ],
+     "answer": 2,
+     "explanation": "She aims to 'complicate that optimistic story, though certainly not demolish it', arguing nudges are 'seasoning, never as the main meal'."
     }
    ]
   },
   {
    "type": "talk",
    "title": "Trusted or trustworthy?",
-   "context": "A political scientist gives a talk on trust in institutions, followed by a response from the event host.",
+   "context": "A political scientist gives a talk on trust in institutions. Afterwards, an attendee summarises it for a colleague.",
    "plays": 1,
    "previewSeconds": 30,
    "speakers": [
@@ -656,95 +640,79 @@
    "script": [
     {
      "speaker": "Professor Lindqvist",
-     "text": "Thank you. Every year a familiar headline announces that trust in institutions has hit a new low. I'd like to argue that the headline isn't exactly wrong, but that it misreads what it's measuring."
-    },
-    {
-     "speaker": "Professor Lindqvist",
-     "text": "Surveys typically ask whether people trust parliament, the courts, the press, as though trust were a single quantity, like fuel in a tank, that can only go up or down. Ask more specific questions, though, and a different picture emerges. People who say they distrust 'the government' will often express considerable confidence in their local hospital, or in the officials who run elections. Distrust, in other words, tends to be aimed at power that feels distant and unaccountable, not at institutions as such."
-    },
-    {
-     "speaker": "Professor Lindqvist",
-     "text": "There's also an uncomfortable point to make about my own profession. We tend to treat high trust as straightforwardly good. It isn't. A population that trusts its institutions unconditionally is one that has stopped checking them. What a healthy democracy needs is what I'd call calibrated trust: trust that rises when institutions behave well and falls when they don't."
-    },
-    {
-     "speaker": "Professor Lindqvist",
-     "text": "Which brings me to misinformation. It's tempting to blame falling trust on false stories online. But the causation may well run the other way. People who already feel ignored are more receptive to stories that confirm their suspicions. Fact-checking a story treats the symptom; it does little for the grievance underneath."
-    },
-    {
-     "speaker": "Professor Lindqvist",
-     "text": "So institutions should perhaps worry less about being trusted and more about being trustworthy, which is, admittedly, a good deal harder to put in a press release."
+     "text": "Thank you all for coming today. Almost every year, a familiar news headline announces that public trust in democratic institutions has plunged to another historic low. Personally, I consider the headline isn't factually wrong, yet it seriously misreads what opinion surveys are actually measuring. Standard polls typically ask whether citizens trust parliament, the courts or the national press, treating public trust as a single substance, like fuel in a tank, that simply rises or falls together. Ask more specific questions, however, and a far subtler picture quickly emerges. Many citizens who report distrusting 'the government' still express strong confidence in their local hospital, or in the local officials running elections smoothly and fairly. Distrust, in other words, is primarily directed at political power that feels remote and unaccountable, rather than at public institutions overall. There is also an uncomfortable admission to make about political science itself. Researchers often treat high trust as automatically desirable. It isn't. A public that trusts every institution unconditionally has effectively stopped scrutinising them. What healthy democracies require, and the model I strongly support, is calibrated trust: confidence that increases when institutions perform well and drops sharply when they fail to deliver. This brings me directly to online misinformation. It's tempting to blame falling trust entirely on false stories circulating online. Yet causation may frequently run the opposite way: citizens who already feel ignored by Westminster become far more receptive to claims confirming their suspicions. Fact-checking individual stories treats a surface symptom while leaving the deeper political grievance untouched. Ultimately, public institutions should worry far less about persuading people to trust them and far more about genuinely behaving in trustworthy ways every single day. Thank you."
     },
     {
      "speaker": "Amara",
-     "text": "Thank you, Professor. What struck me was the claim that trust isn't one thing: people can distrust Westminster and still believe in their GP. And the notion that a degree of suspicion is actually healthy rather turns the usual headlines on their head. I'm less sure about the point on misinformation. I take the argument that grievance comes first, but in my years as a journalist I've watched false stories create grievances that simply weren't there before. Perhaps it works in both directions."
+     "text": "Hey, I've just left Professor Lindqvist's public lecture on institutional trust, and it really turned the usual political commentary completely upside down. He opened by challenging those familiar annual headlines claiming public trust has hit rock bottom across the entire country. He thinks broad polls flatten a complex reality by treating trust like fuel in a single gauge, ignoring huge differences between institutions. For instance, people who slam national government often deeply trust their local GP surgery or neighbourhood election clerks. What voters really resent is distant authority that never answers properly to ordinary people. I totally buy that distinction, actually, because you hear citizens make that exact split in everyday conversation all the time. His second point was even more provocative: blind, sky-high trust isn't healthy for democracy anyway. Ideally, citizens should practise 'calibrated trust', rewarding public institutions when they deliver properly and withdrawing support whenever standards slip. That idea really made me rethink how journalists talk about ordinary public cynicism. Where I'm slightly less convinced, though, is his section on online misinformation. He argued that false stories don't mainly cause distrust; rather, existing frustration makes people willing to believe rumours, so fact-checking misses the underlying political grievance. From my own years working as a news reporter, I've definitely seen the reverse happen too, with completely fabricated stories whipping up brand-new public anger that simply wasn't there beforehand. So I suspect the causation probably runs both ways. Still, I wholeheartedly agree with his closing challenge: institutions spend far too much energy on slick PR campaigns asking for trust, instead of doing the hard daily work of becoming genuinely trustworthy."
     }
    ],
    "questions": [
     {
-     "q": "What does the speaker say about the 'new low' headlines?",
+     "q": "Why does Professor Lindqvist compare trust to fuel in a tank?",
      "options": [
-      "They are simply false.",
-      "They ignore older surveys.",
-      "They misread the data.",
-      "They overstate the decline."
+      "to criticise simplistic polls",
+      "to explain how trust runs out",
+      "to show clinics need funding",
+      "to prove voters ignore news"
      ],
-     "answer": 2,
-     "explanation": "'the headline isn't exactly wrong, but... it misreads what it's measuring.'"
+     "answer": 0,
+     "explanation": "Polls ask broad questions 'treating public trust as a single substance, like fuel in a tank', hiding differences between distant and local bodies."
     },
     {
-     "q": "Why does he compare trust to fuel in a tank?",
+     "q": "What does Professor Lindqvist mean by 'calibrated trust'?",
      "options": [
-      "to explain how trust is lost",
-      "to show trust can be restored",
-      "to describe survey techniques",
-      "to challenge a simple model"
-     ],
-     "answer": 3,
-     "explanation": "Surveys treat trust 'as though [it] were a single quantity'; he then shows a different picture emerges."
-    },
-    {
-     "q": "According to the speaker, distrust is mainly directed at",
-     "options": [
-      "local public services",
-      "the courts and police",
-      "election officials",
-      "remote authority"
-     ],
-     "answer": 3,
-     "explanation": "'Distrust... tends to be aimed at power that feels distant and unaccountable.'"
-    },
-    {
-     "q": "What does he mean by 'calibrated trust'?",
-     "options": [
-      "trust that never wavers",
-      "trust in local services",
-      "trust that tracks conduct",
-      "trust based on surveys"
-     ],
-     "answer": 2,
-     "explanation": "'trust that rises when institutions behave well and falls when they don't.'"
-    },
-    {
-     "q": "How does the speaker view fact-checking?",
-     "options": [
-      "counterproductive",
-      "indispensable",
-      "insufficient",
-      "irrelevant"
-     ],
-     "answer": 2,
-     "explanation": "'Fact-checking a story treats the symptom; it does little for the grievance underneath.' Limited, not useless."
-    },
-    {
-     "q": "How does Amara react to the point on misinformation?",
-     "options": [
-      "completely persuaded",
-      "partly convinced",
-      "openly dismissive",
-      "thoroughly confused"
+      "total faith in local clinics",
+      "confidence tied to actual conduct",
+      "scepticism towards election officials",
+      "trust measured by annual polls"
      ],
      "answer": 1,
-     "explanation": "'I take the argument that grievance comes first, but... Perhaps it works in both directions.'"
+     "explanation": "He defines it as 'confidence that increases when institutions perform well and drops when they fail to deliver'."
+    },
+    {
+     "q": "Why does Professor Lindqvist view fact-checking as limited?",
+     "options": [
+      "Sites refuse to print corrections.",
+      "Citizens ignore fact-checking sites.",
+      "It leaves grievances unaddressed.",
+      "Journalists prefer dramatic stories."
+     ],
+     "answer": 2,
+     "explanation": "He argues 'Fact-checking individual stories treats a surface symptom while leaving the deeper grievance untouched.'"
+    },
+    {
+     "q": "On which point does Amara partly disagree with the professor?",
+     "options": [
+      "whether blind trust harms democracy",
+      "whether local services keep confidence",
+      "whether PR campaigns fix distrust",
+      "how misinformation and distrust interact"
+     ],
+     "answer": 3,
+     "explanation": "Amara says 'Where I'm slightly less convinced... is his section on online misinformation', arguing from journalism that false stories can also create anger, so 'causation runs both ways'."
+    },
+    {
+     "q": "What do both speakers agree institutions should focus on?",
+     "options": [
+      "earning confidence through conduct",
+      "running better PR campaigns",
+      "banning false stories online",
+      "ending annual trust surveys"
+     ],
+     "answer": 0,
+     "explanation": "Lindqvist says institutions should focus on 'genuinely behaving in trustworthy ways'; Amara 'wholeheartedly agree[s]' they must do the work of 'becoming genuinely trustworthy'."
+    },
+    {
+     "q": "What is the main purpose of the lecture?",
+     "options": [
+      "to defend national politicians",
+      "to cut local clinic funding",
+      "to rethink how trust works",
+      "to ban online political news"
+     ],
+     "answer": 2,
+     "explanation": "The professor reframes 'low trust' headlines by distinguishing distant vs local trust, defending calibrated trust, and stressing trustworthiness."
     }
    ]
   }

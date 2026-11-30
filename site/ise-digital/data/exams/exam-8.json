@@ -273,27 +273,27 @@
     },
     {
      "speaker": "Sam",
-     "text": "Tell they were copies? Only because there's a sign the size of a bus shelter saying so. Otherwise, no, not a chance. Which is either a triumph or slightly depressing, depending on your mood."
+     "text": "Tell they were copies? Only because there's a sign the size of a bus shelter saying so. Otherwise, not a chance. Which is either a triumph or slightly depressing, depending on your mood."
     },
     {
      "speaker": "Leah",
-     "text": "Depressing how? The whole point is that the originals went home. I'd have thought you'd be delighted. You were the one signing petitions about it last year."
+     "text": "Depressing how? The whole point is the originals went home. I'd have thought you'd be delighted, since you were signing petitions last year."
     },
     {
      "speaker": "Sam",
-     "text": "I am delighted. Genuinely. I just didn't expect to feel so... flat, standing in front of them. It's like hearing a song you love through a phone speaker. Technically, it's all there."
+     "text": "I am delighted, genuinely. I just didn't expect to feel so... flat, standing in front of them. Like hearing a song you love through a phone speaker. Technically, it's all there."
     },
     {
      "speaker": "Leah",
-     "text": "Oh, come off it. Half the people in there were taking selfies with them. Nobody was having a spiritual crisis."
+     "text": "Oh, come off it. Half the people in there were taking selfies. Nobody was having a spiritual crisis."
     },
     {
      "speaker": "Sam",
-     "text": "Well, quite. That's sort of my point. If nobody notices the difference, what were we all queueing to see in the first place? The metal, or the story?"
+     "text": "Well, quite. That's my point. If nobody notices, what were we all queueing to see? The metal, or the story?"
     },
     {
      "speaker": "Leah",
-     "text": "The story, obviously. Although, hang on, I'm not sure that's true for me either. When I was little my gran brought me to see them, and what I remember is the dent on the side of the horse, where somebody had dropped it in the nineteenth century. And the copy has the dent."
+     "text": "The story, obviously. Although, hang on, maybe not for me. When I was little Gran brought me to see them, and I remember the dent on the horse where somebody dropped it in the nineteenth century. And the copy has the dent."
     },
     {
      "speaker": "Sam",
@@ -301,11 +301,11 @@
     },
     {
      "speaker": "Leah",
-     "text": "Right, but a copied dent isn't an accident, is it? It's a sort of... quotation of an accident. Oh, that's annoying. I think I've just argued myself onto your side."
+     "text": "Right, yet a copied dent isn't an accident, is it? It's a sort of quotation of an accident. Oh, that's annoying. I think I've just argued myself onto your side."
     },
     {
      "speaker": "Sam",
-     "text": "Welcome aboard. Although, irritatingly, I'm now drifting the other way. If the copies get people asking where the originals went, and why, that's more than the originals ever managed. The old label just said 'acquired, 1897'. Very discreet."
+     "text": "Welcome aboard. Although, irritatingly, I'm now drifting the other way. If the copies get people asking where the originals went, and why, that's more than the originals ever managed. The old label just said 'acquired, 1897'."
     },
     {
      "speaker": "Leah",
@@ -313,11 +313,11 @@
     },
     {
      "speaker": "Sam",
-     "text": "An Olympic amount of work. So maybe the copy is the more honest object of the two."
+     "text": "An Olympic amount of work. So maybe the copy is the more honest object."
     },
     {
      "speaker": "Leah",
-     "text": "Maybe. I'd still like to see the real ones one day. Where they are now, I mean, not here."
+     "text": "Maybe. I'd still like to see the real ones where they are now."
     },
     {
      "speaker": "Sam",
@@ -497,10 +497,10 @@
     {
      "q": "What has Ingrid changed her mind about?",
      "options": [
-      "what translators are truly paid for",
+      "what translators are paid for",
       "the quality of genre fiction",
       "the need for human editors",
-      "the price readers will accept"
+      "the price readers would accept"
      ],
      "answer": 0,
      "explanation": "'I used to think we paid translators for words. I now think we pay them for judgement.'"
@@ -521,7 +521,7 @@
   {
    "type": "talk",
    "title": "Does language shape thought?",
-   "context": "A linguist gives a talk on linguistic relativity, followed by a comment from a member of the audience.",
+   "context": "A linguist gives a talk on linguistic relativity. Afterwards, a student summarises it for a friend.",
    "plays": 1,
    "previewSeconds": 30,
    "speakers": [
@@ -537,102 +537,86 @@
    "script": [
     {
      "speaker": "Dr Rao",
-     "text": "Good morning. The claim that the language we speak shapes the way we think has had a curious career. In the mid-twentieth century it was fashionable; by the eighties it was almost embarrassing to mention; and in the last twenty years it has returned, in a much humbler form. I want to suggest that both the fashion and the embarrassment were, in a sense, deserved."
-    },
-    {
-     "speaker": "Dr Rao",
-     "text": "The strong version, usually called linguistic determinism, held that language sets the limits of thought, so that speakers whose language lacks a word for a concept cannot grasp it. That version has not survived. People acquire new concepts all the time, and generally borrow or invent the words afterwards."
-    },
-    {
-     "speaker": "Dr Rao",
-     "text": "What has survived is subtler. Consider languages that describe space not with 'left' and 'right' but with compass directions: the cup is north of the plate. Speakers stay oriented in a way that astonishes visitors, even indoors, even in unfamiliar buildings. Their language doesn't prevent them from understanding 'left'; it trains a habit of attention, because you cannot speak correctly without knowing where north is."
-    },
-    {
-     "speaker": "Dr Rao",
-     "text": "Colour offers a similar picture. Russian obliges speakers to choose between separate words for light and dark blue, and in laboratory tasks Russian speakers distinguish those shades fractionally faster. 'Fractionally' is the honest word: we are talking about milliseconds, and the effect largely disappears when participants simultaneously perform a verbal task that keeps their language busy."
-    },
-    {
-     "speaker": "Dr Rao",
-     "text": "So the current position is this: language does not imprison thought, but it nudges what we habitually notice. Whether a nudge repeated a million times becomes something larger is, I think, the genuinely open question."
+     "text": "Good morning, everyone. The claim that the particular language we speak shapes the way we think has had a remarkably curious academic career. In the mid-twentieth century it was hugely fashionable; by the nineteen eighties it was almost embarrassing to mention in seminars; and over the past twenty years it has returned in a much humbler form. Personally, I consider both the early fashion and the later embarrassment were, in a sense, deserved. The strong version, usually termed linguistic determinism, held that language sets absolute limits on thought, so speakers lacking a word for a concept simply cannot grasp it. That strong claim hasn't survived scrutiny. People routinely acquire brand-new ideas and then borrow or invent words afterwards. What has survived, and the view I strongly support, is considerably subtler. Consider languages that describe everyday space not with 'left' and 'right' but with fixed compass directions, saying the cup sits north of the plate. Speakers remain effortlessly oriented in ways that astonish visitors, even indoors inside unfamiliar windowless buildings. Their language doesn't stop them understanding 'left'; rather, it trains a constant habit of attention, because you cannot speak grammatically without knowing where north lies. Colour perception offers a similar picture. Russian obliges speakers to choose between distinct words for light blue and dark blue, and in laboratory tests Russian speakers distinguish those shades fractionally faster. 'Fractionally' is the honest word: we are measuring tiny milliseconds, and that gap largely vanishes if participants simultaneously complete a verbal distraction task keeping language busy. So language doesn't imprison thought, yet it nudges what we habitually notice. Whether a nudge repeated a million times becomes something deeper remains a genuinely open question. Thank you."
     },
     {
      "speaker": "Martin",
-     "text": "Thank you. Let me check I've followed. Dr Rao isn't defending the old idea that you can't think what you can't say; she thinks that was rightly abandoned. Her claim is that language trains habits of attention, as with the compass speakers, and the colour research shows a real but tiny effect. I'd assumed that finding was far more dramatic, so 'milliseconds' was a useful corrective. I'm less convinced the closing question is open, though. A habit practised a million times is, surely, simply how you see."
+     "text": "Hey, I just came out of Dr Rao's lecture on whether language shapes thought, and it cleared up loads of misconceptions I used to hold. She traced how the whole theory swung wildly from trendy to deeply unfashionable before coming back in a much more modest version. She completely rejects the extreme claim that you literally can't understand an abstract concept without having a word for it—after all, people invent or borrow fresh terms whenever new ideas pop up. Instead, she argues language acts like a quiet spotlight training what we notice automatically every day. Her best example was languages using fixed compass points like north and south instead of relative terms like left and right. Those speakers stay strangely well oriented even inside unfamiliar windowless rooms, simply because their grammar forces them to track direction constantly. She also walked us through that famous Russian blue-colour experiment people love quoting online. Honestly, I'd assumed the gap in visual perception was huge, so hearing her stress it's only a matter of milliseconds—and disappears completely if people do a quick speaking task—was a really helpful reality check. That's what I admired most about her talk: she never overhyped the lab evidence. Still, there is one point where I disagree slightly with her closing remark. She ended by saying it's still an open question whether millions of tiny linguistic nudges add up to a completely different worldview. To my mind, if you practise a habit of attention a million times over a lifetime, that surely stops being just a tiny nudge and becomes how you actually perceive the world. Either way, it was a brilliant lecture."
     }
    ],
    "questions": [
     {
-     "q": "What is Dr Rao's main purpose in her introduction?",
+     "q": "Why, according to Dr Rao, was linguistic determinism abandoned?",
      "options": [
-      "to defend the strong version",
-      "to criticise more recent studies",
-      "to trace a theory's reputation",
-      "to define key technical terms"
-     ],
-     "answer": 2,
-     "explanation": "She describes how the idea was 'fashionable', then 'embarrassing', then 'returned, in a much humbler form'."
-    },
-    {
-     "q": "Why, according to Dr Rao, was the strong version abandoned?",
-     "options": [
-      "Concepts can precede words.",
-      "It was never properly tested.",
-      "Its supporters lost interest.",
-      "Colour studies contradicted it."
+      "Ideas often precede words.",
+      "Compass studies disproved it.",
+      "Funding ended in the 1980s.",
+      "Lab equipment proved unreliable."
      ],
      "answer": 0,
-     "explanation": "'People acquire new concepts all the time, and generally borrow or invent the words afterwards.'"
+     "explanation": "She explains that people 'routinely acquire brand-new ideas and then borrow or invent words afterwards', disproving that language limits thought."
     },
     {
-     "q": "What does the example of compass directions illustrate?",
+     "q": "Why does Dr Rao mention speakers who use compass directions?",
      "options": [
-      "a limit on understanding",
-      "a habit of attention",
-      "a gap in vocabulary",
-      "a cultural difference"
+      "to show they dislike 'left'",
+      "to show attention is trained",
+      "to argue rooms confuse them",
+      "to prove that grammar limits memory"
      ],
      "answer": 1,
-     "explanation": "'Their language doesn't prevent them from understanding 'left'; it trains a habit of attention.'"
+     "explanation": "She says 'Their language doesn't stop them understanding \"left\"; rather, it trains a constant habit of attention.'"
     },
     {
-     "q": "Why does Dr Rao comment on the word 'fractionally'?",
+     "q": "Why does Dr Rao stress the word 'fractionally' in the colour study?",
      "options": [
-      "to reject the colour research",
-      "to explain a measuring method",
-      "to praise the study's precision",
-      "to avoid overstating a finding"
+      "to reject the Russian study",
+      "to praise the lab's precision",
+      "to avoid overstating the gap",
+      "to explain the verbal task"
      ],
-     "answer": 3,
-     "explanation": "''Fractionally' is the honest word: we are talking about milliseconds.' She accepts the effect is real but small."
+     "answer": 2,
+     "explanation": "She clarifies ''Fractionally' is the honest word: we are measuring tiny milliseconds', noting the effect disappears under verbal distraction."
     },
     {
-     "q": "What happens when participants also do a verbal task?",
+     "q": "What surprised Martin in his summary of the talk?",
      "options": [
-      "The effect mostly fades.",
-      "They respond much faster.",
-      "They confuse the two blues.",
-      "The effect grows stronger."
+      "Speakers stay oriented indoors.",
+      "People invent new words.",
+      "The colour gap was tiny.",
+      "The theory lost popularity."
      ],
-     "answer": 0,
-     "explanation": "'The effect largely disappears when participants simultaneously perform a verbal task.'"
+     "answer": 2,
+     "explanation": "Martin says: 'Honestly, I'd assumed the gap in visual perception was huge, so hearing her stress it's only a matter of milliseconds... was a really helpful reality check.'"
     },
     {
      "q": "On which point does Martin disagree with Dr Rao?",
      "options": [
-      "how large the colour effect is",
-      "whether the question is open",
-      "why the strong version failed",
-      "what the compass example shows"
+      "whether determinism ever failed",
+      "how quickly Russians respond",
+      "why compasses train attention",
+      "whether nudges alter worldview"
      ],
-     "answer": 1,
-     "explanation": "'I'm less convinced the closing question is open, though.' On the colour effect he accepts her correction."
+     "answer": 3,
+     "explanation": "Martin says he disagrees with her closing open question: 'a habit of attention a million times... surely stops being just a tiny nudge and becomes how you actually perceive'."
+    },
+    {
+     "q": "How does Dr Rao structure her talk?",
+     "options": [
+      "from history to subtler claims",
+      "by comparing European policies",
+      "from colour tests to grammar",
+      "by listing endangered languages"
+     ],
+     "answer": 0,
+     "explanation": "She opens with the theory's changing academic reputation, rejects determinism, then presents subtler evidence on space and colour."
     }
    ]
   },
   {
    "type": "talk",
    "title": "Rethinking nostalgia",
-   "context": "A psychologist gives a talk on nostalgia, followed by a summary from the event chair.",
+   "context": "A psychologist gives a talk on nostalgia. Afterwards, a listener summarises it for a friend.",
    "plays": 1,
    "previewSeconds": 30,
    "speakers": [
@@ -648,91 +632,79 @@
    "script": [
     {
      "speaker": "Professor Okafor",
-     "text": "For most of its history, nostalgia was a diagnosis. The word was coined by a Swiss physician in the late seventeenth century to describe soldiers so homesick that they stopped eating, and for two centuries it sat in medical textbooks alongside fevers. Even after it lost its clinical status, it kept a faint smell of the sickroom: the nostalgic person was assumed to be weak and unable to cope with the present."
-    },
-    {
-     "speaker": "Professor Okafor",
-     "text": "Research over the last two decades has complicated that picture. When people recall a nostalgic memory, they typically report feeling more connected to others afterwards and, rather surprisingly, more optimistic about the future. Nostalgia seems to be triggered by loneliness, and in one set of studies, quite literally, by a cold room. It appears to work as a kind of internal thermostat, restoring warmth when we are short of it."
-    },
-    {
-     "speaker": "Professor Okafor",
-     "text": "Now, I want to be careful, because 'nostalgia is good for you' is exactly the headline this research tends to generate, and it is wrong. The benefits apply to personal nostalgia: your grandmother's kitchen, a summer with friends. Collective nostalgia, a longing for a national past the person may never have experienced, behaves quite differently. It correlates with hostility towards outsiders and is, unsurprisingly, a favourite tool of political campaigns."
-    },
-    {
-     "speaker": "Professor Okafor",
-     "text": "Finally, nostalgic memories are edited, and the editing tends to remove the boredom and the anxiety. That doesn't make them worthless. But a society that plans its future by its nostalgia is navigating with a map from which the hazards have been rubbed out."
+     "text": "Good afternoon, everyone. For most of its history, nostalgia wasn't considered a warm, comforting feeling; it was treated as a genuine medical diagnosis. The word was coined by a Swiss physician in the late seventeenth century to describe soldiers so acutely homesick they stopped eating, and for two centuries it sat in medical textbooks alongside dangerous fevers. Even after losing its clinical status, nostalgia kept a faint smell of the sickroom: nostalgic people were widely assumed to be weak and unable to cope with present reality. Psychological research over the past twenty years has substantially complicated that bleak picture. When study participants recall a meaningful personal memory, they consistently report feeling more socially connected afterwards and, rather surprisingly, more optimistic about their own future. Far from being purely escapist, nostalgia is frequently triggered by loneliness or, in clever laboratory trials, simply sitting inside a noticeably cold room. Personally, I consider it functions as an internal psychological thermostat, restoring emotional warmth whenever we run short of it. However, I must urge real caution against simplistic newspaper headlines declaring 'nostalgia is good for you'. Crucially, a distinction I strongly support separates personal nostalgia, such as remembering your grandmother's kitchen or a sunny summer holiday with friends, from collective nostalgia. Longing for an idealised national past that someone never personally lived through behaves very differently indeed. Studies show collective nostalgia correlates with hostility towards outsiders and, unsurprisingly, remains a favourite tool in divisive political campaigns. Finally, remember that nostalgic memories are heavily edited, trimming away everyday boredom and anxiety. While personal memories remain valuable, any society planning its future through nostalgia navigates with a map whose real hazards were rubbed out. Thank you."
     },
     {
      "speaker": "Clara",
-     "text": "Thank you, Professor. So, briefly: nostalgia began as an illness and that reputation lingered, but recent studies suggest that recalling our personal past makes us feel less lonely and more hopeful. He separates that from collective nostalgia, which he links to suspicion of outsiders. I found the thermostat image persuasive, although I wonder whether personal and collective nostalgia are as separable as he suggests. Family stories are usually full of national history."
+     "text": "Hi, have you got a second? I just got back from Professor Okafor's public lecture on nostalgia, and it completely flipped what I used to assume the word meant. He started with a fascinating bit of history: apparently a Swiss doctor invented the term back in the sixteen-hundreds as a medical condition for homesick troops, and for ages it was treated almost like a personal weakness or physical illness. Modern psychology tells a much kinder story, though. Recent studies show that dwelling on fond personal memories actually helps people feel closer to others and noticeably more hopeful about tomorrow. In fact, loneliness or even sitting inside a chilly room can trigger it, acting like an inner thermostat to warm you up emotionally when needed. I found that metaphor super convincing, and honestly it matches my own everyday experience completely: whenever I'm having a really lonely week, looking through old family holiday photos genuinely lifts my spirits. Still, he warned us not to swallow easy headlines claiming all nostalgia is healthy. He drew a sharp line between personal memories, like a grandparent's kitchen, and collective national nostalgia for some mythical golden age, which tends to fuel suspicion of outsiders and gets used heavily in political campaigns. I also liked his closing image about edited memories being a misleading map with all the real dangers erased. My only slight doubt is whether personal and collective nostalgia split quite as cleanly in everyday practice as he suggested. In real life, ordinary family stories are often wrapped up closely in national history anyway. Even so, I thought it was a truly brilliant and deeply nuanced talk overall."
     }
    ],
    "questions": [
     {
-     "q": "Why does the speaker mention the Swiss physician?",
+     "q": "Why does Professor Okafor mention the Swiss physician?",
      "options": [
-      "to praise early medical research",
-      "to describe soldiers' eating habits",
-      "to reveal nostalgia's medical origins",
-      "to date the first modern studies"
+      "to show nostalgia began as illness",
+      "to praise old hospital care methods",
+      "to explain modern memory therapy",
+      "to prove soldiers missed home cooking"
+     ],
+     "answer": 0,
+     "explanation": "He notes the term was coined by a Swiss physician for homesick soldiers and 'sat in medical textbooks alongside fevers'."
+    },
+    {
+     "q": "What does the 'internal thermostat' image illustrate?",
+     "options": [
+      "how winter reduces contact",
+      "how nostalgia restores warmth",
+      "why cold rooms make people sad",
+      "why people dislike change"
+     ],
+     "answer": 1,
+     "explanation": "Triggered by loneliness or cold, nostalgia works by 'restoring emotional warmth whenever we run short of it'."
+    },
+    {
+     "q": "According to Professor Okafor, what is linked to collective nostalgia?",
+     "options": [
+      "stronger optimism about tomorrow",
+      "better recall of childhood summers",
+      "hostility towards outsiders",
+      "closer bonds with neighbours"
      ],
      "answer": 2,
-     "explanation": "The word was 'coined by a Swiss physician' and 'sat in medical textbooks alongside fevers': nostalgia began as a diagnosis."
+     "explanation": "Unlike personal nostalgia, collective longing for an idealised national past 'correlates with hostility towards outsiders'."
     },
     {
-     "q": "What does the image of an 'internal thermostat' suggest?",
+     "q": "What reservation does Clara express in her summary?",
      "options": [
-      "Nostalgia compensates for a lack.",
-      "Nostalgia makes people feel cold.",
-      "Nostalgia varies with the seasons.",
-      "Nostalgia is difficult to control."
-     ],
-     "answer": 0,
-     "explanation": "It is triggered by loneliness or cold and works by 'restoring warmth when we are short of it'."
-    },
-    {
-     "q": "What is the speaker's attitude to the headline 'nostalgia is good for you'?",
-     "options": [
-      "critical",
-      "amused",
-      "supportive",
-      "indifferent"
-     ],
-     "answer": 0,
-     "explanation": "'It is exactly the headline this research tends to generate, and it is wrong.'"
-    },
-    {
-     "q": "What does the speaker say about collective nostalgia?",
-     "options": [
-      "It is linked to hostility.",
-      "It strengthens social bonds.",
-      "It is rarer than people think.",
-      "It is hard to measure."
-     ],
-     "answer": 0,
-     "explanation": "'It correlates with hostility towards outsiders.' Stronger social bonds are linked to personal nostalgia."
-    },
-    {
-     "q": "What does the speaker mean by a map 'from which the hazards have been rubbed out'?",
-     "options": [
-      "Old maps were often inaccurate.",
-      "Societies forget their history.",
-      "Planning the future is pointless.",
-      "Nostalgia hides past dangers."
+      "The thermostat image feels weak.",
+      "Personal memories rarely help.",
+      "Family photos feel too private.",
+      "The two types may overlap."
      ],
      "answer": 3,
-     "explanation": "Nostalgic memories are edited to 'remove the boredom and the anxiety', so they are a misleading guide."
+     "explanation": "Clara says: 'My only slight doubt is whether personal and collective nostalgia split quite as cleanly as he suggested in practice. In real life, ordinary family stories are often wrapped up in national history anyway.'"
     },
     {
-     "q": "What reservation does Clara express?",
+     "q": "What do both speakers agree is true of nostalgic memories?",
      "options": [
-      "The studies were too small.",
-      "The thermostat idea is weak.",
-      "The two types may overlap.",
-      "Memories are rarely edited."
+      "They omit negative details.",
+      "They help political campaigns.",
+      "They make people feel weak.",
+      "They harm personal wellbeing."
      ],
-     "answer": 2,
-     "explanation": "'I wonder whether personal and collective nostalgia are as separable as he suggests.' She found the thermostat image persuasive."
+     "answer": 0,
+     "explanation": "Okafor says memories are 'heavily edited, trimming away everyday boredom and anxiety'; Clara agrees with his image of 'edited memories being a misleading map with all the dangers erased'."
+    },
+    {
+     "q": "What is the main aim of Professor Okafor's talk?",
+     "options": [
+      "to discourage viewing old family photos",
+      "to distinguish kinds of nostalgia",
+      "to defend old medical diagnoses",
+      "to promote political uses of memory"
+     ],
+     "answer": 1,
+     "explanation": "He separates helpful personal nostalgia from divisive collective nostalgia and warns against using edited memories as a societal map."
     }
    ]
   }

@@ -269,35 +269,35 @@
    "script": [
     {
      "speaker": "Priya",
-     "text": "So I finally signed up for that river monitoring project I've been banging on about, where volunteers test the water for nitrates and phosphates."
+     "text": "So I finally signed up for that river monitoring project I've been banging on about, where volunteers test the water for nitrates and phosphates every few weeks."
     },
     {
      "speaker": "Tom",
-     "text": "Oh, the citizen science thing. Honestly, I'm a bit torn. It's lovely that people get involved, but can you really trust data collected by enthusiastic amateurs with a plastic test kit?"
+     "text": "Oh, the citizen science thing. Honestly, I'm a bit torn. It's lovely that local people get involved, of course, but can you really trust data collected by enthusiastic amateurs with a plastic test kit?"
     },
     {
      "speaker": "Priya",
-     "text": "That was my worry too. But every volunteer gets trained, and a random sample of readings is checked against lab results. The discrepancy is smaller than you'd think."
+     "text": "That was my worry at first too. Actually, though, every volunteer gets proper training, and a random sample of readings is checked against lab results. The discrepancy is smaller than you'd think."
     },
     {
      "speaker": "Tom",
-     "text": "Smaller than I'd think isn't exactly a ringing endorsement."
+     "text": "Hmm, 'smaller than I'd think' isn't exactly a ringing endorsement, is it?"
     },
     {
      "speaker": "Priya",
-     "text": "But here's the thing, it's the scale. A single university team could never sample two hundred sites every fortnight. So you trade a bit of precision for sheer coverage, and when you're looking for patterns, like a spike after heavy rain, coverage matters more."
+     "text": "Wait, here's the thing, it's all about the scale. A single university team could never sample two hundred sites every fortnight. So you trade a tiny bit of precision for sheer coverage, and when you're hunting for patterns, like a sudden spike after heavy rain, coverage matters far more."
     },
     {
      "speaker": "Priya",
-     "text": "One finding from our local stretch was that a farm drain nobody had flagged was leaking into the river. A volunteer noticed the readings jumped every Tuesday."
+     "text": "In fact, one finding from our local stretch was a farm drain nobody had flagged that was leaking straight into the river. A volunteer noticed readings jumped every Tuesday."
     },
     {
      "speaker": "Tom",
-     "text": "Right, so that's genuinely useful. I'd assumed it was mostly a feel-good exercise."
+     "text": "Right, okay, so that's genuinely useful. I'd assumed it was mostly a feel-good exercise for retired walkers."
     },
     {
      "speaker": "Priya",
-     "text": "Well, that's part of the appeal for me, I'll admit. But the real risk isn't bad data, it's volunteers drifting away after a few months. Retention is the headache."
+     "text": "Well, getting outside is part of the appeal for me, I'll admit. Yet the real risk isn't dodgy data, it's volunteers drifting away after a few months. Retention is the biggest headache."
     },
     {
      "speaker": "Tom",
@@ -305,15 +305,15 @@
     },
     {
      "speaker": "Priya",
-     "text": "Because you can correct for errors statistically, but you can't fill in a gap in a time series. If forty people stop turning up in winter, you lose the very months you need."
+     "text": "Because you can adjust for measurement errors statistically, whereas you can't fill a blank gap in a time series. If forty people stop turning up in winter, you lose the exact months you need."
     },
     {
      "speaker": "Tom",
-     "text": "Hmm. Maybe I should come along, then, if only to cover the winter."
+     "text": "Fair point. Maybe I should come along, then, if only to help cover the winter shift."
     },
     {
      "speaker": "Priya",
-     "text": "Ha! Now you're talking. First session's this Saturday. Bring wellies."
+     "text": "Ha! Now you're talking. First session's this Saturday morning. Bring wellies."
     }
    ],
    "questions": [
@@ -331,13 +331,13 @@
     {
      "q": "Why does Priya say coverage can matter more than precision?",
      "options": [
-      "Lab tests are too slow",
+      "Lab results come too slowly",
       "Volunteers are better trained",
       "Errors cancel out over time",
-      "Patterns need many sites"
+      "Patterns need coverage"
      ],
      "answer": 3,
-     "explanation": "A university team 'could never sample two hundred sites every fortnight'; 'when you're looking for patterns... coverage matters more'. Priya admits you 'trade a bit of precision', so errors do not simply cancel."
+     "explanation": "A university team 'could never sample two hundred sites every fortnight'; 'when you're hunting for patterns... coverage matters far more'. Priya admits you 'trade a tiny bit of precision', so errors do not simply cancel."
     },
     {
      "q": "What does the story about the Tuesday readings illustrate?",
@@ -359,7 +359,7 @@
       "Labs contradicting volunteers"
      ],
      "answer": 2,
-     "explanation": "'The real risk isn't bad data, it's volunteers drifting away after a few months. Retention is the headache.' Accuracy is the tempting wrong answer."
+     "explanation": "'the real risk isn't dodgy data, it's volunteers drifting away after a few months. Retention is the biggest headache.' Accuracy is the tempting wrong answer."
     }
    ]
   },
@@ -486,9 +486,9 @@
     {
      "q": "Why does Callum object to the phrase 'it's normal stress'?",
      "options": [
-      "It lets institutions do nothing",
-      "It is factually wrong",
-      "It offends struggling students",
+      "It excuses doing nothing",
+      "It is simply inaccurate",
+      "It upsets struggling students",
       "It ignores student loneliness"
      ],
      "answer": 0,
@@ -521,7 +521,7 @@
   {
    "type": "talk",
    "title": "Nutrition myths",
-   "context": "A nutrition scientist gives a short talk to a student society; a society member then summarises it.",
+   "context": "A nutrition scientist gives a talk to a student society. Afterwards, a society member summarises it for a friend.",
    "plays": 1,
    "previewSeconds": 30,
    "speakers": [
@@ -537,98 +537,86 @@
    "script": [
     {
      "speaker": "Dr Menon",
-     "text": "Good afternoon, everyone. I'd like to spend the next few minutes on nutrition myths, and I should say at the outset that I don't think myths persist because people are foolish. They persist because they're often a distorted version of something that was once reasonable. Take the idea that breakfast is the most important meal of the day. That slogan owes a good deal to cereal marketing in the early twentieth century. Observational studies do link breakfast eating with better health, but breakfast eaters also tend to smoke less, exercise more and sleep better, so it's very hard to isolate the meal itself. When researchers randomly assign people to eat or skip breakfast, the effect on weight is modest at best."
-    },
-    {
-     "speaker": "Dr Menon",
-     "text": "Then there's detox. Whole industries sell juices and teas that supposedly flush toxins out of the body. Now, your liver and kidneys already do this, continuously, and rather well, and no product has been shown to improve on them. If someone feels better after a juice cleanse, the likelier explanation is that they've given up alcohol and ultra-processed food for a week."
-    },
-    {
-     "speaker": "Dr Menon",
-     "text": "A third myth concerns fat. For decades dietary fat was cast as the villain, and the food industry responded by producing low-fat products loaded with sugar. We now know that the type of fat matters far more than the quantity, which rather complicates the old advice."
-    },
-    {
-     "speaker": "Dr Menon",
-     "text": "What these cases share, I think, is an appetite for simple rules. Nutrition is messy. Studies often rely on people remembering accurately what they ate, which, as we all know, they don't. So when a headline promises certainty, that should itself raise suspicion. My advice is to treat any single study with caution, to look for consistency across different kinds of evidence, and to be wary of anyone who is selling the solution. Thank you."
+     "text": "Good afternoon, everyone. I'd like to spend the next few minutes on nutrition myths, and I should say at the outset that I don't think myths persist because people are foolish. Personally, I consider they persist because they're often a distorted version of something that was once reasonable. Take the idea that breakfast is the most important meal of the day. That slogan owes a good deal to cereal marketing in the early twentieth century. Observational studies do link eating breakfast with better health, yet breakfast eaters also tend to smoke less, exercise more and sleep better, so it's very hard to isolate the meal itself. When researchers randomly assign people to eat or skip breakfast, the effect on weight is modest at best. Then there's detox. Whole industries sell juices and teas that supposedly flush toxins out of the body. Now, your liver and kidneys already do this, continuously and rather well, and no commercial product has been shown to improve on them. If someone feels better after a juice cleanse, the likelier explanation is that they've given up alcohol and ultra-processed food for a week. A third myth concerns fat. For decades dietary fat was cast as the villain, and the food industry responded by producing low-fat products loaded with sugar. We now know that the type of fat matters far more than quantity, which complicates the old advice. What these cases share is an appetite for simple rules. Nutrition is messy, and studies often rely on people remembering accurately what they ate, which they rarely do. The approach I support is treating single studies cautiously, seeking consistent evidence across research, and doubting anyone selling the cure. Thank you."
     },
     {
      "speaker": "Sofia",
-     "text": "Thanks very much, Ravi. So, if I've followed you correctly, the point isn't really that people are gullible. It's that myths tend to grow out of half-truths and catchy slogans. Breakfast is a good example, because the evidence gets tangled up with lifestyle, and the detox claims overlook what our organs already do for us. The fat story is interesting too, because it shows how well-meant advice can end up producing sugary products nobody intended. I suppose the takeaway is to be sceptical of anything that sounds too certain, and to weigh the whole body of evidence rather than getting carried away by one headline."
+     "text": "Hey, sorry you missed Dr Menon's talk at the nutrition society earlier, so let me give you the quick rundown because it was genuinely brilliant. He started by saying food myths don't stick around simply because people are gullible; usually they're sensible half-truths twisted out of shape over time. For instance, that familiar line about breakfast being the single most vital meal came largely from early cereal adverts. Observational studies linking breakfast to good health get muddled up with broader lifestyle habits too, because regular breakfast eaters often exercise more, sleep better and smoke less anyway. In controlled trials, skipping breakfast barely changes body weight. He was pretty scathing about detox teas and juice cleanses as well, reminding us our liver and kidneys handle waste automatically, so people mainly feel sharper on a cleanse because they've cut out booze and ultra-processed junk food temporarily. That made me laugh, honestly, because I definitely fell for an expensive herbal detox tea last summer! Then he covered the low-fat craze, explaining how blaming all fats pushed food companies to pack extra sugar into 'diet' products instead. Looking back, it's a classic example of simple rules backfiring badly. I completely agree with his warning that nutrition science is messy, especially when surveys depend on volunteers accurately recalling every snack they ate all week. His main piece of advice, which I think is spot on, is to stay sceptical whenever a flashy headline promises complete certainty, and always ask who profits from selling the product. The only thing I wished he'd mentioned was sports protein supplements, since half the gym crowd swears by them. Anyway, it's well worth going next term."
     }
    ],
    "questions": [
     {
-     "q": "What does the speaker suggest about why nutrition myths persist?",
+     "q": "Why does Dr Menon say nutrition myths endure?",
      "options": [
-      "Journalists oversimplify research",
-      "People trust industry advice",
-      "Scientists explain poorly",
-      "They distort reasonable ideas"
+      "They twist reasonable ideas.",
+      "Shoppers ignore food labels.",
+      "Scientists explain things badly.",
+      "People lack basic schooling."
      ],
-     "answer": 3,
-     "explanation": "'They're often a distorted version of something that was once reasonable.' He explicitly says people are not foolish."
+     "answer": 0,
+     "explanation": "He says 'they're often a distorted version of something that was once reasonable', explicitly rejecting the idea that people are foolish."
     },
     {
-     "q": "Why does the speaker mention that breakfast eaters smoke less and exercise more?",
+     "q": "Why does Dr Menon note that breakfast eaters smoke less and exercise more?",
      "options": [
-      "To show breakfast aids health",
-      "To question study funding",
-      "To show causes are unclear",
-      "To show skipping is harmful"
-     ],
-     "answer": 2,
-     "explanation": "Breakfast eaters also smoke less, exercise more and sleep better, 'so it's very hard to isolate the meal itself'. Randomised trials show only a 'modest' effect on weight."
-    },
-    {
-     "q": "What is the speaker's attitude towards detox products?",
-     "options": [
-      "amused",
-      "dismissive",
-      "worried",
-      "undecided"
+      "to recommend skipping morning meals",
+      "to show lifestyle clouds the link",
+      "to criticise cereal advertising",
+      "to prove sleep improves diet"
      ],
      "answer": 1,
-     "explanation": "The liver and kidneys 'do this, continuously, and rather well, and no product has been shown to improve on them'. He is dismissive, not amused, worried about harm or undecided."
+     "explanation": "Because breakfast eaters have other healthy habits, 'it's very hard to isolate the meal itself' in observational studies."
     },
     {
-     "q": "What does the example of low-fat products illustrate?",
+     "q": "What happened when dietary fat was treated as the main villain?",
      "options": [
-      "Good advice can backfire",
-      "Fat is worse than thought",
-      "Makers ignore scientists",
-      "Shoppers skip food labels"
-     ],
-     "answer": 0,
-     "explanation": "Industry responded to anti-fat advice with 'low-fat products loaded with sugar': manufacturers followed the advice, with unintended results."
-    },
-    {
-     "q": "What does the speaker say about headlines that promise certainty?",
-     "options": [
-      "They come from large studies",
-      "They are credible if backed",
-      "They should make us wary",
-      "They show real progress"
+      "Consumers stopped buying dairy.",
+      "Sugar consumption fell sharply.",
+      "Low-fat foods got extra sugar.",
+      "Health guidelines became simpler."
      ],
      "answer": 2,
-     "explanation": "'When a headline promises certainty, that should itself raise suspicion.'"
+     "explanation": "The food industry responded 'by producing low-fat products loaded with sugar', which Sofia calls 'simple rules backfiring'."
     },
     {
-     "q": "Which of the speaker's points does Sofia leave out of her summary?",
+     "q": "What personal experience does Sofia mention?",
      "options": [
-      "People misremember what they ate",
-      "Evidence must be weighed overall",
-      "Myths grow from half-truths",
-      "Fat advice led to sugar"
+      "buying a pricey detox tea",
+      "joining a breakfast trial",
+      "taking gym protein powders",
+      "keeping a strict food diary"
      ],
      "answer": 0,
-     "explanation": "Sofia covers half-truths, breakfast, detox, fat and weighing evidence, but never mentions that studies rely on people 'remembering accurately what they ate'."
+     "explanation": "Sofia admits: 'I definitely fell for an expensive herbal detox tea last summer!' She only wishes he had mentioned sports supplements."
+    },
+    {
+     "q": "What do both speakers agree on?",
+     "options": [
+      "Detox juices help organ function.",
+      "Breakfast controls body weight.",
+      "Memory-based surveys are reliable.",
+      "Certain headlines deserve suspicion."
+     ],
+     "answer": 3,
+     "explanation": "Dr Menon advises doubting simple rules and headline certainty; Sofia says 'I completely agree... stay sceptical whenever a flashy headline promises complete certainty'."
+    },
+    {
+     "q": "What is the main purpose of Dr Menon's lecture?",
+     "options": [
+      "to promote low-fat meal plans",
+      "to encourage cautious evidence reading",
+      "to ban commercial juice cleanses",
+      "to compare breakfast study methods"
+     ],
+     "answer": 1,
+     "explanation": "Using three myths, Dr Menon argues nutrition is messy and urges listeners to treat single studies cautiously and look for consistent evidence."
     }
    ]
   },
   {
    "type": "talk",
    "title": "The placebo effect",
-   "context": "A pharmacologist gives a short talk about the placebo effect; a colleague then responds.",
+   "context": "A pharmacologist gives a talk about the placebo effect. Afterwards, a colleague summarises it for a friend.",
    "plays": 1,
    "previewSeconds": 30,
    "speakers": [
@@ -644,91 +632,79 @@
    "script": [
     {
      "speaker": "Dr Quinn",
-     "text": "Placebo is a word we tend to use as a mild insult. 'Oh, it's just a placebo', as if nothing at all were happening. I'd like to suggest that this is rather misleading. Something is happening; it simply isn't the pharmacological action of the pill. In trials of pain relief, a substantial proportion of patients given a dummy tablet report genuine improvement, and brain imaging shows that their pain pathways really do quieten. Even more striking, when researchers give a drug that blocks the body's natural opioids, naloxone, the placebo effect on pain largely disappears. So the body is producing its own painkillers in response to the expectation of relief."
-    },
-    {
-     "speaker": "Dr Quinn",
-     "text": "What shapes that expectation is revealing. Larger pills work better than small ones, injections better than tablets, and a branded packet better than a plain one. Even the manner of the clinician counts: a doctor who listens and speaks confidently produces measurably better outcomes than one who seems rushed. None of this is magic; it's the brain interpreting signals about how serious a treatment is."
-    },
-    {
-     "speaker": "Dr Quinn",
-     "text": "The most surprising development, to my mind, is the so-called open-label placebo. Patients with irritable bowel syndrome have been told, quite honestly, that they were receiving inert pills, and yet many still improved. That rather undermines the assumption that deception is essential, and it eases some of the ethical objections that have always hovered over placebo prescribing."
-    },
-    {
-     "speaker": "Dr Quinn",
-     "text": "But we should keep this in proportion. Placebos change how patients feel, their pain, their nausea, their fatigue. They do not shrink tumours or clear infections. The danger lies in confusing relief of symptoms with treatment of disease. The sensible conclusion, I think, is not to prescribe sugar pills, but to take the context of care seriously: how we explain treatment, and how much we listen, is part of the treatment itself. Thank you."
+     "text": "Good afternoon. Placebo is a word we tend to use as a mild insult. 'Oh, it's just a placebo', as if nothing at all were happening inside the body. Personally, I consider this framing quite misleading. Something genuine is happening; it simply isn't the pharmacological action of the pill itself. In controlled trials of pain relief, a substantial proportion of patients given a dummy tablet report real improvement, and modern brain imaging shows that their pain pathways actually quieten down. Even more striking, when researchers administer naloxone, a drug blocking the body's natural opioids, the placebo effect on pain largely disappears. Clearly, the body produces its own internal painkillers in response to expecting relief. What shapes that expectation is equally revealing. Larger pills consistently work better than small ones, injections better than ordinary tablets, and branded packets better than plain ones. Even the clinician's manner counts: a doctor who listens carefully and speaks confidently achieves measurably better outcomes than one who seems rushed. None of this is magic; it's the brain interpreting social and physical signals about how seriously a condition is being treated. The development I find most intriguing is the open-label placebo. Patients with irritable bowel syndrome were told quite honestly that they were receiving inert pills, yet many still improved noticeably. That undermines the old assumption that deception is essential, easing ethical worries around placebo prescribing. Still, we must keep this strictly in proportion. Placebos change how patients feel, easing pain, nausea and fatigue, yet they never shrink tumours or clear bacterial infections. The approach I support is not prescribing sugar pills, but taking the context of care seriously, recognising that how we explain treatment is part of treatment itself. Thank you."
     },
     {
      "speaker": "Ben",
-     "text": "Thanks, that was fascinating. I suppose what struck me is that the placebo effect is less a trick than a form of communication between doctor and patient. I'm persuaded by the opioid evidence, though I do wonder whether, if open-label placebos became routine, patients might come to feel they were being fobbed off, and that could erode trust rather than build it. But I take your point that the real lesson is about how care is delivered."
+     "text": "I've just come back from Dr Quinn's lecture on the placebo effect, and it honestly changed how I think about the common phrase 'just a placebo'. She argued that calling it fake misses the point completely, because real physiological changes happen inside us even without any active medicine. In pain studies, dummy pills actually calm pain circuits on brain scans, and when scientists block natural opioids with a drug called naloxone, that pain relief mostly vanishes. That proves expectation triggers genuine internal chemistry. I was completely convinced by that clinical evidence, actually. She also gave neat examples of how everyday signals shape what patients expect: big capsules outperform tiny ones, injections beat regular pills, and an attentive, confident doctor gets stronger results than a hurried one. Basically, the brain reads those subtle cues to judge how serious the treatment is. What surprised me most was her section on open-label placebos, where patients with bowel trouble improved noticeably even after being told honestly that their tablets contained no active medical ingredients at all. That gets round the old ethical problem of doctors tricking people. Still, she was careful to draw a firm scientific line: placebos can relieve subjective symptoms like pain, nausea or tiredness, not cure underlying diseases such as bacterial infections or cancer. I strongly agree with her final conclusion that the real takeaway isn't handing out sugar pills, it's improving how clinicians talk and listen to patients during everyday consultations. My one slight reservation is that if honest placebos became routine, patients might start feeling fobbed off, which could quietly damage trust. Even so, it was a truly brilliant lecture."
     }
    ],
    "questions": [
     {
-     "q": "What is the speaker's criticism of how the word 'placebo' is used?",
+     "q": "Why does Dr Quinn object to calling something 'just a placebo'?",
      "options": [
-      "It implies patients are deceived",
-      "It is used for real drugs",
-      "It is mostly used for pain",
-      "It implies nothing is happening"
+      "Dummy pills contain active medicine.",
+      "It wrongly implies nothing happens.",
+      "Patients usually spot fake tablets.",
+      "It applies only to mild pain."
+     ],
+     "answer": 1,
+     "explanation": "She says people use it 'as if nothing at all were happening', whereas 'Something genuine is happening; it simply isn't the pharmacological action'."
+    },
+    {
+     "q": "What does the naloxone experiment demonstrate?",
+     "options": [
+      "Placebos have a biological basis.",
+      "Injections work better than pills.",
+      "Painkillers always block natural opioids.",
+      "Brain scans cannot measure pain."
+     ],
+     "answer": 0,
+     "explanation": "When naloxone blocks natural opioids, placebo pain relief largely disappears, proving 'the body produces its own painkillers'."
+    },
+    {
+     "q": "Why does Dr Quinn discuss pill size and doctor manner?",
+     "options": [
+      "to criticise expensive packaging",
+      "to explain how expectations form",
+      "to argue doctors rush consultations",
+      "to prove small pills fail"
+     ],
+     "answer": 1,
+     "explanation": "She introduces them under 'What shapes that expectation': the brain reads cues about how seriously treatment is being taken."
+    },
+    {
+     "q": "What reservation does Ben express about open-label placebos?",
+     "options": [
+      "Opioid studies seem unconvincing.",
+      "Clinicians lack consultation time.",
+      "Routine use might weaken trust.",
+      "Inert pills only ease fatigue."
+     ],
+     "answer": 2,
+     "explanation": "Ben says: 'if honest placebos became routine, patients might start feeling fobbed off, which could quietly damage trust.' He finds opioid evidence convincing."
+    },
+    {
+     "q": "What do both speakers agree is the key lesson?",
+     "options": [
+      "Placebos can replace antibiotics.",
+      "Deception is always necessary.",
+      "Relief depends on branded packets.",
+      "How care is delivered matters."
      ],
      "answer": 3,
-     "explanation": "'As if nothing at all were happening. I'd like to suggest that this is rather misleading.'"
+     "explanation": "Dr Quinn says 'how we explain treatment is part of treatment itself', and Ben 'strongly agree[s]' the takeaway is 'improving how clinicians talk and listen'."
     },
     {
-     "q": "What does the naloxone finding show?",
+     "q": "What is the main aim of Dr Quinn's lecture?",
      "options": [
-      "Trials are badly designed",
-      "Placebos beat real painkillers",
-      "Patients cannot spot dummies",
-      "It has a physical basis"
+      "to defend prescribing sugar pills",
+      "to attack clinical trial ethics",
+      "to explain placebo limits and value",
+      "to promote bowel medications"
      ],
-     "answer": 3,
-     "explanation": "When naloxone blocks natural opioids the effect 'largely disappears', so 'the body is producing its own painkillers'. No comparison with real painkillers is made."
-    },
-    {
-     "q": "Why does the speaker mention larger pills, injections and branded packets?",
-     "options": [
-      "To show packaging affects belief",
-      "To criticise drug advertising",
-      "To explain drug price differences",
-      "To argue small doses fail"
-     ],
-     "answer": 0,
-     "explanation": "These details illustrate 'what shapes that expectation': the brain 'interpreting signals about how serious a treatment is'."
-    },
-    {
-     "q": "What does the speaker find most surprising about open-label placebos?",
-     "options": [
-      "They work when patients know",
-      "They are much cheaper",
-      "They replace clinical trials",
-      "They only help with pain"
-     ],
-     "answer": 0,
-     "explanation": "IBS patients were told 'quite honestly' the pills were inert 'and yet many still improved', undermining the assumption that deception is essential."
-    },
-    {
-     "q": "What is the speaker's view of placebos in serious illness?",
-     "options": [
-      "They ease symptoms only",
-      "They could replace drugs",
-      "They shrink small tumours",
-      "They give false hope"
-     ],
-     "answer": 0,
-     "explanation": "'They do not shrink tumours or clear infections. The danger lies in confusing relief of symptoms with treatment of disease.'"
-    },
-    {
-     "q": "What reservation does Ben express?",
-     "options": [
-      "Routine use might erode trust",
-      "Opioid evidence is weak",
-      "Doctors lack time to listen",
-      "Trials raise ethical problems"
-     ],
-     "answer": 0,
-     "explanation": "He wonders whether patients 'might come to feel they were being fobbed off, and that could erode trust'. He says he is 'persuaded by the opioid evidence'."
+     "answer": 2,
+     "explanation": "Dr Quinn explains the biological basis and cues behind placebos, sets strict limits (symptoms vs disease), and highlights the value of care context."
     }
    ]
   }

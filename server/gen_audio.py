@@ -73,13 +73,53 @@ def pick_voices(speakers: list[dict], seed: str) -> dict[str, str]:
     return out
 
 
-def dialogue(script: list[dict], speakers: list[dict], seed: str) -> np.ndarray:
+TARGET_WPM = float(os.environ.get("ISE_WPM", "140"))  # el ejemplo oficial C1-C2 va a ~132 ppm; 140 = algo más exigente
+
+
+def _words(lines: list[dict]) -> int:
+    return sum(len(l["text"].split()) for l in lines)
+
+
+def _render(lines: list[dict], voices: dict[str, str], speed: float) -> tuple[np.ndarray, float]:
+    """Devuelve (audio, segundos de pausa) para poder ajustar solo la parte hablada."""
+    gap_s = 0.55
+    gap = np.zeros(int(SR * gap_s), dtype=np.float32)
+    parts = []
+    for line in lines:
+        parts += [synth(line["text"], voices.get(line["speaker"]) or FEMALE[0], speed), gap]
+    return np.concatenate(parts), gap_s * len(lines)
+
+
+def at_wpm(lines: list[dict], voices: dict[str, str]) -> np.ndarray:
+    """Genera a TARGET_WPM (pausas incluidas). La voz escala con 1/velocidad y las pausas no,
+    así que con una primera pasada se calcula la velocidad exacta y basta una segunda como mucho."""
+    speed = 0.82
+    audio, pause = _render(lines, voices, speed)
+    words = _words(lines)
+    for _ in range(2):
+        wpm = words / (len(audio) / SR / 60)
+        print(f"    {wpm:.0f} ppm a velocidad {speed:.2f}", flush=True)
+        if abs(wpm - TARGET_WPM) <= 6:
+            break
+        speech = len(audio) / SR - pause                  # segundos de voz a esta velocidad
+        target_total = words / TARGET_WPM * 60
+        speed = max(0.65, min(1.2, speed * speech / max(5.0, target_total - pause)))
+        audio, pause = _render(lines, voices, speed)
+    return audio
+
+
+def dialogue(script: list[dict], speakers: list[dict], seed: str, talk: bool = False) -> np.ndarray:
+    """Conversación o discusión a ~140 ppm. En las talks, el locutor anuncia el resumen entre la charla y el resumen."""
     voices = pick_voices(speakers, seed)
-    gap = np.zeros(int(SR * 0.45), dtype=np.float32)
-    parts = [np.zeros(int(SR * 0.6), dtype=np.float32)]
-    for line in script:
-        v = voices.get(line["speaker"]) or (FEMALE[0])
-        parts += [synth(line["text"], v), gap]
+    lead = np.zeros(int(SR * 0.6), dtype=np.float32)
+    if not talk:
+        return np.concatenate([lead, at_wpm(script, voices)])
+    first = script[0]["speaker"]
+    k = next((i for i, l in enumerate(script) if l["speaker"] != first), len(script))
+    parts = [lead, at_wpm(script[:k], voices)]
+    if k < len(script):
+        parts += [single("Now listen to another person summarising the talk.", LEXIS), np.zeros(int(SR * 0.8), dtype=np.float32),
+                  at_wpm(script[k:], voices)]
     return np.concatenate(parts)
 
 
@@ -99,7 +139,7 @@ def to_mp3(audio: np.ndarray, dest: Path) -> None:
 def clips_for(exam: dict):
     eid = exam["id"]
     for i, t in enumerate(exam["listening"], 1):
-        yield f"listening-{i}", lambda t=t, i=i: dialogue(t["script"], t["speakers"], f"{eid}-L{i}")
+        yield f"listening-{i}", lambda t=t, i=i: dialogue(t["script"], t["speakers"], f"{eid}-L{i}", talk=t.get("type") == "talk")
     sp = exam["speaking"]
     for i, q in enumerate(sp["t1"]["questions"], 1):
         yield f"s1-q{i}", lambda q=q: single(q, LEXIS)
@@ -111,9 +151,19 @@ def clips_for(exam: dict):
     yield "s4-f", lambda: single(sp["t4"]["followup"], LEXIS)
 
 
+COMMON = {
+    "inst-conversation": "You will hear a conversation. Answer the questions while you listen. You will hear the conversation twice. You now have 25 seconds to read the questions. The recording will begin after the tone.",
+    "inst-discussion": "You will hear a discussion. Answer the questions while you listen. You will hear the discussion twice. You now have 30 seconds to read the questions. The recording will begin after the tone.",
+    "inst-talk": "You will hear a talk. Then you will hear another person summarise the talk. Answer the questions while you listen. You will hear each person only once. You now have 30 seconds to read the questions. The recording will begin after the tone.",
+    "listen-again": "Now listen again.",
+}
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     force = "--force" in sys.argv
+    # --only=listening,s4 : regenera (con --force) solo los clips cuyo nombre empieza así
+    only = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--only=")), None)
     files = sorted(EXAMS.glob("exam-*.json"))
     if args:
         files = [f for f in files if f.stem in args]
@@ -125,13 +175,20 @@ def main() -> None:
         for key, make in clips_for(exam):
             rel = f"{eid}/{key}.mp3"
             dest = OUT / rel
-            if dest.exists() and not force:
+            fresh = dest.exists() and dest.stat().st_mtime > float(os.environ.get("ISE_SKIP_NEWER", "inf"))
+            if dest.exists() and (fresh or not force or (only and not any(key.startswith(o) for o in only))):
                 manifest[f"{eid}/{key}"] = rel
                 continue
             print(f"[tts] {rel}", flush=True)
             to_mp3(make(), dest)
             manifest[f"{eid}/{key}"] = rel
             manifest_path.write_text(json.dumps(manifest, indent=1, sort_keys=True))
+    for key, text in COMMON.items():
+        rel = f"common/{key}.mp3"
+        if not (OUT / rel).exists() or (force and only and "common" in only):
+            print(f"[tts] {rel}", flush=True)
+            to_mp3(single(text, LEXIS), OUT / rel)
+        manifest[f"common/{key}"] = rel
     manifest_path.write_text(json.dumps(manifest, indent=1, sort_keys=True))
     print(f"OK · {len(manifest)} clips en {OUT}")
 
