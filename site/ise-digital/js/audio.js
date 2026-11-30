@@ -1,7 +1,7 @@
 // Audio del simulador: reproducción (MP3 pregenerados con Kokoro o, si faltan, voz del navegador)
 // y grabación de micrófono para Speaking.
 
-import { getJSON, store } from "./util.js?v=202611301023";
+import { getJSON, store } from "./util.js?v=202611301749";
 
 // Volumen global (1 = 100 %, hasta 2,5 = 250 % con amplificación Web Audio).
 export const getVolume = () => Number(store.get("volume", 1.6)) || 1.6;
@@ -24,7 +24,29 @@ async function getManifest() {
   return manifest;
 }
 
-let current = null; // { stop() }
+let current = null; // { stop(), el? }
+let currentRec = null; // MediaRecorder en curso
+
+// ---------------------------------------------------------------- pausa (práctica y modo estudio)
+let pausedAt = null, pausedTotal = 0;
+/** Tiempo que no cuenta las pausas: lo usan las cuentas atrás y la grabación. */
+const activeNow = () => performance.now() - pausedTotal - (pausedAt != null ? performance.now() - pausedAt : 0);
+export const isPaused = () => pausedAt != null;
+export function pauseAll() {
+  if (pausedAt != null) return;
+  pausedAt = performance.now();
+  try { current?.el?.pause(); } catch { /* nada */ }
+  try { window.speechSynthesis && speechSynthesis.pause(); } catch { /* nada */ }
+  try { if (currentRec?.state === "recording") currentRec.pause(); } catch { /* nada */ }
+}
+export function resumeAll() {
+  if (pausedAt == null) return;
+  pausedTotal += performance.now() - pausedAt;
+  pausedAt = null;
+  try { current?.el && !current.el.ended && current.el.play(); } catch { /* nada */ }
+  try { window.speechSynthesis && speechSynthesis.resume(); } catch { /* nada */ }
+  try { if (currentRec?.state === "paused") currentRec.resume(); } catch { /* nada */ }
+}
 
 export function stopAudio() {
   if (current) { try { current.stop(); } catch { /* nada */ } current = null; }
@@ -48,7 +70,8 @@ function playFile(src, onProgress) {
     boost(a);
     let stopped = false, finished = false, watchdog = null;
     const finish = () => { if (finished) return; finished = true; clearTimeout(watchdog); onProgress(1); resolve(); };
-    current = { stop() { stopped = true; a.pause(); finish(); } };
+    current = { el: a, stop() { stopped = true; a.pause(); finish(); } };
+    a.addEventListener("pause", () => clearTimeout(watchdog));
     a.addEventListener("timeupdate", () => a.duration && onProgress(a.currentTime / a.duration));
     a.addEventListener("ended", () => { if (!stopped) finish(); });
     a.addEventListener("error", () => finish());
@@ -146,20 +169,22 @@ export function record(seconds, onTick = () => {}) {
     const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
     const chunks = [];
     rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
-    const t0 = performance.now();
+    const t0 = activeNow();
     let timer;
+    currentRec = rec;
     rec.onstop = () => {
       clearInterval(timer);
       const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
-      resolve({ blob, url: URL.createObjectURL(blob), seconds: Math.round((performance.now() - t0) / 1000) });
+      currentRec = null;
+      resolve({ blob, url: URL.createObjectURL(blob), seconds: Math.round((activeNow() - t0) / 1000) });
     };
     rec.start();
     timer = setInterval(() => {
-      const left = seconds - (performance.now() - t0) / 1000;
+      const left = seconds - (activeNow() - t0) / 1000;
       onTick(Math.max(0, left));
-      if (left <= 0 && rec.state === "recording") rec.stop();
+      if (left <= 0 && rec.state !== "inactive") rec.stop();
     }, 200);
-    stopFn = () => rec.state === "recording" && rec.stop();
+    stopFn = () => rec.state !== "inactive" && rec.stop();
   });
   promise.stop = () => stopFn && stopFn();
   return promise;
@@ -169,9 +194,9 @@ export function record(seconds, onTick = () => {}) {
 export function countdown(seconds, onTick = () => {}) {
   let skip = false;
   const p = new Promise((resolve) => {
-    const t0 = performance.now();
+    const t0 = activeNow();
     const timer = setInterval(() => {
-      const left = seconds - (performance.now() - t0) / 1000;
+      const left = seconds - (activeNow() - t0) / 1000;
       onTick(Math.max(0, left));
       if (left <= 0 || skip) { clearInterval(timer); resolve(); }
     }, 200);

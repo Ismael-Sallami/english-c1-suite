@@ -1,14 +1,14 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202611301023";
-import { fingerprint, chrome, Clock, TimeUp, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202611301023";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202611301023";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202611301023";
-import { stopAudio } from "./audio.js?v=202611301023";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202611301023";
-import { progressMap } from "./map.js?v=202611301023";
-import { statsHTML } from "./stats.js?v=202611301023";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202611301023";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202611301749";
+import { fingerprint, chrome, Clock, TimeUp, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202611301749";
+import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202611301749";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202611301749";
+import { stopAudio } from "./audio.js?v=202611301749";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202611301749";
+import { progressMap } from "./map.js?v=202611301749";
+import { statsHTML } from "./stats.js?v=202611301749";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202611301749";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -438,7 +438,7 @@ async function mock(examId) {
     while (st.idx < ORDER.length) {
       const m = ORDER[st.idx];
       if (m === "writing" && clock.left() < 40 * 60) toast("⚠ You are starting Writing with less than 40 minutes remaining", 5000);
-      const ui = chrome(MOD_NAME[m], { clock, practice: false, onQuit: quit });
+      const ui = chrome(MOD_NAME[m], { clock, practice: false, pausable: st.mode === "study", onQuit: quit });
       let r;
       try {
         if (m === "levelling") r = await runLevelling(exam, ui);

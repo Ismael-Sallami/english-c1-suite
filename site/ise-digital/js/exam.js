@@ -1,9 +1,9 @@
 // Motor de examen: interfaz tipo Trinity (barra morada, reloj, "Items Attempted", Next solo hacia delante)
 // y los cinco módulos: Levelling, Speaking, Listening, Reading, Writing.
 
-import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202611301023";
-import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js?v=202611301023";
-import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel } from "./audio.js?v=202611301023";
+import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202611301749";
+import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js?v=202611301749";
+import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll } from "./audio.js?v=202611301749";
 
 export const CANDIDATE = () => store.get("candidate", "Ismael Sallami Moreno");
 
@@ -28,11 +28,11 @@ export class Clock {
     if (l <= 0 && !this.expired) { this.expired = true; this.stop(); this.onExpire(); this.expireFns.forEach((f) => f()); }
   }
   expireFns = new Set();
-  stop() { clearInterval(this.timer); }
+  stop() { this.stopped = true; clearInterval(this.timer); }
   /** Pausa (p. ej. mientras revisas soluciones en modo estudio). */
-  pause() { if (this.paused || this.expired) return; this.paused = this.left(); clearInterval(this.timer); }
+  pause() { if (this.paused != null || this.expired || this.stopped) return; this.paused = this.left(); clearInterval(this.timer); }
   resume() {
-    if (this.paused == null || this.expired) return;
+    if (this.paused == null || this.expired || this.stopped) { this.paused = null; return; }
     this.deadline = Date.now() + this.paused * 1000; this.paused = null;
     clearInterval(this.timer); this.timer = setInterval(() => this.tick(), 500);
   }
@@ -43,14 +43,14 @@ export class Clock {
 export class TimeUp extends Error { constructor() { super("TIMEUP"); } }
 
 /** Crea la interfaz de examen para un módulo. */
-export function chrome(moduleName, { clock, onQuit, practice = true } = {}) {
+export function chrome(moduleName, { clock, onQuit, practice = true, pausable = practice } = {}) {
   const app = $("#app");
   app.innerHTML = `<div class="exam">
     <div class="exam-bar"><span>Test: <b>${esc(moduleName)}</b></span>
       <span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><label class="vol" title="Volumen">🔊 <input type="range" id="vol" min="0.5" max="2.5" step="0.1" value="${getVolume()}"></label>Candidate: <b>${esc(CANDIDATE())}</b><button class="quit" id="quit">${practice ? "Salir" : "Abandonar"}</button></span></div>
     <div class="exam-sub">
       <span class="clock" id="clock" title="${practice ? "Tiempo del módulo" : "Total Test Time Remaining"}">⏱ <span>--:--</span></span>
-      <span class="attempted" id="attempted"></span>
+      <span class="attempted" id="attempted"></span>${pausable ? `<button class="btn small ghost" id="pause" title="Pausa el reloj, el audio y la grabación (no existe en el examen real)">⏸ Pausa</button>` : ""}
       <div class="progress"><i id="prog" style="width:0"></i></div>
     </div>
     <main class="exam-body" id="body"></main>
@@ -65,6 +65,15 @@ export function chrome(moduleName, { clock, onQuit, practice = true } = {}) {
     fn(clock.left());
     clock.expireFns.add(() => { $("#modal-root").innerHTML = ""; if (expiredReject) expiredReject(new TimeUp()); });
   }
+  $("#pause")?.addEventListener("click", () => {
+    clock?.pause(); pauseAll();
+    const root = $("#modal-root");
+    root.innerHTML = `<div class="modal-back"><div class="modal" role="dialog" aria-modal="true"><h3>⏸ En pausa</h3>
+      <p class="muted">El reloj, el audio y la grabación están parados. En el examen real no hay pausa.</p>
+      <div class="row"><button class="next-btn" id="resume">▶ Reanudar</button></div></div></div>`;
+    $("#resume").focus();
+    $("#resume").onclick = () => { root.innerHTML = ""; resumeAll(); clock?.resume(); };
+  });
   $("#quit").onclick = async () => {
     if (await confirmModal({ title: "¿Salir del examen?", body: practice ? "Se perderá lo que no hayas entregado." : "Se guarda todo hasta el último módulo terminado; podrás continuar desde la portada.", ok: "Salir", cancel: "Seguir" })) {
       stopAudio(); clock?.stop(); onQuit ? onQuit() : (location.hash = "#/");
@@ -260,8 +269,13 @@ export async function runListening(exam, ui, only = null, { onTaskDone } = {}) {
       }
       // Como en el examen: al terminar el audio, la tarea avanza sola.
       if (!skipped) {
-        st.textContent = "Recording finished. Moving on…";
-        waiting = countdown(5, (l) => (cd.textContent = Math.ceil(l)));
+        const left = unanswered();
+        const grace = left ? 20 : 5;
+        st.innerHTML = left
+          ? `<b style="color:var(--bad)">⚠ ${left === 1 ? "1 question is" : `${left} questions are`} still unanswered.</b> Choose your answers now: the task moves on in`
+          : "Recording finished. Moving on in";
+        if (left) $(".audio-box", ui.body).classList.add("warn");
+        waiting = countdown(grace, (l) => (cd.textContent = Math.ceil(l)));
         await waiting;
         cd.textContent = "";
       }
