@@ -305,12 +305,17 @@ def get_whisper():
             threads = int(os.environ.get("ISE_THREADS", "2"))  # nunca todos los núcleos
             if WHISPER_DEVICE == "cuda":
                 try:
-                    _WHISPER = WhisperModel(WHISPER_MODEL, device="cuda", compute_type="int8_float16")
+                    _WHISPER = WhisperModel(WHISPER_MODEL, device="cuda", compute_type="int8_float16", local_files_only=True)
                 except Exception:
                     _WHISPER = None
             if _WHISPER is None:
-                _WHISPER = WhisperModel(WHISPER_MODEL if WHISPER_DEVICE == "cpu" else "small.en",
-                                        device="cpu", compute_type="int8", cpu_threads=threads)
+                name = WHISPER_MODEL if WHISPER_DEVICE == "cpu" else "small.en"
+                # Primero el modelo ya descargado, sin tocar la red: en redes que bloquean IPv6 o Hugging Face
+                # la comprobación de versión se queda colgada y la transcripción nunca empieza.
+                try:
+                    _WHISPER = WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=threads, local_files_only=True)
+                except Exception:
+                    _WHISPER = WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=threads)
         return _WHISPER
 
 
