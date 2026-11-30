@@ -1,0 +1,3732 @@
+{
+ "exam-1": [
+  [
+   {
+    "term": "state-sponsored",
+    "en": "funded or directed by a national government",
+    "es": "patrocinado por el Estado"
+   },
+   {
+    "term": "overwhelming share",
+    "en": "very large majority of a total",
+    "es": "proporción abrumadora"
+   },
+   {
+    "term": "breaches",
+    "en": "failures or violations of security protection",
+    "es": "brechas de seguridad"
+   },
+   {
+    "term": "ticked off",
+    "en": "marked as completed quickly and routinely",
+    "es": "marcado como hecho"
+   },
+   {
+    "term": "faded",
+    "en": "gradually became weaker and disappeared",
+    "es": "se desvaneció"
+   },
+   {
+    "term": "school of thought",
+    "en": "particular view shared by experts",
+    "es": "corriente de pensamiento"
+   },
+   {
+    "term": "professed",
+    "en": "claimed openly, often insincerely",
+    "es": "fingió sentir"
+   },
+   {
+    "term": "reversed course",
+    "en": "completely changed policy or direction",
+    "es": "cambió de rumbo"
+   },
+   {
+    "term": "compromise",
+    "en": "suspected exposure or breach of security",
+    "es": "vulneración"
+   },
+   {
+    "term": "vigilance",
+    "en": "careful watchfulness for possible danger",
+    "es": "vigilancia"
+   },
+   {
+    "term": "redundant",
+    "en": "no longer needed or useful",
+    "es": "innecesaria"
+   },
+   {
+    "term": "disconcertingly",
+    "en": "in a worrying or unsettling way",
+    "es": "desconcertantemente"
+   },
+   {
+    "term": "polished",
+    "en": "refined and free of obvious errors",
+    "es": "pulidos"
+   },
+   {
+    "term": "obsolete",
+    "en": "out of date and no longer useful",
+    "es": "obsoleto"
+   },
+   {
+    "term": "flawless",
+    "en": "completely without mistakes or imperfections",
+    "es": "impecable"
+   },
+   {
+    "term": "prose",
+    "en": "ordinary written language",
+    "es": "prosa"
+   },
+   {
+    "term": "credentials",
+    "en": "details used to prove identity and access",
+    "es": "credenciales"
+   },
+   {
+    "term": "striking",
+    "en": "very noticeable and unusual",
+    "es": "llamativo"
+   },
+   {
+    "term": "disciplined",
+    "en": "officially punished for breaking a rule",
+    "es": "sancionado"
+   },
+   {
+    "term": "likened",
+    "en": "compared one thing to another",
+    "es": "comparó"
+   },
+   {
+    "term": "resented",
+    "en": "viewed with bitterness or dislike",
+    "es": "visto con recelo"
+   },
+   {
+    "term": "finding fault",
+    "en": "criticising or looking for mistakes",
+    "es": "buscar defectos"
+   },
+   {
+    "term": "candour",
+    "en": "honesty and openness in speaking",
+    "es": "franqueza"
+   }
+  ],
+  [
+   {
+    "term": "submissions",
+    "en": "pieces of academic work handed in",
+    "es": "trabajos entregados"
+   },
+   {
+    "term": "bloodless",
+    "en": "lacking energy, emotion, or personality",
+    "es": "insípida"
+   },
+   {
+    "term": "laminated",
+    "en": "covered in clear plastic for preservation",
+    "es": "plastificado"
+   },
+   {
+    "term": "reflex response",
+    "en": "automatic reaction without careful thought",
+    "es": "reacción automática"
+   },
+   {
+    "term": "doomed",
+    "en": "certain to fail",
+    "es": "condenada al fracaso"
+   },
+   {
+    "term": "on two counts",
+    "en": "for two separate reasons",
+    "es": "por dos motivos"
+   },
+   {
+    "term": "disproportionately",
+    "en": "to an unfairly large degree versus others",
+    "es": "desproporcionadamente"
+   },
+   {
+    "term": "flagged",
+    "en": "marked automatically for attention or suspicion",
+    "es": "marcado"
+   },
+   {
+    "term": "treats the symptom",
+    "en": "addresses surface signs instead of root causes",
+    "es": "trata el síntoma"
+   },
+   {
+    "term": "set out to",
+    "en": "intended or started with the aim to",
+    "es": "se propuso"
+   },
+   {
+    "term": "outsourcing",
+    "en": "handing a task to an external tool",
+    "es": "externalizar"
+   },
+   {
+    "term": "wary of",
+    "en": "cautious and suspicious about",
+    "es": "cauteloso ante"
+   },
+   {
+    "term": "sacred rite",
+    "en": "tradition treated as untouchable or unquestionable",
+    "es": "rito sagrado"
+   },
+   {
+    "term": "abolish",
+    "en": "officially put an end to",
+    "es": "abolir"
+   },
+   {
+    "term": "critique",
+    "en": "evaluate and analyse critically",
+    "es": "analizar críticamente"
+   },
+   {
+    "term": "hunting for",
+    "en": "searching carefully to find",
+    "es": "buscando"
+   },
+   {
+    "term": "non sequitur",
+    "en": "conclusion that does not logically follow",
+    "es": "falacia lógica"
+   },
+   {
+    "term": "restore",
+    "en": "bring back into use",
+    "es": "restaurar"
+   },
+   {
+    "term": "viva",
+    "en": "spoken academic exam defending written work",
+    "es": "examen oral"
+   },
+   {
+    "term": "fake",
+    "en": "forge or imitate dishonestly",
+    "es": "falsificar"
+   },
+   {
+    "term": "arms race",
+    "en": "escalating competition where sides outdo each other",
+    "es": "carrera armamentística"
+   },
+   {
+    "term": "evasion",
+    "en": "deliberate avoidance of effort or duty",
+    "es": "evasión"
+   }
+  ],
+  [
+   {
+    "term": "crept across",
+    "en": "moved slowly and quietly over",
+    "es": "se deslizó por"
+   },
+   {
+    "term": "blandness",
+    "en": "dull quality hiding strong real-world impact",
+    "es": "aparente inocuidad"
+   },
+   {
+    "term": "allocates",
+    "en": "distributes or assigns for a purpose",
+    "es": "asigna"
+   },
+   {
+    "term": "dismissal",
+    "en": "being officially removed from a job",
+    "es": "despido"
+   },
+   {
+    "term": "proponents",
+    "en": "people who actively support an idea",
+    "es": "defensores"
+   },
+   {
+    "term": "open to challenge",
+    "en": "able to be questioned or disputed",
+    "es": "cuestionable"
+   },
+   {
+    "term": "streamlined",
+    "en": "reorganised to cut staff or steps",
+    "es": "reestructurado"
+   },
+   {
+    "term": "distressed",
+    "en": "very upset or anxious",
+    "es": "angustiado"
+   },
+   {
+    "term": "at the expense of",
+    "en": "causing harm or loss to",
+    "es": "a costa de"
+   },
+   {
+    "term": "Luddite",
+    "en": "person strongly opposed to new technology",
+    "es": "ludita"
+   },
+   {
+    "term": "inequities",
+    "en": "unfair differences or injustices",
+    "es": "desigualdades"
+   },
+   {
+    "term": "passed over",
+    "en": "ignored in favour of someone else",
+    "es": "pasado por alto"
+   },
+   {
+    "term": "outlasted",
+    "en": "remained longer or survived past",
+    "es": "sobrevivido a"
+   },
+   {
+    "term": "accountability",
+    "en": "duty to explain and justify actions",
+    "es": "rendición de cuentas"
+   },
+   {
+    "term": "deployment",
+    "en": "putting a system or tool into use",
+    "es": "despliegue"
+   },
+   {
+    "term": "crowded out",
+    "en": "pushed aside or left no space for",
+    "es": "desplazado"
+   },
+   {
+    "term": "first sift",
+    "en": "initial sorting or filtering stage",
+    "es": "primera criba"
+   },
+   {
+    "term": "oracles",
+    "en": "authorities believed to give infallible answers",
+    "es": "oráculos"
+   },
+   {
+    "term": "neglected",
+    "en": "failed to pay proper attention to",
+    "es": "descuidado"
+   },
+   {
+    "term": "swiftly",
+    "en": "quickly and without delay",
+    "es": "rápidamente"
+   },
+   {
+    "term": "fortnight",
+    "en": "period of two weeks",
+    "es": "quincena"
+   },
+   {
+    "term": "turned things around",
+    "en": "changed a bad situation into a good one",
+    "es": "dio un giro"
+   },
+   {
+    "term": "oversight",
+    "en": "supervision and monitoring of work",
+    "es": "supervisión"
+   },
+   {
+    "term": "dehumanising",
+    "en": "removing human dignity or personal consideration",
+    "es": "deshumanizador"
+   },
+   {
+    "term": "overdue",
+    "en": "long past the time it was needed",
+    "es": "atrasado"
+   },
+   {
+    "term": "coercive",
+    "en": "using pressure to force obedience",
+    "es": "coercitivo"
+   },
+   {
+    "term": "on the receiving end",
+    "en": "experiencing the effects of others' actions",
+    "es": "quien recibe el impacto"
+   }
+  ],
+  [
+   {
+    "term": "bizarrely",
+    "en": "in a very strange or unexpected way",
+    "es": "curiosamente"
+   },
+   {
+    "term": "roll their eyes",
+    "en": "show annoyance or disbelief with eyes",
+    "es": "mirar con escepticismo"
+   },
+   {
+    "term": "held each other to account",
+    "en": "made sure everyone met commitments",
+    "es": "se exigían responsabilidad"
+   },
+   {
+    "term": "turn up",
+    "en": "arrive or appear as planned",
+    "es": "aparecer"
+   },
+   {
+    "term": "clumsy",
+    "en": "awkward, poorly structured, or inelegant",
+    "es": "torpe"
+   },
+   {
+    "term": "point out",
+    "en": "draw attention to a fact or flaw",
+    "es": "señalar"
+   },
+   {
+    "term": "raw material",
+    "en": "unprocessed resource to work with",
+    "es": "materia prima"
+   },
+   {
+    "term": "without hesitation",
+    "en": "immediately and without doubting",
+    "es": "sin dudarlo"
+   },
+   {
+    "term": "enrolled",
+    "en": "officially registered for a course",
+    "es": "matriculado"
+   },
+   {
+    "term": "provision",
+    "en": "supplying or making education available",
+    "es": "oferta educativa"
+   },
+   {
+    "term": "deliver on its promise",
+    "en": "achieve the results it claimed",
+    "es": "cumplir su promesa"
+   },
+   {
+    "term": "sheer",
+    "en": "used to emphasise large size or amount",
+    "es": "mero"
+   },
+   {
+    "term": "flatters",
+    "en": "makes something look better than reality",
+    "es": "halaga"
+   },
+   {
+    "term": "premise",
+    "en": "basic assumption underlying an argument",
+    "es": "premisa"
+   },
+   {
+    "term": "enrolees",
+    "en": "people registered on a course",
+    "es": "matriculados"
+   },
+   {
+    "term": "markedly",
+    "en": "noticeably and clearly",
+    "es": "notablemente"
+   },
+   {
+    "term": "drop-out",
+    "en": "leaving a course before finishing it",
+    "es": "abandono"
+   },
+   {
+    "term": "cohort-based",
+    "en": "organised around a group studying together",
+    "es": "por cohortes"
+   },
+   {
+    "term": "peer review",
+    "en": "evaluation of work by fellow learners",
+    "es": "revisión entre pares"
+   },
+   {
+    "term": "outpaced",
+    "en": "developed or moved faster than",
+    "es": "superado"
+   },
+   {
+    "term": "pedagogy",
+    "en": "method and practice of teaching",
+    "es": "pedagogía"
+   },
+   {
+    "term": "scale",
+    "en": "grow in volume without proportional cost",
+    "es": "escalar"
+   },
+   {
+    "term": "wary of",
+    "en": "cautious about possible risks",
+    "es": "cauteloso con"
+   },
+   {
+    "term": "widening the gap",
+    "en": "increasing inequality between groups",
+    "es": "ampliar la brecha"
+   }
+  ]
+ ],
+ "exam-2": [
+  [
+   {
+    "term": "rail",
+    "en": "metal bar for hanging clothes in shops",
+    "es": "perchero"
+   },
+   {
+    "term": "garment",
+    "en": "an item of clothing",
+    "es": "prenda"
+   },
+   {
+    "term": "deceptively",
+    "en": "in a misleadingly simple-looking way",
+    "es": "engañosamente"
+   },
+   {
+    "term": "nimbleness",
+    "en": "ability to move and adapt quickly",
+    "es": "agilidad"
+   },
+   {
+    "term": "brutal margins",
+    "en": "extremely tight profit limits",
+    "es": "márgenes brutales"
+   },
+   {
+    "term": "absorb the strain",
+    "en": "bear the hardest pressure or burden",
+    "es": "absorber la presión"
+   },
+   {
+    "term": "sobering",
+    "en": "making you feel serious and thoughtful",
+    "es": "preocupante"
+   },
+   {
+    "term": "discarded",
+    "en": "thrown away as no longer wanted",
+    "es": "desechado"
+   },
+   {
+    "term": "unsellable",
+    "en": "impossible to sell to customers",
+    "es": "invendible"
+   },
+   {
+    "term": "dumps",
+    "en": "sites where waste is piled up",
+    "es": "vertederos"
+   },
+   {
+    "term": "neat",
+    "en": "too simple to capture real complexity",
+    "es": "simplista"
+   },
+   {
+    "term": "vanity",
+    "en": "excessive pride in appearance",
+    "es": "vanidad"
+   },
+   {
+    "term": "the preserve of",
+    "en": "restricted to a privileged group",
+    "es": "patrimonio de"
+   },
+   {
+    "term": "comfortably off",
+    "en": "having plenty of money; fairly wealthy",
+    "es": "acomodado"
+   },
+   {
+    "term": "change of heart",
+    "en": "shift in attitude or opinion",
+    "es": "cambio de actitud"
+   },
+   {
+    "term": "warranties",
+    "en": "written guarantees covering repair or replacement",
+    "es": "garantías"
+   },
+   {
+    "term": "liable for",
+    "en": "legally or financially responsible for",
+    "es": "responsable de"
+   },
+   {
+    "term": "sliver",
+    "en": "very small share or thin piece",
+    "es": "ínfima parte"
+   },
+   {
+    "term": "cynic",
+    "en": "person who doubts others' good motives",
+    "es": "cínico"
+   },
+   {
+    "term": "buying itself a better conscience",
+    "en": "paying superficially to appear moral",
+    "es": "lavarse la conciencia"
+   },
+   {
+    "term": "albeit",
+    "en": "although; even though",
+    "es": "aunque"
+   },
+   {
+    "term": "unevenly",
+    "en": "not uniformly or equally",
+    "es": "de forma desigual"
+   }
+  ],
+  [
+   {
+    "term": "mentor",
+    "en": "advise and guide a younger person",
+    "es": "mentorizar"
+   },
+   {
+    "term": "matter-of-factly",
+    "en": "calmly and without showing strong emotion",
+    "es": "con naturalidad"
+   },
+   {
+    "term": "shrugged",
+    "en": "raised shoulders to show uncertainty",
+    "es": "se encogió de hombros"
+   },
+   {
+    "term": "backlash",
+    "en": "strong negative reaction against a trend",
+    "es": "reacción adversa"
+   },
+   {
+    "term": "angst",
+    "en": "deep feeling of anxiety or dread",
+    "es": "angustia"
+   },
+   {
+    "term": "pathology",
+    "en": "mental or physical disorder",
+    "es": "patología"
+   },
+   {
+    "term": "in want of",
+    "en": "lacking and needing",
+    "es": "falto de"
+   },
+   {
+    "term": "miss the point",
+    "en": "fail to understand the main idea",
+    "es": "no entender lo esencial"
+   },
+   {
+    "term": "malfunction",
+    "en": "failure to work normally",
+    "es": "fallo"
+   },
+   {
+    "term": "proportionate",
+    "en": "matching in size or degree",
+    "es": "proporcionado"
+   },
+   {
+    "term": "dread",
+    "en": "great fear of something ahead",
+    "es": "pavor"
+   },
+   {
+    "term": "futility",
+    "en": "belief that effort achieves nothing",
+    "es": "futilidad"
+   },
+   {
+    "term": "avoidance",
+    "en": "keeping away from distressing thoughts",
+    "es": "evitación"
+   },
+   {
+    "term": "helpless",
+    "en": "unable to act or defend oneself",
+    "es": "impotente"
+   },
+   {
+    "term": "reassurance",
+    "en": "comforting words meant to remove fear",
+    "es": "palabras tranquilizadoras"
+   },
+   {
+    "term": "faintly",
+    "en": "slightly; to a small degree",
+    "es": "ligeramente"
+   },
+   {
+    "term": "relentless",
+    "en": "continuing without stopping or softening",
+    "es": "incesante"
+   },
+   {
+    "term": "outlet",
+    "en": "way of expressing or releasing energy",
+    "es": "vía de escape"
+   },
+   {
+    "term": "emotional burden",
+    "en": "heavy psychological strain carried by someone",
+    "es": "carga emocional"
+   },
+   {
+    "term": "affliction",
+    "en": "painful condition or source of suffering",
+    "es": "aflicción"
+   },
+   {
+    "term": "mentee",
+    "en": "person guided by a mentor",
+    "es": "aprendiz"
+   },
+   {
+    "term": "litter-picking",
+    "en": "collecting rubbish left in public places",
+    "es": "recogida de basura"
+   }
+  ],
+  [
+   {
+    "term": "energy transition",
+    "en": "shift from fossil fuels to clean power",
+    "es": "transición energética"
+   },
+   {
+    "term": "obstacle",
+    "en": "thing that blocks progress",
+    "es": "obstáculo"
+   },
+   {
+    "term": "consultation",
+    "en": "formal process asking the public's views",
+    "es": "consulta pública"
+   },
+   {
+    "term": "deployment",
+    "en": "rapid installation and rollout of systems",
+    "es": "despliegue"
+   },
+   {
+    "term": "rides roughshod over",
+    "en": "ignores others' feelings or rights forcefully",
+    "es": "pisotea"
+   },
+   {
+    "term": "borne",
+    "en": "paid or endured as a cost",
+    "es": "asumido"
+   },
+   {
+    "term": "recalled",
+    "en": "undone or taken back",
+    "es": "revertido"
+   },
+   {
+    "term": "volatile",
+    "en": "changing suddenly and unpredictably",
+    "es": "volátil"
+   },
+   {
+    "term": "seduced by",
+    "en": "tempted by an appealing flawed idea",
+    "es": "seducido por"
+   },
+   {
+    "term": "grid upgrades",
+    "en": "improvements to electricity transmission networks",
+    "es": "mejoras de red"
+   },
+   {
+    "term": "commission",
+    "en": "officially order or authorise a project",
+    "es": "encargar"
+   },
+   {
+    "term": "erred on the side of",
+    "en": "leaned towards excess intentionally",
+    "es": "pecado de"
+   },
+   {
+    "term": "slip away",
+    "en": "pass by unused or unnoticed",
+    "es": "escaparse"
+   },
+   {
+    "term": "veto",
+    "en": "power to block a decision",
+    "es": "veto"
+   },
+   {
+    "term": "ridge",
+    "en": "long, narrow raised hilltop",
+    "es": "cresta"
+   },
+   {
+    "term": "textured",
+    "en": "complex and nuanced rather than simple",
+    "es": "matizado"
+   },
+   {
+    "term": "resent",
+    "en": "feel bitter or angry about",
+    "es": "resentirse por"
+   },
+   {
+    "term": "underestimated",
+    "en": "judged smaller than it really is",
+    "es": "subestimado"
+   },
+   {
+    "term": "shared-ownership",
+    "en": "model where locals co-own a project",
+    "es": "propiedad compartida"
+   },
+   {
+    "term": "stake",
+    "en": "financial share in an enterprise",
+    "es": "participación"
+   },
+   {
+    "term": "returns",
+    "en": "financial profits from an investment",
+    "es": "rendimientos"
+   },
+   {
+    "term": "bring it along",
+    "en": "persuade people to support a plan",
+    "es": "sumar a la comunidad"
+   },
+   {
+    "term": "scale model",
+    "en": "small accurate physical copy of something",
+    "es": "maqueta a escala"
+   },
+   {
+    "term": "tangible",
+    "en": "real, concrete, and clearly noticeable",
+    "es": "tangible"
+   },
+   {
+    "term": "dividends",
+    "en": "periodic profits paid to shareholders",
+    "es": "dividendos"
+   }
+  ],
+  [
+   {
+    "term": "allotments",
+    "en": "rented public land plots for gardening",
+    "es": "huertos urbanos"
+   },
+   {
+    "term": "eighty-odd",
+    "en": "approximately eighty",
+    "es": "ochenta y tantos"
+   },
+   {
+    "term": "plots",
+    "en": "small measured garden pieces of land",
+    "es": "parcelas de huerto"
+   },
+   {
+    "term": "thrift",
+    "en": "careful, economical use of money",
+    "es": "ahorro"
+   },
+   {
+    "term": "sheer stubbornness",
+    "en": "pure determination without giving up",
+    "es": "pura obstinación"
+   },
+   {
+    "term": "outstripped",
+    "en": "exceeded or grown much faster than",
+    "es": "superado"
+   },
+   {
+    "term": "relentless",
+    "en": "continuing without easing",
+    "es": "implacable"
+   },
+   {
+    "term": "soak up",
+    "en": "absorb liquid such as rainwater",
+    "es": "absorber"
+   },
+   {
+    "term": "seedlings",
+    "en": "young plants grown from seed",
+    "es": "plántulas"
+   },
+   {
+    "term": "well-tended",
+    "en": "carefully looked after and maintained",
+    "es": "bien cuidado"
+   },
+   {
+    "term": "yield",
+    "en": "produce crops or financial value",
+    "es": "rendir"
+   },
+   {
+    "term": "negligible",
+    "en": "too small to be worth considering",
+    "es": "insignificante"
+   },
+   {
+    "term": "spade",
+    "en": "digging tool with a flat blade",
+    "es": "pala"
+   },
+   {
+    "term": "boroughs",
+    "en": "administrative districts within a city",
+    "es": "distritos"
+   },
+   {
+    "term": "per head",
+    "en": "for each person in a population",
+    "es": "por habitante"
+   },
+   {
+    "term": "shortfall",
+    "en": "deficit or shortage of something needed",
+    "es": "déficit"
+   },
+   {
+    "term": "dismissed out of hand",
+    "en": "rejected immediately without consideration",
+    "es": "descartado de plano"
+   },
+   {
+    "term": "parcels",
+    "en": "distinct areas of land",
+    "es": "terrenos"
+   },
+   {
+    "term": "net loss",
+    "en": "overall reduction after gains are counted",
+    "es": "pérdida neta"
+   },
+   {
+    "term": "proceeds",
+    "en": "money raised from selling an asset",
+    "es": "ingresos de venta"
+   },
+   {
+    "term": "reconciling",
+    "en": "making two conflicting aims compatible",
+    "es": "conciliar"
+   },
+   {
+    "term": "draft criteria",
+    "en": "preliminary rules open for consultation",
+    "es": "criterios preliminares"
+   },
+   {
+    "term": "subject to",
+    "en": "requiring assessment before proceeding",
+    "es": "sujeto a"
+   },
+   {
+    "term": "oversee",
+    "en": "supervise how something is run",
+    "es": "supervisar"
+   }
+  ]
+ ],
+ "exam-3": [
+  [
+   {
+    "term": "unfolds",
+    "en": "gradually happens or develops",
+    "es": "se desarrolla"
+   },
+   {
+    "term": "cornered",
+    "en": "trapped in a conversation with no escape",
+    "es": "acorralado"
+   },
+   {
+    "term": "enquiring",
+    "en": "asking politely for information",
+    "es": "preguntando"
+   },
+   {
+    "term": "tuition",
+    "en": "fees charged for university teaching",
+    "es": "matrícula"
+   },
+   {
+    "term": "held up",
+    "en": "presented publicly as an example",
+    "es": "señalado"
+   },
+   {
+    "term": "lost touch with",
+    "en": "stopped understanding or matching reality",
+    "es": "perdido contacto con"
+   },
+   {
+    "term": "gloomy",
+    "en": "pessimistic and depressing",
+    "es": "pesimista"
+   },
+   {
+    "term": "rhetoric",
+    "en": "persuasive public speech lacking substance",
+    "es": "retórica"
+   },
+   {
+    "term": "counterparts",
+    "en": "people holding equivalent roles elsewhere",
+    "es": "homólogos"
+   },
+   {
+    "term": "narrow the gap",
+    "en": "reduce the difference between two groups",
+    "es": "reducir la brecha"
+   },
+   {
+    "term": "sound",
+    "en": "financially reliable and sensible",
+    "es": "sólida"
+   },
+   {
+    "term": "concedes",
+    "en": "admits or yields an advantage",
+    "es": "concede"
+   },
+   {
+    "term": "granted",
+    "en": "accepted as true for argument's sake",
+    "es": "dado por hecho"
+   },
+   {
+    "term": "against the grain",
+    "en": "critically, challenging the intended message",
+    "es": "a contracorriente"
+   },
+   {
+    "term": "in retrospect",
+    "en": "looking back on past events",
+    "es": "en retrospectiva"
+   },
+   {
+    "term": "undervalued",
+    "en": "rated worth less than true value",
+    "es": "infravalorado"
+   },
+   {
+    "term": "above criticism",
+    "en": "immune from being questioned or faulted",
+    "es": "por encima de críticas"
+   },
+   {
+    "term": "wounded silence",
+    "en": "offended refusal to respond or explain",
+    "es": "silencio dolido"
+   },
+   {
+    "term": "remedy",
+    "en": "effective fix or solution",
+    "es": "remedio"
+   },
+   {
+    "term": "interrogate",
+    "en": "examine critically and question deeply",
+    "es": "cuestionar"
+   },
+   {
+    "term": "governed by",
+    "en": "shaped and controlled by",
+    "es": "gobernado por"
+   },
+   {
+    "term": "merely",
+    "en": "only; nothing more than",
+    "es": "simplemente"
+   }
+  ],
+  [
+   {
+    "term": "enrolled",
+    "en": "joined and registered on a course",
+    "es": "se matriculó"
+   },
+   {
+    "term": "bookbinding",
+    "en": "craft of assembling and covering books",
+    "es": "encuadernación"
+   },
+   {
+    "term": "trainers",
+    "en": "athletic shoes; sneakers",
+    "es": "zapatillas"
+   },
+   {
+    "term": "at the outset",
+    "en": "at the very beginning",
+    "es": "desde el principio"
+   },
+   {
+    "term": "grand conviction",
+    "en": "lofty, idealistic belief",
+    "es": "gran convicción"
+   },
+   {
+    "term": "mundane",
+    "en": "ordinary and unexciting",
+    "es": "cotidiano"
+   },
+   {
+    "term": "make sense of",
+    "en": "manage to understand",
+    "es": "entender"
+   },
+   {
+    "term": "anticipated",
+    "en": "expected or foreseen beforehand",
+    "es": "previsto"
+   },
+   {
+    "term": "humbling",
+    "en": "making you feel modest about limits",
+    "es": "aleccionador"
+   },
+   {
+    "term": "absorbed",
+    "en": "took in and understood information",
+    "es": "asimiló"
+   },
+   {
+    "term": "out loud",
+    "en": "audibly, so others can hear",
+    "es": "en voz alta"
+   },
+   {
+    "term": "struck me",
+    "en": "suddenly occurred to me",
+    "es": "me sorprendió"
+   },
+   {
+    "term": "trade",
+    "en": "skilled manual or craft occupation",
+    "es": "oficio"
+   },
+   {
+    "term": "obstacles",
+    "en": "practical barriers blocking progress",
+    "es": "obstáculos"
+   },
+   {
+    "term": "wish away",
+    "en": "pretend a problem will vanish",
+    "es": "ignorar mágicamente"
+   },
+   {
+    "term": "scheme",
+    "en": "official programme or funding arrangement",
+    "es": "plan"
+   },
+   {
+    "term": "under threat",
+    "en": "at risk of being cut",
+    "es": "amenazado"
+   },
+   {
+    "term": "budget cuts",
+    "en": "reductions in public spending",
+    "es": "recortes presupuestarios"
+   },
+   {
+    "term": "with a caveat",
+    "en": "adding a warning or condition",
+    "es": "con un matiz"
+   },
+   {
+    "term": "looser",
+    "en": "less rigid or defensive",
+    "es": "más relajada"
+   },
+   {
+    "term": "ignorance",
+    "en": "lack of knowledge about a topic",
+    "es": "ignorancia"
+   },
+   {
+    "term": "final draft",
+    "en": "unchangeable finished version of oneself",
+    "es": "versión definitiva"
+   }
+  ],
+  [
+   {
+    "term": "conscientious",
+    "en": "careful, thorough, and hardworking",
+    "es": "aplicado"
+   },
+   {
+    "term": "dreaded",
+    "en": "feared with great anxiety",
+    "es": "temido"
+   },
+   {
+    "term": "litany",
+    "en": "long repetitive list of familiar excuses",
+    "es": "letanía"
+   },
+   {
+    "term": "currency",
+    "en": "valued asset or accepted standard",
+    "es": "moneda de cambio"
+   },
+   {
+    "term": "diligence",
+    "en": "careful and persistent effort",
+    "es": "diligencia"
+   },
+   {
+    "term": "knit",
+    "en": "join separate parts tightly together",
+    "es": "entrelazar"
+   },
+   {
+    "term": "coherent whole",
+    "en": "unified work fitting together logically",
+    "es": "conjunto coherente"
+   },
+   {
+    "term": "incentives",
+    "en": "rewards or penalties motivating behaviour",
+    "es": "incentivos"
+   },
+   {
+    "term": "liability",
+    "en": "disadvantage or handicap",
+    "es": "lastre"
+   },
+   {
+    "term": "colluding",
+    "en": "secretly cooperating to cheat a system",
+    "es": "confabulándose"
+   },
+   {
+    "term": "marked down",
+    "en": "given a lower grade",
+    "es": "penalizado"
+   },
+   {
+    "term": "talked over",
+    "en": "interrupted by speaking louder than",
+    "es": "interrumpido"
+   },
+   {
+    "term": "juggling",
+    "en": "managing several demanding duties at once",
+    "es": "compaginando"
+   },
+   {
+    "term": "accountability",
+    "en": "personal responsibility for outcomes",
+    "es": "responsabilidad individual"
+   },
+   {
+    "term": "friction",
+    "en": "disagreement or tension between people",
+    "es": "fricción"
+   },
+   {
+    "term": "administrative convenience",
+    "en": "choice made to save staff effort",
+    "es": "comodidad administrativa"
+   },
+   {
+    "term": "retreat into",
+    "en": "fall back on something safer",
+    "es": "refugiarse en"
+   },
+   {
+    "term": "pathologies",
+    "en": "unhealthy flaws or recurring problems",
+    "es": "patologías"
+   },
+   {
+    "term": "incompatible",
+    "en": "unable to work together harmoniously",
+    "es": "incompatible"
+   },
+   {
+    "term": "reflective report",
+    "en": "written self-evaluation of one's process",
+    "es": "informe reflexivo"
+   },
+   {
+    "term": "surface",
+    "en": "become visible or come to light",
+    "es": "salir a la luz"
+   },
+   {
+    "term": "free-rider",
+    "en": "person benefiting without doing fair share",
+    "es": "aprovechado"
+   },
+   {
+    "term": "mediate",
+    "en": "help opposing sides reach agreement",
+    "es": "mediar en"
+   },
+   {
+    "term": "stand-offs",
+    "en": "deadlocks where neither side gives way",
+    "es": "bloqueos"
+   },
+   {
+    "term": "tidy",
+    "en": "neat and simple on paper",
+    "es": "ordenado"
+   }
+  ],
+  [
+   {
+    "term": "subsequent",
+    "en": "happening after something else",
+    "es": "posterior"
+   },
+   {
+    "term": "respondents",
+    "en": "people who answered interview questions",
+    "es": "encuestados"
+   },
+   {
+    "term": "persisted",
+    "en": "continued to exist despite other factors",
+    "es": "persistió"
+   },
+   {
+    "term": "accounting for",
+    "en": "taking into statistical consideration",
+    "es": "teniendo en cuenta"
+   },
+   {
+    "term": "transcripts",
+    "en": "official university records of grades",
+    "es": "expedientes académicos"
+   },
+   {
+    "term": "carried weight",
+    "en": "held strong influence or importance",
+    "es": "tuvo peso"
+   },
+   {
+    "term": "unrequired",
+    "en": "done voluntarily without being mandatory",
+    "es": "no obligatorio"
+   },
+   {
+    "term": "prompting",
+    "en": "causing someone to take action",
+    "es": "impulsando"
+   },
+   {
+    "term": "random sample",
+    "en": "unbiased group selected by chance",
+    "es": "muestra aleatoria"
+   },
+   {
+    "term": "precede",
+    "en": "come earlier in time than",
+    "es": "preceder a"
+   },
+   {
+    "term": "stipends",
+    "en": "small fixed payments covering expenses",
+    "es": "ayudas económicas"
+   },
+   {
+    "term": "articulate",
+    "en": "express ideas clearly and effectively",
+    "es": "articular"
+   },
+   {
+    "term": "levelling the field",
+    "en": "giving everyone an equal chance",
+    "es": "igualar oportunidades"
+   },
+   {
+    "term": "entrench",
+    "en": "firmly establish something hard to change",
+    "es": "afianzar"
+   },
+   {
+    "term": "wary of",
+    "en": "suspicious or cautious about",
+    "es": "receloso de"
+   },
+   {
+    "term": "differentiator",
+    "en": "factor setting a candidate apart",
+    "es": "elemento diferenciador"
+   },
+   {
+    "term": "placements",
+    "en": "temporary volunteer or work positions",
+    "es": "prácticas"
+   },
+   {
+    "term": "acquaintance",
+    "en": "person known slightly, not close friend",
+    "es": "conocida"
+   },
+   {
+    "term": "beneficiary",
+    "en": "person who gains from an arrangement",
+    "es": "beneficiario"
+   },
+   {
+    "term": "visibly warmed",
+    "en": "became noticeably friendlier",
+    "es": "se mostró más receptivo"
+   },
+   {
+    "term": "till",
+    "en": "cash register in a shop",
+    "es": "caja registradora"
+   },
+   {
+    "term": "put anyone off",
+    "en": "discourage someone from doing something",
+    "es": "desanimar a nadie"
+   },
+   {
+    "term": "proxy for",
+    "en": "indirect substitute used to measure",
+    "es": "indicador de"
+   }
+  ]
+ ],
+ "exam-4": [
+  [
+   {
+    "term": "uncritical devotion",
+    "en": "blind enthusiasm without questioning",
+    "es": "devoción acrítica"
+   },
+   {
+    "term": "prescription",
+    "en": "firm recommendation or rule",
+    "es": "receta"
+   },
+   {
+    "term": "seductive tidiness",
+    "en": "appealing neatness oversimplifying reality",
+    "es": "pulcritud seductora"
+   },
+   {
+    "term": "devotees",
+    "en": "enthusiastic followers of an idea",
+    "es": "devotos"
+   },
+   {
+    "term": "segments",
+    "en": "distinct parts or periods",
+    "es": "tramos"
+   },
+   {
+    "term": "wakefulness",
+    "en": "state of being awake",
+    "es": "vigilia"
+   },
+   {
+    "term": "disputed",
+    "en": "questioned or argued about by experts",
+    "es": "discutido"
+   },
+   {
+    "term": "out of step with",
+    "en": "not matching current norms",
+    "es": "desfasada respecto a"
+   },
+   {
+    "term": "bedevil",
+    "en": "trouble persistently over time",
+    "es": "atormentar"
+   },
+   {
+    "term": "get by on",
+    "en": "manage to function with minimal amount",
+    "es": "apañárselas con"
+   },
+   {
+    "term": "sheer duration",
+    "en": "mere length of time alone",
+    "es": "pura duración"
+   },
+   {
+    "term": "licenses",
+    "en": "authorises or excuses behaviour",
+    "es": "justifica"
+   },
+   {
+    "term": "complacency",
+    "en": "unconcerned satisfaction ignoring risks",
+    "es": "complacencia"
+   },
+   {
+    "term": "chronic",
+    "en": "persisting over a long period",
+    "es": "crónico"
+   },
+   {
+    "term": "sleep-deprived",
+    "en": "getting far too little sleep",
+    "es": "privados de sueño"
+   },
+   {
+    "term": "notoriously",
+    "en": "famously, especially for something negative",
+    "es": "notoriamente"
+   },
+   {
+    "term": "impairment",
+    "en": "reduced mental or physical ability",
+    "es": "deterioro"
+   },
+   {
+    "term": "blunt",
+    "en": "lacking precision or nuance",
+    "es": "impreciso"
+   },
+   {
+    "term": "sleep soundly",
+    "en": "sleep deeply without waking",
+    "es": "dormir profundamente"
+   },
+   {
+    "term": "refreshed",
+    "en": "rested and full of energy",
+    "es": "descansado"
+   },
+   {
+    "term": "dependable",
+    "en": "reliable and consistent",
+    "es": "fiable"
+   }
+  ],
+  [
+   {
+    "term": "velodrome",
+    "en": "banked oval track for cycling races",
+    "es": "velódromo"
+   },
+   {
+    "term": "boardroom",
+    "en": "room where company directors meet",
+    "es": "sala de juntas"
+   },
+   {
+    "term": "evangelical zeal",
+    "en": "intense, missionary-like enthusiasm",
+    "es": "celo evangelizador"
+   },
+   {
+    "term": "accumulated",
+    "en": "gradually gathered over time",
+    "es": "acumulada"
+   },
+   {
+    "term": "formidable",
+    "en": "impressively large or powerful",
+    "es": "formidable"
+   },
+   {
+    "term": "scepticism",
+    "en": "attitude of doubting accepted claims",
+    "es": "escepticismo"
+   },
+   {
+    "term": "compounding",
+    "en": "multiplying gains one on another",
+    "es": "compuesto"
+   },
+   {
+    "term": "tweak",
+    "en": "small adjustment to improve something",
+    "es": "ajuste"
+   },
+   {
+    "term": "impair",
+    "en": "weaken or damage performance",
+    "es": "perjudicar"
+   },
+   {
+    "term": "trade-offs",
+    "en": "compromises losing one thing for another",
+    "es": "concesiones mutuas"
+   },
+   {
+    "term": "diminishing returns",
+    "en": "smaller gains from each extra effort",
+    "es": "rendimientos decrecientes"
+   },
+   {
+    "term": "wildly different",
+    "en": "dramatically varied",
+    "es": "muy dispares"
+   },
+   {
+    "term": "supposed",
+    "en": "claimed without solid proof",
+    "es": "supuesto"
+   },
+   {
+    "term": "mirages",
+    "en": "illusions that look real at first",
+    "es": "espejismos"
+   },
+   {
+    "term": "measurement noise",
+    "en": "random error distorting test readings",
+    "es": "ruido de medición"
+   },
+   {
+    "term": "dashboards",
+    "en": "screens displaying live performance metrics",
+    "es": "paneles de control"
+   },
+   {
+    "term": "proliferated",
+    "en": "multiplied rapidly in number",
+    "es": "proliferado"
+   },
+   {
+    "term": "surfeit",
+    "en": "excessive amount of something",
+    "es": "exceso"
+   },
+   {
+    "term": "paralysed",
+    "en": "unable to act or decide",
+    "es": "paralizado"
+   },
+   {
+    "term": "redundant",
+    "en": "no longer needed",
+    "es": "prescindible"
+   },
+   {
+    "term": "posture",
+    "en": "way a person holds their body",
+    "es": "postura"
+   }
+  ],
+  [
+   {
+    "term": "time bomb",
+    "en": "situation likely to cause future crisis",
+    "es": "bomba de relojería"
+   },
+   {
+    "term": "retire the metaphor",
+    "en": "stop using an outdated comparison",
+    "es": "jubilar la metáfora"
+   },
+   {
+    "term": "asset",
+    "en": "valuable resource or advantage",
+    "es": "activo"
+   },
+   {
+    "term": "under way",
+    "en": "currently happening or in progress",
+    "es": "en marcha"
+   },
+   {
+    "term": "arbitrary",
+    "en": "chosen randomly without good reason",
+    "es": "arbitrario"
+   },
+   {
+    "term": "taper",
+    "en": "gradually reduce work hours",
+    "es": "reducir gradualmente"
+   },
+   {
+    "term": "institutional memory",
+    "en": "collective knowledge inside an organisation",
+    "es": "memoria institucional"
+   },
+   {
+    "term": "phased retirement",
+    "en": "gradual exit from full-time work",
+    "es": "jubilación gradual"
+   },
+   {
+    "term": "dividend",
+    "en": "broad social or economic benefit",
+    "es": "dividendo"
+   },
+   {
+    "term": "unease",
+    "en": "feeling of mild anxiety or doubt",
+    "es": "inquietud"
+   },
+   {
+    "term": "rebranding",
+    "en": "presenting something old in flattering light",
+    "es": "lavado de imagen"
+   },
+   {
+    "term": "windfall",
+    "en": "unexpected large gain or luck",
+    "es": "golpe de suerte"
+   },
+   {
+    "term": "kept pace",
+    "en": "grown at the same speed as",
+    "es": "seguido el ritmo"
+   },
+   {
+    "term": "chronic conditions",
+    "en": "long-lasting illnesses needing ongoing care",
+    "es": "enfermedades crónicas"
+   },
+   {
+    "term": "vigour",
+    "en": "physical energy and strength",
+    "es": "vigor"
+   },
+   {
+    "term": "deprived",
+    "en": "lacking basic economic opportunities",
+    "es": "desfavorecida"
+   },
+   {
+    "term": "physically punishing",
+    "en": "causing severe strain on the body",
+    "es": "físicamente duro"
+   },
+   {
+    "term": "blanket rule",
+    "en": "uniform policy applied without exceptions",
+    "es": "norma general"
+   },
+   {
+    "term": "upbeat",
+    "en": "cheerful and optimistic",
+    "es": "optimista"
+   },
+   {
+    "term": "reckon with",
+    "en": "face and deal with hard truths",
+    "es": "afrontar"
+   },
+   {
+    "term": "patchily",
+    "en": "unevenly and inconsistently",
+    "es": "de forma desigual"
+   },
+   {
+    "term": "letting governments off the hook",
+    "en": "freeing authorities from their responsibility",
+    "es": "eximir a los gobiernos"
+   }
+  ],
+  [
+   {
+    "term": "declare my bias",
+    "en": "admit my personal slant openly",
+    "es": "declarar mi sesgo"
+   },
+   {
+    "term": "up front",
+    "en": "openly from the start",
+    "es": "por adelantado"
+   },
+   {
+    "term": "breakdown",
+    "en": "detailed itemised summary",
+    "es": "desglose"
+   },
+   {
+    "term": "recite",
+    "en": "repeat from memory",
+    "es": "recitar"
+   },
+   {
+    "term": "crept up",
+    "en": "increased slowly and quietly",
+    "es": "subió poco a poco"
+   },
+   {
+    "term": "begged to differ",
+    "en": "politely disagreed",
+    "es": "discrepó"
+   },
+   {
+    "term": "serene",
+    "en": "calm and untroubled",
+    "es": "sereno"
+   },
+   {
+    "term": "soured my mood",
+    "en": "spoiled how I felt",
+    "es": "me agrió el humor"
+   },
+   {
+    "term": "tyrant",
+    "en": "controlling authority figure",
+    "es": "tirano"
+   },
+   {
+    "term": "escaped me",
+    "en": "failed to be noticed by me",
+    "es": "se me escapó"
+   },
+   {
+    "term": "caveat",
+    "en": "warning or limiting condition",
+    "es": "salvedad"
+   },
+   {
+    "term": "dictate",
+    "en": "control or determine strictly",
+    "es": "dictar"
+   },
+   {
+    "term": "polysomnography",
+    "en": "clinical overnight sleep test",
+    "es": "polisomnografía"
+   },
+   {
+    "term": "dependable",
+    "en": "trustworthy and accurate",
+    "es": "fiable"
+   },
+   {
+    "term": "misclassifying",
+    "en": "putting into the wrong category",
+    "es": "clasificando mal"
+   },
+   {
+    "term": "by a wide margin",
+    "en": "by a large amount",
+    "es": "por amplio margen"
+   },
+   {
+    "term": "proprietary",
+    "en": "privately owned and kept secret",
+    "es": "privativo"
+   },
+   {
+    "term": "novelty wore off",
+    "en": "excitement disappeared after initial use",
+    "es": "pasó la novedad"
+   },
+   {
+    "term": "preoccupied with",
+    "en": "excessively worried or focused on",
+    "es": "obsesionado con"
+   },
+   {
+    "term": "printouts",
+    "en": "printed pages of computer data",
+    "es": "impresiones"
+   },
+   {
+    "term": "delicate task",
+    "en": "sensitive job requiring tact",
+    "es": "tarea delicada"
+   },
+   {
+    "term": "dismissing",
+    "en": "rejecting as unimportant",
+    "es": "desestimando"
+   },
+   {
+    "term": "rough estimates",
+    "en": "approximate figures, not exact",
+    "es": "estimaciones aproximadas"
+   }
+  ]
+ ],
+ "exam-5": [
+  [
+   {
+    "term": "sleeve",
+    "en": "cardboard cover protecting a vinyl record",
+    "es": "funda"
+   },
+   {
+    "term": "stylus",
+    "en": "needle of a record player",
+    "es": "aguja"
+   },
+   {
+    "term": "deliberately",
+    "en": "intentionally and unhurriedly",
+    "es": "deliberadamente"
+   },
+   {
+    "term": "multitasking",
+    "en": "doing several tasks at once",
+    "es": "multitarea"
+   },
+   {
+    "term": "pronounced dead",
+    "en": "publicly declared finished or obsolete",
+    "es": "dado por muerto"
+   },
+   {
+    "term": "outsells",
+    "en": "sells in greater quantities than",
+    "es": "vende más que"
+   },
+   {
+    "term": "cynics",
+    "en": "people sceptical of others' motives",
+    "es": "cínicos"
+   },
+   {
+    "term": "rebuying",
+    "en": "buying again",
+    "es": "volviendo a comprar"
+   },
+   {
+    "term": "plausible",
+    "en": "believable and reasonable",
+    "es": "plausible"
+   },
+   {
+    "term": "abundance",
+    "en": "very large supply of something",
+    "es": "abundancia"
+   },
+   {
+    "term": "skip of the thumb",
+    "en": "quick tap on a screen",
+    "es": "toque del pulgar"
+   },
+   {
+    "term": "summons",
+    "en": "calls up instantly",
+    "es": "invoca"
+   },
+   {
+    "term": "constraints",
+    "en": "limitations that restrict freedom",
+    "es": "limitaciones"
+   },
+   {
+    "term": "lend it weight",
+    "en": "give it value and seriousness",
+    "es": "le dan peso"
+   },
+   {
+    "term": "romanticised",
+    "en": "viewed in an unrealistically ideal way",
+    "es": "idealizado"
+   },
+   {
+    "term": "trophies",
+    "en": "prizes displayed to show pride",
+    "es": "trofeos"
+   },
+   {
+    "term": "turntables",
+    "en": "devices that play vinyl records",
+    "es": "tocadiscos"
+   },
+   {
+    "term": "chasing fidelity",
+    "en": "pursuing pure sound accuracy",
+    "es": "buscando fidelidad"
+   },
+   {
+    "term": "revival",
+    "en": "return to popularity",
+    "es": "resurgimiento"
+   },
+   {
+    "term": "frictionless",
+    "en": "smooth and requiring zero effort",
+    "es": "sin fricción"
+   },
+   {
+    "term": "suspicion",
+    "en": "feeling that something may be true",
+    "es": "sospecha"
+   }
+  ],
+  [
+   {
+    "term": "debut",
+    "en": "first published work by an author",
+    "es": "ópera prima"
+   },
+   {
+    "term": "unsettling",
+    "en": "making one feel uneasy",
+    "es": "inquietante"
+   },
+   {
+    "term": "brand strategist",
+    "en": "specialist shaping a company's image",
+    "es": "estratega de marca"
+   },
+   {
+    "term": "uncritical",
+    "en": "accepting without questioning",
+    "es": "acrítica"
+   },
+   {
+    "term": "dictated by",
+    "en": "controlled strictly by",
+    "es": "dictado por"
+   },
+   {
+    "term": "confesses",
+    "en": "admits something personal or awkward",
+    "es": "confiesa"
+   },
+   {
+    "term": "off camera",
+    "en": "outside filming or recording",
+    "es": "fuera de cámara"
+   },
+   {
+    "term": "lands with",
+    "en": "creates an emotional impact with",
+    "es": "cala con"
+   },
+   {
+    "term": "place faith in",
+    "en": "trust and believe in",
+    "es": "confiar en"
+   },
+   {
+    "term": "perceived intimacy",
+    "en": "sense of closeness that may be staged",
+    "es": "intimidad percibida"
+   },
+   {
+    "term": "commodity",
+    "en": "product bought and sold for profit",
+    "es": "mercancía"
+   },
+   {
+    "term": "anecdote",
+    "en": "short personal story used as evidence",
+    "es": "anécdota"
+   },
+   {
+    "term": "incurious",
+    "en": "lacking interest in asking questions",
+    "es": "poco curiosa"
+   },
+   {
+    "term": "hovering",
+    "en": "remaining uncertainly between two points",
+    "es": "oscilando"
+   },
+   {
+    "term": "assertion",
+    "en": "confident claim lacking proof",
+    "es": "afirmación sin pruebas"
+   },
+   {
+    "term": "slackens",
+    "en": "becomes looser or less sharp",
+    "es": "se afloja"
+   },
+   {
+    "term": "jargon",
+    "en": "overused specialist buzzwords",
+    "es": "jerga"
+   },
+   {
+    "term": "hazard",
+    "en": "risk or danger",
+    "es": "riesgo"
+   },
+   {
+    "term": "awkwardly",
+    "en": "clumsily and out of place",
+    "es": "con torpeza"
+   },
+   {
+    "term": "reportage",
+    "en": "factual journalistic writing",
+    "es": "reportaje"
+   },
+   {
+    "term": "quibbles",
+    "en": "minor objections or criticisms",
+    "es": "reparos menores"
+   },
+   {
+    "term": "contempt",
+    "en": "feeling someone deserves no respect",
+    "es": "desprecio"
+   }
+  ],
+  [
+   {
+    "term": "wince",
+    "en": "flinch slightly from discomfort",
+    "es": "hacer una mueca"
+   },
+   {
+    "term": "gives little away",
+    "en": "reveals very little information",
+    "es": "revela poco"
+   },
+   {
+    "term": "evasion",
+    "en": "avoiding a direct answer or duty",
+    "es": "evasiva"
+   },
+   {
+    "term": "not before time",
+    "en": "happening at last after long delay",
+    "es": "ya era hora"
+   },
+   {
+    "term": "wearing thin",
+    "en": "becoming less convincing with repetition",
+    "es": "quedándose sin fuerza"
+   },
+   {
+    "term": "euphemism",
+    "en": "mild word hiding an unpleasant truth",
+    "es": "eufemismo"
+   },
+   {
+    "term": "survive scrutiny",
+    "en": "stand up to careful examination",
+    "es": "resistir el escrutinio"
+   },
+   {
+    "term": "artefacts",
+    "en": "historically valuable human-made objects",
+    "es": "artefactos"
+   },
+   {
+    "term": "purpose-designed",
+    "en": "built specifically for one function",
+    "es": "diseñado expresamente"
+   },
+   {
+    "term": "conservators",
+    "en": "specialists preserving historic objects",
+    "es": "conservadores"
+   },
+   {
+    "term": "stripped of",
+    "en": "deprived or emptied of",
+    "es": "despojado de"
+   },
+   {
+    "term": "alibi",
+    "en": "convenient excuse for inaction",
+    "es": "coartada"
+   },
+   {
+    "term": "burden of proof",
+    "en": "duty to prove a claim",
+    "es": "carga de la prueba"
+   },
+   {
+    "term": "claimant",
+    "en": "party asking for property back",
+    "es": "reclamante"
+   },
+   {
+    "term": "cling on",
+    "en": "refuse to let go of something",
+    "es": "aferrarse"
+   },
+   {
+    "term": "repatriation",
+    "en": "returning cultural objects to origin countries",
+    "es": "repatriación"
+   },
+   {
+    "term": "curator",
+    "en": "specialist managing museum collections",
+    "es": "comisario"
+   },
+   {
+    "term": "of thirty years' standing",
+    "en": "having thirty years of experience",
+    "es": "con larga trayectoria"
+   },
+   {
+    "term": "at first hand",
+    "en": "through direct personal experience",
+    "es": "de primera mano"
+   },
+   {
+    "term": "plunder",
+    "en": "goods stolen during war or conquest",
+    "es": "saqueo"
+   },
+   {
+    "term": "presumption of guilt",
+    "en": "assuming wrongdoing before checking facts",
+    "es": "presunción de culpabilidad"
+   },
+   {
+    "term": "disperse",
+    "en": "scatter across many separate places",
+    "es": "dispersar"
+   },
+   {
+    "term": "shared custody",
+    "en": "joint legal care and access",
+    "es": "custodia compartida"
+   },
+   {
+    "term": "binary choice",
+    "en": "forced choice between only two options",
+    "es": "elección binaria"
+   },
+   {
+    "term": "high ground",
+    "en": "attitude of moral superiority",
+    "es": "superioridad moral"
+   }
+  ],
+  [
+   {
+    "term": "witnessed",
+    "en": "saw an event happen personally",
+    "es": "presenció"
+   },
+   {
+    "term": "rendered",
+    "en": "translated into another language",
+    "es": "tradujo"
+   },
+   {
+    "term": "passable",
+    "en": "acceptable enough to be understood",
+    "es": "pasable"
+   },
+   {
+    "term": "snobbish",
+    "en": "looking down on practical tools",
+    "es": "esnob"
+   },
+   {
+    "term": "muddled through",
+    "en": "managed clumsily without proper skill",
+    "es": "salido del paso"
+   },
+   {
+    "term": "quaint relic",
+    "en": "charmingly outdated survival from past",
+    "es": "reliquia pintoresca"
+   },
+   {
+    "term": "shoe horses",
+    "en": "fit metal horseshoes onto horses",
+    "es": "herrar caballos"
+   },
+   {
+    "term": "hierarchy",
+    "en": "system ranking people by status",
+    "es": "jerarquía"
+   },
+   {
+    "term": "conveyed",
+    "en": "communicated indirectly or subtly",
+    "es": "transmitido"
+   },
+   {
+    "term": "flat 'no'",
+    "en": "direct, uncompromising refusal",
+    "es": "no rotundo"
+   },
+   {
+    "term": "diminishes",
+    "en": "gradually becomes smaller or weaker",
+    "es": "disminuye"
+   },
+   {
+    "term": "goodwill",
+    "en": "friendly, cooperative feeling",
+    "es": "buena voluntad"
+   },
+   {
+    "term": "flatter",
+    "en": "make someone feel pleased or valued",
+    "es": "halagar"
+   },
+   {
+    "term": "at the outset",
+    "en": "right at the start",
+    "es": "de entrada"
+   },
+   {
+    "term": "technophobe",
+    "en": "person who dislikes technology",
+    "es": "tecnófobo"
+   },
+   {
+    "term": "learned a lesson the hard way",
+    "en": "learned through a painful mistake",
+    "es": "aprendido a las malas"
+   },
+   {
+    "term": "glanced over",
+    "en": "read quickly without deep study",
+    "es": "echó un vistazo"
+   },
+   {
+    "term": "clause",
+    "en": "specific section in a legal contract",
+    "es": "cláusula"
+   },
+   {
+    "term": "unreliability",
+    "en": "tendency to make mistakes",
+    "es": "falta de fiabilidad"
+   },
+   {
+    "term": "nudged",
+    "en": "gently pushed or encouraged",
+    "es": "empujó suavemente"
+   },
+   {
+    "term": "absorbing",
+    "en": "deeply interesting and engaging",
+    "es": "absorbente"
+   },
+   {
+    "term": "unquestioned",
+    "en": "accepted without ever doubting",
+    "es": "incuestionable"
+   },
+   {
+    "term": "recognise the cliff",
+    "en": "spot the hidden danger ahead",
+    "es": "ver el precipicio"
+   }
+  ]
+ ],
+ "exam-6": [
+  [
+   {
+    "term": "asymmetry",
+    "en": "imbalance between two comparable attitudes",
+    "es": "asimetría"
+   },
+   {
+    "term": "hubris",
+    "en": "excessive pride or arrogance",
+    "es": "arrogancia"
+   },
+   {
+    "term": "principled",
+    "en": "based on clear moral reasoning",
+    "es": "fundamentada en principios"
+   },
+   {
+    "term": "overwhelming",
+    "en": "vastly stronger than all others",
+    "es": "abrumador"
+   },
+   {
+    "term": "timber",
+    "en": "wooden structural beams of a roof",
+    "es": "madera estructural"
+   },
+   {
+    "term": "rots",
+    "en": "slowly decays",
+    "es": "se pudre"
+   },
+   {
+    "term": "accumulation",
+    "en": "gradual build-up over time",
+    "es": "acumulación"
+   },
+   {
+    "term": "senescent",
+    "en": "aged and no longer dividing",
+    "es": "senescentes"
+   },
+   {
+    "term": "translates to",
+    "en": "applies successfully in",
+    "es": "se traslada a"
+   },
+   {
+    "term": "to put it mildly",
+    "en": "using deliberate understatement",
+    "es": "por decirlo suavemente"
+   },
+   {
+    "term": "strain",
+    "en": "put heavy pressure on resources",
+    "es": "sobrecargar"
+   },
+   {
+    "term": "deserve a hearing",
+    "en": "merit fair and serious attention",
+    "es": "merecen ser escuchadas"
+   },
+   {
+    "term": "frailty",
+    "en": "physical weakness in old age",
+    "es": "fragilidad"
+   },
+   {
+    "term": "healthspan",
+    "en": "years of life in good health",
+    "es": "años con salud"
+   },
+   {
+    "term": "compressing",
+    "en": "squeezing into a shorter period",
+    "es": "comprimiendo"
+   },
+   {
+    "term": "drain on",
+    "en": "heavy ongoing cost to",
+    "es": "carga para"
+   },
+   {
+    "term": "extravagant",
+    "en": "wildly exaggerated and unrealistic",
+    "es": "desorbitadas"
+   },
+   {
+    "term": "infusions",
+    "en": "liquids injected into the bloodstream",
+    "es": "infusiones"
+   },
+   {
+    "term": "sceptic",
+    "en": "person who doubts unverified claims",
+    "es": "escéptico"
+   },
+   {
+    "term": "reflexive",
+    "en": "automatic and unexamined",
+    "es": "instintivo"
+   },
+   {
+    "term": "unease",
+    "en": "feeling of discomfort or worry",
+    "es": "malestar"
+   }
+  ],
+  [
+   {
+    "term": "switches on and off",
+    "en": "alternates between active and inactive states",
+    "es": "se activa y desactiva"
+   },
+   {
+    "term": "tissues",
+    "en": "groups of similar body cells",
+    "es": "tejidos"
+   },
+   {
+    "term": "cluster of neurons",
+    "en": "tightly grouped nerve cells",
+    "es": "grupo de neuronas"
+   },
+   {
+    "term": "physicians",
+    "en": "medical doctors",
+    "es": "médicos"
+   },
+   {
+    "term": "antiquity",
+    "en": "ancient Greek and Roman times",
+    "es": "la Antigüedad"
+   },
+   {
+    "term": "cluster",
+    "en": "group closely together in time",
+    "es": "se concentran"
+   },
+   {
+    "term": "internal rhythms",
+    "en": "natural biological cycles inside the body",
+    "es": "ritmos internos"
+   },
+   {
+    "term": "advocates",
+    "en": "public supporters of a practice",
+    "es": "defensores"
+   },
+   {
+    "term": "striking",
+    "en": "remarkably noticeable",
+    "es": "llamativos"
+   },
+   {
+    "term": "blood pressure",
+    "en": "force of blood against artery walls",
+    "es": "presión arterial"
+   },
+   {
+    "term": "markedly",
+    "en": "to a clear and notable degree",
+    "es": "notablemente"
+   },
+   {
+    "term": "strokes",
+    "en": "sudden brain blood-flow emergencies",
+    "es": "ictus"
+   },
+   {
+    "term": "tumour",
+    "en": "abnormal mass of cells",
+    "es": "tumor"
+   },
+   {
+    "term": "vulnerable",
+    "en": "open to harm or attack",
+    "es": "vulnerables"
+   },
+   {
+    "term": "doing a good deal of work",
+    "en": "carrying heavy cautious meaning",
+    "es": "cargando con peso"
+   },
+   {
+    "term": "nocturnal",
+    "en": "active mainly during the night",
+    "es": "nocturnos"
+   },
+   {
+    "term": "rigidly controlled",
+    "en": "kept under strict unchanging conditions",
+    "es": "rígidamente controlados"
+   },
+   {
+    "term": "shrink",
+    "en": "become much smaller",
+    "es": "se reducen"
+   },
+   {
+    "term": "disrupted",
+    "en": "thrown out of regular pattern",
+    "es": "alteradas"
+   },
+   {
+    "term": "shift work",
+    "en": "employment scheduled in rotating periods",
+    "es": "trabajo por turnos"
+   },
+   {
+    "term": "jet lag",
+    "en": "fatigue after crossing time zones",
+    "es": "desfase horario"
+   },
+   {
+    "term": "chronically",
+    "en": "over a prolonged, persistent period",
+    "es": "crónicamente"
+   },
+   {
+    "term": "refinement",
+    "en": "small improvement to an existing method",
+    "es": "perfeccionamiento"
+   },
+   {
+    "term": "prescribing",
+    "en": "issuing medical drug orders",
+    "es": "prescripción"
+   }
+  ],
+  [
+   {
+    "term": "routine check-up",
+    "en": "regular preventative medical examination",
+    "es": "revisión rutinaria"
+   },
+   {
+    "term": "variants",
+    "en": "slightly different versions of a gene",
+    "es": "variantes"
+   },
+   {
+    "term": "misquoted",
+    "en": "quoted inaccurately or out of context",
+    "es": "citado erróneamente"
+   },
+   {
+    "term": "insofar as",
+    "en": "to the extent that",
+    "es": "en tanto que"
+   },
+   {
+    "term": "broad consent",
+    "en": "open permission for unspecified future studies",
+    "es": "consentimiento amplio"
+   },
+   {
+    "term": "dispute",
+    "en": "disagree with or challenge",
+    "es": "cuestionar"
+   },
+   {
+    "term": "amounts to",
+    "en": "is equivalent in practice to",
+    "es": "equivale a"
+   },
+   {
+    "term": "authorise",
+    "en": "give official permission for",
+    "es": "autorizar"
+   },
+   {
+    "term": "opt out of",
+    "en": "choose not to participate in",
+    "es": "darse de baja de"
+   },
+   {
+    "term": "indispensable",
+    "en": "absolutely necessary",
+    "es": "indispensable"
+   },
+   {
+    "term": "investigators",
+    "en": "medical or scientific researchers",
+    "es": "investigadores"
+   },
+   {
+    "term": "foreseen",
+    "en": "predicted in advance",
+    "es": "previstos"
+   },
+   {
+    "term": "incompatible with",
+    "en": "unable to coexist with",
+    "es": "incompatible con"
+   },
+   {
+    "term": "pilot schemes",
+    "en": "small-scale trial programmes",
+    "es": "programas piloto"
+   },
+   {
+    "term": "disproportionately",
+    "en": "to an uneven, unbalanced extent",
+    "es": "desproporcionadamente"
+   },
+   {
+    "term": "robust governance",
+    "en": "strong rules and oversight systems",
+    "es": "gobernanza sólida"
+   },
+   {
+    "term": "lay members",
+    "en": "ordinary non-expert committee participants",
+    "es": "miembros legos"
+   },
+   {
+    "term": "stigmatising",
+    "en": "unfairly marking a group with shame",
+    "es": "estigmatizante"
+   },
+   {
+    "term": "plain language",
+    "en": "clear wording free of jargon",
+    "es": "lenguaje claro"
+   },
+   {
+    "term": "straightforward",
+    "en": "simple and easy to use",
+    "es": "sencillo"
+   },
+   {
+    "term": "withdraw",
+    "en": "cancel participation and pull out",
+    "es": "retirarse"
+   },
+   {
+    "term": "blank cheque",
+    "en": "unlimited permission without conditions",
+    "es": "cheque en blanco"
+   },
+   {
+    "term": "legitimacy",
+    "en": "fairness and moral validity",
+    "es": "legitimidad"
+   },
+   {
+    "term": "oversight",
+    "en": "independent supervision and review",
+    "es": "supervisión"
+   }
+  ],
+  [
+   {
+    "term": "ward",
+    "en": "hospital room holding trial volunteers",
+    "es": "sala clínica"
+   },
+   {
+    "term": "temping",
+    "en": "working in temporary short-term jobs",
+    "es": "trabajar por ETT"
+   },
+   {
+    "term": "without exception",
+    "en": "applying to every single person",
+    "es": "sin excepción"
+   },
+   {
+    "term": "between contracts",
+    "en": "temporarily without an active job",
+    "es": "entre contratos"
+   },
+   {
+    "term": "for the uninitiated",
+    "en": "for readers unfamiliar with the topic",
+    "es": "para los no iniciados"
+   },
+   {
+    "term": "compound",
+    "en": "experimental chemical drug substance",
+    "es": "compuesto"
+   },
+   {
+    "term": "dose",
+    "en": "measured quantity of a drug",
+    "es": "dosis"
+   },
+   {
+    "term": "takes pains to",
+    "en": "makes a careful effort to",
+    "es": "se esfuerza por"
+   },
+   {
+    "term": "polite fiction",
+    "en": "convenient myth everyone pretends is true",
+    "es": "ficción cortés"
+   },
+   {
+    "term": "overdue bills",
+    "en": "unpaid invoices past due date",
+    "es": "facturas vencidas"
+   },
+   {
+    "term": "scrupulous",
+    "en": "very careful, attentive, and thorough",
+    "es": "escrupuloso"
+   },
+   {
+    "term": "uneasy sense",
+    "en": "nagging feeling of discomfort",
+    "es": "sensación incómoda"
+   },
+   {
+    "term": "viewed with suspicion",
+    "en": "regarded with doubt or distrust",
+    "es": "visto con recelo"
+   },
+   {
+    "term": "undue inducement",
+    "en": "excessive incentive distorting free choice",
+    "es": "incentivo indebido"
+   },
+   {
+    "term": "empirical studies",
+    "en": "research based on real observation",
+    "es": "estudios empíricos"
+   },
+   {
+    "term": "perverse outcomes",
+    "en": "results opposite to what was intended",
+    "es": "resultados contraproducentes"
+   },
+   {
+    "term": "conceal",
+    "en": "hide deliberately",
+    "es": "ocultar"
+   },
+   {
+    "term": "in instalments",
+    "en": "split into staged partial payments",
+    "es": "a plazos"
+   },
+   {
+    "term": "exploitation",
+    "en": "unfairly using someone's vulnerability",
+    "es": "explotación"
+   },
+   {
+    "term": "defensible",
+    "en": "logically and ethically justifiable",
+    "es": "defendible"
+   },
+   {
+    "term": "unskilled labour",
+    "en": "work requiring no formal training",
+    "es": "trabajo no cualificado"
+   },
+   {
+    "term": "headline sums",
+    "en": "prominently advertised total amounts",
+    "es": "cifras llamativas"
+   },
+   {
+    "term": "registries",
+    "en": "official shared databases tracking participants",
+    "es": "registros"
+   },
+   {
+    "term": "remedy",
+    "en": "fix or solve a problem",
+    "es": "subsanar"
+   }
+  ]
+ ],
+ "exam-7": [
+  [
+   {
+    "term": "oddly qualified",
+    "en": "strangely hesitant and conditional",
+    "es": "extrañamente matizada"
+   },
+   {
+    "term": "dismissed as",
+    "en": "brushed aside as unimportant",
+    "es": "descartado como"
+   },
+   {
+    "term": "Pareto improvement",
+    "en": "change helping someone without harming anyone",
+    "es": "mejora de Pareto"
+   },
+   {
+    "term": "a rising tide",
+    "en": "general economic growth lifting everyone",
+    "es": "una marea creciente"
+   },
+   {
+    "term": "unambiguously",
+    "en": "clearly, leaving no room for doubt",
+    "es": "inequívocamente"
+   },
+   {
+    "term": "tracks",
+    "en": "follows or mirrors closely",
+    "es": "sigue de cerca"
+   },
+   {
+    "term": "barely registers",
+    "en": "hardly gets noticed",
+    "es": "apenas se nota"
+   },
+   {
+    "term": "vanity",
+    "en": "excessive pride in status",
+    "es": "vanidad"
+   },
+   {
+    "term": "positional",
+    "en": "valued mainly by relative rank",
+    "es": "posicional"
+   },
+   {
+    "term": "sought-after",
+    "en": "widely desired and hard to get",
+    "es": "muy codiciado"
+   },
+   {
+    "term": "catchment area",
+    "en": "zone determining school eligibility",
+    "es": "zona de influencia"
+   },
+   {
+    "term": "scarce by design",
+    "en": "deliberately limited in supply",
+    "es": "escaso por diseño"
+   },
+   {
+    "term": "bid",
+    "en": "offer a higher price",
+    "es": "pujar"
+   },
+   {
+    "term": "prospects",
+    "en": "future opportunities and life chances",
+    "es": "perspectivas"
+   },
+   {
+    "term": "shrink",
+    "en": "become smaller",
+    "es": "se reducen"
+   },
+   {
+    "term": "admirable",
+    "en": "deserving respect and approval",
+    "es": "admirable"
+   },
+   {
+    "term": "moral sneer",
+    "en": "contemptuous dismissal framed as virtue",
+    "es": "desprecio moralista"
+   },
+   {
+    "term": "misplaced",
+    "en": "directed at the wrong target",
+    "es": "infundado"
+   },
+   {
+    "term": "miscalculating",
+    "en": "making an error in judgement",
+    "es": "calculando mal"
+   },
+   {
+    "term": "implications",
+    "en": "likely policy consequences",
+    "es": "implicaciones"
+   },
+   {
+    "term": "redistribution",
+    "en": "transferring wealth via taxes and spending",
+    "es": "redistribución"
+   },
+   {
+    "term": "aggrieved",
+    "en": "feeling unfairly treated and resentful",
+    "es": "agraviado"
+   }
+  ],
+  [
+   {
+    "term": "parable",
+    "en": "simple story teaching a moral lesson",
+    "es": "parábola"
+   },
+   {
+    "term": "fining",
+    "en": "charging money as a penalty",
+    "es": "multando"
+   },
+   {
+    "term": "promptly",
+    "en": "immediately and without delay",
+    "es": "de inmediato"
+   },
+   {
+    "term": "allocate goods",
+    "en": "distribute resources among people",
+    "es": "asignar bienes"
+   },
+   {
+    "term": "altruistic glow",
+    "en": "warm feeling from selfless giving",
+    "es": "satisfacción altruista"
+   },
+   {
+    "term": "verve",
+    "en": "lively energy and enthusiasm in writing",
+    "es": "brío"
+   },
+   {
+    "term": "motivation crowding",
+    "en": "drop in inner drive when paid",
+    "es": "desplazamiento motivacional"
+   },
+   {
+    "term": "unlovely",
+    "en": "unattractive or clumsy-sounding",
+    "es": "poco agraciado"
+   },
+   {
+    "term": "encountered",
+    "en": "met or come across",
+    "es": "encontrado"
+   },
+   {
+    "term": "redefine",
+    "en": "change the understood nature of",
+    "es": "redefinir"
+   },
+   {
+    "term": "jargon",
+    "en": "technical terms hard for outsiders",
+    "es": "jerga"
+   },
+   {
+    "term": "corrode",
+    "en": "slowly weaken or destroy",
+    "es": "corroer"
+   },
+   {
+    "term": "invariably",
+    "en": "always, without exception",
+    "es": "invariablemente"
+   },
+   {
+    "term": "notably",
+    "en": "markedly or noticeably",
+    "es": "notablemente"
+   },
+   {
+    "term": "replications",
+    "en": "repeat studies checking earlier results",
+    "es": "réplicas"
+   },
+   {
+    "term": "measurable",
+    "en": "large enough to detect",
+    "es": "medible"
+   },
+   {
+    "term": "thesis",
+    "en": "central argument of a book",
+    "es": "tesis"
+   },
+   {
+    "term": "alert to",
+    "en": "quick to notice",
+    "es": "atento a"
+   },
+   {
+    "term": "subtle",
+    "en": "delicate and easy to overlook",
+    "es": "sutil"
+   },
+   {
+    "term": "prescriptions",
+    "en": "proposed solutions or policy rules",
+    "es": "recetas"
+   },
+   {
+    "term": "manifesto",
+    "en": "public declaration of political aims",
+    "es": "manifiesto"
+   },
+   {
+    "term": "reservations",
+    "en": "doubts or mild objections",
+    "es": "reservas"
+   }
+  ],
+  [
+   {
+    "term": "semantic",
+    "en": "merely about wording, not substance",
+    "es": "semántico"
+   },
+   {
+    "term": "store wealth",
+    "en": "hold financial value over time",
+    "es": "acumular riqueza"
+   },
+   {
+    "term": "bends towards",
+    "en": "leans consistently in favour of",
+    "es": "se inclina hacia"
+   },
+   {
+    "term": "prudence",
+    "en": "careful financial judgement",
+    "es": "prudencia"
+   },
+   {
+    "term": "flatten prices",
+    "en": "stop prices from rising further",
+    "es": "estabilizar precios"
+   },
+   {
+    "term": "confiscation",
+    "en": "unfair taking away of property",
+    "es": "confiscación"
+   },
+   {
+    "term": "tax reliefs",
+    "en": "reductions in taxes owed",
+    "es": "exenciones fiscales"
+   },
+   {
+    "term": "mortgage subsidies",
+    "en": "state help with home loans",
+    "es": "subsidios hipotecarios"
+   },
+   {
+    "term": "without lifting a finger",
+    "en": "without making any effort",
+    "es": "sin mover un dedo"
+   },
+   {
+    "term": "compounds",
+    "en": "makes an existing gap larger",
+    "es": "agrava"
+   },
+   {
+    "term": "postcode",
+    "en": "postal code indicating a neighbourhood",
+    "es": "código postal"
+   },
+   {
+    "term": "incumbent",
+    "en": "person already holding property or power",
+    "es": "titular actual"
+   },
+   {
+    "term": "declare an interest",
+    "en": "disclose personal financial involvement",
+    "es": "declarar un conflicto"
+   },
+   {
+    "term": "pension pot",
+    "en": "savings accumulated for retirement",
+    "es": "fondo de pensiones"
+   },
+   {
+    "term": "has a stake in",
+    "en": "benefits personally from",
+    "es": "tiene interés en"
+   },
+   {
+    "term": "affordability",
+    "en": "whether housing costs fit incomes",
+    "es": "asequibilidad"
+   },
+   {
+    "term": "intuitive appeal",
+    "en": "immediate plausibility at first glance",
+    "es": "atractivo intuitivo"
+   },
+   {
+    "term": "restrictive planning regimes",
+    "en": "strict rules limiting new construction",
+    "es": "normativas urbanísticas restrictivas"
+   },
+   {
+    "term": "household formation",
+    "en": "creation of new independent households",
+    "es": "creación de hogares"
+   },
+   {
+    "term": "owner-occupiers",
+    "en": "people living in homes they own",
+    "es": "propietarios residentes"
+   },
+   {
+    "term": "contested",
+    "en": "actively debated among researchers",
+    "es": "cuestionado"
+   },
+   {
+    "term": "sustained",
+    "en": "continuing steadily over many years",
+    "es": "sostenido"
+   },
+   {
+    "term": "capitalised into",
+    "en": "absorbed into higher asset values",
+    "es": "capitalizado en"
+   },
+   {
+    "term": "costlier",
+    "en": "more expensive",
+    "es": "más costoso"
+   }
+  ],
+  [
+   {
+    "term": "row",
+    "en": "noisy public argument or dispute",
+    "es": "polémica"
+   },
+   {
+    "term": "bored most people to tears",
+    "en": "seemed unbearably dull to most",
+    "es": "aburrido mortalmente"
+   },
+   {
+    "term": "put this down to",
+    "en": "attributed this cause to",
+    "es": "atribuirlo a"
+   },
+   {
+    "term": "innumeracy",
+    "en": "inability to understand numbers well",
+    "es": "analfabetismo numérico"
+   },
+   {
+    "term": "focus group",
+    "en": "small discussion group testing reactions",
+    "es": "grupo focal"
+   },
+   {
+    "term": "sneer",
+    "en": "contemptuous attitude or smile",
+    "es": "gesto de desprecio"
+   },
+   {
+    "term": "underweighted",
+    "en": "given too little statistical importance",
+    "es": "infraponderado"
+   },
+   {
+    "term": "impeccable",
+    "en": "completely accurate and faultless",
+    "es": "impecable"
+   },
+   {
+    "term": "headline figure",
+    "en": "single prominent summary number",
+    "es": "cifra principal"
+   },
+   {
+    "term": "customary",
+    "en": "usual and widely expected",
+    "es": "habitual"
+   },
+   {
+    "term": "track record",
+    "en": "past history of success or failure",
+    "es": "historial"
+   },
+   {
+    "term": "anticipate",
+    "en": "predict and prepare ahead of time",
+    "es": "prever"
+   },
+   {
+    "term": "beyond recognition",
+    "en": "changed completely from the original",
+    "es": "hasta quedar irreconocible"
+   },
+   {
+    "term": "discount",
+    "en": "dismiss as unreliable",
+    "es": "descartar"
+   },
+   {
+    "term": "informal audit",
+    "en": "casual personal check of performance",
+    "es": "auditoría informal"
+   },
+   {
+    "term": "verdict",
+    "en": "final judgement or conclusion",
+    "es": "veredicto"
+   },
+   {
+    "term": "burned by",
+    "en": "harmed or misled through trusting",
+    "es": "escarmentado por"
+   },
+   {
+    "term": "diverge",
+    "en": "move apart from expectations",
+    "es": "divergir"
+   },
+   {
+    "term": "hedging",
+    "en": "avoiding firm commitment by qualifying",
+    "es": "cubrirse las espaldas"
+   },
+   {
+    "term": "deliberate falsehoods",
+    "en": "intentional lies",
+    "es": "falsedades deliberadas"
+   },
+   {
+    "term": "counterproductive",
+    "en": "producing the opposite of intended effect",
+    "es": "contraproducente"
+   },
+   {
+    "term": "patronised",
+    "en": "treated as inferior or ignorant",
+    "es": "tratado con condescendencia"
+   }
+  ]
+ ],
+ "exam-8": [
+  [
+   {
+    "term": "no such thing as a free lunch",
+    "en": "everything seemingly free carries hidden costs",
+    "es": "nada es gratis"
+   },
+   {
+    "term": "cynicism",
+    "en": "distrustful view of human motives",
+    "es": "cinismo"
+   },
+   {
+    "term": "flatters",
+    "en": "makes something appear better than reality",
+    "es": "halaga"
+   },
+   {
+    "term": "harvest",
+    "en": "collect or extract systematically",
+    "es": "cosechar"
+   },
+   {
+    "term": "crop",
+    "en": "cultivated plant grown to be gathered",
+    "es": "cultivo"
+   },
+   {
+    "term": "infinite scrolling",
+    "en": "endless loading of content without pages",
+    "es": "desplazamiento infinito"
+   },
+   {
+    "term": "thrill",
+    "en": "sudden burst of excitement",
+    "es": "emoción"
+   },
+   {
+    "term": "diverted",
+    "en": "pulled away from its focus",
+    "es": "desviada"
+   },
+   {
+    "term": "disposition",
+    "en": "settled mental habit or tendency",
+    "es": "disposición"
+   },
+   {
+    "term": "stimuli",
+    "en": "things triggering a mental reaction",
+    "es": "estímulos"
+   },
+   {
+    "term": "exogenous cues",
+    "en": "external triggers capturing attention automatically",
+    "es": "señales exógenas"
+   },
+   {
+    "term": "devised",
+    "en": "invented or carefully designed",
+    "es": "ideado"
+   },
+   {
+    "term": "conspiracy",
+    "en": "secret plot by a group",
+    "es": "conspiración"
+   },
+   {
+    "term": "corrosive to",
+    "en": "gradually damaging or weakening",
+    "es": "corrosivo para"
+   },
+   {
+    "term": "sustained thought",
+    "en": "deep, uninterrupted thinking",
+    "es": "pensamiento sostenido"
+   },
+   {
+    "term": "externality",
+    "en": "side-effect cost imposed on others",
+    "es": "externalidad"
+   },
+   {
+    "term": "borne by",
+    "en": "suffered or paid for by",
+    "es": "soportado por"
+   },
+   {
+    "term": "downwind",
+    "en": "in the direction the wind blows",
+    "es": "a favor del viento"
+   },
+   {
+    "term": "recast",
+    "en": "reframe or present differently",
+    "es": "replantear"
+   },
+   {
+    "term": "willpower",
+    "en": "self-control over impulses",
+    "es": "fuerza de voluntad"
+   },
+   {
+    "term": "degradation",
+    "en": "progressive worsening in quality",
+    "es": "degradación"
+   },
+   {
+    "term": "appetite for",
+    "en": "desire or political willingness for",
+    "es": "voluntad para"
+   }
+  ],
+  [
+   {
+    "term": "circulates",
+    "en": "spreads widely among people",
+    "es": "circula"
+   },
+   {
+    "term": "spoil",
+    "en": "ruin someone's enjoyment of",
+    "es": "estropear"
+   },
+   {
+    "term": "untangling",
+    "en": "clearing up a confusing issue",
+    "es": "desenredar"
+   },
+   {
+    "term": "distorts",
+    "en": "twists reality into a false view",
+    "es": "distorsiona"
+   },
+   {
+    "term": "by extension",
+    "en": "applied logically to a related case",
+    "es": "por extensión"
+   },
+   {
+    "term": "glossed as",
+    "en": "briefly explained or defined as",
+    "es": "definido como"
+   },
+   {
+    "term": "melancholy longing",
+    "en": "sad, wistful yearning for something",
+    "es": "añoranza melancólica"
+   },
+   {
+    "term": "carry across",
+    "en": "convey from one language to another",
+    "es": "transmitir"
+   },
+   {
+    "term": "unfold",
+    "en": "expand and explain in more words",
+    "es": "desplegar"
+   },
+   {
+    "term": "inhabit",
+    "en": "live inside a mental or physical space",
+    "es": "habitar"
+   },
+   {
+    "term": "invert",
+    "en": "turn upside down or reverse",
+    "es": "invertir"
+   },
+   {
+    "term": "disparaging",
+    "en": "speaking negatively or disrespectfully about",
+    "es": "menospreciar"
+   },
+   {
+    "term": "premise",
+    "en": "underlying assumption",
+    "es": "premisa"
+   },
+   {
+    "term": "intact",
+    "en": "unchanged and undamaged",
+    "es": "intacta"
+   },
+   {
+    "term": "tellingly",
+    "en": "revealingly; in a significant way",
+    "es": "reveladoramente"
+   },
+   {
+    "term": "enchanted by",
+    "en": "charmed or convinced by",
+    "es": "cautivados por"
+   },
+   {
+    "term": "working assumption",
+    "en": "practical starting rule for action",
+    "es": "supuesto de trabajo"
+   },
+   {
+    "term": "wistful",
+    "en": "gently sad and longing",
+    "es": "nostálgico"
+   },
+   {
+    "term": "muttered",
+    "en": "spoken quietly and indistinctly",
+    "es": "murmurado"
+   },
+   {
+    "term": "compress",
+    "en": "pack rich meaning into fewer words",
+    "es": "condensar"
+   },
+   {
+    "term": "locked inside",
+    "en": "trapped exclusively within",
+    "es": "encerrada dentro"
+   }
+  ],
+  [
+   {
+    "term": "staple",
+    "en": "classic, standard element of a field",
+    "es": "clásico"
+   },
+   {
+    "term": "doctored",
+    "en": "artificially altered to mislead",
+    "es": "manipulada"
+   },
+   {
+    "term": "vivid detail",
+    "en": "clear, lifelike sensory specifics",
+    "es": "todo lujo de detalles"
+   },
+   {
+    "term": "storehouse",
+    "en": "place keeping things unchanged",
+    "es": "almacén"
+   },
+   {
+    "term": "reconsolidation",
+    "en": "re-saving a recalled memory, allowing edits",
+    "es": "reconsolidación"
+   },
+   {
+    "term": "well-trodden ground",
+    "en": "topic already explored by many",
+    "es": "terreno muy transitado"
+   },
+   {
+    "term": "synchronising",
+    "en": "aligning to match each other",
+    "es": "sincronizando"
+   },
+   {
+    "term": "renegotiated",
+    "en": "revised and agreed again",
+    "es": "renegociado"
+   },
+   {
+    "term": "provocative",
+    "en": "stimulating strong thought or debate",
+    "es": "provocador"
+   },
+   {
+    "term": "slides from",
+    "en": "shifts subtly and invalidly from",
+    "es": "pasa sin rigor de"
+   },
+   {
+    "term": "dismisses",
+    "en": "rejects as unimportant or simple",
+    "es": "descarta"
+   },
+   {
+    "term": "in haste",
+    "en": "too quickly and carelessly",
+    "es": "con prisas"
+   },
+   {
+    "term": "fresh suspicion",
+    "en": "new sceptical doubt",
+    "es": "nueva desconfianza"
+   },
+   {
+    "term": "dreading",
+    "en": "fearing something upcoming",
+    "es": "temiendo"
+   },
+   {
+    "term": "alongside",
+    "en": "right next to",
+    "es": "junto a"
+   },
+   {
+    "term": "moat",
+    "en": "deep defensive water ditch around castles",
+    "es": "foso"
+   },
+   {
+    "term": "stubbornly",
+    "en": "persistently, resisting change",
+    "es": "obstinadamente"
+   },
+   {
+    "term": "sworn",
+    "en": "stated with complete certainty",
+    "es": "jurado"
+   },
+   {
+    "term": "unsympathetic",
+    "en": "showing no pity or comfort",
+    "es": "poco comprensivo"
+   },
+   {
+    "term": "jolt",
+    "en": "sudden sharp emotional shock",
+    "es": "sacudida"
+   },
+   {
+    "term": "polished",
+    "en": "made smoother through repetition",
+    "es": "pulido"
+   },
+   {
+    "term": "fonder of",
+    "en": "having greater affection for",
+    "es": "más encariñado con"
+   }
+  ],
+  [
+   {
+    "term": "irritant",
+    "en": "minor source of annoyance",
+    "es": "molestia"
+   },
+   {
+    "term": "ambivalent",
+    "en": "showing mixed, contradictory feelings",
+    "es": "ambivalente"
+   },
+   {
+    "term": "telephone directory",
+    "en": "book listing phone numbers",
+    "es": "guía telefónica"
+   },
+   {
+    "term": "divergent-thinking",
+    "en": "generating many creative ideas openly",
+    "es": "pensamiento divergente"
+   },
+   {
+    "term": "replications",
+    "en": "repeated experiments testing earlier findings",
+    "es": "réplicas"
+   },
+   {
+    "term": "open-ended",
+    "en": "having no fixed single answer",
+    "es": "abierta"
+   },
+   {
+    "term": "routine",
+    "en": "repetitive and predictable",
+    "es": "rutinaria"
+   },
+   {
+    "term": "notorious",
+    "en": "famous for an unsettling reason",
+    "es": "célebre"
+   },
+   {
+    "term": "proneness to",
+    "en": "natural tendency towards",
+    "es": "propensión a"
+   },
+   {
+    "term": "impulsive",
+    "en": "acting suddenly without thinking",
+    "es": "impulsivo"
+   },
+   {
+    "term": "causation",
+    "en": "one thing directly causing another",
+    "es": "causalidad"
+   },
+   {
+    "term": "prompts",
+    "en": "triggers or motivates",
+    "es": "impulsa"
+   },
+   {
+    "term": "daydream",
+    "en": "let the mind wander imaginatively",
+    "es": "soñar despierto"
+   },
+   {
+    "term": "set it off",
+    "en": "triggered or activated it",
+    "es": "la activó"
+   },
+   {
+    "term": "tolerance of",
+    "en": "ability to endure without distress",
+    "es": "tolerancia a"
+   },
+   {
+    "term": "drift towards",
+    "en": "move slowly and unconsciously towards",
+    "es": "se deslizan hacia"
+   },
+   {
+    "term": "sulking",
+    "en": "being silently moody and resentful",
+    "es": "enfurruñado"
+   },
+   {
+    "term": "dead time",
+    "en": "unstructured period with nothing scheduled",
+    "es": "tiempo muerto"
+   },
+   {
+    "term": "staring at",
+    "en": "looking fixedly at",
+    "es": "mirando fijamente"
+   },
+   {
+    "term": "rehearse",
+    "en": "mentally practise beforehand",
+    "es": "ensayar"
+   },
+   {
+    "term": "trivial",
+    "en": "unimportant or minor",
+    "es": "triviales"
+   },
+   {
+    "term": "assembled",
+    "en": "pieced together over time",
+    "es": "construido"
+   },
+   {
+    "term": "agony",
+    "en": "extreme mental discomfort",
+    "es": "tortura"
+   }
+  ]
+ ]
+}

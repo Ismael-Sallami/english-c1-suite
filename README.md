@@ -39,6 +39,8 @@ python3 -m http.server 8080 -d site
 ```
 
 - `server/server.py`: sirve `site/` y expone `/api/grade` (lanza `agy -p --model gemini-4-hydrogen-high --json-schema` con la rúbrica oficial de Trinity en `server/rubrics/`, que no se sube al repo: copia ahí los PDFs de rating scales convertidos con `pdftotext -layout`), `/api/transcribe` (faster-whisper) y `/api/history`.
+- **Herramientas de estudio del simulador:** mapa de progreso con plan diario hasta el examen (`#/map`), diccionario al pasar el ratón en el Reading de práctica con 730 términos C1 y mazo «Mis palabras» con repaso espaciado y recuerdo activo (`#/vocab`), preparación y ensayo cronometrado de la charla de Speaking T2 (`#/talk`), estadísticas por tipo de pregunta en el historial y respuestas modelo C1 de Writing tras cada corrección. El glosario, las etiquetas y los modelos (`data/glossary.json`, `data/tags.json`, `data/models.json`) se generaron con Antigravity y se validaron con scripts.
+- `bump-version.sh`: pone la misma versión a CSS, `app.js` y todos los imports para que el navegador no mezcle archivos de la caché. Ejecútalo antes de cada commit que toque `site/ise-digital/js` o `style.css`.
 - `server/gen_audio.py`: regenera los audios de Listening/Speaking con Kokoro (TTS local). Los MP3 ya van en `site/ise-digital/audio/`.
 - Todo corre con límites de CPU/RAM (2 núcleos, 3 GB) para no congelar el equipo.
 - En GitHub Pages el simulador funciona igual salvo la corrección de Writing/Speaking, que avisa de que requiere el servidor local.

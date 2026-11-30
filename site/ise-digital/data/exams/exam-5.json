@@ -997,7 +997,7 @@
     "t1": {
       "version": "email",
       "platform": "Email: Community arts centre volunteer group",
-      "instructions": "You are a volunteer at your local arts centre. The organiser has emailed volunteers to ask for ideas for an 'Analogue Day', a free event celebrating non-digital hobbies such as vinyl records, film photography and handwritten letters. Write a reply of 100-120 words. In your email you should: respond to the organiser's request and say what you would like to contribute; explain how the event could attract people who normally spend most of their free time online.",
+      "instructions": "You are a volunteer at your local arts centre. The organiser has emailed volunteers to ask for ideas for an 'Analogue Day', a free event celebrating non-digital hobbies such as vinyl records, film photography and handwritten letters. Write a reply of about 70 words (maximum 90). In your email you should: respond to the organiser's request and say what you would like to contribute; explain how the event could attract people who normally spend most of their free time online.",
       "bullets": [
         "say what you would like to contribute to the event",
         "explain how the event could attract people who normally spend most of their free time online"
@@ -1013,7 +1013,7 @@
     "t2": {
       "genre": "essay",
       "title": "Should popular destinations limit the number of visitors?",
-      "instructions": "Read the three texts below. Write an essay of 200-250 words for your university's travel and society magazine, discussing whether popular destinations should limit the number of visitors they receive. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
+      "instructions": "Read the three texts below. Write an essay of about 250 words (maximum 300) for your university's travel and society magazine, discussing whether popular destinations should limit the number of visitors they receive. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
       "sources": [
         {
           "label": "A",

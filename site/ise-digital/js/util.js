@@ -38,11 +38,11 @@ export function wordCount(text) {
   return m ? m.length : 0;
 }
 
-export function fmtTime(sec) {
+export function fmtTime(sec, long = false) {
   sec = Math.max(0, Math.round(sec));
   const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
   const p = (n) => String(n).padStart(2, "0");
-  return h ? `${p(h)}:${p(m)}:${p(s)}` : `${p(m)}:${p(s)}`;
+  return h || long ? `${p(h)}:${p(m)}:${p(s)}` : `${p(m)}:${p(s)}`;
 }
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

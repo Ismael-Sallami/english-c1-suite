@@ -39,6 +39,12 @@ for (const f of files) {
   if (d.writing.t2.sources.length !== 3) fail(f, "writing t2 sin 3 fuentes");
   const srcWords = d.writing.t2.sources.reduce((n, s) => n + words(s.text ?? s.body ?? ""), 0);
   if (srcWords < 250 || srcWords > 350) fail(f, `writing t2: fuentes ${srcWords} palabras (oficial 250–350 en total)`);
+  // Las cifras de palabras de los enunciados deben ser las oficiales (T1 ~70/máx 90, T2 ~250/máx 300).
+  for (const [k, ok] of [["t1", [70, 90]], ["t2", [250, 300]]]) {
+    const nums = (JSON.stringify(d.writing[k].instructions || "").match(/\d+(?=\s*(?:-|–|to)?\s*\d*\s*words)|\d+(?=\))/g) || []).map(Number).filter((x) => x >= 40);
+    const bad = nums.filter((x) => !ok.includes(x));
+    if (bad.length) fail(f, `writing ${k}: el enunciado pide ${bad.join("/")} palabras (oficial ${ok.join("/")})`);
+  }
   if (d.speaking.t1.questions.length !== 3) fail(f, "speaking t1 ≠ 3 preguntas (Q1, Q2 y follow-up de Q2)");
 
   const qs = [...d.reading, ...d.listening].flatMap((t) => t.questions);

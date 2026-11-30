@@ -1,0 +1,70 @@
+{
+ "tips": [
+  "2 minutes is about 260–300 words at a natural pace. Aim for 3 clear points, not 6 rushed ones.",
+  "Bring keyword notes, not a script: the examiners penalise reading and memorised recitation.",
+  "Signpost every move: 'First of all…', 'Turning to…', 'Last but not least…', 'To sum up…'.",
+  "Give one concrete example per point (a figure, a case, a personal experience).",
+  "If you finish early, add a personal opinion or a prediction; if you run long, jump to your conclusion.",
+  "The follow-up lasts 30 seconds: answer directly in the first sentence, then give one reason and one example."
+ ],
+ "topics": [
+  {
+   "id": "ai",
+   "title": "Artificial intelligence: a powerful tool or an apocalyptic threat?",
+   "notes": "HOOK: ChatGPT 2022 → 100 M users in 2 months\nQUESTION: tool or threat? → my view: tool, but not neutral\n\n1. BENEFITS (tool)\n- medicine: earlier cancer detection (scans), AlphaFold → protein structures\n- productivity: coding, translation, admin → more time for creative work\n- me: engineering student → AI as tutor, debugging\n\n2. RISKS (threat?)\n- jobs: automation of white-collar tasks → reskilling\n- misinformation: deepfakes, elections\n- bias + privacy: data, surveillance\n- 'apocalypse' = mostly sci-fi → real danger = misuse by humans\n\n3. WHAT TO DO\n- regulation: EU AI Act (risk levels)\n- education: AI literacy at school/university\n- human in the loop for critical decisions\n\nCONCLUSION: double-edged sword → depends on us; 'AI won't replace people, people using AI will replace people who don't'",
+   "outline": [
+    "Hook + question: how fast AI arrived and why people fear it.",
+    "Point 1: why it is a powerful tool (medicine, productivity, my own studies).",
+    "Point 2: the real risks (jobs, misinformation, bias) versus the sci-fi apocalypse.",
+    "Point 3: what we should do (regulation like the EU AI Act, AI literacy, human oversight).",
+    "Conclusion: a double-edged sword whose impact depends on human decisions."
+   ],
+   "model": "When ChatGPT was launched at the end of 2022, it reached a hundred million users in just two months, faster than any app in history. Since then, people have been asking whether artificial intelligence is a powerful tool or the beginning of an apocalypse. My view is that it is a tool, but by no means a neutral one.\n\nFirst of all, the benefits are undeniable. In medicine, AI systems can detect some cancers on scans earlier than doctors, and programs like AlphaFold have predicted the structure of millions of proteins, something that used to take years. In everyday work, it speeds up coding, translation and paperwork. As an engineering student, I use it as a tutor: it explains concepts and helps me find bugs, which frees up time for genuinely creative work.\n\nThat said, the risks are real, although they are not the ones we see in science-fiction films. The main concerns are the automation of many office jobs, the spread of deepfakes during elections, and biased decisions based on personal data. In other words, the danger is not machines rebelling against us, but humans misusing them.\n\nSo what should we do? I believe we need three things: sensible regulation, like the European Union's AI Act, which classifies systems by level of risk; AI literacy at school and university; and a human in the loop whenever a decision affects people's lives.\n\nTo sum up, AI is a double-edged sword. Whether it becomes a blessing or a threat depends entirely on us. As the saying goes, AI will not replace people, but people who use AI will replace those who do not.",
+   "phrases": [
+    "There is no denying that…",
+    "By no means a neutral tool",
+    "That said, …",
+    "The danger lies not in… but in…",
+    "a double-edged sword",
+    "to keep a human in the loop",
+    "Whether it becomes… or… depends entirely on…"
+   ],
+   "followups": [
+    "Do you think AI should be allowed in schools and universities? Why, or why not?",
+    "Which jobs do you think are most at risk from AI in the next ten years?",
+    "Who should be responsible when an AI system makes a serious mistake?",
+    "How do you personally check whether information produced by AI is reliable?",
+    "What advice would you give to someone who wants to learn more about this topic?"
+   ]
+  },
+  {
+   "id": "hunger-games",
+   "title": "The Hunger Games: a mirror of politics today, for example in Spain?",
+   "notes": "HOOK: dystopia (Suzanne Collins 2008, films 2012–2023) → why still popular? → it feels familiar\nNAME: Panem ← 'panem et circenses' (Juvenal): bread + circuses\n\n1. CAPITOL vs DISTRICTS = inequality\n- rich centre / poor periphery that produces everything\n- Spain: 'España vaciada' (rural depopulation) vs big cities; housing prices\n- young people: unemployment ≈ 1 in 4 → 'sacrificed generation'?\n\n2. SPECTACLE + MEDIA\n- Games = reality TV → distraction, emotions > debate\n- today: politics as show, social media, polarisation, fake news\n- Capitol image control ≈ spin doctors, viral clips\n\n3. LIMITS of the comparison\n- Spain = democracy: elections, free press, courts\n- no tributes, no violence of the regime\n- value = warning, not description\n\nCONCLUSION: fiction exaggerates to make us see → 'May the odds be ever in your favour' → we should not leave our future to the odds",
+   "outline": [
+    "Hook: why a teenage dystopia still feels familiar; the meaning of 'Panem'.",
+    "Point 1: Capitol versus districts as a metaphor for inequality (rural Spain, housing, youth unemployment).",
+    "Point 2: politics as spectacle (media, social networks, polarisation).",
+    "Point 3: the limits of the comparison: Spain is a democracy; the saga is a warning.",
+    "Conclusion: fiction exaggerates so that we notice real problems."
+   ],
+   "model": "The Hunger Games started as a series of novels by Suzanne Collins and became a hugely successful film saga. On the surface it is a teenage dystopia, so why does it still feel so familiar? I think it is because it exaggerates problems we can already see in many countries, including Spain.\n\nThe clue is in the name of the country, Panem, which comes from the Latin expression 'bread and circuses': keeping people quiet with food and entertainment. In the films, a wealthy Capitol lives in luxury while the districts produce everything and get almost nothing back. Obviously, Spain is not Panem, but the metaphor helps us think about inequality: the contrast between big cities and the so-called 'emptied Spain' in rural areas, the cost of housing, or youth unemployment, which affects roughly one in four young people. Many of my friends feel like a sacrificed generation.\n\nThe second parallel is politics as a show. The Games are essentially a reality programme designed to distract the population. Today, political debate often turns into a spectacle on television and social media, where emotional slogans and viral clips matter more than arguments, and polarisation grows.\n\nHowever, we should be careful not to push the comparison too far. Spain is a democracy, with free elections, an independent press and courts, and nobody is sent to fight in an arena. The value of the saga is not as a description of reality, but as a warning.\n\nTo conclude, fiction exaggerates so that we notice what we normally ignore. The famous line in the films is 'May the odds be ever in your favour'. My message is that, as citizens, we should not leave our future to the odds.",
+   "phrases": [
+    "On the surface…, but on a deeper level…",
+    "The clue is in the name",
+    "the so-called…",
+    "to push the comparison too far",
+    "Its value lies not in… but in…",
+    "Fiction exaggerates so that we notice…",
+    "to leave something to the odds"
+   ],
+   "followups": [
+    "Do you think films and series can really change people's political opinions?",
+    "Why do you think dystopian stories are so popular among young people?",
+    "What could governments do to reduce inequality between cities and rural areas?",
+    "Is social media making political debate better or worse? Why?",
+    "What advice would you give to someone who wants to learn more about this topic?"
+   ]
+  }
+ ]
+}

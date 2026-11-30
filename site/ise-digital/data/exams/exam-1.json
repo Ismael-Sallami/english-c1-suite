@@ -1005,7 +1005,7 @@
     "t1": {
       "version": "forum",
       "platform": "Careers and Professional Skills course: discussion board, Module 6",
-      "instructions": "You are taking part in an online discussion for a course on professional skills. Read the messages below and write a post (about 120-150 words) contributing to the discussion. In your post you should respond to the points raised and give your own view on whether employers should look at candidates' social media profiles.",
+      "instructions": "You are taking part in an online discussion for a course on professional skills. Read the messages below and write a post (about 70 words, maximum 90) contributing to the discussion. In your post you should respond to the points raised and give your own view on whether employers should look at candidates' social media profiles.",
       "bullets": [
         "Say whether you think employers are justified in checking candidates' social media profiles.",
         "Suggest how job applicants could manage their online presence."
@@ -1031,7 +1031,7 @@
     "t2": {
       "genre": "essay",
       "title": "Should coding be a compulsory subject in secondary schools?",
-      "instructions": "Your class has been studying the role of technology in education. Write an essay (about 200-250 words) for your teacher discussing whether coding should be a compulsory subject in secondary schools. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
+      "instructions": "Your class has been studying the role of technology in education. Write an essay (about 250 words, maximum 300) for your teacher discussing whether coding should be a compulsory subject in secondary schools. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
       "sources": [
         {
           "label": "A",

@@ -1,7 +1,7 @@
 // Audio del simulador: reproducción (MP3 pregenerados con Kokoro o, si faltan, voz del navegador)
 // y grabación de micrófono para Speaking.
 
-import { getJSON, store } from "./util.js";
+import { getJSON, store } from "./util.js?v=202611300950";
 
 // Volumen global (1 = 100 %, hasta 2,5 = 250 % con amplificación Web Audio).
 export const getVolume = () => Number(store.get("volume", 1.6)) || 1.6;
@@ -176,4 +176,39 @@ export function countdown(seconds, onTick = () => {}) {
   });
   p.skip = () => { skip = true; };
   return p;
+}
+
+/** Tono corto antes de la grabación de Listening ("The recording will begin after the tone"). */
+export function beep(ms = 450, freq = 880) {
+  return new Promise((resolve) => {
+    try {
+      _ctx = _ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (_ctx.state === "suspended") _ctx.resume();
+      const o = _ctx.createOscillator(), g = _ctx.createGain();
+      o.frequency.value = freq; g.gain.value = 0.18 * getVolume();
+      o.connect(g); g.connect(_ctx.destination); o.start(); o.stop(_ctx.currentTime + ms / 1000);
+      o.onended = () => resolve();
+    } catch { resolve(); }
+  });
+}
+
+/** Nivel del micrófono (0..1) en tiempo real para el monitor "Audio Capture". Devuelve stop(). */
+export function micLevel(cb) {
+  let raf = null, an = null;
+  try {
+    if (!stream) return () => {};
+    _ctx = _ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (_ctx.state === "suspended") _ctx.resume();
+    an = _ctx.createAnalyser(); an.fftSize = 512;
+    const src = _ctx.createMediaStreamSource(stream); src.connect(an);
+    const buf = new Uint8Array(an.fftSize);
+    const loop = () => {
+      an.getByteTimeDomainData(buf);
+      let peak = 0; for (const v of buf) peak = Math.max(peak, Math.abs(v - 128));
+      cb(Math.min(1, peak / 64));
+      raf = requestAnimationFrame(loop);
+    };
+    loop();
+    return () => { cancelAnimationFrame(raf); try { src.disconnect(); } catch { /* nada */ } };
+  } catch { return () => {}; }
 }

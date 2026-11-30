@@ -965,7 +965,7 @@
   "t1": {
    "version": "email",
    "platform": "Email",
-   "instructions": "You are a member of your university's Environment Society. You have received the email below from the Head of Campus Services, who is asking for feedback on a plan to close the main campus road to cars. Write a reply email. You must: respond to the plan, and suggest a way of reducing the problems the plan may cause. Write about 150-180 words.",
+   "instructions": "You are a member of your university's Environment Society. You have received the email below from the Head of Campus Services, who is asking for feedback on a plan to close the main campus road to cars. Write a reply email. You must: respond to the plan, and suggest a way of reducing the problems the plan may cause. Write about 70 words (maximum 90).",
    "bullets": [
     "Give your opinion on the plan to close the main campus road to cars",
     "Suggest how the university could reduce the problems the plan may cause"

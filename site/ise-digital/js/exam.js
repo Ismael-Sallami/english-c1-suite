@@ -1,8 +1,9 @@
 // Motor de examen: interfaz tipo Trinity (barra morada, reloj, "Items Attempted", Next solo hacia delante)
 // y los cinco módulos: Levelling, Speaking, Listening, Reading, Writing.
 
-import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js";
-import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume } from "./audio.js";
+import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202611300950";
+import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js?v=202611300950";
+import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel } from "./audio.js?v=202611300950";
 
 export const CANDIDATE = () => store.get("candidate", "Ismael Sallami Moreno");
 
@@ -59,7 +60,7 @@ export function chrome(moduleName, { clock, onQuit, practice = true } = {}) {
   const body = $("#body"), next = $("#next"), clockEl = $("#clock"), prog = $("#prog"), att = $("#attempted");
   let expiredReject = null;
   if (clock) {
-    const fn = (l) => { clockEl.querySelector("span").textContent = fmtTime(l); clockEl.classList.toggle("low", l < 300); };
+    const fn = (l) => { clockEl.querySelector("span").textContent = fmtTime(l, true); clockEl.classList.toggle("low", l < 300); };
     clock.listeners.add(fn);
     fn(clock.left());
     clock.expireFns.add(() => expiredReject && expiredReject(new TimeUp()));
@@ -76,7 +77,8 @@ export function chrome(moduleName, { clock, onQuit, practice = true } = {}) {
     note(t) { $("#foot-note").textContent = t || ""; },
     showNext(show = true, label = "Next ›") { next.style.visibility = show ? "visible" : "hidden"; next.textContent = label; },
     /** Espera a Next (con diálogo opcional). Rechaza con TimeUp si se acaba el tiempo. */
-    waitNext({ label = "Next ›", confirm = true, enabled = true, enableWhen } = {}) {
+    expired() { return !!clock?.expired; },
+    waitNext({ label = "Next ›", confirm = true, enabled = true, enableWhen, unanswered, finish = false } = {}) {
       ui.showNext(true, label);
       next.disabled = !enabled;
       if (enableWhen) enableWhen.then(() => (next.disabled = false));
@@ -84,7 +86,13 @@ export function chrome(moduleName, { clock, onQuit, practice = true } = {}) {
         expiredReject = reject;
         if (clock?.expired) return reject(new TimeUp());
         next.onclick = async () => {
-          if (confirm && !(await confirmModal())) return;
+          if (confirm) {
+            const left = unanswered ? unanswered() : 0;
+            const opts = finish
+              ? { title: "Confirm Finish", body: "If you select Finish, your answers will be submitted and you will not be able to return to the test.", ok: "Finish", cancel: "Cancel" }
+              : left ? { body: `You have not attempted ${left === 1 ? "one question" : `${left} questions`}. Are you sure you want to continue?` } : {};
+            if (!(await confirmModal(opts))) return;
+          }
           next.onclick = null; expiredReject = null; resolve();
         };
       });
@@ -139,11 +147,13 @@ export async function runLevelling(exam, ui) {
   const answers = {};
   for (let i = 0; i < items.length; i++) {
     const it = items[i];
-    ui.progress(i, items.length);
+    ui.progress(Object.keys(answers).length, items.length);
     const label = it.type === "synonym" ? "Select the word with a similar meaning" : "Complete the sentence with the correct option";
     ui.page(`<div class="instructions"><b>${label}</b></div><div class="panel" style="max-width:720px">${mcHTML({ q: it.prompt, options: it.options }, i + 1, String(i))}</div>`);
     bindMC(ui.body, answers, () => ui.progress(Object.keys(answers).length, items.length));
-    await ui.waitNext({ confirm: i === items.length - 1, label: i === items.length - 1 ? "Finish ›" : "Next ›" });
+    const lastQ = i === items.length - 1;
+    try { await ui.waitNext({ confirm: true, finish: lastQ, unanswered: () => (answers[i] == null ? 1 : 0), label: lastQ ? "Finish ›" : "Next ›" }); }
+    catch (e) { if (e instanceof TimeUp) break; throw e; }
   }
   const detail = items.map((it, i) => ({ chosen: answers[i], answer: it.answer }));
   return { module: "levelling", correct: detail.filter((d) => d.chosen === d.answer).length, total: items.length, answers };
@@ -151,7 +161,7 @@ export async function runLevelling(exam, ui) {
 
 // ---------------------------------------------------------------- READING
 
-export async function runReading(exam, ui, only = null, { onTaskDone } = {}) {
+export async function runReading(exam, ui, only = null, { onTaskDone, gloss = false } = {}) {
   const tasks = exam.reading.map((t, i) => ({ ...t, i })).filter((t) => only == null || t.i === only);
   const total = tasks.reduce((n, t) => n + t.questions.length, 0);
   await intro(ui, "Reading", `<p>There are ${tasks.length} reading task${tasks.length > 1 ? "s" : ""} and ${total} questions. The texts are on the left and the questions on the right.</p><p class="small">Click an option to choose it. <b>Right-click</b> an option to cross it out. You cannot go back to a previous task.</p>`);
@@ -166,14 +176,22 @@ export async function runReading(exam, ui, only = null, { onTaskDone } = {}) {
     ui.page(`<h2 class="task-head">${t.type === "paired" ? "Reading paired texts" : "Reading a single text"}${t.type === "paired" ? `: ${esc(t.title)}` : ""}</h2>
       <span class="scroll-hint">This page requires scrolling</span>
       <div class="split"><div class="panel sticky">${textHTML}</div>
-      <div class="panel">${t.questions.map((q, k) => mcHTML(q, k + 1, `${t.i}-${k}`)).join("")}</div></div>`);
+      <div class="panel"><div class="q-help"><b>Questions</b><ul><li>Click on an answer option to choose your answer.</li><li>Click on a different answer option to change your answer.</li><li>Right click on an answer option to cross it out.</li></ul></div>${t.questions.map((q, k) => mcHTML(q, k + 1, `${t.i}-${k}`)).join("")}</div></div>`);
     $$(".tab", ui.body).forEach((b) => b.addEventListener("click", () => {
       $$(".tab", ui.body).forEach((x) => x.classList.toggle("active", x === b));
       $$("[data-text]", ui.body).forEach((el) => el.classList.toggle("hidden", !(b.dataset.t.includes(el.dataset.text))));
     }));
+    if (gloss) {
+      const head = $(".task-head", ui.body);
+      head.insertAdjacentHTML("beforeend", ` <label class="gl-toggle" title="Solo en práctica: el examen real no tiene diccionario"><input type="checkbox" ${glossOn() ? "checked" : ""}> Diccionario</label>`);
+      $(".gl-toggle input", head).onchange = (ev) => { setGlossOn(ev.target.checked); if (ev.target.checked) applyGlossary($(".panel.sticky", ui.body), exam.id, t.i); else $$(".gl", ui.body).forEach((g) => g.replaceWith(g.textContent)); };
+      await applyGlossary($(".panel.sticky", ui.body), exam.id, t.i);
+      enableSelectionSave($(".panel.sticky", ui.body), exam.id);
+    }
     const upd = () => ui.progress(Object.keys(answers).length, total);
     bindMC(ui.body, answers, upd); upd();
-    try { await ui.waitNext(); } catch (e) { if (e instanceof TimeUp) break; throw e; }
+    const unanswered = () => t.questions.filter((q, k) => answers[`${t.i}-${k}`] == null).length;
+    try { await ui.waitNext({ unanswered, label: t === tasks[tasks.length - 1] ? "Finish ›" : "Next ›" }); } catch (e) { if (e instanceof TimeUp) break; throw e; } finally { hideTip(); clearSelectionSave(); }
     done++;
     if (onTaskDone && done < tasks.length) await onTaskDone(t, answers, "reading");
   }
@@ -212,7 +230,7 @@ export async function runListening(exam, ui, only = null, { onTaskDone } = {}) {
   for (const t of tasks) {
     const plays = t.plays || (t.type === "talk" ? 1 : 2);
     ui.page(`<h2 class="task-head">${esc(L_NAMES[t.type] || "Listening")}: ${esc(t.title)}</h2>
-      <div class="instructions">${esc(t.context || "")}<div class="small muted" style="margin-top:6px">${plays === 1 ? "You will hear the recording once." : `You will hear the recording ${plays} times.`}</div></div>
+      <div class="instructions">${esc(t.context || "")}<div class="small muted" style="margin-top:6px">${t.type === "talk" ? "Listen to the two speakers. You will hear each speaker once." : `You will hear the recording ${plays === 1 ? "once" : "twice"}.`} You have ${t.previewSeconds || 25} seconds to read the questions. The recording will begin after the tone.</div></div>
       <div class="audio-box"><span class="status" id="st">Read the questions</span><span class="big-count" id="cd"></span><div class="bar"><i id="ab"></i></div></div>
       <div class="split"><div class="panel">${t.questions.map((q, k) => mcHTML(q, k + 1, `${t.i}-${k}`)).join("")}</div>
       <div class="panel"><div class="platform">📝 Notepad</div><textarea class="notepad" placeholder="Click here to take notes"></textarea></div></div>`);
@@ -221,11 +239,14 @@ export async function runListening(exam, ui, only = null, { onTaskDone } = {}) {
     const st = $("#st", ui.body), cd = $("#cd", ui.body), ab = $("#ab", ui.body);
     // "Next" siempre disponible: puedes enviar cuando quieras (corta el audio que esté sonando).
     let skipped = false, waiting = null;
-    const nextP = ui.waitNext({ label: "Submit ›" }).then(() => { skipped = true; waiting?.skip?.(); stopAudio(); });
+    const isLast = t === tasks[tasks.length - 1];
+    const unanswered = () => t.questions.filter((q, k) => answers[`${t.i}-${k}`] == null).length;
+    const nextP = ui.waitNext({ label: isLast ? "Finish ›" : "Next ›", unanswered }).then(() => { skipped = true; waiting?.skip?.(); stopAudio(); });
     const flow = (async () => {
       waiting = countdown(t.previewSeconds || 25, (l) => (cd.textContent = Math.ceil(l)));
       await waiting;
       cd.textContent = "";
+      if (!skipped) await beep();
       for (let p = 1; p <= plays && !skipped; p++) {
         st.textContent = `▶ Playing (${p} of ${plays})`;
         ab.style.width = "0";
@@ -237,11 +258,17 @@ export async function runListening(exam, ui, only = null, { onTaskDone } = {}) {
           cd.textContent = "";
         }
       }
-      if (!skipped) st.textContent = "Recording finished. Check your answers and select Submit.";
+      // Como en el examen: al terminar el audio, la tarea avanza sola.
+      if (!skipped) {
+        st.textContent = "Recording finished. Moving on…";
+        waiting = countdown(5, (l) => (cd.textContent = Math.ceil(l)));
+        await waiting;
+        cd.textContent = "";
+      }
     })();
     try {
-      await nextP;
-      await Promise.race([flow, sleep(300)]);
+      await Promise.race([nextP, flow.then(() => { if (!skipped) { skipped = true; $("#modal-root").innerHTML = ""; } })]);
+      ui.showNext(false);
     } catch (e) { skipped = true; waiting?.skip?.(); stopAudio(); if (e instanceof TimeUp) break; throw e; }
     if (onTaskDone && t !== tasks[tasks.length - 1]) await onTaskDone(t, answers, "listening");
   }
@@ -266,16 +293,17 @@ function editor(ui, { max, target }) {
   const ta = $(".editor", ui.body), wc = $(".wc", ui.body);
   const upd = () => {
     let n = wordCount(ta.value);
-    if (n > max) { // límite de entrada como en el examen real
-      const words = ta.value.match(/\S+\s*/g) || [];
-      ta.value = words.slice(0, max).join("").trimEnd();
-      n = max;
+    if (n > max) { // límite de entrada como en el examen real (mismo criterio que el contador)
+      let v = ta.value;
+      while (wordCount(v) > max) v = v.replace(/\s*\S+\s*$/, "");
+      ta.value = v;
+      n = wordCount(v);
     }
     wc.querySelector("span").textContent = `Word Count: ${n}`;
     wc.classList.toggle("over", n >= max);
   };
   ta.addEventListener("input", upd);
-  ta.addEventListener("paste", (e) => { e.preventDefault(); toast("Pegar está desactivado, como en el examen."); });
+  ta.addEventListener("paste", (e) => { e.preventDefault(); toast("Paste is disabled in this test."); });
   ta.addEventListener("drop", (e) => e.preventDefault());
   upd();
   ta.focus();
@@ -303,7 +331,7 @@ export async function runWriting(exam, ui, only = null, { clockFor } = {}) {
     out.t1 = { text: ta.value.trim(), words: wordCount(ta.value) };
     n++;
   }
-  if (doT2 && !(ui._expired)) {
+  if (doT2 && !ui.expired()) {
     clockFor?.("t2");
     ui.progress(n, total);
     const t2 = w.t2;
@@ -341,12 +369,17 @@ export function writingContext(exam, which) {
 
 async function recordStep(ui, { label, seconds, practice }) {
   const box = $("#rec", ui.body);
-  box.innerHTML = `<span class="rec-dot"></span><span class="status">Record your response now</span><span class="big-count" id="rc">${fmtTime(seconds)}</span><div class="bar rec"><i id="rb"></i></div><button class="btn small ghost" id="stop-rec">Terminar respuesta</button>`;
+  box.innerHTML = `<span class="rec-dot"></span><span class="status">Record your response now</span><span class="big-count" id="rc">${fmtTime(seconds)}</span><div class="bar rec"><i id="rb"></i></div><span class="capture" title="Audio Capture"><span class="small muted">Audio Capture</span><span class="lvl"><i id="lvl"></i></span></span><button class="btn small ghost" id="stop-rec">Terminar respuesta</button>`;
   const rc = $("#rc", box), rb = $("#rb", box);
   const p = record(seconds, (l) => { rc.textContent = fmtTime(l); rb.style.width = `${(1 - l / seconds) * 100}%`; });
   const stop = $("#stop-rec", box);
   if (stop) stop.onclick = () => p.stop();
-  const res = await ui.guard(p);
+  const stopLvl = micLevel((v) => { const l = $("#lvl", box); if (l) l.style.width = `${Math.round(v * 100)}%`; });
+  let res;
+  try { res = await ui.guard(p); }
+  catch (e) { p.stop(); stopLvl(); throw e; }
+  stopLvl();
+  ui.recorded?.();
   box.innerHTML = `<span class="status">✓ Response recorded</span>`;
   return { label, ...res };
 }
@@ -379,24 +412,32 @@ export async function runSpeaking(exam, ui, only = null, { practice = true } = {
   }
   await intro(ui, "Speaking", `<p>There ${tasks.length > 1 ? `are ${tasks.length} tasks` : "is one task"}. Recording starts <b>automatically</b> — there is no button to start or repeat.</p>
     <p class="small">Your answers are transcribed locally (Whisper) and marked with the official rating scale.</p>`);
-  const total = tasks.length;
+  // Comprobación del micrófono, como la pantalla oficial antes de las tareas.
+  ui.page(`<div class="lexis"><div class="avatar">L</div><div><h2>Microphone check</h2><p>Say a few words, for example your name and where you live. The bar should move while you speak.</p>
+    <div class="capture big"><span class="small muted">Audio Capture</span><span class="lvl"><i id="lvl"></i></span></div></div></div>`);
+  const stopChk = micLevel((v) => { const l = $("#lvl", ui.body); if (l) l.style.width = `${Math.round(v * 100)}%`; });
+  try { await ui.waitNext({ confirm: false, label: "Next ›" }); } finally { stopChk(); }
+  const taskIntro = (title, items) => intro(ui, title, `<ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul>`, "Next ›");
+  const REC = { t1: 3, t2: 2, t3: 2, t4: 2 };
+  const total = tasks.reduce((k, t) => k + REC[t], 0);
   let n = 0;
+  ui.recorded = () => { n++; ui.progress(n, total); };
   try {
     if (tasks.includes("t1")) {
+      await taskIntro("Task 1 · Responding to questions", ["You will hear two questions and a follow-up question.", "You have <b>30 seconds</b> to answer each one.", "Recording starts automatically after each question."]);
       ui.progress(n, total); ui.showNext(false);
       out.t1 = { questions: s.t1.questions, recs: [] };
       ui.page(`<div class="lexis"><div class="avatar">L</div><div><h2>Task 1 · Responding to questions</h2><p>You will hear two questions and a follow-up question. You have <b>30 seconds</b> to answer each one.</p></div></div><div class="audio-box" id="rec"></div><div id="qtext" class="instructions"></div>`);
       for (let i = 0; i < s.t1.questions.length; i++) {
         const q = s.t1.questions[i];
-        $("#qtext", ui.body).innerHTML = `<b>Question ${i + 1}:</b> <span class="muted">(listen)</span>`;
-        await speak(ui, `${id}/s1-q${i + 1}`, q);
         $("#qtext", ui.body).innerHTML = `<b>Question ${i + 1}:</b> ${esc(q)}`;
+        await speak(ui, `${id}/s1-q${i + 1}`, q);
         out.t1.recs.push(await recordStep(ui, { label: `Q${i + 1}: ${q}`, seconds: 30, practice }));
         await sleep(600);
       }
-      n++;
     }
     if (tasks.includes("t2")) {
+      await taskIntro("Task 2 · Delivering a prepared talk", ["Give your talk on the topic you have prepared: <b>2 minutes</b>.", "You can use your topic notes.", "Then answer one follow-up question: <b>30 seconds</b>."]);
       ui.progress(n, total);
       const topic = store.get("topic", "");
       const notes = store.get("topicNotes", "");
@@ -415,28 +456,28 @@ export async function runSpeaking(exam, ui, only = null, { practice = true } = {
       const fi = Math.floor(Math.random() * s.t2.followups.length);
       const fq = s.t2.followups[fi];
       out.t2.followup = fq;
-      await speak(ui, `${id}/s2-f${fi + 1}`, fq);
       $(".lexis p", ui.body).innerHTML = `<b>Follow-up:</b> ${esc(fq)}`;
+      await speak(ui, `${id}/s2-f${fi + 1}`, fq);
       out.t2.recs.push(await recordStep(ui, { label: `Follow-up: ${fq}`, seconds: 30, practice }));
-      n++;
     }
     if (tasks.includes("t3")) {
+      await taskIntro("Task 3 · Interacting", ["Read the situation and listen to the speaker.", "You have <b>15 seconds</b> to think and <b>1 minute</b> to respond.", "Then you will hear some new information: respond in <b>30 seconds</b>."]);
       ui.progress(n, total); ui.showNext(false);
       const t3 = s.t3;
       ui.page(`<div class="lexis"><div class="avatar teacher">${esc((t3.partner || "P").replace(/^(your|a|the)\s+/i, "")[0].toUpperCase())}</div><div><h2>Task 3 · Interacting</h2>
         <p>${esc(t3.situation)}</p><p class="small">Listen, then you have <b>15 seconds</b> to think and <b>1 minute</b> to respond. Then you will hear new information and respond for <b>30 seconds</b>.</p></div></div>
         <div class="audio-box" id="rec"></div><div class="instructions" id="t3info"></div>`);
       await speak(ui, `${id}/s3-partner`, t3.partnerLine, "male", "P");
-      $("#t3info", ui.body).innerHTML = `<b>${esc(t3.partner)}:</b> “${esc(t3.partnerLine)}”`;
+      $("#t3info", ui.body).innerHTML = `<span class="muted">Respond to ${esc(t3.partner)}.</span>`;
       await prep(ui, 15, "Think about your answer");
       out.t3 = { recs: [] };
       out.t3.recs.push(await recordStep(ui, { label: "Response (1 min)", seconds: 60, practice }));
       await speak(ui, `${id}/s3-new`, t3.newInfo, "male", "P");
-      $("#t3info", ui.body).innerHTML = `<b>New information — ${esc(t3.partner)}:</b> “${esc(t3.newInfo)}”<div style="margin-top:6px"><b>${esc(t3.newTask || "Respond to the new information.")}</b></div>`;
+      $("#t3info", ui.body).innerHTML = `<b>${esc(t3.newTask || "Respond to the new information.")}</b>`;
       out.t3.recs.push(await recordStep(ui, { label: "Reaction to new information (30 s)", seconds: 30, practice }));
-      n++;
     }
     if (tasks.includes("t4")) {
+      await taskIntro("Task 4 · Summarising a talk or conversation", ["Read the guide questions and listen. Take notes in the Notepad.", "You have <b>30 seconds</b> to plan, then <b>1 minute</b> to summarise and give your opinion.", "Then answer a follow-up question: <b>1 minute</b>."]);
       ui.progress(n, total); ui.showNext(false);
       const t4 = s.t4;
       ui.page(`<div class="lexis"><div class="avatar">L</div><div><h2>Task 4 · Summarising a talk or conversation</h2>
@@ -449,10 +490,9 @@ export async function runSpeaking(exam, ui, only = null, { practice = true } = {
       await prep(ui, 30, "Plan your summary");
       out.t4 = { recs: [] };
       out.t4.recs.push(await recordStep(ui, { label: "Summary + opinion (1 min)", seconds: 60, practice }));
+      $$(".lexis p", ui.body).forEach((el, k) => { if (k) el.remove(); else el.innerHTML = `<b>Follow-up:</b> ${esc(t4.followup)}`; });
       await speak(ui, `${id}/s4-f`, t4.followup);
-      $(".lexis p", ui.body).innerHTML = `<b>Follow-up:</b> ${esc(t4.followup)}`;
       out.t4.recs.push(await recordStep(ui, { label: `Follow-up: ${t4.followup}`, seconds: 60, practice }));
-      n++;
     }
   } catch (e) { stopAudio(); if (!(e instanceof TimeUp)) throw e; }
   ui.progress(total, total);

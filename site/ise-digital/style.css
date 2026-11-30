@@ -302,3 +302,49 @@ details.live summary { cursor: pointer; font-weight: 700; }
 .live-text { margin-top: 6px; max-height: 160px; overflow: auto; white-space: pre-wrap; word-break: break-word; font-size: .78rem; background: rgba(0,0,0,.25); padding: 8px; border-radius: 8px; }
 .vol { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; }
 .vol input { width: 110px; accent-color: var(--tr-yellow); }
+
+/* ---------- mapa de progreso ---------- */
+.map-table td, .map-table th { padding: 6px 4px; text-align: center; }
+.map-table td:first-child, .map-table th:first-child { text-align: left; padding-left: 12px; white-space: nowrap; }
+.mcell { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 28px; border-radius: 8px; border: 1.5px solid var(--line); color: var(--muted, #888); text-decoration: none; font-size: 12px; font-weight: 700; }
+.mcell:hover { border-color: var(--tr-purple-2); }
+.mcell.on { background: #d9f2e4; border-color: #2e9e64; color: #17603b; }
+.mcell.on.low { background: #fbecd0; border-color: #d39b2a; color: #7a5410; }
+.chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.mchip { padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--line); text-decoration: none; color: inherit; font-size: 13px; }
+.mchip.on { background: #d9f2e4; border-color: #2e9e64; color: #17603b; }
+.mchip.on::before { content: "✓ "; }
+label.check { display: flex; gap: 10px; align-items: center; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+label.check input { width: 18px; height: 18px; accent-color: var(--tr-purple-2); }
+.plan { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.plan-day ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+.plan-day li { margin: 3px 0; }
+:root[data-theme="dark"] .mcell.on, :root[data-theme="dark"] .mchip.on { background: #163d2a; color: #9be0b9; }
+:root[data-theme="dark"] .mcell.on.low { background: #4a3810; color: #f3d189; }
+
+/* ---------- diccionario del Reading ---------- */
+.gl { border-bottom: 1.5px dotted var(--tr-purple-2); cursor: help; }
+.gl:hover { background: var(--tr-lilac); }
+.gl-tip { position: absolute; z-index: 400; max-width: 300px; background: var(--surface); color: var(--ink); border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); font-size: 14px; line-height: 1.4; display: none; }
+.gl-tip.show { display: block; }
+.gl-tip b { font-size: 15px; }
+.gl-tip .es { margin: 4px 0 8px; color: var(--muted); }
+.gl-toggle { font-size: 13px; font-weight: 600; margin-left: 10px; cursor: pointer; user-select: none; }
+.gl-toggle input { vertical-align: middle; accent-color: var(--tr-purple-2); }
+
+/* ---------- estadísticas por tipo de pregunta ---------- */
+.qt-row { display: grid; grid-template-columns: minmax(160px, 220px) 1fr 52px; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.qt-bar { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.qt-bar i { display: block; height: 100%; border-radius: 999px; }
+.flash .blank { display: inline-block; min-width: 60px; border-bottom: 2px solid var(--tr-purple-2); color: transparent; }
+.notice.ok { background: var(--ok-bg); border-color: var(--ok); }
+
+/* ---------- monitor de audio y ayudas de pantalla ---------- */
+.capture { display: inline-flex; align-items: center; gap: 8px; }
+.capture .lvl { display: inline-block; width: 120px; height: 8px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.capture .lvl i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .08s linear; }
+.capture.big { margin-top: 12px; }
+.capture.big .lvl { width: 260px; height: 14px; }
+.q-help { border: 2px solid var(--tr-purple-2); border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; font-size: 13px; }
+.q-help b { color: var(--tr-purple-2); font-size: 15px; }
+.q-help ul { margin: 4px 0 0; padding-left: 18px; }

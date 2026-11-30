@@ -1,7 +1,7 @@
 // Corrección de Writing y Speaking con Antigravity (agy · Gemini Hydrogen) a través del servidor local.
 // Pantalla "Your response is being marked…" + página de corrección.
 
-import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store } from "./util.js";
+import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount } from "./util.js?v=202611300950";
 
 const TASK_LABEL = {
   "writing-t1": "Writing · Task 1 · Written online communication",
@@ -191,9 +191,24 @@ export async function renderResultPage(task, res, { response, recordings, copyWa
     <div class="topbar"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Corrección</a>
       <div class="top-actions"><a class="btn small ghost" href="#/history">Historial</a><a class="btn small" href="${backHref}">Volver</a></div></div>
     ${feedbackHTML(task, r, { response, recordings, copyWarnings })}
+    ${await modelAnswerHTML(examId, task)}
     <p class="small muted">Corregido por ${esc(res.model || "Antigravity")} en ${esc(res.elapsed)} s.</p>
   </div>`;
   window.scrollTo(0, 0);
+}
+
+/** Respuesta modelo C1 de una tarea de Writing (data/models.json), plegada. "" si no hay. */
+let _models = null;
+export async function modelAnswerHTML(examId, task) {
+  const which = { "writing-t1": "t1", "writing-t2": "t2" }[task];
+  if (!which || !examId) return "";
+  try { _models = _models || (await getJSON("data/models.json")); } catch { return ""; }
+  const m = _models[examId]?.[which];
+  if (!m) return "";
+  return `<details class="card flat"><summary style="cursor:pointer;font-weight:700">Respuesta modelo C1 (${wordCount(m.text)} palabras)</summary>
+    <div class="prose" style="margin-top:10px">${paras(m.text)}</div>
+    <h4 style="margin:12px 0 4px">Por qué puntúa bien</h4><ul>${m.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
+    <p class="small muted">Es una referencia para comparar estructura y lenguaje: no la memorices, en el examen la tarea será distinta.</p></details>`;
 }
 
 /** Detecta fragmentos de ≥ 7 palabras copiados de las fuentes. */
