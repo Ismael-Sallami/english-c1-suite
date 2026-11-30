@@ -1,7 +1,7 @@
 // Audio del simulador: reproducción (MP3 pregenerados con Kokoro o, si faltan, voz del navegador)
 // y grabación de micrófono para Speaking.
 
-import { getJSON, store } from "./util.js?v=202611300950";
+import { getJSON, store } from "./util.js?v=202611301023";
 
 // Volumen global (1 = 100 %, hasta 2,5 = 250 % con amplificación Web Audio).
 export const getVolume = () => Number(store.get("volume", 1.6)) || 1.6;
@@ -110,7 +110,9 @@ async function speakLines(lines, speakers, onProgress) {
       const v = map[line.speaker] || Object.values(map)[0];
       if (v?.voice) { u.voice = v.voice; u.lang = v.voice.lang; } else u.lang = "en-GB";
       u.pitch = v?.pitch ?? 1; u.rate = 0.98; u.volume = 1;
-      u.onend = u.onerror = () => resolve();
+      // Red de seguridad: si el navegador no emite onend (sin voces, pestaña en segundo plano), seguir igualmente.
+      const guard = setTimeout(resolve, 2500 + line.text.length * 90);
+      u.onend = u.onerror = () => { clearTimeout(guard); resolve(); };
       speechSynthesis.speak(u);
     });
     done += line.text.length;
@@ -188,6 +190,7 @@ export function beep(ms = 450, freq = 880) {
       o.frequency.value = freq; g.gain.value = 0.18 * getVolume();
       o.connect(g); g.connect(_ctx.destination); o.start(); o.stop(_ctx.currentTime + ms / 1000);
       o.onended = () => resolve();
+      setTimeout(resolve, ms + 400); // si el AudioContext está suspendido, onended no llega
     } catch { resolve(); }
   });
 }
@@ -209,6 +212,8 @@ export function micLevel(cb) {
       raf = requestAnimationFrame(loop);
     };
     loop();
-    return () => { cancelAnimationFrame(raf); try { src.disconnect(); } catch { /* nada */ } };
+    const stop = () => { cancelAnimationFrame(raf); try { src.disconnect(); } catch { /* nada */ } window.removeEventListener("hashchange", stop); };
+    window.addEventListener("hashchange", stop);
+    return stop;
   } catch { return () => {}; }
 }

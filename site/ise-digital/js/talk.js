@@ -1,8 +1,8 @@
 // Speaking Task 2 · Prepared talk: temas propios, notas que se llevan al examen, guion modelo y ensayo cronometrado.
 
-import { $, esc, paras, fmtTime, store, toast, getJSON, health, wordCount } from "./util.js?v=202611300950";
-import { record, say, micReady, stopAudio } from "./audio.js?v=202611300950";
-import { gradeAndShow, noServerHTML } from "./grading.js?v=202611300950";
+import { $, esc, paras, fmtTime, store, toast, getJSON, health, wordCount } from "./util.js?v=202611301023";
+import { record, say, micReady, stopAudio } from "./audio.js?v=202611301023";
+import { gradeAndShow, noServerHTML } from "./grading.js?v=202611301023";
 
 const GENERIC_FOLLOWUPS = [
   "What advice would you give to someone who wants to learn more about this topic?",
@@ -77,10 +77,10 @@ export async function talkTopic(id) {
     <section class="card flat"><h3>Posibles preguntas de seguimiento (30 s)</h3><ul>${(t.followups || GENERIC_FOLLOWUPS).map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
       <p class="small muted">Responde directo en la primera frase, añade una razón y un ejemplo.</p></section>
   </div>`;
-  let tm;
   $("#notes").addEventListener("input", (e) => {
-    clearTimeout(tm);
-    tm = setTimeout(() => { store.set(`talk-notes:${t.id}`, e.target.value); if (examTopic() === t.title) store.set("topicNotes", e.target.value); $("#saved").textContent = "✓ Guardado"; }, 400);
+    store.set(`talk-notes:${t.id}`, e.target.value);
+    if (examTopic() === t.title) store.set("topicNotes", e.target.value);
+    const sv = $("#saved"); if (sv) sv.textContent = "✓ Guardado";
   });
   $("#use").onclick = () => { store.set("topic", t.title); store.set("topicNotes", $("#notes").value); toast("La Task 2 de los exámenes usará este tema"); talkTopic(id); };
   $("#del")?.addEventListener("click", () => { store.set("talks:custom", customTopics().filter((x) => x.id !== t.id)); location.hash = "#/talk"; });
@@ -108,26 +108,37 @@ export async function talkRehearse(id) {
       <div class="audio-box" id="rec"><span class="status">Pulsa empezar cuando estés listo.</span></div>
       <div id="fq" class="instructions"></div>
       <div><button class="btn primary" id="go">Empezar la charla</button></div></div></div></div>`;
+  const here = location.hash;
   $("#go").onclick = async () => {
-    if (!(await micReady())) return toast("Permite el micrófono en el navegador");
-    $("#go").remove();
+    const go = $("#go");
+    if (go.disabled) return;
+    go.disabled = true;
+    if (!(await micReady())) { go.disabled = false; return toast("Permite el micrófono en el navegador"); }
+    go.remove();
     const box = $("#rec");
     const step = async (secs) => {
       box.innerHTML = `<span class="rec-dot"></span><span class="status">Record your response now</span><span class="big-count" id="rc">${fmtTime(secs)}</span><div class="bar rec"><i id="rb"></i></div><button class="btn small ghost" id="stop">Terminar</button>`;
       const p = record(secs, (l) => { $("#rc").textContent = fmtTime(l); $("#rb").style.width = `${(1 - l / secs) * 100}%`; });
       $("#stop").onclick = () => p.stop();
+      const leave = () => p.stop();
+      window.addEventListener("hashchange", leave, { once: true });
       const r = await p;
-      box.innerHTML = `<span class="status">✓ Response recorded</span>`;
+      window.removeEventListener("hashchange", leave);
+      if (location.hash !== here) return r;
+      if (box.isConnected) box.innerHTML = `<span class="status">✓ Response recorded</span>`;
       return r;
     };
     const talk = await step(120);
+    if (location.hash !== here) return;
     const pool = t.followups || GENERIC_FOLLOWUPS;
     const fq = pool[Math.floor(Math.random() * pool.length)];
     box.innerHTML = `<span class="status">🔊 Listen…</span>`;
     await say(`talk/${t.id}`, fq);
     $("#fq").innerHTML = `<b>Follow-up:</b> ${esc(fq)}`;
+    if (location.hash !== here) return;
     const fol = await step(30);
     stopAudio();
+    if (location.hash !== here) return;
     const recs = [{ label: `Talk: ${t.title}`, ...talk }, { label: `Follow-up: ${fq}`, ...fol }];
     const h = await health();
     if (!h.local || !h.whisper) {

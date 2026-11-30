@@ -1,9 +1,9 @@
 // Motor de examen: interfaz tipo Trinity (barra morada, reloj, "Items Attempted", Next solo hacia delante)
 // y los cinco módulos: Levelling, Speaking, Listening, Reading, Writing.
 
-import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202611300950";
-import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js?v=202611300950";
-import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel } from "./audio.js?v=202611300950";
+import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202611301023";
+import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js?v=202611301023";
+import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel } from "./audio.js?v=202611301023";
 
 export const CANDIDATE = () => store.get("candidate", "Ismael Sallami Moreno");
 
@@ -63,7 +63,7 @@ export function chrome(moduleName, { clock, onQuit, practice = true } = {}) {
     const fn = (l) => { clockEl.querySelector("span").textContent = fmtTime(l, true); clockEl.classList.toggle("low", l < 300); };
     clock.listeners.add(fn);
     fn(clock.left());
-    clock.expireFns.add(() => expiredReject && expiredReject(new TimeUp()));
+    clock.expireFns.add(() => { $("#modal-root").innerHTML = ""; if (expiredReject) expiredReject(new TimeUp()); });
   }
   $("#quit").onclick = async () => {
     if (await confirmModal({ title: "¿Salir del examen?", body: practice ? "Se perderá lo que no hayas entregado." : "Se guarda todo hasta el último módulo terminado; podrás continuar desde la portada.", ok: "Salir", cancel: "Seguir" })) {

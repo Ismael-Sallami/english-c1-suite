@@ -210,6 +210,7 @@ def run_grade(job_id: str, payload: dict) -> None:
     update_job(job_id, status="running", log=[log_line("Lanzando Antigravity (" + MODEL + ")")], live="")
     t0 = time.time()
     proc = None
+    retry = False
     try:
         proc = subprocess.Popen(cmd, cwd=job_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1)
         killer = threading.Timer(GRADE_TIMEOUT + 60, proc.kill)
@@ -261,9 +262,17 @@ def run_grade(job_id: str, payload: dict) -> None:
     except Exception as exc:  # noqa: BLE001
         if proc and proc.poll() is None:
             proc.kill()
-        update_job(job_id, status="error", error=str(exc))
+        # Una respuesta mal formada de agy suele ser puntual: se reintenta una vez sola.
+        if "no devolvió una corrección válida" in str(exc) and not payload.get("_retried"):
+            retry = True
+        else:
+            update_job(job_id, status="error", error=str(exc))
     finally:
         GRADE_SLOT.release()
+    if retry:
+        payload["_retried"] = True
+        append_log(job_id, "Antigravity devolvió una respuesta incompleta: reintentando una vez…")
+        run_grade(job_id, payload)
 
 
 def log_line(text: str) -> dict:

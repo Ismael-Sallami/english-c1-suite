@@ -1,6 +1,6 @@
 // Diccionario al pasar el ratón por los textos de Reading (solo en práctica y revisión) y mazo "Mis palabras".
 
-import { $, $$, esc, store, getJSON, toast } from "./util.js?v=202611300950";
+import { $, $$, esc, store, getJSON, toast } from "./util.js?v=202611301023";
 
 let _gloss = null;
 async function glossary() {
@@ -53,7 +53,8 @@ export async function applyGlossary(root, examId, taskIdx) {
 }
 
 function sentenceOf(text, i) {
-  const start = Math.max(text.lastIndexOf(". ", i) + 2, 0);
+  const dot = text.lastIndexOf(". ", i);
+  const start = dot === -1 ? 0 : dot + 2;
   const endDot = text.indexOf(". ", i);
   return text.slice(start, endDot === -1 ? text.length : endDot + 1).trim().slice(0, 260);
 }
@@ -114,7 +115,7 @@ export function vocabPage() {
       ${due.length ? `<button class="btn primary" id="rev">Repasar ahora</button>` : ""}</section>
     <div id="card"></div>
     <div class="table-scroll"><table class="practice-table"><thead><tr><th>Palabra</th><th>Significado</th><th>Español</th><th>Nivel</th><th></th></tr></thead><tbody>
-    ${all.map((v, i) => `<tr><td><b>${esc(v.term)}</b><div class="small muted">${esc(v.ctx || "")}</div></td><td class="small" contenteditable="true" data-edit="${i}|en">${esc(v.en)}</td><td class="small" contenteditable="true" data-edit="${i}|es">${esc(v.es)}</td><td>${"●".repeat(v.box)}${"○".repeat(5 - v.box)}</td><td><button class="btn small ghost" data-del="${i}">✕</button></td></tr>`).join("") || `<tr><td colspan="5" class="muted">Aún no hay palabras. En Reading (modo práctica) pasa el ratón por las palabras subrayadas y pulsa «+ Mis palabras».</td></tr>`}
+    ${all.map((v, i) => `<tr><td><b>${esc(v.term)}</b><div class="small muted">${esc(v.ctx || "")}</div></td><td class="small" contenteditable="true" data-edit="${i}|en">${esc(v.en)}</td><td class="small" contenteditable="true" data-edit="${i}|es">${esc(v.es)}</td><td>${"●".repeat(Math.max(0, Math.min(5, v.box | 0)))}${"○".repeat(5 - Math.max(0, Math.min(5, v.box | 0)))}</td><td><button class="btn small ghost" data-del="${i}">✕</button></td></tr>`).join("") || `<tr><td colspan="5" class="muted">Aún no hay palabras. En Reading (modo práctica) pasa el ratón por las palabras subrayadas y pulsa «+ Mis palabras».</td></tr>`}
     </tbody></table></div></div>`;
   $$("[data-edit]").forEach((c) => c.addEventListener("blur", () => { const [i, f] = c.dataset.edit.split("|"); const a = vocab(); a[Number(i)][f] = c.textContent.trim(); store.set("vocab", a); }));
   $$("[data-del]").forEach((b) => (b.onclick = () => { const a = vocab(); a.splice(Number(b.dataset.del), 1); store.set("vocab", a); vocabPage(); }));
@@ -134,7 +135,7 @@ function close(a, b) {
 }
 function blank(ctx, term) {
   if (!ctx) return "";
-  const re = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/'/g, "['’]"), "i");
+  const re = new RegExp(`(?<![A-Za-z])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/'/g, "['’]")}(?![A-Za-z])`, "i");
   const m = ctx.match(re);
   if (!m) return esc(ctx);
   return `${esc(ctx.slice(0, m.index))}<span class="blank">${"_".repeat(Math.min(14, term.length))}</span>${esc(ctx.slice(m.index + m[0].length))}`;
@@ -193,8 +194,9 @@ export function enableSelectionSave(root, examId) {
     selBtn.textContent = `+ Guardar «${txt}»`;
     Object.assign(selBtn.style, { position: "absolute", left: `${r.left + window.scrollX}px`, top: `${r.bottom + window.scrollY + 6}px`, zIndex: 400 });
     selBtn.onmousedown = (e) => e.preventDefault();
-    selBtn.onclick = async () => {
-      selBtn.textContent = "Buscando…";
+    const btn = selBtn;
+    btn.onclick = async () => {
+      btn.textContent = "Buscando…";
       const ctx = ctxNode ? sentenceOf(ctxNode.textContent, ctxNode.textContent.indexOf(txt)) : "";
       let en = "";
       try {
@@ -204,7 +206,7 @@ export function enableSelectionSave(root, examId) {
       } catch { /* sin conexión o sin entrada: se guarda sin definición */ }
       addWord({ term: txt, en: en.length > 140 ? en.slice(0, 137) + "…" : en, es: "", ctx, examId });
       toast(`«${txt}» guardada en Mis palabras${en ? "" : " (sin definición: añádela tú en la lista)"}`);
-      selBtn.remove(); selBtn = null; sel.removeAllRanges();
+      btn.remove(); if (selBtn === btn) selBtn = null; sel.removeAllRanges();
     };
     document.body.appendChild(selBtn);
   }, 10));

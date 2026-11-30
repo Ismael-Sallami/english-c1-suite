@@ -1,7 +1,7 @@
 // Aciertos por tipo de pregunta (Reading y Listening), con las etiquetas de data/tags.json.
 
-import { esc, getJSON, loadExam } from "./util.js?v=202611300950";
-import { fingerprint } from "./exam.js?v=202611300950";
+import { esc, getJSON, loadExam } from "./util.js?v=202611301023";
+import { fingerprint } from "./exam.js?v=202611301023";
 
 const LABEL = {
   "main-idea": ["Idea principal", "De qué trata el texto o la sección en conjunto."],
@@ -26,6 +26,7 @@ export async function statsHTML(hist) {
     const list = a.module === "reading" ? ex.reading : ex.listening;
     const taskIdx = [...new Set(Object.keys(a.qs).map((k) => Number(k.split("-")[0])))];
     // Si las preguntas cambiaron después del intento, las etiquetas ya no corresponden.
+    if (taskIdx.some((i) => !list[i])) continue;
     if (a.fp && a.fp !== fingerprint(taskIdx.map((i) => ({ ...list[i], i })))) continue;
     for (const [key, ok] of Object.entries(a.qs)) {
       const [i, k] = key.split("-").map(Number);

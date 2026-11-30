@@ -1,7 +1,7 @@
 // Corrección de Writing y Speaking con Antigravity (agy · Gemini Hydrogen) a través del servidor local.
 // Pantalla "Your response is being marked…" + página de corrección.
 
-import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount } from "./util.js?v=202611300950";
+import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount } from "./util.js?v=202611301023";
 
 const TASK_LABEL = {
   "writing-t1": "Writing · Task 1 · Written online communication",
@@ -172,7 +172,7 @@ export async function gradeAndShow({ task, context, response, examId, recordings
     return;
   }
   const [res] = await markingScreen([{ task, jobId }]);
-  renderResultPage(task, res, { response, recordings, copyWarnings, backHref, examId, context, jobId });
+  await renderResultPage(task, res, { response, recordings, copyWarnings, backHref, examId, context, jobId });
 }
 
 export async function renderResultPage(task, res, { response, recordings, copyWarnings, backHref, examId, context, jobId }) {
