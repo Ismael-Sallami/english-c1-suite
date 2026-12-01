@@ -72,7 +72,7 @@ export async function talkTopic(id) {
       <textarea class="notepad" id="notes" style="min-height:300px">${esc(notesOf(t))}</textarea>
       <div class="small muted" id="saved">Guardado en este navegador.</div></section>
     ${t.outline ? `<section class="card flat"><h3>Estructura</h3><ol>${t.outline.map((o) => `<li>${esc(o)}</li>`).join("")}</ol></section>` : ""}
-    ${t.model ? `<details class="card flat"><summary style="cursor:pointer;font-weight:700">Charla modelo (${wordCount(t.model)} palabras ≈ 2 min) · para inspirarte, no para memorizar</summary><div class="prose" style="margin-top:10px">${paras(t.model)}</div></details>` : ""}
+    ${t.model ? `<details class="card flat"><summary style="cursor:pointer;font-weight:700">Charla modelo (${wordCount(t.model)} palabras ≈ 1 min 45 s a ritmo tranquilo, deja margen) · para inspirarte, no para memorizar</summary><div class="prose" style="margin-top:10px">${paras(t.model)}</div></details>` : ""}
     ${t.phrases ? `<section class="card flat"><h3>Expresiones C1 para esta charla</h3><ul>${t.phrases.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></section>` : ""}
     <section class="card flat"><h3>Posibles preguntas de seguimiento (30 s)</h3><ul>${(t.followups || GENERIC_FOLLOWUPS).map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
       <p class="small muted">Responde directo en la primera frase, añade una razón y un ejemplo.</p></section>
