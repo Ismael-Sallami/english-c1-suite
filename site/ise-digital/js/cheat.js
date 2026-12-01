@@ -1,6 +1,6 @@
 // Chuleta de Writing: plantillas esquemáticas para Task 1 (online communication) y Task 2 (essay / report from sources).
 
-import { $, $$, esc } from "./util.js?v=202612011550";
+import { $, $$, esc } from "./util.js?v=202612011600";
 
 // Cada bloque: paso, qué hacer, opciones (elige 1) y el hueco propio.
 const T1 = {
@@ -106,7 +106,7 @@ function steps(t) {
     <b>${esc(s.k)}</b>${s.tip ? ` <span class="muted small">${esc(s.tip)}</span>` : ""}
     ${s.own ? `<div class="cs-own">✍ ${esc(s.own)}</div>` : ""}
     ${s.opts ? `<ul class="cs-opts">${s.opts.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ol>
-    ${t.notes ? `<ul class="small">${t.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}</section>`;
+    ${t.notes ? `<ul class="small cs-notes">${t.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}</section>`;
 }
 const c1HTML = () => `<section class="card flat cs-sec"><h3>Estructuras C1 para meter (mínimo 3)</h3><table class="cs-table">${C1.map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</table></section>`;
 const checkHTML = () => `<section class="card flat cs-sec"><h3>Checklist final (2–3 min)</h3><ul class="cs-check">${CHECK.map((c) => `<li>☐ ${esc(c)}</li>`).join("")}</ul></section>`;

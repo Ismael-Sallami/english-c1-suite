@@ -383,6 +383,7 @@ label.check input { width: 18px; height: 18px; accent-color: var(--tr-purple-2);
 .cs-opts { margin: 4px 0 0 4px; padding-left: 16px; } .cs-opts li { font-family: Georgia, serif; margin: 2px 0; }
 .cs-own { margin-top: 4px; padding: 6px 10px; border-left: 4px solid var(--tr-purple); background: var(--surface); font-weight: 600; }
 .cs-table { width: 100%; border-collapse: collapse; } .cs-table th { text-align: left; white-space: nowrap; padding: 6px 10px 6px 0; vertical-align: top; } .cs-table td { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.cs-notes { padding-left: 20px; margin-top: 8px; } .cs-notes li { margin: 3px 0; }
 .cs-check { list-style: none; padding-left: 0; } .cs-check li { margin: 4px 0; }
 .cheat-btn { position: fixed; right: 16px; bottom: 80px; z-index: 39; }
 #cheat-drawer .cs-sec { margin-bottom: 12px; }
