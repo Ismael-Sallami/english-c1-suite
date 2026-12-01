@@ -1,10 +1,10 @@
 // Motor de examen: interfaz tipo Trinity (barra morada, reloj, "Items Attempted", Next solo hacia delante)
 // y los cinco módulos: Levelling, Speaking, Listening, Reading, Writing.
 
-import { cheatHTML, speakCheatHTML } from "./cheat.js?v=202612011832";
-import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202612011832";
-import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js?v=202612011832";
-import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll } from "./audio.js?v=202612011832";
+import { cheatHTML, speakCheatHTML } from "./cheat.js?v=202612011903";
+import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202612011903";
+import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js?v=202612011903";
+import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll } from "./audio.js?v=202612011903";
 
 export const CANDIDATE = () => store.get("candidate", "Ismael Sallami Moreno");
 
@@ -82,7 +82,7 @@ export function chrome(moduleName, { clock, onQuit, practice = true, pausable = 
   };
   const ui = {
     body,
-    page(html) { body.innerHTML = html; window.scrollTo(0, 0); return body; },
+    page(html) { body.innerHTML = html; body.classList.remove("with-drawer"); window.scrollTo(0, 0); return body; },
     progress(done, total) { prog.style.width = `${total ? (done / total) * 100 : 0}%`; att.textContent = `${done} of ${total} · Items Attempted`; },
     note(t) { $("#foot-note").textContent = t || ""; },
     showNext(show = true, label = "Next ›") { next.style.visibility = show ? "visible" : "hidden"; next.textContent = label; },
@@ -344,21 +344,21 @@ function editor(ui, { max, target, draftKey }) {
   return ta;
 }
 
-function speakDrawer(ui, which) {
+// Panel lateral de chuleta (solo práctica). Al abrirse, la página se estrecha en vez de quedar tapada.
+function sideDrawer(ui, html) {
   ui.body.insertAdjacentHTML("beforeend", `<button class="btn small cheat-btn" id="cheat-open" title="Solo en práctica: en el examen real no hay chuleta">📋 Chuleta</button>
-    <aside class="sources-drawer" id="cheat-drawer"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>Chuleta · solo práctica</b><button class="btn small" id="cheat-close">Cerrar</button></div>${speakCheatHTML(which)}</aside>`);
+    <aside class="sources-drawer" id="cheat-drawer"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>Chuleta · solo práctica</b><button class="btn small" id="cheat-close">Cerrar</button></div>${html}</aside>`);
   const d = $("#cheat-drawer", ui.body);
-  $("#cheat-open", ui.body).onclick = () => d.classList.toggle("open");
-  $("#cheat-close", ui.body).onclick = () => d.classList.remove("open");
+  const set = (open) => {
+    if (open) $$(".sources-drawer.open", ui.body).forEach((x) => x.classList.remove("open"));
+    d.classList.toggle("open", open);
+    ui.body.classList.toggle("with-drawer", open);
+  };
+  $("#cheat-open", ui.body).onclick = () => set(!d.classList.contains("open"));
+  $("#cheat-close", ui.body).onclick = () => set(false);
 }
-
-function cheatDrawer(ui, which) {
-  ui.body.insertAdjacentHTML("beforeend", `<button class="btn small cheat-btn" id="cheat-open" title="Solo en práctica: en el examen real no hay chuleta">📋 Chuleta</button>
-    <aside class="sources-drawer" id="cheat-drawer"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>Chuleta · solo práctica</b><button class="btn small" id="cheat-close">Cerrar</button></div>${cheatHTML(which)}</aside>`);
-  const d = $("#cheat-drawer", ui.body);
-  $("#cheat-open", ui.body).onclick = () => d.classList.toggle("open");
-  $("#cheat-close", ui.body).onclick = () => d.classList.remove("open");
-}
+const speakDrawer = (ui, which) => sideDrawer(ui, speakCheatHTML(which));
+const cheatDrawer = (ui, which) => sideDrawer(ui, cheatHTML(which));
 
 export async function runWriting(exam, ui, only = null, { clockFor, cheat = false } = {}) {
   const w = exam.writing;
@@ -397,7 +397,7 @@ export async function runWriting(exam, ui, only = null, { clockFor, cheat = fals
         ${t2.sources.map((s, i) => `<div class="reading-text ${i ? "hidden" : ""}" data-src="${i}"><div class="genre">${esc(s.type || "")}</div><h3>${esc(s.title)}</h3>${paras(s.text)}</div>`).join("")}
       </aside>`);
     const drawer = $("#drawer", ui.body);
-    $("#open-src", ui.body).onclick = () => { drawer.classList.add("open"); ui.body.classList.add("with-drawer"); };
+    $("#open-src", ui.body).onclick = () => { $("#cheat-drawer", ui.body)?.classList.remove("open"); drawer.classList.add("open"); ui.body.classList.add("with-drawer"); };
     $("#close-src", ui.body).onclick = () => { drawer.classList.remove("open"); ui.body.classList.remove("with-drawer"); };
     $$(".tab", drawer).forEach((b) => b.addEventListener("click", () => {
       $$(".tab", drawer).forEach((x) => x.classList.toggle("active", x === b));
