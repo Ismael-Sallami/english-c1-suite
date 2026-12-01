@@ -391,3 +391,6 @@ label.check input { width: 18px; height: 18px; accent-color: var(--tr-purple-2);
 .cs-g { margin: 12px 0 4px; font-size: .95rem; color: var(--tr-purple); }
 .cs-tr td.en { font-family: Georgia, serif; width: 55%; padding-right: 12px; } .cs-tr td.es { font-size: .9rem; }
 @media (max-width: 640px) { .cs-tr td { display: block; width: auto; border: 0; } .cs-tr td.es { padding-bottom: 8px; border-bottom: 1px solid var(--line); } }
+/* Listas dentro de tarjetas/avisos: viñetas dentro del recuadro (especificidad 0: cualquier clase propia manda) */
+:where(.card, .notice, .prose, .hero, .panel, .modal, details) :where(ul, ol):not(.instructions ul, .theory ul) { padding-left: 22px; }
+:where(.card, .notice, .instructions, .prose, .hero, .panel, .modal, details) :where(li) { margin: 3px 0; }
