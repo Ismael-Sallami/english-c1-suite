@@ -1,14 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202611302109";
-import { fingerprint, chrome, Clock, TimeUp, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202611302109";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202611302109";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202611302109";
-import { stopAudio } from "./audio.js?v=202611302109";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202611302109";
-import { progressMap } from "./map.js?v=202611302109";
-import { statsHTML } from "./stats.js?v=202611302109";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202611302109";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612011550";
+import { fingerprint, chrome, Clock, TimeUp, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612011550";
+import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612011550";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612011550";
+import { stopAudio } from "./audio.js?v=202612011550";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612011550";
+import { progressMap } from "./map.js?v=202612011550";
+import { statsHTML } from "./stats.js?v=202612011550";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612011550";
+import { cheatPage } from "./cheat.js?v=202612011550";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -35,6 +36,7 @@ async function route() {
     }
     if (parts[0] === "map") return progressMap();
     if (parts[0] === "vocab") return vocabPage();
+    if (parts[0] === "cheat") return cheatPage();
     if (parts[0] === "talk") {
       if (!parts[1]) return talkHome();
       if (parts[2] === "rehearse") return talkRehearse(decodeURIComponent(parts[1]));
@@ -107,12 +109,13 @@ async function hub() {
     <h2 class="section-title">Más</h2>
     <div class="grid">
       <a class="card" href="#/map" style="text-decoration:none"><h3>Mapa de progreso</h3><div class="meta">Qué llevas hecho, notas por tarea y plan diario hasta el 10 de diciembre</div><span class="btn small primary">Ver mapa</span></a>
+      <a class="card" href="#/cheat" style="text-decoration:none"><h3>Chuleta Writing</h3><div class="meta">Plantilla paso a paso para Task 1, essay y report: aperturas, estructuras C1 y checklist</div><span class="btn small primary">Abrir chuleta</span></a>
       <a class="card" href="#/vocab" style="text-decoration:none"><h3>Mis palabras</h3><div class="meta">Vocabulario guardado desde el Reading, con repaso espaciado</div><span class="btn small primary">Repasar</span></a>
       <a class="card" href="#/talk" style="text-decoration:none"><h3>Mi charla (Speaking T2)</h3><div class="meta">Tus temas, topic notes, charla modelo y ensayo de 2 min + follow-up</div><span class="btn small primary">Preparar</span></a>
       <a class="card" href="#/grammar" style="text-decoration:none"><h3>Gramática C1</h3><div class="meta">18 temas · 180 ejercicios · repaso de fallos</div><span class="btn small primary">Repasar</span></a>
       <a class="card" href="#/history" style="text-decoration:none"><h3>Historial</h3><div class="meta">${hist.length} intentos guardados · evolución por destreza</div><span class="btn small">Ver</span></a>
       <a class="card" href="../writing-library/" style="text-decoration:none"><h3>Biblioteca de writings</h3><div class="meta">Respuestas oficiales puntuadas y modelos C1</div><span class="btn small">Abrir</span></a>
-      <a class="card" href="../writing-cheatsheet/" style="text-decoration:none"><h3>Chuleta de Writing</h3><div class="meta">Esqueletos, conectores y checklist</div><span class="btn small">Abrir</span></a>
+      <a class="card" href="../writing-cheatsheet/" style="text-decoration:none"><h3>Chuleta A4 (resumen denso)</h3><div class="meta">Versión de una página para imprimir: esqueletos, conectores y checklist</div><span class="btn small">Abrir</span></a>
     </div>
     <footer class="foot">Contenido original generado para practicar; formato basado en la guía oficial ISE Digital y su demo. La puntuación es una estimación, no un resultado oficial de Trinity.</footer>
   </div>`;
@@ -208,7 +211,7 @@ async function practice(examId, module, part) {
       return reviewAuto(exam, r, back);
     }
     if (module === "writing") {
-      const r = await runWriting(exam, ui, part || null);
+      const r = await runWriting(exam, ui, part || null, { cheat: true });
       clock.stop();
       const items = writingItems(exam, r);
       if (!items.length) { $("#app").innerHTML = `<div class="wrap stack"><div class="notice">No hay ninguna tarea con texto suficiente (mínimo 10 palabras) para corregir.</div><a class="btn" href="${back}">Volver</a></div>`; return; }
@@ -445,7 +448,7 @@ async function mock(examId) {
         else if (m === "speaking") r = await runSpeaking(exam, ui, null, { practice: false });
         else if (m === "listening") r = await runListening(exam, ui);
         else if (m === "reading") r = await runReading(exam, ui, null, { gloss: st.mode === "study" });
-        else r = await runWriting(exam, ui);
+        else r = await runWriting(exam, ui, null, { cheat: st.mode === "study" });
       } catch (e) { if (!(e instanceof TimeUp)) throw e; r = null; }
       if (!here()) return;
       clock.pause();

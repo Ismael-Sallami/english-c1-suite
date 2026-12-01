@@ -1,6 +1,6 @@
 // Mapa de progreso: qué está hecho (según el historial y lo marcado a mano) y plan diario hasta el examen.
 
-import { $, $$, esc, store, loadExamIndex, loadHistory, loadGrammar, cefrFromScore } from "./util.js?v=202611302109";
+import { $, $$, esc, store, loadExamIndex, loadHistory, loadGrammar, cefrFromScore } from "./util.js?v=202612011550";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 

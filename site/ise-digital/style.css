@@ -377,3 +377,13 @@ label.check input { width: 18px; height: 18px; accent-color: var(--tr-purple-2);
 .r-inst { border: 2px solid var(--tr-purple-2); border-radius: 10px; padding: 10px 14px; margin: 8px 0 10px; max-width: 640px; }
 .r-inst b { color: var(--tr-purple-2); }
 .r-inst ul { margin: 4px 0 0; padding-left: 18px; }
+
+/* Chuleta writing */
+.cs-steps { padding-left: 20px; } .cs-steps > li { margin: 10px 0; }
+.cs-opts { margin: 4px 0 0 4px; padding-left: 16px; } .cs-opts li { font-family: Georgia, serif; margin: 2px 0; }
+.cs-own { margin-top: 4px; padding: 6px 10px; border-left: 4px solid var(--tr-purple); background: var(--surface); font-weight: 600; }
+.cs-table { width: 100%; border-collapse: collapse; } .cs-table th { text-align: left; white-space: nowrap; padding: 6px 10px 6px 0; vertical-align: top; } .cs-table td { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.cs-check { list-style: none; padding-left: 0; } .cs-check li { margin: 4px 0; }
+.cheat-btn { position: fixed; right: 16px; bottom: 80px; z-index: 39; }
+#cheat-drawer .cs-sec { margin-bottom: 12px; }
+@media print { .no-print, .topbar { display: none !important; } .cheat .hidden { display: block !important; } .cheat .card { box-shadow: none; break-inside: avoid; } .cheat .hero { padding: 0; } }

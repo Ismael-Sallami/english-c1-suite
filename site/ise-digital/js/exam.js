@@ -1,9 +1,10 @@
 // Motor de examen: interfaz tipo Trinity (barra morada, reloj, "Items Attempted", Next solo hacia delante)
 // y los cinco módulos: Levelling, Speaking, Listening, Reading, Writing.
 
-import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202611302109";
-import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js?v=202611302109";
-import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll } from "./audio.js?v=202611302109";
+import { cheatHTML } from "./cheat.js?v=202612011550";
+import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202612011550";
+import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js?v=202612011550";
+import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll } from "./audio.js?v=202612011550";
 
 export const CANDIDATE = () => store.get("candidate", "Ismael Sallami Moreno");
 
@@ -339,7 +340,15 @@ function editor(ui, { max, target }) {
   return ta;
 }
 
-export async function runWriting(exam, ui, only = null, { clockFor } = {}) {
+function cheatDrawer(ui, which) {
+  ui.body.insertAdjacentHTML("beforeend", `<button class="btn small cheat-btn" id="cheat-open" title="Solo en práctica: en el examen real no hay chuleta">📋 Chuleta</button>
+    <aside class="sources-drawer" id="cheat-drawer"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>Chuleta · solo práctica</b><button class="btn small" id="cheat-close">Cerrar</button></div>${cheatHTML(which)}</aside>`);
+  const d = $("#cheat-drawer", ui.body);
+  $("#cheat-open", ui.body).onclick = () => d.classList.toggle("open");
+  $("#cheat-close", ui.body).onclick = () => d.classList.remove("open");
+}
+
+export async function runWriting(exam, ui, only = null, { clockFor, cheat = false } = {}) {
   const w = exam.writing;
   const out = { module: "writing" };
   const doT1 = only == null || only === "t1", doT2 = only == null || only === "t2";
@@ -355,6 +364,7 @@ export async function runWriting(exam, ui, only = null, { clockFor } = {}) {
         ${t1.bullets?.length ? `<ul>${t1.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
         <p class="small muted" style="margin-top:8px">Write about <b>70 words</b> (maximum 90). About 5 minutes.</p></div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0">${threadHTML(t1)}</div>
       <div class="panel"><textarea class="editor" spellcheck="false" placeholder="Type your reply here…" style="min-height:240px"></textarea><div class="wc"><span></span><span class="muted">max 90</span></div></div></div>`);
+    if (cheat) cheatDrawer(ui, "t1");
     const ta = editor(ui, { max: 90 });
     try { await ui.waitNext({ label: doT2 ? "Next ›" : "Submit ›" }); } catch (e) { if (!(e instanceof TimeUp)) throw e; }
     out.t1 = { text: ta.value.trim(), words: wordCount(ta.value) };
@@ -380,6 +390,7 @@ export async function runWriting(exam, ui, only = null, { clockFor } = {}) {
       $$(".tab", drawer).forEach((x) => x.classList.toggle("active", x === b));
       $$("[data-src]", drawer).forEach((el) => el.classList.toggle("hidden", el.dataset.src !== b.dataset.s));
     }));
+    if (cheat) cheatDrawer(ui, /report/i.test(t2.genre) ? "report" : "essay");
     const ta = editor(ui, { max: 300 });
     try { await ui.waitNext({ label: "Submit ›" }); } catch (e) { if (!(e instanceof TimeUp)) throw e; }
     out.t2 = { text: ta.value.trim(), words: wordCount(ta.value) };
