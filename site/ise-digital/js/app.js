@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612011600";
-import { fingerprint, chrome, Clock, TimeUp, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612011600";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612011600";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612011600";
-import { stopAudio } from "./audio.js?v=202612011600";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612011600";
-import { progressMap } from "./map.js?v=202612011600";
-import { statsHTML } from "./stats.js?v=202612011600";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612011600";
-import { cheatPage } from "./cheat.js?v=202612011600";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612011611";
+import { fingerprint, chrome, Clock, TimeUp, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612011611";
+import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612011611";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612011611";
+import { stopAudio } from "./audio.js?v=202612011611";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612011611";
+import { progressMap } from "./map.js?v=202612011611";
+import { statsHTML } from "./stats.js?v=202612011611";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612011611";
+import { cheatPage } from "./cheat.js?v=202612011611";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -37,6 +37,7 @@ async function route() {
     if (parts[0] === "map") return progressMap();
     if (parts[0] === "vocab") return vocabPage();
     if (parts[0] === "cheat") return cheatPage();
+    if (parts[0] === "correct") return correctPage(parts[1], (parts[2] || "t1").split("?")[0]);
     if (parts[0] === "talk") {
       if (!parts[1]) return talkHome();
       if (parts[2] === "rehearse") return talkRehearse(decodeURIComponent(parts[1]));
@@ -48,6 +49,24 @@ async function route() {
     console.error(e);
     $("#app").innerHTML = `<div class="wrap"><div class="notice">Error: ${esc(e.message)}</div><p style="margin-top:12px"><a class="btn" href="#/">Inicio</a></p></div>`;
   }
+}
+// Corregir un texto pegado (Writing T1/T2 de un examen). #/correct/exam-1/t1?t=<texto> lo lanza directamente.
+async function correctPage(examId, which) {
+  const exam = await loadExam(examId);
+  const t = which === "t2" ? "t2" : "t1";
+  const q = new URLSearchParams(location.hash.split("?")[1] || "");
+  const back = `#/practice/${examId}`;
+  const run = (text) => gradeAndShow({ task: `writing-${t}`, context: writingContext(exam, t), response: text, examId, copyWarnings: t === "t2" ? copyCheck(text, exam.writing.t2.sources.map((x) => x.text)) : [], backHref: back });
+  if (q.get("t")) return run(q.get("t"));
+  const w = exam.writing[t];
+  $("#app").innerHTML = `<div class="wrap stack">
+    <div class="topbar"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Corregir texto · ${esc(exam.title)} · Writing ${t.toUpperCase()}</a><div class="top-actions"><a class="btn small" href="${back}">Volver</a></div></div>
+    <section class="card flat"><div class="instructions" style="border:0;padding:0">${esc(w.instructions || w.title)}</div></section>
+    <textarea class="editor" id="ct" style="min-height:260px" placeholder="Pega aquí tu texto"></textarea>
+    <div class="small muted" id="cw">0 words</div>
+    <div><button class="btn primary" id="cgo">Corregir</button></div></div>`;
+  $("#ct").addEventListener("input", (e) => { $("#cw").textContent = `${wordCount(e.target.value)} words`; });
+  $("#cgo").onclick = () => { const v = $("#ct").value.trim(); if (wordCount(v) < 10) return toast("Escribe al menos 10 palabras"); run(v); };
 }
 window.addEventListener("hashchange", route);
 route();
