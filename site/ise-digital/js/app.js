@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612011611";
-import { fingerprint, chrome, Clock, TimeUp, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612011611";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612011611";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612011611";
-import { stopAudio } from "./audio.js?v=202612011611";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612011611";
-import { progressMap } from "./map.js?v=202612011611";
-import { statsHTML } from "./stats.js?v=202612011611";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612011611";
-import { cheatPage } from "./cheat.js?v=202612011611";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612011743";
+import { fingerprint, chrome, Clock, TimeUp, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612011743";
+import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612011743";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612011743";
+import { stopAudio } from "./audio.js?v=202612011743";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612011743";
+import { progressMap } from "./map.js?v=202612011743";
+import { statsHTML } from "./stats.js?v=202612011743";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612011743";
+import { cheatPage } from "./cheat.js?v=202612011743";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -207,6 +207,11 @@ async function practice(examId, module, part) {
   const mod = MODULES.find((m) => m.id === module);
   const partLabel = part ? ` · ${mod.tasks.find(([t]) => t === part)?.[1] || part}` : "";
   const ui = chrome(`${mod.name}${partLabel}`, { clock, practice: true });
+  // Si sales de esta pantalla, el reloj se para: un intento abandonado no puede "caducar" después y tapar la página nueva.
+  const here = location.hash;
+  const gone = () => location.hash !== here;
+  const leave = () => { if (gone()) { clock.stop(); window.removeEventListener("hashchange", leave); } };
+  window.addEventListener("hashchange", leave);
   // Solución al terminar cada tarea (antes de pasar a la siguiente), con el reloj en pausa.
   const onTaskDone = async (t, answers, kind) => {
     clock.pause();
@@ -218,6 +223,7 @@ async function practice(examId, module, part) {
     if (module === "levelling") {
       const r = await runLevelling(exam, ui);
       clock.stop();
+      if (gone()) return;
       await saveAuto(exam, r);
       return reviewAuto(exam, r, back);
     }
@@ -225,6 +231,7 @@ async function practice(examId, module, part) {
       const only = part ? Number(part) - 1 : null;
       const r = await (module === "reading" ? runReading(exam, ui, only, { onTaskDone, gloss: true }) : runListening(exam, ui, only, { onTaskDone }));
       clock.stop();
+      if (gone()) return;
       r.part = part || "";
       await saveAuto(exam, r);
       return reviewAuto(exam, r, back);
@@ -232,6 +239,7 @@ async function practice(examId, module, part) {
     if (module === "writing") {
       const r = await runWriting(exam, ui, part || null, { cheat: true });
       clock.stop();
+      if (gone()) return;
       const items = writingItems(exam, r);
       if (!items.length) { $("#app").innerHTML = `<div class="wrap stack"><div class="notice">No hay ninguna tarea con texto suficiente (mínimo 10 palabras) para corregir.</div><a class="btn" href="${back}">Volver</a></div>`; return; }
       if (items.length === 1) return gradeAndShow({ ...items[0], examId: exam.id, backHref: back });
@@ -240,6 +248,7 @@ async function practice(examId, module, part) {
     if (module === "speaking") {
       clock.stop(); // en Speaking mandan los tiempos de cada tarea
       const r = await runSpeaking(exam, ui, part || null, { practice: true });
+      if (gone()) return;
       const items = await speakingItems(exam, r);
       if (!items) return;
       if (items.length === 1) return gradeAndShow({ ...items[0], examId: exam.id, backHref: back });
