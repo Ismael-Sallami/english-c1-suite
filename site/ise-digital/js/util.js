@@ -147,13 +147,42 @@ export async function loadHistory() {
   if (h.local) { try { remote = await getJSON("/api/history"); } catch { remote = []; } }
   const byId = new Map();
   for (const it of [...remote, ...local]) byId.set(it.id || it.ts, it);
-  return [...byId.values()].sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+  const items = [...byId.values()];
+  for (const it of items) if (it.kind === "graded" && it.result) {
+    calibrateResult(it.task, it.result);
+    it.score = Math.round(it.result.estimatedScore || 0); it.cefr = it.result.overallCefr;
+  }
+  return items.sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
 }
 
 /** Puntuación 0–150 estimada para módulos con respuesta cerrada. Lineal: 70 % ≈ 105 (inicio de C1). */
 export function scaled(correct, total) {
   return total ? Math.round((correct / total) * 150) : 0;
 }
+// Calibración frente a muestras oficiales corregidas por Trinity (ISE III, dic 2026): en Writing el corrector
+// daba ~15 puntos de menos en el límite del C1 (Pass 82–96, Merit 92–95, Distinction 98–106, Fail 70–72).
+// Se reescala con una curva por tramos. Speaking acertó en el límite (Pass 108–110, flojo 90): sin cambios.
+const CAL = { writing: [[0, 0], [60, 70], [72, 88], [84, 105], [96, 120], [106, 130], [150, 150]] };
+export const CAL_VERSION = 1;
+export function calibrateScore(task, raw) {
+  const pts = String(task).startsWith("writing") ? CAL.writing : null;
+  if (!pts || raw == null) return raw;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    if (raw <= x1) return Math.round(y0 + ((raw - x0) * (y1 - y0)) / (x1 - x0));
+  }
+  return 150;
+}
+/** Aplica la calibración a un resultado del corrector (idempotente: guarda la nota original en rawScore). */
+export function calibrateResult(task, r) {
+  if (!r || r.calVersion === CAL_VERSION || typeof r.estimatedScore !== "number") return r;
+  const raw = r.rawScore ?? r.estimatedScore;
+  const cal = calibrateScore(task, raw);
+  r.calVersion = CAL_VERSION;
+  if (cal !== raw) { r.rawScore = raw; r.estimatedScore = cal; r.overallCefr = cefrFromScore(cal); }
+  return r;
+}
+
 export function cefrFromScore(s) {
   if (s >= 130) return "C2";
   if (s >= 105) return "C1";

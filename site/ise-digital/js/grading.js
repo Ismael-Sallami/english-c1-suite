@@ -1,7 +1,7 @@
 // Corrección de Writing y Speaking con Antigravity (agy · Gemini Hydrogen) a través del servidor local.
 // Pantalla "Your response is being marked…" + página de corrección.
 
-import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount } from "./util.js?v=202612011929";
+import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612011935";
 
 const TASK_LABEL = {
   "writing-t1": "Writing · Task 1 · Written online communication",
@@ -96,7 +96,7 @@ export async function markingScreen(jobs, title = "Your response is being marked
   const results = await Promise.all(jobs.map(async (j) => {
     try {
       const job = await waitJob(j.jobId, (_, jb) => { if (jb) { latest.set(j.jobId, jb); renderLive(); } });
-      return { ...j, result: job.result, elapsed: job.elapsed, model: job.model };
+      return { ...j, result: calibrateResult(j.task, job.result), elapsed: job.elapsed, model: job.model };
     } catch (e) { latest.set(j.jobId, { status: "error", log: [{ t: "", text: e.message }] }); renderLive(); return { ...j, error: e.message }; }
   }));
   clearInterval(anim);
@@ -137,6 +137,7 @@ export function feedbackHTML(task, r, extra = {}) {
       <div>
         <div class="small muted">${esc(taskLabel(task))}</div>
         <h2 style="margin:4px 0 8px">Nivel estimado <span class="cefr ${pass ? "pass" : "fail"}">${esc(r.overallCefr || cefrFromScore(r.estimatedScore))}</span></h2>
+        ${r.rawScore != null ? `<p class="small muted">Nota calibrada con muestras oficiales de Trinity (el corrector dio ${Math.round(r.rawScore)}).</p>` : ""}
         <p>${esc(r.summary)}</p>
         <p class="small muted" style="margin-top:6px">C1 empieza en 105/150 · C2 en 130. Estimación de un modelo de IA con la rating scale oficial: orientativa, no oficial.</p>
       </div>

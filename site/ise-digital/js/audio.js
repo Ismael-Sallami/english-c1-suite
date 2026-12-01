@@ -1,7 +1,7 @@
 // Audio del simulador: reproducción (MP3 pregenerados con Kokoro o, si faltan, voz del navegador)
 // y grabación de micrófono para Speaking.
 
-import { getJSON, store } from "./util.js?v=202612011929";
+import { getJSON, store } from "./util.js?v=202612011935";
 
 // Volumen global (1 = 100 %, hasta 2,5 = 250 % con amplificación Web Audio).
 export const getVolume = () => Number(store.get("volume", 1.6)) || 1.6;
