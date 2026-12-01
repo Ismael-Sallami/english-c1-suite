@@ -1,7 +1,7 @@
 // Corrección de Writing y Speaking con Antigravity (agy · Gemini Hydrogen) a través del servidor local.
 // Pantalla "Your response is being marked…" + página de corrección.
 
-import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount } from "./util.js?v=202612011743";
+import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount } from "./util.js?v=202612011832";
 
 const TASK_LABEL = {
   "writing-t1": "Writing · Task 1 · Written online communication",

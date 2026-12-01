@@ -388,3 +388,6 @@ label.check input { width: 18px; height: 18px; accent-color: var(--tr-purple-2);
 .cheat-btn { position: fixed; right: 16px; bottom: 80px; z-index: 39; }
 #cheat-drawer .cs-sec { margin-bottom: 12px; }
 @media print { .no-print, .topbar { display: none !important; } .cheat .hidden { display: block !important; } .cheat .card { box-shadow: none; break-inside: avoid; } .cheat .hero { padding: 0; } }
+.cs-g { margin: 12px 0 4px; font-size: .95rem; color: var(--tr-purple); }
+.cs-tr td.en { font-family: Georgia, serif; width: 55%; padding-right: 12px; } .cs-tr td.es { font-size: .9rem; }
+@media (max-width: 640px) { .cs-tr td { display: block; width: auto; border: 0; } .cs-tr td.es { padding-bottom: 8px; border-bottom: 1px solid var(--line); } }

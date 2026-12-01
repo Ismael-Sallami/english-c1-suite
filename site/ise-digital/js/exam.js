@@ -1,10 +1,10 @@
 // Motor de examen: interfaz tipo Trinity (barra morada, reloj, "Items Attempted", Next solo hacia delante)
 // y los cinco módulos: Levelling, Speaking, Listening, Reading, Writing.
 
-import { cheatHTML } from "./cheat.js?v=202612011743";
-import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202612011743";
-import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js?v=202612011743";
-import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll } from "./audio.js?v=202612011743";
+import { cheatHTML, speakCheatHTML } from "./cheat.js?v=202612011832";
+import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202612011832";
+import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js?v=202612011832";
+import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll } from "./audio.js?v=202612011832";
 
 export const CANDIDATE = () => store.get("candidate", "Ismael Sallami Moreno");
 
@@ -344,6 +344,14 @@ function editor(ui, { max, target, draftKey }) {
   return ta;
 }
 
+function speakDrawer(ui, which) {
+  ui.body.insertAdjacentHTML("beforeend", `<button class="btn small cheat-btn" id="cheat-open" title="Solo en práctica: en el examen real no hay chuleta">📋 Chuleta</button>
+    <aside class="sources-drawer" id="cheat-drawer"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>Chuleta · solo práctica</b><button class="btn small" id="cheat-close">Cerrar</button></div>${speakCheatHTML(which)}</aside>`);
+  const d = $("#cheat-drawer", ui.body);
+  $("#cheat-open", ui.body).onclick = () => d.classList.toggle("open");
+  $("#cheat-close", ui.body).onclick = () => d.classList.remove("open");
+}
+
 function cheatDrawer(ui, which) {
   ui.body.insertAdjacentHTML("beforeend", `<button class="btn small cheat-btn" id="cheat-open" title="Solo en práctica: en el examen real no hay chuleta">📋 Chuleta</button>
     <aside class="sources-drawer" id="cheat-drawer"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>Chuleta · solo práctica</b><button class="btn small" id="cheat-close">Cerrar</button></div>${cheatHTML(which)}</aside>`);
@@ -474,6 +482,7 @@ export async function runSpeaking(exam, ui, only = null, { practice = true } = {
       ui.progress(n, total); ui.showNext(false);
       out.t1 = { questions: s.t1.questions, recs: [] };
       ui.page(`<div class="lexis"><div class="avatar">L</div><div><h2>Task 1 · Responding to questions</h2><p>You will hear two questions and a follow-up question. You have <b>30 seconds</b> to answer each one.</p></div></div><div class="audio-box" id="rec"></div><div id="qtext" class="instructions"></div>`);
+      if (practice) speakDrawer(ui, "t1");
       for (let i = 0; i < s.t1.questions.length; i++) {
         const q = s.t1.questions[i];
         $("#qtext", ui.body).innerHTML = `<b>Question ${i + 1}:</b> ${esc(q)}`;
@@ -492,6 +501,7 @@ export async function runSpeaking(exam, ui, only = null, { practice = true } = {
         <div class="split"><div class="panel"><label class="small muted">Your topic title</label><input class="ex-input" id="topic" value="${esc(topic)}" placeholder="e.g. The impact of AI on university education">
         <label class="small muted" style="display:block;margin-top:10px">Your topic notes (allowed in the exam)</label><textarea class="notepad" id="notes">${esc(notes)}</textarea></div>
         <div class="panel"><div class="audio-box" id="rec"><span class="status">Press Start when you are ready.</span></div></div></div>`);
+      if (practice) speakDrawer(ui, "t2");
       await ui.waitNext({ confirm: false, label: "Start talk ›" });
       const tp = $("#topic", ui.body).value.trim(), nt = $("#notes", ui.body).value;
       store.set("topic", tp); store.set("topicNotes", nt);
@@ -513,6 +523,7 @@ export async function runSpeaking(exam, ui, only = null, { practice = true } = {
       ui.page(`<div class="lexis"><div class="avatar teacher">${esc((t3.partner || "P").replace(/^(your|a|the)\s+/i, "")[0].toUpperCase())}</div><div><h2>Task 3 · Interacting</h2>
         <p>${esc(t3.situation)}</p><p class="small">Listen, then you have <b>15 seconds</b> to think and <b>1 minute</b> to respond. Then you will hear new information and respond for <b>30 seconds</b>.</p></div></div>
         <div class="audio-box" id="rec"></div><div class="instructions" id="t3info"></div>`);
+      if (practice) speakDrawer(ui, "t3");
       await speak(ui, `${id}/s3-partner`, t3.partnerLine, "male", "P");
       $("#t3info", ui.body).innerHTML = `<span class="muted">Respond to ${esc(t3.partner)}.</span>`;
       await prep(ui, 15, "Think about your answer");
@@ -530,6 +541,7 @@ export async function runSpeaking(exam, ui, only = null, { practice = true } = {
         <p>${esc(t4.instructions)}</p><p class="small">Take notes while you listen. Then <b>30 seconds</b> to plan, <b>1 minute</b> to summarise and give your opinion, and <b>1 minute</b> for a follow-up question.</p></div></div>
         <div class="split"><div class="panel"><div class="audio-box" id="rec"></div></div>
         <div class="panel"><div class="platform">📝 Notepad</div><textarea class="notepad" placeholder="Click here to take notes"></textarea></div></div>`);
+      if (practice) speakDrawer(ui, "t4");
       const box = $("#rec", ui.body);
       box.innerHTML = `<span class="status">▶ Playing conversation: ${esc(t4.title)}</span><div class="bar"><i id="t4b"></i></div>`;
       await ui.guard(play(`${id}/s4`, t4.script, t4.speakers, (x) => { const b = $("#t4b", ui.body); if (b) b.style.width = `${x * 100}%`; }));

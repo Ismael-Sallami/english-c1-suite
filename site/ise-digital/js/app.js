@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612011743";
-import { fingerprint, chrome, Clock, TimeUp, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612011743";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612011743";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612011743";
-import { stopAudio } from "./audio.js?v=202612011743";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612011743";
-import { progressMap } from "./map.js?v=202612011743";
-import { statsHTML } from "./stats.js?v=202612011743";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612011743";
-import { cheatPage } from "./cheat.js?v=202612011743";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612011832";
+import { fingerprint, chrome, Clock, TimeUp, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612011832";
+import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612011832";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612011832";
+import { stopAudio } from "./audio.js?v=202612011832";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612011832";
+import { progressMap } from "./map.js?v=202612011832";
+import { statsHTML } from "./stats.js?v=202612011832";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612011832";
+import { cheatPage, speakCheatPage } from "./cheat.js?v=202612011832";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -36,7 +36,7 @@ async function route() {
     }
     if (parts[0] === "map") return progressMap();
     if (parts[0] === "vocab") return vocabPage();
-    if (parts[0] === "cheat") return cheatPage();
+    if (parts[0] === "cheat") return parts[1] === "speaking" ? speakCheatPage() : cheatPage();
     if (parts[0] === "correct") return correctPage(parts[1], (parts[2] || "t1").split("?")[0]);
     if (parts[0] === "talk") {
       if (!parts[1]) return talkHome();
@@ -128,6 +128,7 @@ async function hub() {
     <h2 class="section-title">Más</h2>
     <div class="grid">
       <a class="card" href="#/map" style="text-decoration:none"><h3>Mapa de progreso</h3><div class="meta">Qué llevas hecho, notas por tarea y plan diario hasta el 10 de diciembre</div><span class="btn small primary">Ver mapa</span></a>
+      <a class="card" href="#/cheat/speaking" style="text-decoration:none"><h3>Chuleta Speaking</h3><div class="meta">Frases y conectores por tarea, con traducción: arrancar, desarrollar, ganar tiempo y cerrar</div><span class="btn small primary">Abrir chuleta</span></a>
       <a class="card" href="#/cheat" style="text-decoration:none"><h3>Chuleta Writing</h3><div class="meta">Plantilla paso a paso para Task 1, essay y report: aperturas, estructuras C1 y checklist</div><span class="btn small primary">Abrir chuleta</span></a>
       <a class="card" href="#/vocab" style="text-decoration:none"><h3>Mis palabras</h3><div class="meta">Vocabulario guardado desde el Reading, con repaso espaciado</div><span class="btn small primary">Repasar</span></a>
       <a class="card" href="#/talk" style="text-decoration:none"><h3>Mi charla (Speaking T2)</h3><div class="meta">Tus temas, topic notes, charla modelo y ensayo de 2 min + follow-up</div><span class="btn small primary">Preparar</span></a>
