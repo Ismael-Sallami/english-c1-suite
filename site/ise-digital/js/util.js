@@ -47,6 +47,28 @@ export function fmtTime(sec, long = false) {
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/**
+ * Enlaza un clic de respuesta evitando activarlo si el usuario ha arrastrado para seleccionar texto.
+ * Si hace un clic normal tras seleccionar texto, limpia la selección previa y sí marca la opción.
+ */
+export function onOptionClick(el, fn) {
+  let down = null;
+  el.addEventListener("mousedown", (e) => {
+    down = { x: e.clientX, y: e.clientY, sel: window.getSelection()?.toString() || "" };
+  });
+  el.addEventListener("click", (e) => {
+    const sel = window.getSelection()?.toString() || "";
+    if (e.detail > 0 && sel) {
+      const moved = down ? Math.hypot(e.clientX - down.x, e.clientY - down.y) : 0;
+      if (sel !== (down?.sel ?? "") || moved > 4) { down = null; return; }
+      window.getSelection()?.removeAllRanges();
+    }
+    down = null;
+    fn(e);
+  });
+  el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(e); } });
+}
+
 export const store = {
   get(key, fallback) {
     try { const v = localStorage.getItem("ise:" + key); return v == null ? fallback : JSON.parse(v); } catch { return fallback; }

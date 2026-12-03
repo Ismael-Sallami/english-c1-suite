@@ -3,7 +3,7 @@
 
 import { cheatHTML, speakCheatHTML } from "./cheat.js?v=202612011935";
 import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202612011935";
-import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store } from "./util.js?v=202612011935";
+import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store, onOptionClick } from "./util.js?v=202612011935";
 import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll } from "./audio.js?v=202612011935";
 
 export const CANDIDATE = () => store.get("candidate", "Ismael Sallami Moreno");
@@ -19,10 +19,26 @@ export class Clock {
     this.onExpire = onExpire;
     this.listeners = new Set();
     this.expired = false;
+    this.floor = 0;
     this.timer = setInterval(() => this.tick(), 500);
+  }
+  /** Fija un mínimo de segundos restantes (p. ej. mientras suena un audio en práctica) para no caducar a mitad. */
+  setFloor(seconds) {
+    this.floor = Math.max(0, Number(seconds) || 0);
+    if (this.floor > 0 && !this.expired && !this.stopped && this.paused == null) {
+      const minDeadline = Date.now() + this.floor * 1000;
+      if (this.deadline < minDeadline) {
+        this.deadline = minDeadline;
+        this.listeners.forEach((fn) => fn(this.left()));
+      }
+    }
   }
   left() { return Math.max(0, (this.deadline - Date.now()) / 1000); }
   tick() {
+    if (this.floor > 0 && !this.expired && !this.stopped && this.paused == null) {
+      const minDeadline = Date.now() + this.floor * 1000;
+      if (this.deadline < minDeadline) this.deadline = minDeadline;
+    }
     const l = this.left();
     for (const w of this.warnings) if (l <= w * 60) { this.warnings.delete(w); this.onWarn(w); }
     this.listeners.forEach((fn) => fn(l));
@@ -34,7 +50,8 @@ export class Clock {
   pause() { if (this.paused != null || this.expired || this.stopped) return; this.paused = this.left(); clearInterval(this.timer); }
   resume() {
     if (this.paused == null || this.expired || this.stopped) { this.paused = null; return; }
-    this.deadline = Date.now() + this.paused * 1000; this.paused = null;
+    const left = this.floor > 0 ? Math.max(this.paused, this.floor) : this.paused;
+    this.deadline = Date.now() + left * 1000; this.paused = null;
     clearInterval(this.timer); this.timer = setInterval(() => this.tick(), 500);
   }
 }
@@ -82,6 +99,8 @@ export function chrome(moduleName, { clock, onQuit, practice = true, pausable = 
   };
   const ui = {
     body,
+    practice,
+    setClockFloor(sec) { clock?.setFloor?.(sec); },
     page(html) { body.innerHTML = html; body.classList.remove("with-drawer"); window.scrollTo(0, 0); return body; },
     progress(done, total) { prog.style.width = `${total ? (done / total) * 100 : 0}%`; att.textContent = `${done} of ${total} · Items Attempted`; },
     note(t) { $("#foot-note").textContent = t || ""; },
@@ -123,7 +142,7 @@ export function chrome(moduleName, { clock, onQuit, practice = true, pausable = 
 
 function mcHTML(q, n, name) {
   return `<div class="q" data-q="${name}"><div class="q-title"><span class="n">${n}.</span>${esc(q.q ?? q.prompt)}</div>
-    ${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><span class="radio"></span><span>${esc(o)}</span></button>`).join("")}</div>`;
+    ${q.options.map((o, i) => `<div class="opt" role="radio" tabindex="0" data-i="${i}"><span class="radio"></span><span>${esc(o)}</span></div>`).join("")}</div>`;
 }
 
 /** Activa clic = elegir, clic derecho = tachar. Devuelve estado {answers}. */
@@ -131,7 +150,7 @@ function bindMC(root, answers, onChange = () => {}) {
   $$(".q", root).forEach((qEl) => {
     const key = qEl.dataset.q;
     $$(".opt", qEl).forEach((o) => {
-      o.addEventListener("click", () => {
+      onOptionClick(o, () => {
         if (o.classList.contains("struck")) o.classList.remove("struck");
         $$(".opt", qEl).forEach((x) => x.classList.remove("sel"));
         o.classList.add("sel");
@@ -230,7 +249,7 @@ function gradeMC(module, tasks, answers) {
 
 // ---------------------------------------------------------------- LISTENING
 
-const L_INST = {
+export const L_INST = {
   conversation: "You will hear a conversation. Answer the questions while you listen. You will hear the conversation twice. You now have 25 seconds to read the questions. The recording will begin after the tone.",
   discussion: "You will hear a discussion. Answer the questions while you listen. You will hear the discussion twice. You now have 30 seconds to read the questions. The recording will begin after the tone.",
   talk: "You will hear a talk. Then you will hear another person summarise the talk. Answer the questions while you listen. You will hear each person only once. You now have 30 seconds to read the questions. The recording will begin after the tone.",
@@ -266,40 +285,47 @@ export async function runListening(exam, ui, only = null, { onTaskDone } = {}) {
     const isLast = t === tasks[tasks.length - 1];
     const unanswered = () => t.questions.filter((q, k) => answers[`${t.i}-${k}`] == null).length;
     const nextP = ui.waitNext({ label: isLast ? "Finish ›" : "Next ›", unanswered }).then(() => { skipped = true; waiting?.skip?.(); stopAudio(); });
+    // En modo práctica, evita que el reloj caduque mientras suenan instrucciones, cuenta atrás o grabaciones.
+    if (ui.practice) ui.setClockFloor?.(30);
     const flow = (async () => {
-      // Como en el audio oficial: instrucciones habladas, tiempo de lectura, tono y grabación.
-      if (L_INST[t.type] && !skipped) { st.textContent = "🔊 Listen to the instructions"; await say(`common/inst-${t.type}`, L_INST[t.type]); }
-      if (skipped) return;
-      st.textContent = "Read the questions";
-      waiting = countdown(t.previewSeconds || 25, (l) => (cd.textContent = Math.ceil(l)));
-      await waiting;
-      cd.textContent = "";
-      if (!skipped) await beep();
-      for (let p = 1; p <= plays && !skipped; p++) {
-        st.textContent = `▶ Playing (${p} of ${plays})`;
-        ab.style.width = "0";
-        await play(`${exam.id}/listening-${t.i + 1}`, t.script, t.speakers, (x) => (ab.style.width = `${x * 100}%`));
-        if (p < plays && !skipped) {
-          st.textContent = "Now listen again";
-          await sleep(1500);
-          if (!skipped) await say("common/listen-again", "Now listen again.");
-          await sleep(800);
+      try {
+        // Como en el audio oficial: instrucciones habladas, tiempo de lectura, tono y grabación.
+        if (L_INST[t.type] && !skipped) { st.textContent = "🔊 Listen to the instructions"; await say(`common/inst-${t.type}`, L_INST[t.type]); }
+        if (skipped) return;
+        st.textContent = "Read the questions";
+        waiting = countdown(t.previewSeconds || 25, (l) => (cd.textContent = Math.ceil(l)));
+        await waiting;
+        cd.textContent = "";
+        if (!skipped) await beep();
+        for (let p = 1; p <= plays && !skipped; p++) {
+          st.textContent = `▶ Playing (${p} of ${plays})`;
+          ab.style.width = "0";
+          await play(`${exam.id}/listening-${t.i + 1}`, t.script, t.speakers, (x) => (ab.style.width = `${x * 100}%`));
+          if (p < plays && !skipped) {
+            st.textContent = "Now listen again";
+            await sleep(1500);
+            if (!skipped) await say("common/listen-again", "Now listen again.");
+            if (!skipped) await sleep(800);
+          }
         }
-      }
-      // Como en la demo oficial: al terminar, el audio no se puede repetir y la tarea espera a que pulses Next.
-      if (!skipped) {
-        const left = unanswered();
-        ab.style.width = "100%";
-        st.innerHTML = left
-          ? `<b>⚠ ${left === 1 ? "1 question is" : `${left} questions are`} still unanswered.</b> Choose your answers, then click Next.`
-          : "Recording finished. Click Next to continue.";
-        if (left) $(".l-player", ui.body).classList.add("warn");
+        // Como en la demo oficial: al terminar, el audio no se puede repetir y la tarea espera a que pulses Next.
+        if (!skipped) {
+          const left = unanswered();
+          ab.style.width = "100%";
+          st.innerHTML = left
+            ? `<b>⚠ ${left === 1 ? "1 question is" : `${left} questions are`} still unanswered.</b> Choose your answers, then click Next.`
+            : "Recording finished. Click Next to continue.";
+          if (left) $(".l-player", ui.body).classList.add("warn");
+        }
+      } finally {
+        if (ui.practice) ui.setClockFloor?.(0);
       }
     })();
     try {
       await nextP;
       ui.showNext(false);
     } catch (e) { skipped = true; waiting?.skip?.(); stopAudio(); if (e instanceof TimeUp) break; throw e; }
+    finally { if (ui.practice) ui.setClockFloor?.(0); }
     if (onTaskDone && t !== tasks[tasks.length - 1]) await onTaskDone(t, answers, "listening");
   }
   return gradeMC("listening", tasks, answers);

@@ -1,6 +1,6 @@
 // Módulo extra de gramática C1: teoría, ejercicios con corrección inmediata y repaso de fallos.
 
-import { $, $$, esc, mdLite, store, shuffle, loadGrammar, saveAttempt } from "./util.js?v=202612011935";
+import { $, $$, esc, mdLite, store, shuffle, loadGrammar, saveAttempt, onOptionClick } from "./util.js?v=202612011935";
 
 const norm = (s) => String(s || "").toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
 const expand = (s) => norm(s)
@@ -54,7 +54,7 @@ export async function grammarHome() {
 function exerciseHTML(ex, n, label = "") {
   let body;
   if (ex.type === "mc") {
-    body = ex.options.map((o, i) => `<button type="button" class="opt" data-i="${i}"><span class="radio"></span><span>${esc(o)}</span></button>`).join("");
+    body = ex.options.map((o, i) => `<div class="opt" role="radio" tabindex="0" data-i="${i}"><span class="radio"></span><span>${esc(o)}</span></div>`).join("");
   } else if (ex.type === "transform") {
     body = `<div class="small muted" style="margin-bottom:6px">Usa la palabra <span class="kw">${esc(ex.keyword || "")}</span> sin cambiarla${ex.start ? ` · empieza por “${esc(ex.start)}…”` : ""}.</div>
       <input class="ex-input" autocomplete="off" spellcheck="false" value="${esc(ex.start ? ex.start + " " : "")}"><button class="btn small" style="margin-top:8px" data-check>Comprobar</button>`;
@@ -72,13 +72,13 @@ function bindExercise(el, ex, onResult) {
     onResult(ok, given);
   };
   if (ex.type === "mc") {
-    $$(".opt", el).forEach((o) => o.addEventListener("click", () => {
+    $$(".opt", el).forEach((o) => onOptionClick(o, () => {
       if (el.dataset.done) return;
       el.dataset.done = 1;
       const ok = checkAnswer(ex, o.dataset.i);
       o.classList.add(ok ? "correct" : "wrong");
       if (!ok) $$(".opt", el)[ex.answer].classList.add("correct");
-      $$(".opt", el).forEach((x) => (x.disabled = true));
+      $$(".opt", el).forEach((x) => x.setAttribute("aria-disabled", "true"));
       show(ok, o.dataset.i);
     }));
   } else {

@@ -24,6 +24,46 @@ async function getManifest() {
   return manifest;
 }
 
+const durCache = new Map();
+/**
+ * Duración estimada o real (en segundos) de un clip del manifest.
+ * Si manifest.json incluye duración o el navegador carga metadatos MP3, usa ese valor;
+ * si no, estima a partir del número de palabras a ~140 ppm.
+ */
+export async function audioDuration(key, fallbackWords = 0) {
+  if (durCache.has(key)) return durCache.get(key);
+  const fallback = () => (fallbackWords > 0 ? (fallbackWords / 140) * 60 : 0);
+  const m = await getManifest();
+  const entry = m[key];
+  if (!entry) return fallback();
+  if (typeof entry === "object" && typeof entry.duration === "number" && isFinite(entry.duration)) {
+    durCache.set(key, entry.duration);
+    return entry.duration;
+  }
+  const src = typeof entry === "string" ? entry : entry.file || entry.src;
+  if (!src || typeof Audio === "undefined") return fallback();
+  const dur = await new Promise((resolve) => {
+    const a = new Audio();
+    let done = false;
+    const finish = (v) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      a.onloadedmetadata = a.onerror = null;
+      try { a.src = ""; } catch { /* nada */ }
+      resolve(v);
+    };
+    const timer = setTimeout(() => finish(null), 1500);
+    a.preload = "metadata";
+    a.onloadedmetadata = () => finish(a.duration && isFinite(a.duration) ? a.duration : null);
+    a.onerror = () => finish(null);
+    a.src = `audio/${src}`;
+  });
+  const out = dur != null ? dur : fallback();
+  durCache.set(key, out);
+  return out;
+}
+
 let current = null; // { stop(), el? }
 let currentRec = null; // MediaRecorder en curso
 

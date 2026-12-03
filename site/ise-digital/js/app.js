@@ -1,10 +1,10 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
 import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612011935";
-import { fingerprint, chrome, Clock, TimeUp, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612011935";
+import { fingerprint, chrome, Clock, TimeUp, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612011935";
 import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612011935";
 import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612011935";
-import { stopAudio } from "./audio.js?v=202612011935";
+import { stopAudio, audioDuration } from "./audio.js?v=202612011935";
 import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612011935";
 import { progressMap } from "./map.js?v=202612011935";
 import { statsHTML } from "./stats.js?v=202612011935";
@@ -148,10 +148,28 @@ async function hub() {
 
 // ---------------------------------------------------------------- práctica
 
+/** Calcula la duración de práctica de Listening según las tareas reales (duración MP3 o palabras/140 ppm × repeticiones + instrucciones + lectura + 90 s por tarea). */
+async function listeningPracticeSeconds(exam, part) {
+  const only = part ? Number(part) - 1 : null;
+  const tasks = exam.listening.map((t, i) => ({ ...t, i })).filter((t) => only == null || t.i === only);
+  const laDur = await audioDuration("common/listen-again", 3);
+  const perTask = await Promise.all(tasks.map(async (t) => {
+    const plays = t.plays || (t.type === "talk" ? 1 : 2);
+    const instText = L_INST[t.type] || "";
+    const instDur = instText ? await audioDuration(`common/inst-${t.type}`, wordCount(instText)) : 0;
+    const scriptWords = (t.script || []).reduce((n, l) => n + wordCount(l.text), 0);
+    const recDur = await audioDuration(`${exam.id}/listening-${t.i + 1}`, scriptWords);
+    const preview = t.previewSeconds || 25;
+    const gap = plays > 1 ? (plays - 1) * (1.5 + laDur + 0.8) : 0;
+    return Math.ceil(instDur + preview + 1 + plays * recDur + gap + 90);
+  }));
+  return perTask.reduce((a, b) => a + b, 0);
+}
+
 const PRACTICE_TIME = {
   levelling: () => 600,
   reading: (t) => (t ? (Number(t) <= 2 ? 300 : 360) : 1200),
-  listening: (t) => (t ? 420 : 1200),
+  listening: (t, exam) => listeningPracticeSeconds(exam, t),
   writing: (t) => (t === "t1" ? 300 : t === "t2" ? 2100 : 2400),
   speaking: () => 1200,
 };
@@ -204,13 +222,15 @@ function levelBar({ autos = {}, graded = [], pending = [] }, title = "Tu nivel h
 async function practice(examId, module, part) {
   const exam = await loadExam(examId);
   const back = "#/";
-  const clock = new Clock(PRACTICE_TIME[module](part), { onExpire: () => toast("⏱ Se acabó el tiempo") });
+  const here = location.hash;
+  const gone = () => location.hash !== here;
+  const seconds = await PRACTICE_TIME[module](part, exam);
+  if (gone()) return;
+  const clock = new Clock(seconds, { onExpire: () => toast("⏱ Se acabó el tiempo") });
   const mod = MODULES.find((m) => m.id === module);
   const partLabel = part ? ` · ${mod.tasks.find(([t]) => t === part)?.[1] || part}` : "";
   const ui = chrome(`${mod.name}${partLabel}`, { clock, practice: true });
   // Si sales de esta pantalla, el reloj se para: un intento abandonado no puede "caducar" después y tapar la página nueva.
-  const here = location.hash;
-  const gone = () => location.hash !== here;
   const leave = () => { if (gone()) { clock.stop(); window.removeEventListener("hashchange", leave); } };
   window.addEventListener("hashchange", leave);
   // Solución al terminar cada tarea (antes de pasar a la siguiente), con el reloj en pausa.
@@ -315,7 +335,7 @@ function reviewQuestions(questions, chosenOf) {
   return questions.map((q, k) => {
     const chosen = chosenOf(k);
     return `<div class="q"><div class="q-title"><span class="n">${k + 1}.</span>${esc(q.q ?? q.prompt)}</div>
-      ${q.options.map((o, i) => `<button type="button" disabled class="opt ${i === q.answer ? "correct" : i === chosen ? "wrong" : ""}"><span class="radio"></span><span>${esc(o)}</span></button>`).join("")}
+      ${q.options.map((o, i) => `<div aria-disabled="true" class="opt ${i === q.answer ? "correct" : i === chosen ? "wrong" : ""}"><span class="radio"></span><span>${esc(o)}</span></div>`).join("")}
       ${chosen == null ? `<div class="small" style="color:var(--bad)">Sin responder</div>` : ""}
       ${q.explanation ? `<div class="explain">${esc(q.explanation)}</div>` : ""}</div>`;
   }).join("");
