@@ -1,6 +1,6 @@
 // Chuleta de Writing: plantillas esquemáticas para Task 1 (online communication) y Task 2 (essay / report from sources).
 
-import { $, $$, esc } from "./util.js?v=202612011935";
+import { $, $$, esc } from "./util.js?v=202612031907";
 
 // Cada bloque: paso, qué hacer, opciones (elige 1) y el hueco propio.
 const T1 = {
