@@ -1,7 +1,7 @@
 // Corrección de Writing y Speaking con Antigravity (agy · Gemini Hydrogen) a través del servidor local.
 // Pantalla "Your response is being marked…" + página de corrección.
 
-import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612041805";
+import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612041820";
 
 const TASK_LABEL = {
   "writing-t1": "Writing · Task 1 · Written online communication",
@@ -72,6 +72,7 @@ export async function markingScreen(jobs, title = "Your response is being marked
   const t0 = Date.now();
   const latest = new Map(jobs.map((j) => [j.jobId, { status: "queued", log: [] }]));
   const STATUS = { queued: "En cola", running: "Corrigiendo", done: "Hecho", error: "Error" };
+  const GRADER = { agy: "Antigravity", copilot: "Copilot", haiku: "Claude Haiku" };
   const renderLive = () => {
     const body = $("#live-body", app);
     if (!body) return;
@@ -80,7 +81,7 @@ export async function markingScreen(jobs, title = "Your response is being marked
       const log = (job.log || []).slice(-8).map((l) => `<div><span class="t">${esc(l.t)}</span> ${esc(l.text)}</div>`).join("");
       const beat = job.status === "running" && job.updated ? `<div><span class="t">ahora</span> ⏳ Pensando… última actividad hace ${Math.max(0, Math.round(Date.now() / 1000 - job.updated))} s</div>` : "";
       const live = job.status === "running" && job.live ? `<pre class="live-text">${esc(job.live.slice(-700))}</pre>` : "";
-      return `<div class="live-job"><div class="live-head"><b>${esc(taskLabel(j.task))}</b><span class="live-st ${esc(job.status || "")}">${STATUS[job.status] || "…"}</span></div>${log}${beat}${live}</div>`;
+      return `<div class="live-job"><div class="live-head"><b>${esc(taskLabel(j.task))}</b><span class="live-st ${esc(job.status || "")}">${STATUS[job.status] || "…"}</span></div>${job.grader ? `<div><b>Corrector: ${esc(GRADER[job.grader] || job.grader)}</b></div>` : ""}${log}${beat}${live}</div>`;
     }).join("");
     const done = [...latest.values()].filter((x) => x.status === "done" || x.status === "error").length;
     if (jobs.length > 1) $("#mk-count", app).textContent = `${done} de ${jobs.length} tareas corregidas · se corrigen de una en una`;
@@ -193,7 +194,7 @@ export async function renderResultPage(task, res, { response, recordings, copyWa
       <div class="top-actions"><a class="btn small ghost" href="#/history">Historial</a><a class="btn small" href="${backHref}">Volver</a></div></div>
     ${feedbackHTML(task, r, { response, recordings, copyWarnings })}
     ${await modelAnswerHTML(examId, task)}
-    <p class="small muted">Corregido por ${esc(res.model || "Antigravity")} en ${esc(res.elapsed)} s.</p>
+    <p class="small muted">Corregido por ${esc(graderName(res.model))} en ${esc(res.elapsed)} s.</p>
   </div>`;
   window.scrollTo(0, 0);
 }
@@ -231,3 +232,10 @@ export function copyCheck(text, sources) {
 }
 
 export { paras };
+
+function graderName(model) {
+  const m = String(model || "agy");
+  if (m.startsWith("copilot")) return "Copilot (nota ajustada a la escala de Antigravity)";
+  if (m.startsWith("haiku")) return "Claude Haiku";
+  return "Antigravity";
+}

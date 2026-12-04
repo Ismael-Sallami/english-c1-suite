@@ -216,15 +216,16 @@ _QUOTA_CACHE: dict = {}
 def headless_env() -> dict:
     """Entorno sin pantalla ni navegador: si la sesión de agy caduca, no abre ventanas de inicio de sesión."""
     env = os.environ.copy()
-    env.pop("DISPLAY", None)
-    env.pop("WAYLAND_DISPLAY", None)
+    for var in ("DISPLAY", "WAYLAND_DISPLAY", "DBUS_SESSION_BUS_ADDRESS", "XDG_SESSION_TYPE", "XDG_CURRENT_DESKTOP"):
+        env.pop(var, None)  # agy abre el navegador por X11 o por D-Bus: sin ellos no puede
     env["BROWSER"] = "true"
     return env
 
 
 def agy_remaining_pct() -> float | None:
     """Cuota semanal restante de agy (%). None si no se puede leer (p. ej. sesión caducada). Caché de 10 min."""
-    if time.time() - _QUOTA_CACHE.get("t", 0) < 600:
+    ttl = 600 if _QUOTA_CACHE.get("v") is not None else 1800  # si falla, no reintentar en 30 min
+    if time.time() - _QUOTA_CACHE.get("t", 0) < ttl:
         return _QUOTA_CACHE.get("v")
     usage_script = Path.home() / ".claude-empresa" / "skills" / "orquestar-agentes" / "scripts" / "usage.sh"
     value = None
@@ -346,6 +347,7 @@ def run_reserve(job_id: str, task: str, job_dir: Path, t0: float, first: str = "
     for grader in candidates:
         try:
             append_log(job_id, f"Usando corrector de reserva: {grader}")
+            update_job(job_id, grader=grader)
             result = run_copilot(prompt, job_dir) if grader == "copilot" else run_haiku(prompt, job_dir)
             result = align_to_agy(task, grader, result)
             elapsed = round(time.time() - t0, 1)
@@ -374,7 +376,7 @@ def run_grade(job_id: str, payload: dict) -> None:
     if chosen != "agy":
         update_job(job_id, status="queued", log=[log_line("En cola: esperando a que termine la corrección anterior")])
         GRADE_SLOT.acquire()
-        update_job(job_id, status="running", log=[log_line(f"Lanzando corrector de reserva ({chosen})")], live="")
+        update_job(job_id, status="running", log=[log_line(f"Lanzando corrector de reserva ({chosen})")], live="", grader=chosen)
         t0 = time.time()
         try:
             run_reserve(job_id, task, job_dir, t0, first=chosen)
@@ -391,7 +393,7 @@ def run_grade(job_id: str, payload: dict) -> None:
            "-p", build_prompt(task)]
     update_job(job_id, status="queued", log=[log_line("En cola: esperando a que termine la corrección anterior")])
     GRADE_SLOT.acquire()
-    update_job(job_id, status="running", log=[log_line("Lanzando Antigravity (" + MODEL + ")")], live="")
+    update_job(job_id, status="running", log=[log_line("Lanzando Antigravity (" + MODEL + ")")], live="", grader="agy")
     t0 = time.time()
     proc = None
     retry = False
