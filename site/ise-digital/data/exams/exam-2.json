@@ -752,13 +752,13 @@
         {
           "q": "What is the writer's main point?",
           "options": [
-            "Shoppers feel more optimistic.",
-            "Clothes are now disposable.",
-            "Dresses seem more durable.",
-            "Evenings are worth planning."
+            "Shoppers who buy cheap clothes are mainly to blame for waste",
+            "Fast fashion has made clothes disposable, and new rules are needed",
+            "Charity shops are the best answer to the problem of clothing waste",
+            "Conscious ranges show the industry is now changing its practices"
           ],
           "answer": 1,
-          "explanation": "The writer says fast fashion has 'altered our sense of what clothing is for, converting it from something we keep into something we sample', so clothes are now treated as disposable."
+          "explanation": "The writer says fast fashion converts clothing 'from something we keep into something we sample', rejects blaming shoppers ('too neat') and calls for 'a change of rules'."
         },
         {
           "q": "What does the writer imply about the suffering of garment workers?",
@@ -804,10 +804,10 @@
         {
           "q": "What is the main purpose of the article?",
           "options": [
-            "to show that teenagers are unusually pessimistic",
+            "to show that teenagers today are unusually pessimistic about the future",
             "to argue that climate anxiety is a fashionable label",
             "to explain why reassurance always comforts young people",
-            "to argue that climate anxiety is a proportionate response"
+            "to argue that climate anxiety is a sensible response"
           ],
           "answer": 3,
           "explanation": "The writer says anxiety 'is not a malfunction when it is a proportionate response to a genuine threat', and that coping needs an outlet for action rather than reassurance."

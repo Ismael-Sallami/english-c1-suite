@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612041954";
-import { fingerprint, chrome, Clock, TimeUp, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612041954";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612041954";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612041954";
-import { stopAudio, audioDuration } from "./audio.js?v=202612041954";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612041954";
-import { progressMap } from "./map.js?v=202612041954";
-import { statsHTML } from "./stats.js?v=202612041954";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612041954";
-import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612041954";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612042225";
+import { fingerprint, chrome, Clock, TimeUp, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612042225";
+import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612042225";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612042225";
+import { stopAudio, audioDuration } from "./audio.js?v=202612042225";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612042225";
+import { progressMap } from "./map.js?v=202612042225";
+import { statsHTML } from "./stats.js?v=202612042225";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612042225";
+import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612042225";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -129,11 +129,20 @@ route();
 // ---------------------------------------------------------------- portada
 
 const SECTIONS = [
-  { id: "oficial", name: "Formato oficial", sub: "105 min · Levelling → Speaking → Listening → Reading → Writing · solo hacia delante",
-    desc: "Fieles a la ruta C1–C2 de Trinity: estructura, tiempos, longitud de textos y opciones cortas como en el examen de ejemplo oficial. Es la simulación del día del examen." },
+  { id: "fundamental", name: "⭐ Fundamentales", sub: "haz estos primero · ajustados al examen de ejemplo oficial",
+    desc: "El examen oficial de Trinity clonado en local y los 3 simulacros revisados contra él (formato, longitud de textos, Speaking guiado, Levelling B1–C2). Es lo más parecido al día del examen." },
+  { id: "extra", name: "Extra", sub: "mismo formato y tiempos · aún sin el último ajuste al oficial",
+    desc: "Para seguir practicando cuando termines los fundamentales. Algunos detalles (Levelling solo C1–C2, Speaking T3 más largo) todavía no están igualados al oficial." },
   { id: "exigente", name: "Nivel exigente", sub: "mismo formato y tiempos, contenido C1 alto / C2",
     desc: "Textos más densos y abstractos, más inferencia y distractores más finos, Listening más rápido. Si aquí sacas C1, en el real vas sobrado." },
 ];
+// Tarjeta del examen oficial clonado (local-oficial/, servido en /oficial/ por el servidor local).
+const OFICIAL_URL = "/oficial/ISE-Digital/example-c1-c2/launch_html_delivery.html";
+function oficialCard(local) {
+  return `<div class="card exam-card" style="border:2px solid #e0b100"><div class="num">★</div><h3>Examen oficial de ejemplo C1–C2</h3>
+    <div class="meta">El examen de Trinity tal cual (vídeos, audios, interfaz). Código ABCD1234 → OK. Al acabar el Speaking o el Writing pulsa «Corregir con IA» (abajo a la izquierda).${local ? "" : "<br><b>Solo funciona en local (./start.sh).</b>"}</div>
+    <div class="row" style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn primary small" href="${OFICIAL_URL}" target="_blank" rel="noopener">Abrir examen oficial</a><a class="btn small" href="#/oficial">Ver corrección</a></div></div>`;
+}
 
 async function hub() {
   const [idx, h, hist] = await Promise.all([loadExamIndex(), health(), loadHistory()]);
@@ -155,11 +164,11 @@ async function hub() {
     ${h.local ? "" : `<div class="notice info" style="margin-bottom:10px"><b>Estás en modo web.</b> Levelling, Reading, Listening y Gramática se corrigen aquí mismo. Para que Antigravity corrija Writing y Speaking, abre el simulador en local con <code>./start.sh</code> (repo english-c1-suite).</div>`}
 
     ${SECTIONS.map((sec) => {
-      const list = idx.filter((e) => (e.section || "oficial") === sec.id);
+      const list = idx.filter((e) => (e.section || "extra") === sec.id);
       if (!list.length) return "";
       return `<h2 class="section-title">${sec.name} <span class="muted">${sec.sub}</span></h2>
     <p class="small muted" style="margin:-6px 0 10px">${sec.desc}</p>
-    <div class="grid">${list.map((e, i) => {
+    <div class="grid">${sec.id === "fundamental" ? oficialCard(h.local) : ""}${list.map((e, i) => {
       const lm = lastMock(e.id);
       const sv = loadMock(e.id);
       const svLabel = sv && (sv.idx >= ORDER.length ? "Correcciones pendientes" : `A medias: vas por ${MOD_NAME[ORDER[sv.idx]]} · ${fmtTime(sv.left)}`);
@@ -172,7 +181,7 @@ async function hub() {
     <h2 class="section-title">Práctica por partes <span class="muted">elige módulo o tarea suelta, con su tiempo oficial</span></h2>
     <div class="table-scroll"><table class="practice-table"><thead><tr><th>Examen</th>${MODULES.map((m) => `<th>${m.name}</th>`).join("")}</tr></thead><tbody>
     ${SECTIONS.map((sec) => {
-      const list = idx.filter((e) => (e.section || "oficial") === sec.id);
+      const list = idx.filter((e) => (e.section || "extra") === sec.id);
       if (!list.length) return "";
       return `<tr class="sec-row"><td colspan="${MODULES.length + 1}"><b>${sec.name}</b></td></tr>` + list.map((e) => `<tr><td><span class="small">${esc(e.title)}</span></td>${MODULES.map((m) => `<td><div class="task-links">
       <a href="#/practice/${e.id}/${m.id}" class="${doneKey.has(`${e.id}|${m.id}|`) ? "done" : ""}">${m.tasks.length ? "Módulo" : "Hacer"}</a>

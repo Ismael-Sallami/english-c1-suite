@@ -1,6 +1,6 @@
 // Mapa de progreso: qué está hecho (según el historial y lo marcado a mano) y plan diario hasta el examen.
 
-import { $, $$, esc, store, loadExamIndex, loadHistory, loadGrammar, cefrFromScore } from "./util.js?v=202612041954";
+import { $, $$, esc, store, loadExamIndex, loadHistory, loadGrammar, cefrFromScore } from "./util.js?v=202612042225";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 
@@ -112,7 +112,8 @@ function planHTML(idx, isDone, gram, gDone, m, talkDone, days) {
   if (days <= 0) return `<div class="notice info">¡Hoy es el examen! Descansa, repasa tus topic notes y llega una hora antes.</div>`;
   const pending = (e, keys) => keys.filter((k) => !isDone(`${e.id}|${k}`));
   const queue = { mock: [], parts: [], extra: [] };
-  const official = idx.filter((e) => (e.section || "oficial") === "oficial");
+  // Primero los fundamentales (ajustados al oficial), luego los extra.
+  const official = [...idx.filter((e) => e.section === "fundamental"), ...idx.filter((e) => (e.section || "extra") === "extra")];
   const hard = idx.filter((e) => e.section === "exigente");
   for (const e of official) if (!isDone(`${e.id}|mock`)) queue.mock.push({ t: `Examen completo · ${e.title} (105 min, modo examen real)`, h: `#/mock/${e.id}` });
   for (const e of hard) {
