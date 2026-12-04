@@ -404,3 +404,7 @@ label.check input { width: 18px; height: 18px; accent-color: var(--tr-purple-2);
 .cs-top { border: 2px solid #e0b100; background: #fffbea; }
 .cs-top th { white-space: nowrap; color: #7a5d00; }
 @media (prefers-color-scheme: dark) { .cs-top { background: #2b2610; } .cs-top th { color: #f0c94a; } }
+
+.pn { display: inline-block; min-width: 1.4em; margin-right: 4px; font-weight: 700; color: var(--tr-purple-2); font-variant-numeric: tabular-nums; }
+.warn10 { color: var(--bad); font-weight: 700; animation: blink 1s infinite; }
+.t4-bullets { margin: 4px 0 0 18px; }

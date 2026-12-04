@@ -135,7 +135,7 @@ def build_prompt(task: str) -> str:
         "The candidate typed the answer under exam conditions (time limit and word limits in task.json)."
     )
     return f"""You are a senior, trained and calibrated Trinity College London ISE Digital examiner.
-Mark one candidate response for: {name}. The candidate is aiming for CEFR C1.
+Mark one candidate response for: {name}.
 
 Files in the current directory (read ALL of them before marking):
 - rubric.txt  : the OFFICIAL Trinity rating scale for this task (criteria, bands, FAQs). Apply it exactly,
@@ -149,8 +149,9 @@ Rules:
 - Use exactly the categories of the official scale (e.g. Content / Language / Style, or Content and organisation /
   Use of sources / Language / Style, or Task fulfilment / Language / Delivery, or Task fulfilment / Mediation of source
   text / Delivery). maxBand = top band of that scale.
-- Respect word limits: in Writing, text beyond the maximum word count is ignored by real examiners; copied
-  chunks from sources get no credit.
+- Writing from sources (Task 2): text copied from the source texts does not count towards the word count or the
+  marks (official Trinity rule). task.json may list the copied phrases found automatically in
+  context.copiedFromSources: if there is significant copying, "Use of sources" gets a maximum of band 3.
 - Mark exactly as a calibrated official Trinity examiner would: best fit to the band descriptors, neither lenient
   nor harsher than the rubric. Do not penalise beyond what the descriptors say; minor slips that do not impede
   communication are expected at C1. A C1 pass on the 0–150 module scale starts at 105 (C2 130, B2 80, B1 55).

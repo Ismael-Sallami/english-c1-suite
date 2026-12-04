@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612042225";
-import { fingerprint, chrome, Clock, TimeUp, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612042225";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612042225";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612042225";
-import { stopAudio, audioDuration } from "./audio.js?v=202612042225";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612042225";
-import { progressMap } from "./map.js?v=202612042225";
-import { statsHTML } from "./stats.js?v=202612042225";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612042225";
-import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612042225";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612042238";
+import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612042238";
+import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612042238";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612042238";
+import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612042238";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612042238";
+import { progressMap } from "./map.js?v=202612042238";
+import { statsHTML } from "./stats.js?v=202612042238";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612042238";
+import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612042238";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -23,7 +23,8 @@ const MODULES = [
 // ---------------------------------------------------------------- router
 
 async function route() {
-  stopAudio();
+  // Cambio de ruta: corta cualquier flujo en curso (speaking, listening), la grabación y el audio, y limpia modales y pausa.
+  abortAll();
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   try {
     if (!parts.length) return hub();
@@ -111,7 +112,10 @@ async function correctPage(examId, which) {
   const t = which === "t2" ? "t2" : "t1";
   const q = new URLSearchParams(location.hash.split("?")[1] || "");
   const back = `#/practice/${examId}`;
-  const run = (text) => gradeAndShow({ task: `writing-${t}`, context: writingContext(exam, t), response: text, examId, copyWarnings: t === "t2" ? copyCheck(text, exam.writing.t2.sources.map((x) => x.text)) : [], backHref: back });
+  const run = (text) => {
+    const warns = t === "t2" ? copyCheck(text, exam.writing.t2.sources.map((x) => x.text)) : [];
+    return gradeAndShow({ task: `writing-${t}`, context: { ...writingContext(exam, t), ...(t === "t2" ? { copiedFromSources: warns } : {}) }, response: text, examId, copyWarnings: warns, backHref: back });
+  };
   if (q.get("t")) return run(q.get("t"));
   const w = exam.writing[t];
   $("#app").innerHTML = `<div class="wrap stack">
@@ -236,7 +240,7 @@ const PRACTICE_TIME = {
   reading: (t) => (t ? (Number(t) <= 2 ? 300 : 360) : 1200),
   listening: (t, exam) => listeningPracticeSeconds(exam, t),
   writing: (t) => (t === "t1" ? 300 : t === "t2" ? 2100 : 2400),
-  speaking: () => 1200,
+  speaking: () => 900,
 };
 
 const ORDER = ["levelling", "speaking", "listening", "reading", "writing"];
@@ -340,7 +344,8 @@ async function practice(examId, module, part) {
       if (items.length === 1) return gradeAndShow({ ...items[0], examId: exam.id, backHref: back });
       return gradeBundle(exam, items, { back });
     }
-  } finally { clock.stop(); }
+  } catch (e) { if (e instanceof Aborted) return; throw e; }
+  finally { clock.stop(); }
 }
 
 function writingItems(exam, r) {
@@ -348,7 +353,7 @@ function writingItems(exam, r) {
   if (r.t1) items.push({ task: "writing-t1", context: writingContext(exam, "t1"), response: r.t1.text || "", words: r.t1.words });
   if (r.t2) {
     const warns = copyCheck(r.t2.text || "", exam.writing.t2.sources.map((s) => s.text));
-    items.push({ task: "writing-t2", context: writingContext(exam, "t2"), response: r.t2.text || "", words: r.t2.words, copyWarnings: warns });
+    items.push({ task: "writing-t2", context: { ...writingContext(exam, "t2"), copiedFromSources: warns }, response: r.t2.text || "", words: r.t2.words, copyWarnings: warns });
   }
   // Menos de 10 palabras = tarea no hecha: no se gasta cuota en corregirla.
   return items.filter((i) => wordCount(i.response) >= 10);
@@ -399,7 +404,7 @@ async function saveAuto(exam, r) {
 function reviewQuestions(questions, chosenOf) {
   return questions.map((q, k) => {
     const chosen = chosenOf(k);
-    return `<div class="q"><div class="q-title"><span class="n">${k + 1}.</span>${esc(q.q ?? q.prompt)}</div>
+    return `<div class="q"><div class="q-title"><span class="n">${k + 1}.</span>${esc(q.q ?? q.prompt)}${q.cefr ? ` <span class="cefr small">${esc(q.cefr)}</span>` : ""}</div>
       ${q.options.map((o, i) => `<div aria-disabled="true" class="opt ${i === q.answer ? "correct" : i === chosen ? "wrong" : ""}"><span class="radio"></span><span>${esc(o)}</span></div>`).join("")}
       ${chosen == null ? `<div class="small" style="color:var(--bad)">Sin responder</div>` : ""}
       ${q.explanation ? `<div class="explain">${esc(q.explanation)}</div>` : ""}</div>`;
@@ -426,7 +431,7 @@ function taskReviewHTML(exam, t, answers, kind) {
 
 function reviewAutoHTML(exam, r) {
   if (r.module === "levelling") {
-    return `<section class="card flat">${reviewQuestions(exam.levelling.map((it) => ({ q: it.prompt, options: it.options, answer: it.answer })), (k) => r.answers[k])}</section>`;
+    return `<section class="card flat">${reviewQuestions(exam.levelling.map((it) => ({ q: it.prompt, options: it.options, answer: it.answer, cefr: it.cefr })), (k) => r.answers[k])}</section>`;
   }
   const list = r.module === "reading" ? exam.reading : exam.listening;
   // Intento guardado con una versión anterior de las preguntas: la nota vale, la revisión no.
@@ -508,13 +513,16 @@ const clearMock = (id) => store.set(mockKey(id), null);
 /** Para guardar en el navegador: sin blobs de audio. */
 const stripItem = ({ recordings, ...it }) => ({ ...it, recordings: (recordings || []).map(({ label, seconds, text }) => ({ label, seconds, text })) });
 const liveRecs = new Map(); // grabaciones de esta sesión (para escucharlas en la corrección)
+let liveSpeaking = null; // modo real: grabaciones de Speaking sin transcribir hasta el final del examen
+/** Tiempo que le queda a un examen guardado: si se cerró con el reloj en marcha (recarga), se descuenta lo transcurrido. */
+const effLeft = (st) => (st.running && st.ts ? Math.max(0, st.left - (Date.now() - Date.parse(st.ts)) / 1000) : st.left);
 const withRecs = (it) => ({ ...it, recordings: liveRecs.get(it.task) || [] });
 
 async function mock(examId) {
   const exam = await loadExam(examId);
   const h = await health();
   const saved = loadMock(examId);
-  const resumeLabel = saved && (saved.idx >= ORDER.length ? "ver resultados y correcciones pendientes" : `vas por ${MOD_NAME[ORDER[saved.idx]]} · quedan ${fmtTime(saved.left)}`);
+  const resumeLabel = saved && (saved.idx >= ORDER.length ? "ver resultados y correcciones pendientes" : `vas por ${MOD_NAME[ORDER[saved.idx]]} · quedan ${fmtTime(effLeft(saved))}`);
   $("#app").innerHTML = `<div class="wrap stack" style="max-width:780px">
     <div class="topbar"><a class="brand" href="#/"><span class="brand-mark">ISE</span>${esc(exam.title)}</a></div>
     ${saved ? `<div class="card stack"><b>Tienes este examen a medias (${saved.mode === "study" ? "modo estudio" : "modo real"})</b><span class="muted">${esc(resumeLabel)}</span>
@@ -535,11 +543,11 @@ async function mock(examId) {
   $("#restart")?.addEventListener("click", () => { $("#newbox").classList.remove("hidden"); $("#resume").closest(".card").classList.add("hidden"); });
   const choice = await new Promise((res) => { $("#go").onclick = () => res("new"); $("#resume")?.addEventListener("click", () => res("resume")); });
   let st;
-  if (choice === "resume") st = saved;
+  if (choice === "resume") { st = saved; st.left = effLeft(st); st.running = false; }
   else {
     store.set("candidate", $("#cand").value.trim() || "Candidate");
     st = { examId, mode: $("input[name=mode]:checked").value, left: 105 * 60, idx: 0, autos: {}, graded: [], pending: [], startedAt: new Date().toISOString() };
-    liveRecs.clear();
+    liveRecs.clear(); liveSpeaking = null;
     saveMock(st);
   }
   if (st.idx >= ORDER.length) return mockFinal(exam, st);
@@ -550,12 +558,38 @@ async function mock(examId) {
     onExpire: () => toast("⏱ Time is up", 5000),
   });
   const here = () => location.hash === `#/mock/${examId}`;
+  let ui = null, active = null, finished = false;
+  const curLeft = () => (clock.paused != null ? clock.paused : clock.left());
+  /** Guarda el tiempo restante y las respuestas en curso. running = el reloj sigue corriendo (se descontará al retomar). */
+  const persist = (running = clock.paused == null && !clock.stopped) => {
+    if (finished) return;
+    st.left = clock.expired ? 0 : curLeft();
+    st.running = running && !clock.expired;
+    st.cur = active && ui?.tracked ? { module: active, answers: ui.tracked } : null;
+    saveMock(st);
+  };
+  const timer = setInterval(() => persist(), 5000);
+  const onHide = () => persist();
+  const stopSaving = () => { finished = true; clearInterval(timer); window.removeEventListener("pagehide", onHide); window.removeEventListener("hashchange", leave); };
+  // Al salir de la ruta se pausa el reloj (nada de avisos de tiempo en otra página) y se guarda el estado exacto.
+  function leaveNow() {
+    if (finished) return;
+    clock.pause();
+    persist(false);
+    stopSaving();
+    clock.stop();
+  }
+  function leave() { if (!here()) leaveNow(); }
+  window.addEventListener("pagehide", onHide);
+  window.addEventListener("hashchange", leave);
   const quit = () => { clock.stop(); stopAudio(); location.hash = "#/"; };
   try {
     while (st.idx < ORDER.length) {
       const m = ORDER[st.idx];
       if (m === "writing" && clock.left() < 40 * 60) toast("⚠ You are starting Writing with less than 40 minutes remaining", 5000);
-      const ui = chrome(MOD_NAME[m], { clock, practice: false, pausable: st.mode === "study", onQuit: quit });
+      const restore = st.cur?.module === m ? st.cur.answers : null;
+      ui = chrome(MOD_NAME[m], { clock, practice: false, pausable: st.mode === "study", onQuit: quit, restore });
+      active = m;
       let r;
       try {
         if (m === "levelling") r = await runLevelling(exam, ui);
@@ -563,22 +597,28 @@ async function mock(examId) {
         else if (m === "listening") r = await runListening(exam, ui);
         else if (m === "reading") r = await runReading(exam, ui, null, { gloss: st.mode === "study" });
         else r = await runWriting(exam, ui, null, { cheat: st.mode === "study" });
-      } catch (e) { if (!(e instanceof TimeUp)) throw e; r = null; }
+      } catch (e) {
+        if (e instanceof Aborted) { leaveNow(); return; } // se ejecuta antes que el listener `leave`: guarda aquí el estado exacto
+        if (!(e instanceof TimeUp)) throw e;
+        r = null;
+      }
       if (!here()) return;
       clock.pause();
+      active = null; st.cur = null;
       st.left = clock.expired ? 0 : clock.left();
+      st.running = false;
       if (r) await finishModule(exam, st, m, r);
+      if (!here()) return;
       st.idx++;
       if (clock.expired) st.idx = ORDER.length;
-      saveMock(st);
-      if (!here()) return;
+      persist(false);
       if (st.mode === "study" && r) {
         const go = await moduleResultScreen(exam, st, m, clock);
         if (go === "exit") { clock.stop(); toast("Progreso guardado. Continúa desde la portada.", 4000); location.hash = "#/"; return; }
       }
       clock.resume();
     }
-  } finally { clock.stop(); }
+  } finally { stopSaving(); clock.stop(); }
   if (here()) return mockFinal(exam, st);
 }
 
@@ -589,6 +629,7 @@ async function finishModule(exam, st, m, r) {
     await saveAuto(exam, r);
     return;
   }
+  if (m === "speaking" && st.mode !== "study") { liveSpeaking = r; return; } // modo real: se transcribe todo al final, en mockFinal
   const items = m === "speaking" ? (await speakingItems(exam, r, { silentNoServer: true })) || [] : writingItems(exam, r);
   for (const it of items) if (it.recordings) liveRecs.set(it.task, it.recordings);
   if (!items.length) return;
@@ -635,6 +676,15 @@ async function moduleResultScreen(exam, st, m, clock) {
 /** Final del examen: corrige lo pendiente, muestra notas y guarda el intento. */
 async function mockFinal(exam, st, { regrade = true } = {}) {
   const h = await health();
+  if (regrade && liveSpeaking) {
+    const r = liveSpeaking;
+    liveSpeaking = null;
+    $("#app").innerHTML = `<div class="marking"><div class="box"><div class="spinner"></div><h2>Test finished</h2><p>Submitting your responses…</p></div></div>`;
+    const items = (await speakingItems(exam, r, { silentNoServer: true })) || [];
+    for (const it of items) if (it.recordings) liveRecs.set(it.task, it.recordings);
+    st.pending.push(...items.map(stripItem));
+    saveMock(st);
+  }
   if (regrade && st.pending.length && h.local) {
     $("#app").innerHTML = `<div class="marking"><div class="box"><div class="spinner"></div><h2>Test finished</h2><p>Submitting your responses…</p></div></div>`;
     await sleep(800);
