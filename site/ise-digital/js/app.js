@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612042238";
-import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612042238";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612042238";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612042238";
-import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612042238";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612042238";
-import { progressMap } from "./map.js?v=202612042238";
-import { statsHTML } from "./stats.js?v=202612042238";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612042238";
-import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612042238";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612042247";
+import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612042247";
+import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612042247";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612042247";
+import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612042247";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612042247";
+import { progressMap } from "./map.js?v=202612042247";
+import { statsHTML } from "./stats.js?v=202612042247";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612042247";
+import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612042247";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -340,7 +340,7 @@ async function practice(examId, module, part) {
       const r = await runSpeaking(exam, ui, part || null, { practice: true });
       if (gone()) return;
       const items = await speakingItems(exam, r);
-      if (!items) return;
+      if (!items || gone()) return;
       if (items.length === 1) return gradeAndShow({ ...items[0], examId: exam.id, backHref: back });
       return gradeBundle(exam, items, { back });
     }
@@ -491,7 +491,9 @@ function gradedSections(list, { openFirst = true } = {}) {
 
 /** Práctica de un módulo entero de Writing/Speaking: corrige todo y muestra notas. */
 async function gradeBundle(exam, items, { back }) {
+  const here = location.hash;
   const { ok, failed } = await gradeNow(exam, items, "Your responses are being marked");
+  if (location.hash !== here) return; // ya guardado en el Historial por gradeNow
   $("#app").innerHTML = `<div class="wrap stack">
     <div class="topbar"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Corrección</a><div class="top-actions"><a class="btn small ghost" href="#/history">Historial</a><a class="btn small" href="${back}">Inicio</a></div></div>
     <h1>${esc(exam.title)}</h1>

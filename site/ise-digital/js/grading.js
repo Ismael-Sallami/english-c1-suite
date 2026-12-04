@@ -1,7 +1,7 @@
 // Corrección de Writing y Speaking con Antigravity (agy · Gemini Hydrogen) a través del servidor local.
 // Pantalla "Your response is being marked…" + página de corrección.
 
-import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612042238";
+import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612042247";
 
 const TASK_LABEL = {
   "writing-t1": "Writing · Task 1 · Written online communication",
@@ -165,6 +165,7 @@ export function noServerHTML() {
 
 /** Corrige una tarea suelta (modo práctica): pantalla de carga + informe + guardado en historial. */
 export async function gradeAndShow({ task, context, response, examId, recordings = [], copyWarnings = [], backHref = "#/" }) {
+  const here = location.hash;
   let jobId;
   try { jobId = await startGrade(task, context, response); }
   catch (e) {
@@ -174,6 +175,12 @@ export async function gradeAndShow({ task, context, response, examId, recordings
     return;
   }
   const [res] = await markingScreen([{ task, jobId }]);
+  // Si te fuiste a otra página mientras corregía, se guarda en el Historial pero no se pinta encima.
+  if (location.hash !== here) {
+    const r = res.result;
+    if (r) await saveAttempt({ kind: "graded", task, examId, score: Math.round(r.estimatedScore || 0), cefr: r.overallCefr, response, result: r, jobId, elapsed: res.elapsed });
+    return;
+  }
   await renderResultPage(task, res, { response, recordings, copyWarnings, backHref, examId, context, jobId });
 }
 
