@@ -1,6 +1,6 @@
 // Chuleta de Writing: plantillas esquemáticas para Task 1 (online communication) y Task 2 (essay / report from sources).
 
-import { $, $$, esc } from "./util.js?v=202612041820";
+import { $, $$, esc } from "./util.js?v=202612041926";
 
 // Cada bloque: paso, qué hacer, opciones (elige 1) y el hueco propio.
 const T1 = {
@@ -178,6 +178,16 @@ const SPEAK = {
   ] },
 };
 
+// Top 5: lo mínimo que hay que llevar aprendido de memoria (queda poco para el examen).
+const TOP_SP = [
+  ["Comodín (cualquier tarea)", "That's a tricky one. Off the top of my head, I'd say…", "Es difícil. Así de primeras, diría que…"],
+  ["Task 1", "I'd say that, on the whole, … The main reason is that… For instance, in my case…", "Diría que, en general, … La razón principal es que… Por ejemplo, en mi caso…"],
+  ["Task 2", "Let me start with… Moving on to… So, the bottom line is that…", "Empezaré por… Pasando a… En definitiva, …"],
+  ["Task 3", "I see your point, but… What if we…? That might work, provided that…", "Entiendo lo que dices, pero… ¿Y si…? Eso podría funcionar, siempre que…"],
+  ["Task 4", "According to the first speaker, … whereas the second… As for me, I'm inclined to agree with…", "Según el primer hablante, … mientras que el segundo… En mi caso, tiendo a estar de acuerdo con…"],
+];
+const topHTML = (title, rows) => `<section class="card cs-sec cs-top"><h3>⭐ ${esc(title)}</h3><p class="small muted">Apréndete estas 5 de memoria primero. El resto, solo si te sobra tiempo.</p><table class="cs-table cs-tr">${rows.map(([k, en, es]) => `<tr><th>${esc(k)}</th><td class="en"><b>${esc(en)}</b></td><td class="es muted">${esc(es)}</td></tr>`).join("")}</table></section>`;
+
 function speakSec(k) {
   const s = SPEAK[k];
   return `<section class="card flat cs-sec"><h3>${esc(s.title)}</h3><p class="small muted">${esc(s.tip)}</p>
@@ -186,7 +196,7 @@ function speakSec(k) {
 const CONTR = `<section class="card flat cs-sec"><h3>¿Contracciones al hablar?</h3><p>Sí: <b>I'm, it's, don't, I'd, we'll</b> es lo natural hablando y suena más fluido. No contraer no es un error, pero suena rígido o enfático. Úsalo a propósito para enfatizar: "I <b>do not</b> agree".</p></section>`;
 
 // which = "t1".."t4": tarea actual + comodines + extra C1 (panel lateral del speaking en práctica).
-export function speakCheatHTML(which) { return speakSec(which) + speakSec("any") + speakSec("c1"); }
+export function speakCheatHTML(which) { return topHTML("Top 5 para el examen", TOP_SP) + speakSec(which) + speakSec("any") + speakSec("c1"); }
 
 export function speakCheatPage() {
   const tabs = ["t1", "t2", "t3", "t4", "any", "c1", "all"];
@@ -194,6 +204,7 @@ export function speakCheatPage() {
   $("#app").innerHTML = `<div class="wrap stack cheat">
     <div class="topbar no-print"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Chuleta Speaking</a><div class="top-actions"><a class="btn small" href="#/cheat">Chuleta Writing</a><a class="btn small" href="#/cheat/mejoras">Mejoras C1</a><button class="btn small" id="print">🖨 Imprimir</button><a class="btn small" href="#/">Volver</a></div></div>
     <section class="hero"><h1>Chuleta de Speaking</h1><p>Frases para arrancar cada parte; el contenido lo pones tú. Elige 1–2 por bloque y practícalas en voz alta hasta que salgan solas.</p></section>
+    ${topHTML("Top 5 para el examen", TOP_SP)}
     <div class="tabs no-print">${tabs.map((k, i) => `<button class="tab ${i ? "" : "active"}" data-k="${k}">${lab[k]}</button>`).join("")}</div>
     ${tabs.slice(0, -1).map((k, i) => `<div id="sp-${k}" class="${i ? "hidden" : ""}">${speakSec(k)}</div>`).join("")}
     ${CONTR}</div>`;
@@ -240,10 +251,20 @@ const UPG = [
   ["Not only this, also that", "Not only does it [verb], but it also [verb].", "No solo [hace algo], sino que también...", "T2 · T4"],
 ];
 
+// Top 5 mejoras: cubren las 4 tareas y son las que más impresionan con menos esfuerzo.
+const TOP_UPG = [
+  ["Comodín", "That's a tricky one. Off the top of my head, I'd say...", "Buena pregunta. Así de primeras, diría que..."],
+  ["T2 · T4", "Not only does it [verb], but it also [verb].", "No solo [hace algo], sino que también..."],
+  ["T3", "Much as I appreciate [A], I'd argue that...", "Por mucho que valore [A], diría que..."],
+  ["T4", "Whereas [A] stressed [X], [B] raised concerns about [Y].", "Mientras [A] hizo hincapié en [X], [B] mostró preocupación por [Y]."],
+  ["T2 · T4", "It remains to be seen whether...", "Queda por ver si..."],
+];
+
 export function upgradesPage() {
   $("#app").innerHTML = `<div class="wrap stack cheat">
     <div class="topbar no-print"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Mejoras Speaking</a><div class="top-actions"><a class="btn small" href="#/cheat/speaking">Chuleta Speaking</a><button class="btn small" id="print">🖨 Imprimir</button><a class="btn small" href="#/">Volver</a></div></div>
     <section class="hero"><h1>De B2 a C1/C2: 33 mejoras</h1><p>Cambia el hábito B2 (izquierda) por la expresión C1/C2. Practícalas una a una en voz alta con un ejemplo tuyo hasta que salgan solas; no metas más de 2–3 por tarea.</p></section>
+    ${topHTML("Top 5 mejoras (apréndete estas primero)", TOP_UPG)}
     <div class="tabs no-print" id="upg-f">${["Todas", "T1", "T2", "T3", "T4"].map((k, i) => `<button class="tab ${i ? "" : "active"}" data-k="${k}">${k}</button>`).join("")}
       <label class="small" style="margin-left:auto;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="upg-hide"> Practicar: tapar la mejora (clic para ver)</label></div>
     <section class="card flat cs-sec"><table class="cs-table cs-upg">

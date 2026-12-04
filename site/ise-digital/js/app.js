@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612041820";
-import { fingerprint, chrome, Clock, TimeUp, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612041820";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612041820";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612041820";
-import { stopAudio, audioDuration } from "./audio.js?v=202612041820";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612041820";
-import { progressMap } from "./map.js?v=202612041820";
-import { statsHTML } from "./stats.js?v=202612041820";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612041820";
-import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612041820";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612041926";
+import { fingerprint, chrome, Clock, TimeUp, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612041926";
+import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612041926";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612041926";
+import { stopAudio, audioDuration } from "./audio.js?v=202612041926";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612041926";
+import { progressMap } from "./map.js?v=202612041926";
+import { statsHTML } from "./stats.js?v=202612041926";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612041926";
+import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612041926";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [

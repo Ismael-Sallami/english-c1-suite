@@ -401,3 +401,6 @@ label.check input { width: 18px; height: 18px; accent-color: var(--tr-purple-2);
 .cs-upg.quiz td.en:not(.shown) b { color: transparent; text-shadow: 0 0 9px var(--ink); cursor: pointer; user-select: none; }
 .cs-upg td.en { transition: filter .15s; }
 @media print { .cs-upg.quiz td.en b { color: inherit !important; text-shadow: none !important; } }
+.cs-top { border: 2px solid #e0b100; background: #fffbea; }
+.cs-top th { white-space: nowrap; color: #7a5d00; }
+@media (prefers-color-scheme: dark) { .cs-top { background: #2b2610; } .cs-top th { color: #f0c94a; } }
