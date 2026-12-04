@@ -60,11 +60,11 @@ export async function markingScreen(jobs, title = "Your response is being marked
   app.innerHTML = `<div class="marking"><div class="box">
     <div class="spinner"></div>
     <h2>${esc(title)}…</h2>
-    <p style="opacity:.85">A Trinity-trained examiner model (Antigravity · Gemini Hydrogen) is applying the official ISE Digital rating scale.</p>
+    <p style="opacity:.85">A trained examiner is applying the official ISE Digital rating scale. El corrector se selecciona automáticamente según la cuota disponible.</p>
     <div class="steps">${STEPS.map((s, i) => `<div data-i="${i}">${esc(s)}</div>`).join("")}</div>
     <div class="elapsed">00:00</div>
     <p class="small" style="opacity:.7;margin-top:10px" id="mk-count">${jobs.length > 1 ? `0 de ${jobs.length} tareas corregidas · se corrigen de una en una` : "Suele tardar entre 1 y 2 min."}</p>
-    <details class="live" ${open ? "open" : ""}><summary>Ver qué está haciendo Antigravity</summary><div id="live-body"></div></details>
+    <details class="live" ${open ? "open" : ""}><summary>Ver qué está haciendo el corrector</summary><div id="live-body"></div></details>
   </div></div>`;
   $("details.live", app).addEventListener("toggle", (e) => store.set("liveOpen", e.target.open));
   const stepEls = [...app.querySelectorAll(".steps div")];

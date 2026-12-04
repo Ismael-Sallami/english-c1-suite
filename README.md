@@ -45,3 +45,14 @@ python3 -m http.server 8080 -d site
 - Todo corre con límites de CPU/RAM (2 núcleos, 3 GB) para no congelar el equipo.
 - En GitHub Pages el simulador funciona igual salvo la corrección de Writing/Speaking, que avisa de que requiere el servidor local.
 - Formato del contenido: `docs/DATA_SCHEMA.md`.
+
+### Corrector de reserva
+
+Al iniciar una corrección, `server/server.py` consulta la cuota semanal restante de Antigravity y mantiene `agy:gemini-4-hydrogen-high` cuando queda al menos el umbral configurado. Si baja del umbral o Antigravity falla por cuota, usa primero GitHub Copilot CLI y, si falla, Claude con Haiku. Todas las opciones reciben el mismo `build_prompt(task)` y los mismos `rubric.txt`, `task.json` y `response.txt` del trabajo.
+
+- `ISE_GRADER=auto` selecciona automáticamente Antigravity o reserva (predeterminado); `agy`, `copilot` o `haiku` fuerzan un corrector.
+- `ISE_AGY_MIN_PCT` fija el umbral de cuota semanal para seguir usando Antigravity (predeterminado: `10`).
+
+La calibración ya está aplicada en el prompt y en los ficheros del job, con las muestras oficiales de Trinity. No añadas instrucciones de severidad nuevas ni cambies el esquema de resultado. Para recalibrar, modifica únicamente las fuentes calibradas y el prompt compartido, y verifica la equivalencia contra las mismas muestras oficiales; el corrector de reserva debe seguir recibiendo exactamente el mismo contenido.
+
+Con Copilot, la nota bruta se pasa a la escala de agy antes de guardarla (`COPILOT_TO_AGY` en `server/server.py`, medida recorrigiendo 10 tareas ya corregidas por agy): writing +7 puntos, speaking `0,665·nota + 47,4`. La nota original queda en `graderRawScore`. Haiku no está medido y se usa sin ajuste.

@@ -44,6 +44,10 @@ AGY = os.environ.get("AGY_BIN") or shutil.which("agy") or str(Path.home() / ".lo
 GRADE_TIMEOUT = int(os.environ.get("ISE_GRADE_TIMEOUT", "600"))
 WHISPER_MODEL = os.environ.get("ISE_WHISPER_MODEL", "small.en")
 WHISPER_DEVICE = os.environ.get("ISE_WHISPER_DEVICE", "cpu")  # "cuda" solo si hay CUDA 12 y VRAM libre
+ISE_GRADER = os.environ.get("ISE_GRADER", "auto").strip().lower()
+ISE_AGY_MIN_PCT = int(os.environ.get("ISE_AGY_MIN_PCT", "10"))
+COPILOT = os.environ.get("COPILOT_BIN") or shutil.which("copilot") or "copilot"
+CLAUDE = os.environ.get("CLAUDE_BIN") or shutil.which("claude") or "claude"
 
 # Rúbrica oficial completa (single-column, Trinity 2025) por tarea.
 TASK_RUBRIC = {
@@ -185,7 +189,165 @@ def extract_json(text: str):
             return json.loads(text[start:end + 1])
         except Exception:
             return None
-    return None
+
+
+def extract_grade(text: str):
+    """Como extract_json, pero tolera texto con llaves alrededor: devuelve el último objeto con 'criteria'."""
+    result = extract_json(text)
+    if isinstance(result, dict) and "criteria" in result:
+        return result
+    decoder = json.JSONDecoder()
+    found = None
+    for i, ch in enumerate(text or ""):
+        if ch != "{":
+            continue
+        try:
+            obj, _ = decoder.raw_decode(text, i)
+        except ValueError:
+            continue
+        if isinstance(obj, dict) and "criteria" in obj:
+            found = obj
+    return found
+
+
+def agy_remaining_pct() -> float | None:
+    usage_script = Path.home() / ".claude-empresa" / "skills" / "orquestar-agentes" / "scripts" / "usage.sh"
+    try:
+        proc = subprocess.run(
+            ["bash", str(usage_script), "--json"],
+            capture_output=True,
+            text=True,
+            timeout=120,
+            check=False,
+        )
+        if proc.returncode != 0:
+            return None
+        data = json.loads(proc.stdout)
+        value = data["agy"]["gemini-weekly"]["remaining_pct"]
+        return float(value)
+    except Exception:
+        return None
+
+
+def pick_grader() -> str:
+    """Elige el corrector al empezar cada trabajo."""
+    if ISE_GRADER in {"agy", "copilot", "haiku"}:
+        return ISE_GRADER
+    remaining = agy_remaining_pct()
+    if remaining is None or remaining >= ISE_AGY_MIN_PCT:
+        # Cuota desconocida: se intenta agy y, si agota cuota, salta a la reserva.
+        return "agy"
+    if shutil.which(COPILOT):
+        return "copilot"
+    if shutil.which(CLAUDE):
+        return "haiku"
+    return "agy"
+
+
+# Equivalencia Copilot -> agy, medida el 4-dic-2026 recorrigiendo con Copilot 10 tareas ya corregidas por agy.
+# Copilot es más severo: writing ~7 puntos menos (desplazamiento; error medio restante ~6,5);
+# speaking 12-25 menos, más cuanto más baja la nota (recta; error medio restante ~3,6).
+# Se aplica a la nota bruta; después la web aplica la calibración de siempre (util.js) igual que con agy.
+COPILOT_TO_AGY = {"writing": (1.0, 7.3), "speaking": (0.665, 47.4)}
+
+
+def cefr_from_score(score: float) -> str:
+    for limit, level in ((130, "C2"), (105, "C1"), (80, "B2"), (55, "B1"), (30, "A2")):
+        if score >= limit:
+            return level
+    return "A1"
+
+
+def align_to_agy(task: str, grader: str, result: dict) -> dict:
+    """Pasa la nota del corrector de reserva a la escala de agy (solo Copilot está medido)."""
+    family = "speaking" if task.startswith("speaking") else "writing"
+    raw = result.get("estimatedScore")
+    if grader != "copilot" or not isinstance(raw, (int, float)):
+        return result
+    a, b = COPILOT_TO_AGY[family]
+    score = round(min(150, max(0, a * raw + b)))
+    result["graderRawScore"] = raw
+    result["graderRawCefr"] = result.get("overallCefr")
+    result["estimatedScore"] = score
+    result["overallCefr"] = cefr_from_score(score)
+    return result
+
+
+def reserve_prompt(task: str) -> str:
+    prompt = build_prompt(task)
+    return prompt + "\n\nReturn exactly this JSON object shape:\n" + json.dumps(GRADE_SCHEMA, ensure_ascii=False)
+
+
+def scope_wrap(memory: str) -> list[str]:
+    if shutil.which("systemd-run"):
+        return ["systemd-run", "--user", "--scope", "--quiet", "-p", f"MemoryMax={memory}", "nice", "-n", "10"]
+    return ["nice", "-n", "10"]
+
+
+def run_copilot(prompt: str, job_dir: Path) -> dict:
+    cmd = scope_wrap("1500M") + [
+        COPILOT, "-p", prompt, "--model", "auto", "--no-ask-user", "--no-color",
+        "--max-ai-credits", "30", "--allow-tool", "read",
+    ]
+    proc = subprocess.run(cmd, cwd=job_dir, capture_output=True, text=True, timeout=GRADE_TIMEOUT)
+    (job_dir / "stderr.log").write_text(proc.stderr)
+    (job_dir / "stdout.log").write_text(proc.stdout)
+    if proc.returncode != 0:
+        raise RuntimeError(f"copilot no pudo completar la corrección (rc={proc.returncode}). {proc.stderr.strip()[-600:]}")
+    result = extract_grade(proc.stdout)
+    if not isinstance(result, dict) or "criteria" not in result:
+        raise RuntimeError("copilot no devolvió una corrección válida. " + proc.stdout.strip()[-600:])
+    return result
+
+
+def run_haiku(prompt: str, job_dir: Path) -> dict:
+    cmd = scope_wrap("1500M") + [
+        CLAUDE, "-p", prompt, "--model", "haiku", "--output-format", "json",
+        "--permission-mode", "default", "--allowedTools", "Read",
+    ]
+    env = os.environ.copy()
+    env["CLAUDE_CONFIG_DIR"] = str(Path.home() / ".claude-empresa")
+    proc = subprocess.run(cmd, cwd=job_dir, capture_output=True, text=True, timeout=GRADE_TIMEOUT, env=env)
+    (job_dir / "stderr.log").write_text(proc.stderr)
+    if proc.returncode != 0:
+        raise RuntimeError(f"claude con Haiku no pudo completar la corrección (rc={proc.returncode}). {proc.stderr.strip()[-600:]}")
+    try:
+        envelope = json.loads(proc.stdout)
+    except Exception:
+        raise RuntimeError("claude con Haiku no devolvió JSON válido. " + proc.stdout.strip()[-600:])
+    result = extract_grade(envelope.get("result") or "")
+    if not isinstance(result, dict) or "criteria" not in result:
+        raise RuntimeError("claude con Haiku no devolvió una corrección válida.")
+    return result
+
+
+def run_reserve(job_id: str, task: str, job_dir: Path, t0: float, first: str = "copilot") -> bool:
+    prompt = reserve_prompt(task)
+    if first == "haiku" or ISE_GRADER == "haiku":
+        candidates = ["haiku"]
+    elif ISE_GRADER == "copilot":
+        candidates = ["copilot"]
+    elif first == "copilot" or ISE_GRADER == "auto":
+        candidates = ["copilot", "haiku"]
+    else:
+        candidates = [first]
+
+    errors = []
+    for grader in candidates:
+        try:
+            append_log(job_id, f"Usando corrector de reserva: {grader}")
+            result = run_copilot(prompt, job_dir) if grader == "copilot" else run_haiku(prompt, job_dir)
+            result = align_to_agy(task, grader, result)
+            elapsed = round(time.time() - t0, 1)
+            model = "copilot:auto" if grader == "copilot" else "haiku"
+            append_log(job_id, f"Corrección lista en {elapsed} s")
+            update_job(job_id, status="done", result=result, elapsed=elapsed, model=model)
+            return True
+        except Exception as exc:
+            errors.append(f"{grader}: {exc}")
+            append_log(job_id, f"El corrector de reserva {grader} falló; probando el siguiente")
+    update_job(job_id, status="error", error="; ".join(errors))
+    return False
 
 
 def run_grade(job_id: str, payload: dict) -> None:
@@ -197,6 +359,18 @@ def run_grade(job_id: str, payload: dict) -> None:
     (job_dir / "response.txt").write_text(payload.get("response", ""))
     schema_path = job_dir / "schema.json"
     schema_path.write_text(json.dumps(GRADE_SCHEMA))
+
+    chosen = pick_grader()
+    if chosen != "agy":
+        update_job(job_id, status="queued", log=[log_line("En cola: esperando a que termine la corrección anterior")])
+        GRADE_SLOT.acquire()
+        update_job(job_id, status="running", log=[log_line(f"Lanzando corrector de reserva ({chosen})")], live="")
+        t0 = time.time()
+        try:
+            run_reserve(job_id, task, job_dir, t0, first=chosen)
+        finally:
+            GRADE_SLOT.release()
+        return
 
     # agy va en su propio scope de systemd (fuera del límite del servidor) y con prioridad baja.
     wrap = ["systemd-run", "--user", "--scope", "--quiet", "-p", f"MemoryMax={AGY_MEM}", "nice", "-n", "10"] \
@@ -258,12 +432,16 @@ def run_grade(job_id: str, payload: dict) -> None:
             raise RuntimeError(f"agy no devolvió una corrección válida (rc={proc.returncode}). {err}")
         elapsed = round(time.time() - t0, 1)
         append_log(job_id, f"Corrección lista en {elapsed} s")
-        update_job(job_id, status="done", result=result, elapsed=elapsed, model=MODEL)
+        update_job(job_id, status="done", result=result, elapsed=elapsed, model=f"agy:{MODEL}")
     except Exception as exc:  # noqa: BLE001
         if proc and proc.poll() is None:
             proc.kill()
+        quota_error = "cuota de antigravity agotada" in str(exc).lower() or "resource_exhausted" in str(exc).lower()
+        if quota_error and ISE_GRADER != "agy":
+            append_log(job_id, "Antigravity agotó la cuota: cambiando al corrector de reserva")
+            run_reserve(job_id, task, job_dir, t0, first="copilot")
         # Una respuesta mal formada de agy suele ser puntual: se reintenta una vez sola.
-        if "no devolvió una corrección válida" in str(exc) and not payload.get("_retried"):
+        elif "no devolvió una corrección válida" in str(exc) and not payload.get("_retried"):
             retry = True
         else:
             update_job(job_id, status="error", error=str(exc))
