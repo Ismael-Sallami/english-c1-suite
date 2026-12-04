@@ -210,9 +210,6 @@ def extract_grade(text: str):
     return found
 
 
-_QUOTA_CACHE: dict = {}
-
-
 def headless_env() -> dict:
     """Entorno sin pantalla ni navegador: si la sesión de agy caduca, no abre ventanas de inicio de sesión."""
     env = os.environ.copy()
@@ -222,11 +219,23 @@ def headless_env() -> dict:
     return env
 
 
+QUOTA_FILE = DATA_DIR / "agy_quota.json"
+
+
 def agy_remaining_pct() -> float | None:
-    """Cuota semanal restante de agy (%). None si no se puede leer (p. ej. sesión caducada). Caché de 10 min."""
-    ttl = 600 if _QUOTA_CACHE.get("v") is not None else 1800  # si falla, no reintentar en 30 min
-    if time.time() - _QUOTA_CACHE.get("t", 0) < ttl:
-        return _QUOTA_CACHE.get("v")
+    """Cuota semanal restante de agy (%), o None si no se puede leer (p. ej. sesión caducada).
+
+    Consultarla con la sesión caducada abre un inicio de sesión de Google (por la extensión de Chrome
+    de agy), así que el resultado se guarda en disco: éxito 10 min, fallo 6 h (aunque se reinicie el
+    servidor). Para volver a probar antes, borra server/data/agy_quota.json.
+    """
+    try:
+        cached = json.loads(QUOTA_FILE.read_text())
+        ttl = 600 if cached.get("v") is not None else 6 * 3600
+        if time.time() - cached.get("t", 0) < ttl:
+            return cached.get("v")
+    except Exception:
+        pass
     usage_script = Path.home() / ".claude-empresa" / "skills" / "orquestar-agentes" / "scripts" / "usage.sh"
     value = None
     try:
@@ -236,8 +245,15 @@ def agy_remaining_pct() -> float | None:
         value = float(data["agy"]["gemini-weekly"]["remaining_pct"])
     except Exception:
         value = None
-    _QUOTA_CACHE.update(t=time.time(), v=value)
+    remember_quota(value)
     return value
+
+
+def remember_quota(value: float | None) -> None:
+    try:
+        QUOTA_FILE.write_text(json.dumps({"t": time.time(), "v": value}))
+    except Exception:
+        pass
 
 
 def pick_grader() -> str:
@@ -453,7 +469,7 @@ def run_grade(job_id: str, payload: dict) -> None:
         quota_error = "cuota de antigravity agotada" in low or "resource_exhausted" in low
         auth_error = "authentication" in low or "oauth" in low
         if (quota_error or auth_error) and ISE_GRADER != "agy":
-            _QUOTA_CACHE.update(t=time.time(), v=None)
+            remember_quota(None)
             append_log(job_id, "Antigravity sin cuota o con la sesión caducada: cambiando al corrector de reserva")
             run_reserve(job_id, task, job_dir, t0, first="copilot")
         # Una respuesta mal formada de agy suele ser puntual: se reintenta una vez sola.
