@@ -5,14 +5,15 @@
   "levelling": [
     {
       "type": "synonym",
-      "prompt": "reluctant",
+      "prompt": "afraid",
       "options": [
-        "eager",
-        "unwilling",
-        "anxious",
-        "exhausted"
+        "brave",
+        "frightened",
+        "cheerful",
+        "tidy"
       ],
-      "answer": 1
+      "answer": 1,
+      "cefr": "B1"
     },
     {
       "type": "complete",
@@ -23,7 +24,8 @@
         "would know",
         "have known"
       ],
-      "answer": 1
+      "answer": 1,
+      "cefr": "C1"
     },
     {
       "type": "synonym",
@@ -34,18 +36,20 @@
         "rare",
         "useful"
       ],
-      "answer": 2
+      "answer": 2,
+      "cefr": "B2"
     },
     {
-      "type": "synonym",
-      "prompt": "mitigate",
+      "type": "complete",
+      "prompt": "I wish I ___ more time to prepare for the interview.",
       "options": [
-        "alleviate",
-        "worsen",
-        "postpone",
-        "demonstrate"
+        "have",
+        "had",
+        "will have",
+        "am having"
       ],
-      "answer": 0
+      "answer": 1,
+      "cefr": "B2"
     },
     {
       "type": "complete",
@@ -56,18 +60,20 @@
         "reconsider",
         "reconsidering"
       ],
-      "answer": 2
+      "answer": 2,
+      "cefr": "C1"
     },
     {
       "type": "synonym",
-      "prompt": "ubiquitous",
+      "prompt": "to cope with",
       "options": [
-        "hostile",
-        "ancient",
-        "obscure",
-        "widespread"
+        "to avoid",
+        "to manage",
+        "to describe",
+        "to enjoy"
       ],
-      "answer": 3
+      "answer": 1,
+      "cefr": "B2"
     },
     {
       "type": "synonym",
@@ -78,7 +84,8 @@
         "reliable",
         "hidden"
       ],
-      "answer": 0
+      "answer": 0,
+      "cefr": "C1"
     },
     {
       "type": "complete",
@@ -89,18 +96,20 @@
         "the team did realise",
         "had the team realised"
       ],
-      "answer": 1
+      "answer": 1,
+      "cefr": "C2"
     },
     {
       "type": "synonym",
-      "prompt": "ephemeral",
+      "prompt": "pragmatic",
       "options": [
-        "short-lived",
-        "fragile",
-        "decorative",
-        "harmful"
+        "idealistic",
+        "practical",
+        "hostile",
+        "decorative"
       ],
-      "answer": 0
+      "answer": 1,
+      "cefr": "C1"
     },
     {
       "type": "complete",
@@ -108,10 +117,11 @@
       "options": [
         "which",
         "that its",
-        "of which the",
+        "with its",
         "whose"
       ],
-      "answer": 3
+      "answer": 3,
+      "cefr": "C2"
     },
     {
       "type": "synonym",
@@ -122,29 +132,32 @@
         "ambiguous",
         "hostile"
       ],
-      "answer": 2
+      "answer": 2,
+      "cefr": "C2"
     },
     {
       "type": "complete",
-      "prompt": "By the time she graduates, she ___ four years abroad.",
+      "prompt": "She ___ to London twice last year.",
       "options": [
-        "will spend",
-        "is spending",
-        "will have spent",
-        "would spend"
+        "has gone",
+        "went",
+        "has been",
+        "goes"
       ],
-      "answer": 2
+      "answer": 1,
+      "cefr": "B1"
     },
     {
       "type": "synonym",
-      "prompt": "obdurate",
+      "prompt": "laconic",
       "options": [
-        "obvious",
-        "stubborn",
-        "dutiful",
-        "hesitant"
+        "talkative",
+        "brief",
+        "nervous",
+        "wealthy"
       ],
-      "answer": 1
+      "answer": 1,
+      "cefr": "C2"
     },
     {
       "type": "complete",
@@ -155,18 +168,20 @@
         "writing",
         "to have written"
       ],
-      "answer": 3
+      "answer": 3,
+      "cefr": "C2"
     },
     {
       "type": "complete",
-      "prompt": "I'd rather you ___ anything to the press until we have spoken.",
+      "prompt": "Had the report ___ on time, the board would have approved the budget.",
       "options": [
-        "don't say",
-        "didn't say",
-        "won't say",
-        "not say"
+        "arrived",
+        "arrive",
+        "would arrive",
+        "arriving"
       ],
-      "answer": 1
+      "answer": 0,
+      "cefr": "C1"
     }
   ],
   "speaking": {
@@ -175,25 +190,39 @@
         "Do you prefer to learn new things on your own or together with other people? Why?",
         "Some people believe that everyone should be able to study at university for free. What is your view?",
         "If university were free for everyone, what problems do you think that might cause?"
+      ],
+      "leads": [
+        "First, let me ask you about how you like to learn.",
+        "Thank you. Now, let's discuss a new topic.",
+        "I see."
       ]
     },
     "t2": {
       "followups": [
-        "What would you say is the most important point you made, and why?",
-        "How do you think opinions on this topic might differ between generations?",
-        "If you could change one thing about the topic you have just described, what would it be?"
+        "Thank you, that was interesting. What would you say is the most important point you made, and why?",
+        "That's a good point. How do you think opinions on this topic might differ between generations?",
+        "Thanks for sharing that. If you could change one thing about this topic, what would it be?"
       ]
     },
     "t3": {
       "partner": "your course tutor",
-      "situation": "You are the student representative for your year and have spent two months organising a talk by a well-known guest speaker, to be held next Thursday in the main lecture theatre. Over a hundred students have signed up. You meet your course tutor, who has some news about the event. You must explain how disappointed students will be, and discuss what could be done.",
-      "partnerLine": "Thanks for coming in at such short notice. I'm afraid I have some unwelcome news about next Thursday. The speaker's office has been in touch, and she is no longer able to travel. I know how much work you've put into this, so I wanted to tell you in person.",
-      "newInfo": "There is one possibility. A colleague of hers, a younger researcher, has offered to give the talk in her place, but only on the following Tuesday, when the lecture theatre is free but many students have classes. The department could also stream a recording of the original speaker's talk, but without any live questions. I'll need your recommendation by tomorrow.",
-      "newTask": "React to this new information and tell your tutor which option you would recommend, giving your reasons."
+      "situation": "You are a student representative who has spent two months organising a guest speaker's talk next Thursday, for which over a hundred students have signed up. Your course tutor has some news for you.",
+      "bullets": [
+        "complain politely about the short notice",
+        "suggest a way to keep the event going"
+      ],
+      "partnerLine": "I'm afraid I have some unwelcome news about next Thursday's talk. The speaker can no longer travel.",
+      "newInfo": "A colleague of hers can give the talk on the following Tuesday, when many students have classes. Alternatively, the department could stream a recording of her previous talk, without live questions.",
+      "newTask": "React to this news and recommend one of the options, giving your reasons."
     },
     "t4": {
       "title": "Learning outside the classroom",
+      "lead": "Your friend has been listening to a radio discussion about outdoor learning in primary schools. They want your help to understand it.",
       "instructions": "Listen to two people talking about outdoor learning programmes in primary schools. Summarise the main points: What benefits do they see in this kind of programme? What reservations do they have?",
+      "bullets": [
+        "Summarise what the speakers say about the benefits and the concerns.",
+        "Advise your friend whether this kind of programme should be introduced in their area."
+      ],
       "speakers": [
         {
           "name": "Rosa",
@@ -250,7 +279,7 @@
           "text": "Ha, now that is optimistic. But yes, worth a try. I'd certainly rather see the money spent there than on another leaflet about resilience."
         }
       ],
-      "followup": "Do you think schools should spend more time teaching outside the classroom? Why, or why not?"
+      "followup": "That has set me thinking. How else could schools make learning outdoors more affordable for every child?"
     }
   },
   "listening": [
@@ -451,14 +480,6 @@
         {
           "speaker": "Amara",
           "text": "A partial one. I'd still say fees should come down, but yes, support for living costs is where the damage is being done."
-        },
-        {
-          "speaker": "Marcus",
-          "text": "And I'd add that we should be honest that nobody has a perfect model. Every system trades something off."
-        },
-        {
-          "speaker": "Helen",
-          "text": "On that note, we'll take a short break. When we come back, we'll hear from a mature student who returned to study at forty-five."
         }
       ],
       "questions": [
@@ -729,15 +750,15 @@
       "text": "Every September, a familiar ritual unfolds. Graduates in philosophy or history are cornered at family gatherings by an uncle who wants to know, with the air of a man enquiring about a leaking roof, what exactly they intend to do with it. The question is not entirely unreasonable. Tuition is costly, and the humanities are routinely held up by politicians as evidence of a higher-education sector that has lost touch with the labour market.\n\nYet the data tell a less gloomy story than the rhetoric suggests. Surveys of mid-career earnings show that humanities graduates start behind their engineering counterparts but narrow the gap considerably within fifteen years. It would be tempting to conclude that the humanities are, after all, a sound financial investment. I would resist that conclusion, not because it is false but because it concedes too much. To defend a subject purely in terms of salary is to accept that salary is the proper measure of an education, and once that is granted, the argument is already half lost.\n\nWhat the humanities do offer is harder to put on a spreadsheet. A student who spends three years learning to read a hostile source against the grain or to write a paragraph that someone else will actually finish, acquires habits of thought that no short course in 'critical thinking' can reproduce. These are slow skills, and they mature in ways visible only in retrospect, which is partly why they are so easily undervalued.\n\nNone of this means the humanities are above criticism. Too many departments have been slow to explain what they do, preferring a wounded silence to a clear account. But the remedy for a poorly argued case is a better one, not abandonment. If a society decides it no longer needs people who can interrogate its stories, it will not stop being governed by them; it will merely lose the ability to notice.",
       "questions": [
         {
-          "q": "What is the purpose of the opening paragraph?",
+          "q": "What is the writer's main point?",
           "options": [
-            "To endorse politicians' view",
-            "To mock the relatives",
-            "To raise a criticism",
-            "To show graduates' unease"
+            "Humanities degrees are a sound financial investment",
+            "The humanities should be judged by salary alone",
+            "The humanities are worth defending beyond salary",
+            "Humanities departments should be closed down"
           ],
           "answer": 2,
-          "explanation": "The uncle's question is called 'not entirely unreasonable' and the paragraph ends with the political criticism the article goes on to test. The writer does not endorse it, mock the relatives or focus on feelings."
+          "explanation": "The writer would resist a purely financial defence, because the humanities offer skills 'harder to put on a spreadsheet'. The remedy for weak arguments is 'a better one, not abandonment'."
         },
         {
           "q": "Why does the writer say that the salary argument 'concedes too much'?",
@@ -781,15 +802,15 @@
       "text": "Last spring I enrolled on an evening course in data analysis. I am fifty-two, I run a small bookbinding workshop, and the last time I sat in a classroom my chief concern was whether anyone had noticed my trainers. I should say at the outset that I did not do this out of any grand conviction about 'lifelong learning'. The truth is more mundane: my supplier switched to an online ordering system I couldn't make sense of, and I was tired of asking my nephew for help.\n\nWhat I hadn't anticipated was how humbling the first weeks would be. My classmates, mostly in their twenties, absorbed in a few minutes what took me an hour. I found myself doing something I hadn't done in decades: admitting, out loud, that I didn't understand. And, curiously, nothing terrible happened. The tutor, a patient woman called Ines, simply explained it again, differently. It struck me that I had spent thirty years in a trade where I was the one with the answers, and I had quietly lost the habit of being a beginner.\n\nThere are, of course, practical obstacles that no amount of enthusiasm can wish away. The course ran on two evenings a week, so my workshop closed early. Fees were reduced for people over fifty, but only thanks to a regional scheme which, I later discovered, is under threat from budget cuts. Several people in my class were there only because their employer had paid; I doubt many would have come otherwise. If lifelong learning is to mean anything, it can't depend on whether you happen to work somewhere generous or live somewhere with a scheme.\n\nWould I recommend it? Yes, with a caveat. The new skills are useful, but they are not the point. What I've gained is a looser relationship with my own ignorance, and a sense that the person I was at forty need not be the final draft.",
       "questions": [
         {
-          "q": "Why did the writer sign up for the course?",
+          "q": "What is the main purpose of the blog post?",
           "options": [
-            "To follow a lifelong ideal",
-            "To use a new system",
-            "To please his supplier",
-            "To impress his nephew"
+            "To explain why adults should retrain for new careers",
+            "To reflect on what returning to study taught him",
+            "To criticise regional fee schemes for older learners",
+            "To warn employers about online ordering systems"
           ],
           "answer": 1,
-          "explanation": "He says it was not out of conviction about lifelong learning: his supplier switched to an online ordering system he could not use. The supplier did not ask him to attend."
+          "explanation": "The writer reflects on his experience as a mature student: the humbling first weeks, the habit of being a beginner he had lost, and who can afford to learn. He says he did not start the course out of conviction, and he does not focus on careers or employers."
         },
         {
           "q": "What does the writer suggest by 'nothing terrible happened'?",
@@ -854,7 +875,7 @@
         {
           "q": "What does Text A suggest about peer assessment?",
           "options": [
-            "It should replace group marks",
+            "It should replace group marks entirely",
             "It looks fair but is abused",
             "It favours overseas students",
             "Departments rarely use it"
@@ -982,24 +1003,19 @@
         {
           "author": "Marta",
           "role": "Chair",
-          "text": "Right, Welcome Week is three weeks away. We have budget for one event beyond the stall. Option 1 is a quick-fire debate night, where newcomers can speak for sixty seconds on a silly motion. Option 2 is a quiet 'meet the committee' coffee morning. Thoughts?"
+          "text": "Welcome Week is three weeks away, and we can afford one event beyond the stall. Debate night or coffee morning? Thoughts?"
         },
         {
           "author": "Joel",
           "role": "Treasurer",
-          "text": "Coffee morning is cheaper and less stressful, but last year only about twelve people turned up. A debate night needs a bigger room and a microphone."
-        },
-        {
-          "author": "Sana",
-          "role": "Secretary",
-          "text": "Honestly, my worry is that the people who'd benefit most from joining are the ones who'd never walk up to a stall. How do we reach them?"
+          "text": "Coffee morning is cheaper, but last year only twelve people came. A debate night needs a bigger room and a microphone."
         }
       ]
     },
     "t2": {
       "genre": "report",
       "title": "Report for the Student Experience Committee: should the university continue its language-exchange scheme?",
-      "instructions": "Your university runs a language-exchange scheme in which students are paired with a partner to practise each other's languages. The Student Experience Committee must decide whether to continue and expand it. Write a report for the committee evaluating the scheme and recommending what should happen next. You should use headings. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
+      "instructions": "Your university runs a language-exchange scheme in which students are paired with a partner to practise each other's languages. The Student Experience Committee must decide whether to continue and expand it. Write a formal report for the committee evaluating the scheme and recommending what should happen next. In your report, you should: evaluate the benefits and drawbacks of the scheme; make recommendations. You should use headings. You MUST use ideas from the texts in the Source material panel AND your own ideas. You MUST NOT copy from the texts. Write about 250 words (maximum 300).",
       "sources": [
         {
           "label": "A",

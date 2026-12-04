@@ -1,1007 +1,1036 @@
 {
- "id": "exam-2",
- "title": "Mock Exam 2",
- "theme": "Environment & cities: urban green spaces, car-free city centres, food waste, rewilding, fast fashion, climate anxiety, renewable energy transition, allotments vs housing, zero-waste shops",
- "levelling": [
-  {
-   "type": "synonym",
-   "prompt": "ephemeral",
-   "options": [
-    "fragile",
-    "ancient",
-    "hollow",
-    "fleeting"
-   ],
-   "answer": 3
+  "id": "exam-2",
+  "title": "Mock Exam 2",
+  "theme": "Environment & cities: urban green spaces, car-free city centres, food waste, rewilding, fast fashion, climate anxiety, renewable energy transition, allotments vs housing, zero-waste shops",
+  "levelling": [
+    {
+      "type": "synonym",
+      "prompt": "lucid",
+      "options": [
+        "obscure",
+        "clear",
+        "lengthy",
+        "tedious"
+      ],
+      "answer": 1,
+      "cefr": "C2"
+    },
+    {
+      "type": "complete",
+      "prompt": "If the council ___ the scheme earlier, residents would not be facing such disruption now.",
+      "options": [
+        "approved",
+        "had approved",
+        "would approve",
+        "has approved"
+      ],
+      "answer": 1,
+      "cefr": "C1"
+    },
+    {
+      "type": "synonym",
+      "prompt": "to cut down on",
+      "options": [
+        "to reduce",
+        "to increase",
+        "to postpone",
+        "to measure"
+      ],
+      "answer": 0,
+      "cefr": "B1"
+    },
+    {
+      "type": "complete",
+      "prompt": "The report is thorough; ___, it fails to address the question of funding.",
+      "options": [
+        "nevertheless",
+        "moreover",
+        "likewise",
+        "therefore"
+      ],
+      "answer": 0,
+      "cefr": "C1"
+    },
+    {
+      "type": "synonym",
+      "prompt": "reliable",
+      "options": [
+        "expensive",
+        "dependable",
+        "flexible",
+        "popular"
+      ],
+      "answer": 1,
+      "cefr": "B2"
+    },
+    {
+      "type": "synonym",
+      "prompt": "to elucidate",
+      "options": [
+        "to explain",
+        "to conceal",
+        "to repeat",
+        "to deny"
+      ],
+      "answer": 0,
+      "cefr": "C2"
+    },
+    {
+      "type": "complete",
+      "prompt": "Not until the data had been published ___ how serious the problem was.",
+      "options": [
+        "the public realised",
+        "realised the public",
+        "did the public realise",
+        "the public did realise"
+      ],
+      "answer": 2,
+      "cefr": "C1"
+    },
+    {
+      "type": "synonym",
+      "prompt": "to exacerbate",
+      "options": [
+        "to worsen",
+        "to illustrate",
+        "to measure",
+        "to simplify"
+      ],
+      "answer": 0,
+      "cefr": "C1"
+    },
+    {
+      "type": "complete",
+      "prompt": "She insisted that the committee ___ the proposal before the end of the month.",
+      "options": [
+        "reviews",
+        "reviewed",
+        "will review",
+        "review"
+      ],
+      "answer": 3,
+      "cefr": "C1"
+    },
+    {
+      "type": "synonym",
+      "prompt": "to eschew",
+      "options": [
+        "to avoid deliberately",
+        "to embrace",
+        "to explain",
+        "to endorse"
+      ],
+      "answer": 0,
+      "cefr": "C2"
+    },
+    {
+      "type": "complete",
+      "prompt": "The new tram line, ___ construction began last spring, is already behind schedule.",
+      "options": [
+        "that",
+        "which",
+        "whose",
+        "of which the"
+      ],
+      "answer": 2,
+      "cefr": "B2"
+    },
+    {
+      "type": "synonym",
+      "prompt": "pragmatic",
+      "options": [
+        "idealistic",
+        "practical",
+        "hesitant",
+        "lavish"
+      ],
+      "answer": 1,
+      "cefr": "B2"
+    },
+    {
+      "type": "complete",
+      "prompt": "Yesterday we ___ to the seaside, but it rained all day.",
+      "options": [
+        "went",
+        "go",
+        "have gone",
+        "are going"
+      ],
+      "answer": 0,
+      "cefr": "B1"
+    },
+    {
+      "type": "synonym",
+      "prompt": "disparate",
+      "options": [
+        "closely related",
+        "deeply desperate",
+        "essentially different",
+        "entirely hidden"
+      ],
+      "answer": 2,
+      "cefr": "C2"
+    },
+    {
+      "type": "complete",
+      "prompt": "Little ___ that the small experiment would reshape the entire policy.",
+      "options": [
+        "did they suspect",
+        "they suspected",
+        "they did suspect",
+        "suspected they"
+      ],
+      "answer": 0,
+      "cefr": "C2"
+    }
+  ],
+  "speaking": {
+    "t1": {
+      "questions": [
+        "Do you think people in your area make enough effort to look after the environment?",
+        "How has the way you travel around town changed over the last few years?",
+        "What would make you change your own travel habits even further?"
+      ],
+      "leads": [
+        "First, let me ask you about your local area.",
+        "Thank you. Now, let's discuss a new topic.",
+        "I see."
+      ]
+    },
+    "t2": {
+      "followups": [
+        "Thank you, that was interesting. What do you think is the most surprising or controversial aspect of what you've just told me?",
+        "That's a good point. How might attitudes towards this subject change over the next twenty years?",
+        "Interesting, thank you. Is there anything about this topic that you feel is commonly misunderstood?"
+      ]
+    },
+    "t3": {
+      "partner": "your team leader",
+      "situation": "You work for a university sustainability office. The catering company has said it cannot supply the reusable containers for your Zero Waste Week, and your team leader wants to discuss it.",
+      "partnerLine": "Thanks for coming in. What's happened with the containers, and what do you suggest?",
+      "newInfo": "That's helpful, thank you. Something else has come up, though. The student union has offered to help, but they want to run the publicity and put their own branding on everything.",
+      "newTask": "Tell your team leader what you think of the offer and whether to accept it.",
+      "bullets": [
+        "apologise for the problem with the containers",
+        "suggest a way to get reusable containers before the launch"
+      ]
+    },
+    "t4": {
+      "title": "Zero-waste shops",
+      "instructions": "Listen to two people talking about zero-waste shops. Summarise the main points: Why are some people enthusiastic about them? What problems do they face?",
+      "speakers": [
+        {
+          "name": "Nadia",
+          "voice": "female"
+        },
+        {
+          "name": "Callum",
+          "voice": "male"
+        }
+      ],
+      "script": [
+        {
+          "speaker": "Nadia",
+          "text": "So, Callum, you finally went to that new zero-waste shop on Mill Street, didn't you? I'm dying to hear what you made of it."
+        },
+        {
+          "speaker": "Callum",
+          "text": "Well, I went in with a fairly sceptical frame of mind, to be honest. I thought it'd be all preaching and no practicality. But I came out rather impressed. You take your own jars and bags, you weigh them, and you fill them with pretty much anything: pasta, lentils, washing-up liquid, even olive oil from a barrel."
+        },
+        {
+          "speaker": "Nadia",
+          "text": "Right, and that's exactly what draws me to them. I mean, think about how much packaging we throw away without a second thought. When you buy only what you need, in the quantity you need, you cut out the waste at the source. And a lot of people I know say they end up binning far less food as well, because they're not stuck with a kilo of rice when a recipe calls for two hundred grams."
+        },
+        {
+          "speaker": "Callum",
+          "text": "That's a fair point. The owner told me that most of her regulars say the same. But, er, she was also quite candid about the downsides. Prices, for one. Because she buys in smaller batches from independent suppliers, she can't match what the big supermarkets charge, so some customers come once, feel a bit of sticker shock, and never return."
+        },
+        {
+          "speaker": "Nadia",
+          "text": "Mm, I can see that. And I suppose it's inconvenient too, isn't it? You have to remember your containers, wash them, plan ahead. Not everyone has the time for that, especially people working long hours or looking after children."
+        },
+        {
+          "speaker": "Callum",
+          "text": "Exactly. She said that's the real hurdle, not so much the cost as the habit. Her feeling is that these shops will always be niche unless the larger chains start offering refill stations too, which, to be fair, a couple of them are now trialling."
+        },
+        {
+          "speaker": "Nadia",
+          "text": "Which would be a double-edged sword, wouldn't it? On the one hand it normalises the idea; on the other, it could squeeze the little independents out. Still, I'd rather see more refilling than less."
+        },
+        {
+          "speaker": "Callum",
+          "text": "Oh, I agree. Anyway, I've signed up for her workshop on making your own cleaning products."
+        },
+        {
+          "speaker": "Nadia",
+          "text": "Count me in, as long as I don't have to carry a jar home on the bus."
+        }
+      ],
+      "followup": "That has set me thinking. Would you be willing to change your shopping habits, even if it cost you more time or money?",
+      "lead": "Your friend has been listening to a conversation about a new zero-waste shop. They want your help to understand the main points.",
+      "bullets": [
+        "What are the main points the two speakers make about zero-waste shops?",
+        "What advice would you give your friend about visiting one?"
+      ]
+    }
   },
-  {
-   "type": "complete",
-   "prompt": "If the council ___ the scheme earlier, residents would not be facing such disruption now.",
-   "options": [
-    "approved",
-    "had approved",
-    "would approve",
-    "has approved"
-   ],
-   "answer": 1
-  },
-  {
-   "type": "synonym",
-   "prompt": "to mitigate",
-   "options": [
-    "to postpone",
-    "to confirm",
-    "to alleviate",
-    "to ignore"
-   ],
-   "answer": 2
-  },
-  {
-   "type": "complete",
-   "prompt": "The report is thorough; ___, it fails to address the question of funding.",
-   "options": [
-    "nevertheless",
-    "moreover",
-    "likewise",
-    "therefore"
-   ],
-   "answer": 0
-  },
-  {
-   "type": "synonym",
-   "prompt": "tenacious",
-   "options": [
-    "generous",
-    "persistent",
-    "reluctant",
-    "sensitive"
-   ],
-   "answer": 1
-  },
-  {
-   "type": "synonym",
-   "prompt": "ubiquitous",
-   "options": [
-    "rare",
-    "controversial",
-    "outdated",
-    "omnipresent"
-   ],
-   "answer": 3
-  },
-  {
-   "type": "complete",
-   "prompt": "Not until the data had been published ___ how serious the problem was.",
-   "options": [
-    "the public realised",
-    "realised the public",
-    "did the public realise",
-    "the public did realise"
-   ],
-   "answer": 2
-  },
-  {
-   "type": "synonym",
-   "prompt": "to exacerbate",
-   "options": [
-    "to worsen",
-    "to illustrate",
-    "to measure",
-    "to simplify"
-   ],
-   "answer": 0
-  },
-  {
-   "type": "complete",
-   "prompt": "She insisted that the committee ___ the proposal before the end of the month.",
-   "options": [
-    "reviews",
-    "reviewed",
-    "will review",
-    "review"
-   ],
-   "answer": 3
-  },
-  {
-   "type": "synonym",
-   "prompt": "to eschew",
-   "options": [
-    "to avoid deliberately",
-    "to embrace",
-    "to explain",
-    "to endorse"
-   ],
-   "answer": 0
-  },
-  {
-   "type": "complete",
-   "prompt": "The new tram line, ___ construction began last spring, is already behind schedule.",
-   "options": [
-    "that",
-    "which",
-    "whose",
-    "of which the"
-   ],
-   "answer": 2
-  },
-  {
-   "type": "synonym",
-   "prompt": "pragmatic",
-   "options": [
-    "idealistic",
-    "practical",
-    "hesitant",
-    "lavish"
-   ],
-   "answer": 1
-  },
-  {
-   "type": "complete",
-   "prompt": "I'd rather you ___ the results with anyone until the press release goes out.",
-   "options": [
-    "don't share",
-    "didn't share",
-    "won't share",
-    "haven't shared"
-   ],
-   "answer": 1
-  },
-  {
-   "type": "synonym",
-   "prompt": "disparate",
-   "options": [
-    "closely related",
-    "deeply desperate",
-    "essentially different",
-    "entirely hidden"
-   ],
-   "answer": 2
-  },
-  {
-   "type": "complete",
-   "prompt": "Little ___ that the small experiment would reshape the entire policy.",
-   "options": [
-    "did they suspect",
-    "they suspected",
-    "they did suspect",
-    "suspected they"
-   ],
-   "answer": 0
+  "listening": [
+    {
+      "type": "conversation",
+      "title": "The pocket park proposal",
+      "context": "Two colleagues, Mark and Julia, are chatting in the office kitchen about a plan to turn a disused car park into a small public park.",
+      "plays": 2,
+      "previewSeconds": 25,
+      "speakers": [
+        {
+          "name": "Mark",
+          "voice": "male"
+        },
+        {
+          "name": "Julia",
+          "voice": "female"
+        }
+      ],
+      "script": [
+        {
+          "speaker": "Mark",
+          "text": "Did you see the email about the car park behind the library? They're consulting people on turning it into a pocket park."
+        },
+        {
+          "speaker": "Julia",
+          "text": "I did, yeah. I know you've been, well, lukewarm on the idea."
+        },
+        {
+          "speaker": "Mark",
+          "text": "Lukewarm's a bit strong. I just wonder whether it's the best use of the space. It's a stone's throw from the high street, and we're desperately short of parking. Ask the traders, they say they're losing customers every week."
+        },
+        {
+          "speaker": "Julia",
+          "text": "Sure, but that's rather the argument for it, isn't it? Everyone assumes shops need cars, yet studies show people who walk or cycle spend less per visit but come far more often."
+        },
+        {
+          "speaker": "Mark",
+          "text": "Hm, I'd want to see our own figures first. Anyway, a tiny square of grass with three benches, will that really make any difference?"
+        },
+        {
+          "speaker": "Julia",
+          "text": "You'd be surprised. There was a project in Leeds where they put a little park on a derelict plot and antisocial behaviour nearby dropped noticeably. The place just looks cared for."
+        },
+        {
+          "speaker": "Mark",
+          "text": "Right, though that depends on who's keeping it cared for. That's my real worry. The council's maintenance budget is shrinking, so I can picture it going to seed within two years."
+        },
+        {
+          "speaker": "Julia",
+          "text": "That's fair, and the consultation asks about that. They're talking about getting local residents and the school involved, like the community garden on Albert Road."
+        },
+        {
+          "speaker": "Mark",
+          "text": "Ah, now that one has worked well, I'll give you that. So volunteers would do the planting and weeding?"
+        },
+        {
+          "speaker": "Julia",
+          "text": "Mostly, yes, with the council handling heavy stuff, like pruning trees."
+        },
+        {
+          "speaker": "Mark",
+          "text": "Okay, that does shift things a little. I just hate assuming green means good without asking who it serves."
+        },
+        {
+          "speaker": "Julia",
+          "text": "Which is why you should fill in the survey. If you've got doubts, say so, otherwise only enthusiasts like me respond."
+        },
+        {
+          "speaker": "Mark",
+          "text": "Fair enough. Send the link, and I'll put my objections in writing. Though if they build it, I'm eating lunch there daily."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is Mark's main reservation at the start of the conversation?",
+          "options": [
+            "poor public consultation",
+            "fewer library visitors",
+            "the high building cost",
+            "a shortage of parking"
+          ],
+          "answer": 3,
+          "explanation": "Mark wonders 'whether it's the best use of the space' given the town is 'desperately short of parking' and traders are losing customers."
+        },
+        {
+          "q": "Why does Julia mention the project in Leeds?",
+          "options": [
+            "to show small parks help",
+            "to warn about derelict plots",
+            "to prove shops earn more",
+            "to criticise the Leeds site"
+          ],
+          "answer": 0,
+          "explanation": "Antisocial behaviour dropped 'noticeably' because 'the place just looks cared for'. The shop-spending point came earlier and is separate."
+        },
+        {
+          "q": "What does Mark's comment about the community garden suggest?",
+          "options": [
+            "He resents the lost space.",
+            "He admits it succeeded.",
+            "He doubts it lasted.",
+            "He wants school control."
+          ],
+          "answer": 1,
+          "explanation": "'Ah, now that one has worked well, I'll give you that'; he then asks about volunteers and says 'that does shift things a little'."
+        },
+        {
+          "q": "What does Julia encourage Mark to do?",
+          "options": [
+            "to complete the survey",
+            "to campaign for the park",
+            "to question the traders",
+            "to join the volunteers"
+          ],
+          "answer": 0,
+          "explanation": "'You should fill in the survey. If you've got doubts, say so.' Mark agrees to 'put my objections in writing'."
+        }
+      ]
+    },
+    {
+      "type": "discussion",
+      "title": "Car-free city centres",
+      "context": "A radio presenter, Helen, discusses car-free city centres with an urban planner, Dr Rahul Mehta, and a small-business owner, Gareth Lloyd.",
+      "plays": 2,
+      "previewSeconds": 30,
+      "speakers": [
+        {
+          "name": "Helen",
+          "voice": "female"
+        },
+        {
+          "name": "Rahul",
+          "voice": "male"
+        },
+        {
+          "name": "Gareth",
+          "voice": "male"
+        }
+      ],
+      "script": [
+        {
+          "speaker": "Helen",
+          "text": "Hello and welcome to Urban Matters. Today we're asking whether city centres are better off without cars. With me are Dr Rahul Mehta, an urban planner, and Gareth Lloyd, who runs a hardware shop in the centre. Rahul, let me start with you. What's the case in a nutshell?"
+        },
+        {
+          "speaker": "Rahul",
+          "text": "Well, the simplest way to put it is that streets are public space, and we've allowed one use, storing and moving private vehicles, to crowd out almost everything else. Remove that, and you free up room for cafés, trees, play, markets. Evidence from places like Ghent or Pontevedra is consistent: air quality improves, noise drops, and, contrary to what people fear, footfall tends to rise."
+        },
+        {
+          "speaker": "Helen",
+          "text": "Gareth, you look sceptical."
+        },
+        {
+          "speaker": "Gareth",
+          "text": "I'm not against the principle, Helen. But my customers buy paint, ladders, bags of compost. They're not carrying those home on the bus. If you take away the ability to pull up outside, you take away my business, simple as that."
+        },
+        {
+          "speaker": "Rahul",
+          "text": "I do understand that, and it's the most legitimate objection there is. Yet research tends to show retailers overestimate how many customers arrive by car. In one Bristol survey, traders guessed around sixty per cent, and the actual figure was closer to twenty."
+        },
+        {
+          "speaker": "Gareth",
+          "text": "With respect, that may be true for coffee shops. It isn't true for me. And surveys don't pay the rent."
+        },
+        {
+          "speaker": "Helen",
+          "text": "So is there a way of squaring that circle? Rahul?"
+        },
+        {
+          "speaker": "Rahul",
+          "text": "There is. Few successful schemes are absolute bans. They tend to include delivery windows in the early morning, plus blue-badge access and loading bays at the edges. Some cities offer click-and-collect points just outside the zone."
+        },
+        {
+          "speaker": "Gareth",
+          "text": "Now that, I could live with. What I couldn't stand is a scheme announced overnight, with a few bollards and a leaflet. We had that with the one-way system, and it was a shambles for months."
+        },
+        {
+          "speaker": "Helen",
+          "text": "So communication matters as much as the design."
+        },
+        {
+          "speaker": "Gareth",
+          "text": "More, perhaps. People put up with change if they feel it's being done with them rather than to them."
+        },
+        {
+          "speaker": "Rahul",
+          "text": "I'd agree, and trials help enormously. Temporary weekend closures, say. People discover they like the result, and opposition softens. In Oslo the initial reaction was bitterly hostile, and a few years later most residents wouldn't hear of going back."
+        },
+        {
+          "speaker": "Helen",
+          "text": "Though isn't there a risk a car-free centre becomes exclusive? Higher rents, boutiques, tourists, and locals squeezed out?"
+        },
+        {
+          "speaker": "Rahul",
+          "text": "It's a real risk, and one planners are sometimes too slow to acknowledge. Greening an area makes it desirable, and without protection for affordable housing and small businesses, you can end up pricing out the very people you set out to help."
+        },
+        {
+          "speaker": "Gareth",
+          "text": "Which is what I'm afraid of, frankly. Not the paving stones. The rent review afterwards."
+        },
+        {
+          "speaker": "Helen",
+          "text": "A sobering note to finish on, yet a useful one. Rahul, Gareth, thank you both."
+        },
+        {
+          "speaker": "Rahul",
+          "text": "Thank you."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What does Rahul identify as the basic problem with city streets?",
+          "options": [
+            "Councils maintain them badly.",
+            "Markets occupy too much.",
+            "Shops avoid the area.",
+            "Cars dominate the space."
+          ],
+          "answer": 3,
+          "explanation": "'we've allowed one use, storing and moving private vehicles, to crowd out almost everything else.'"
+        },
+        {
+          "q": "Why does Gareth believe a car-free centre would hurt his business?",
+          "options": [
+            "Rents would soon rise.",
+            "His shop lacks bus links.",
+            "His goods are too bulky.",
+            "Bollards would deter people."
+          ],
+          "answer": 2,
+          "explanation": "His customers buy 'paint, ladders, bags of compost' and 'they're not carrying those home on the bus'. Rents are a later worry about gentrification."
+        },
+        {
+          "q": "What is the purpose of Rahul's reference to the Bristol survey?",
+          "options": [
+            "to prove bans raise takings",
+            "to show traders misjudge travel",
+            "to cast doubt on all research",
+            "to prove Gareth is plainly wrong"
+          ],
+          "answer": 1,
+          "explanation": "Traders guessed 'around sixty per cent' arrived by car; 'the actual figure was closer to twenty'. Gareth replies that it may not apply to him, and Rahul does not claim otherwise."
+        },
+        {
+          "q": "What does Gareth say about the way schemes are introduced?",
+          "options": [
+            "Rents should be frozen first.",
+            "People should be consulted.",
+            "Sudden bans work best.",
+            "Leaflets are quite enough."
+          ],
+          "answer": 1,
+          "explanation": "People accept change 'if they feel it's being done with them rather than to them'; he hated the one-way system announced 'overnight, with a few bollards and a leaflet'."
+        },
+        {
+          "q": "What example does Rahul give of opposition to such schemes fading?",
+          "options": [
+            "Ghent",
+            "Bristol",
+            "Oslo",
+            "Pontevedra"
+          ],
+          "answer": 2,
+          "explanation": "'In Oslo the initial reaction was bitterly hostile, and a few years later most residents wouldn't hear of going back.' The other cities are mentioned for different points."
+        },
+        {
+          "q": "What concern do Rahul and Gareth share at the end?",
+          "options": [
+            "fewer tourists",
+            "rising rents",
+            "late deliveries",
+            "careless cyclists"
+          ],
+          "answer": 1,
+          "explanation": "Rahul: 'pricing out the very people you set out to help'; Gareth: 'The rent review afterwards.'"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "title": "Why we throw food away",
+      "context": "A food-policy researcher gives a lecture on household food waste. Afterwards, a listener summarises the talk for a friend.",
+      "plays": 1,
+      "previewSeconds": 30,
+      "speakers": [
+        {
+          "name": "Alice",
+          "voice": "female"
+        },
+        {
+          "name": "Daniel",
+          "voice": "male"
+        }
+      ],
+      "script": [
+        {
+          "speaker": "Alice",
+          "text": "Good evening, everyone. I'd like to begin with an uncomfortable statistic. Roughly a third of all food produced never gets eaten, and a surprisingly large share of that waste happens not in fields or factories but in our own kitchens. When I tell people this, they react with polite disbelief. Surely, they say, we're careful. Yet when my team asked households to keep a diary of what they discarded, the average family was binning the equivalent of several hundred pounds a year, much of it perfectly edible. So why does it happen? Popular opinion blames carelessness, and that plays a part. Personally, though, I consider our research points to something subtler, which we call the optimism problem. Most of us shop for the person we'd like to be, not the person we are. We buy kale and fresh herbs on Sunday with the best intentions, and by Thursday, after a long day and a takeaway, they've wilted in the fridge. Nobody is behaving irrationally; our plans are simply more ambitious than our evenings. The second culprit is confusion over dates. 'Best before' refers to quality; 'use by' refers to safety. Yet in our survey, over half of respondents treated both as interchangeable and threw away yoghurt that was entirely fine. One might expect rising prices to curb all this, yet the picture is mixed. Households under real financial pressure waste less because they must. For everyone else, a forgotten bag of salad barely registers. What works, and this is an approach I strongly support, isn't guilt. Campaigns that wag a finger are forgotten within weeks. Practical tools perform far better: clearer labels, smaller packs, and planning meals with a shopping list. Thank you."
+        },
+        {
+          "speaker": "Daniel",
+          "text": "Hey, did you make it to Alice Brennan's talk on household food waste? Let me give you the gist, because it was genuinely eye-opening. She began by explaining that roughly a third of all food goes uneaten, and a surprising share isn't lost on farms or in factories, it's binned in our kitchens. Most people assume they're careful, right? Yet in a diary study her team ran, typical households were throwing out edible food worth hundreds of pounds every year. What I really liked was how non-judgemental she was about the causes. She doesn't argue we're simply careless; she reckons we're overly optimistic shoppers. On Sunday we fill our trolley with fresh vegetables imagining we'll cook every evening, then get exhausted midweek and order a takeaway instead. That hit painfully close to home for me! The second big issue she highlighted is confusion over date labels. Lots of shoppers mix up 'best before', which only indicates taste and quality, with 'use by', which actually concerns safety. Honestly, I'm pretty sure I've chucked out perfectly good cheese because of that! She also noted that higher food prices haven't solved the problem: only families under serious financial strain cut down noticeably, while others barely register a wasted bag of salad. I completely agree with her main conclusion: lecturing people with guilt doesn't last. What actually changes habits is making sensible choices easy, through smaller portions, clearer packaging, and sticking to a weekly list. My only extra thought is that supermarkets deserve blame too for multi-buy offers that encourage overbuying, and I wish she'd covered that. Anyway, I'm writing a proper list before shopping tomorrow."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did Alice ask households to keep food diaries?",
+          "options": [
+            "to compare rich and poor diets",
+            "to track weekly shopping budgets",
+            "to reveal hidden kitchen waste",
+            "to test smaller pack sizes"
+          ],
+          "answer": 2,
+          "explanation": "People reacted with 'polite disbelief', yet diaries showed the average family discarded 'several hundred pounds' of edible food a year."
+        },
+        {
+          "q": "What does Alice mean by 'the optimism problem'?",
+          "options": [
+            "buying for an ideal week",
+            "ignoring rising food prices",
+            "trusting expired date labels",
+            "preferring fresh vegetables"
+          ],
+          "answer": 0,
+          "explanation": "She explains 'we shop for the person we'd like to be', making dinner plans 'more ambitious than our evenings'."
+        },
+        {
+          "q": "What did Alice's survey reveal about date labels?",
+          "options": [
+            "Most buyers read safety advice.",
+            "Text on yoghurt was unclear.",
+            "Older shoppers wasted less dairy.",
+            "Many mixed up the labels."
+          ],
+          "answer": 3,
+          "explanation": "She states 'over half of respondents treated both as interchangeable' when distinguishing 'best before' (quality) and 'use by' (safety)."
+        },
+        {
+          "q": "What does Daniel admit in his summary?",
+          "options": [
+            "He refuses to write lists.",
+            "He ignores food price rises.",
+            "He has binned edible cheese.",
+            "He rarely cooks fresh greens."
+          ],
+          "answer": 2,
+          "explanation": "Daniel says: 'Honestly, I'm pretty sure I've chucked out perfectly good cheese because of that!' referring to date-label confusion."
+        },
+        {
+          "q": "What do both speakers agree on?",
+          "options": [
+            "Guilt rarely changes habits.",
+            "Multi-buy deals cause most waste.",
+            "Rising prices have solved waste.",
+            "Carelessness is the sole cause."
+          ],
+          "answer": 0,
+          "explanation": "Alice says 'What works... isn't guilt', and Daniel says 'I completely agree with her main conclusion: lecturing people with guilt doesn't last.'"
+        },
+        {
+          "q": "What is the main aim of Alice's talk?",
+          "options": [
+            "to criticise supermarket pricing",
+            "to explain causes and fixes",
+            "to promote strict weekly meal budgets",
+            "to warn about unsafe dairy food"
+          ],
+          "answer": 1,
+          "explanation": "Alice outlines why households waste food (optimism and date labels) and argues for 'practical tools' rather than guilt."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "title": "Rewilding Britain's uplands",
+      "context": "An ecologist gives a talk on rewilding upland landscapes. Afterwards, a listener summarises it for a friend.",
+      "plays": 1,
+      "previewSeconds": 30,
+      "speakers": [
+        {
+          "name": "Ian",
+          "voice": "male"
+        },
+        {
+          "name": "Priya",
+          "voice": "female"
+        }
+      ],
+      "script": [
+        {
+          "speaker": "Ian",
+          "text": "Thank you. The word 'rewilding' has become something of a lightning rod, so let me say at the outset what it isn't. It isn't about sealing off a landscape and walking away, and it certainly isn't about turning farmers into villains. Personally, I consider it means restoring natural processes and letting nature do more of the work. Take the uplands. For centuries we've kept them in a state of arrested development, grazed so heavily that trees can't establish and the soil becomes compacted. Visually it's beautiful, yet ecologically it's thin. Where grazing pressure has been eased and native woodland allowed to return, the results can be startling. Within a decade, ground-nesting birds, insects and small mammals that had all but vanished began to reappear. Woodland also acts like a sponge: rain that once ran off bare hillsides and into villages downstream is held back, and several projects now report measurably lower flood peaks. There is carbon storage too, though I'd urge caution here; claims about how much carbon is captured are often wildly overstated. The harder questions, I would argue, are social rather than ecological. Rural communities have heard grand promises from outsiders before, and they are understandably wary. The schemes I support most strongly are the ones where local people are partners from the start, gaining jobs in tourism, woodland management and monitoring. Then there's the thorny matter of reintroducing predators such as lynx. Ecologically the case is strong, yet a farmer who lost lambs last spring is entitled to ask who pays. Similarly, beavers in English catchments slow streams and create wetlands at almost no cost, though landowners worry about waterlogged fields. Ultimately, honesty about trade-offs, rather than evangelism, is what will win people over."
+        },
+        {
+          "speaker": "Priya",
+          "text": "I caught Ian Calder's talk on rewilding Britain's uplands earlier, and honestly it was far more balanced than the usual public debate around rural land use. Usually people paint rewilding as either an instant miracle or a direct attack on farming life, so it was refreshing to hear him clarify straight away that it isn't about abandoning the countryside or blaming farmers. Basically, he explained that heavy sheep grazing has kept our hills looking scenic while leaving very little room for native trees or diverse wildlife. When grazing pressure is reduced, ground-nesting birds and insects bounce back surprisingly quickly, and returning woodland slows rainwater down, helping prevent severe flooding in valleys below. I'm really glad he warned against exaggerated carbon-storage figures too, because campaigners sometimes throw those numbers around far too carelessly. What resonated most with me, though, was his focus on working alongside local communities rather than imposing grand plans from outside. Without genuine jobs in woodland care, monitoring or tourism, rural residents simply won't buy into it. He didn't dodge the awkward conflicts either, like farmers worrying about lynx taking lambs, or beavers waterlogging lower fields. I'm still uneasy about releasing lynx myself, though I'd back a small trial if proper compensation were guaranteed. I'm actually taking several of his points back to our parish council next week, since we're currently arguing over a hill farm that's come up for sale. Half the village sees an exciting ecological opportunity; the others fear losing traditional livelihoods. His call to be honest about trade-offs, acknowledging that no single landscape can serve every purpose at once, is exactly what both camps need to hear."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why does Ian call the uplands 'in a state of arrested development'?",
+          "options": [
+            "They look scenic yet lack wildlife.",
+            "They were abandoned long ago.",
+            "Tourism damaged the soil.",
+            "Native trees grow rapidly."
+          ],
+          "answer": 0,
+          "explanation": "Ian says heavy grazing prevents trees establishing so 'Visually it's beautiful, yet ecologically it's thin.'"
+        },
+        {
+          "q": "What benefit of returning woodland does Ian highlight?",
+          "options": [
+            "higher profits for farmers",
+            "guaranteed carbon capture",
+            "cheaper landowner fencing",
+            "reduced valley flooding"
+          ],
+          "answer": 3,
+          "explanation": "Woodland 'acts like a sponge', holding rain back from 'villages downstream' and producing 'measurably lower flood peaks'."
+        },
+        {
+          "q": "Why does Ian mention a farmer losing lambs?",
+          "options": [
+            "to oppose predator releases",
+            "to blame local farmers",
+            "to show a fair concern",
+            "to warn about beavers"
+          ],
+          "answer": 2,
+          "explanation": "Ian notes that while the ecological case for lynx is strong, 'a farmer who lost lambs last spring is entitled to ask who pays'."
+        },
+        {
+          "q": "How does Priya feel about reintroducing lynx?",
+          "options": [
+            "Farmers exaggerate the risk.",
+            "Even trials are unacceptable.",
+            "She remains doubtful without pay.",
+            "Lynx could reduce flooding."
+          ],
+          "answer": 2,
+          "explanation": "Priya says: 'I'm still uneasy about releasing lynx myself, though I'd back a small trial if proper compensation were guaranteed.'"
+        },
+        {
+          "q": "What do both speakers agree on?",
+          "options": [
+            "Carbon claims are overstated.",
+            "Tourism should replace farming.",
+            "Locals oppose all rewilding.",
+            "Beavers ruin upland fields."
+          ],
+          "answer": 0,
+          "explanation": "Ian warns carbon claims are 'often wildly overstated', and Priya says she is 'really glad he warned against exaggerated carbon-storage figures'."
+        },
+        {
+          "q": "What is the main aim of Ian's talk?",
+          "options": [
+            "to urge councils to buy farms",
+            "to advocate honest, shared rewilding",
+            "to demand immediate lynx releases",
+            "to criticise sheep farming"
+          ],
+          "answer": 1,
+          "explanation": "Ian clarifies rewilding is not anti-farmer and concludes that 'honesty about trade-offs... is what will win people over', alongside local partnership."
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "type": "single",
+      "title": "The true cost of a five-pound dress",
+      "genre": "article",
+      "text": "There is a particular kind of optimism in a rail of five-pound dresses. Each garment seems to promise a version of the evening ahead, and at that price the promise barely feels like a purchase. That is precisely the point. Fast fashion has not merely lowered the price of clothing; it has altered our sense of what clothing is for, converting it from something we keep into something we sample.\n\nThe industry's logic is deceptively simple. Rather than two seasons a year, leading online retailers release thousands of new styles every week, adjusting to demand. Such nimbleness requires suppliers to work to brutal deadlines and even more brutal margins, and it is the workers at the bottom of the chain who absorb the strain, a fact that, though well documented, appears to have remarkably little effect on sales.\n\nThe environmental accounts are no less sobering. A single cotton shirt can consume thousands of litres of water, and by some estimates a typical item is worn only seven or eight times before being discarded. Much of what is donated to charity shops proves unsellable and is shipped abroad, sometimes ending up in dumps in places that never asked for it.\n\nIt would be comforting to blame the shoppers, but that is too neat. Many who buy cheaply do so out of necessity rather than vanity, and sustainable alternatives remain the preserve of the comfortably off. What is needed is less a change of heart than a change of rules: honest labelling, longer warranties, and producers made financially liable for the waste they create.\n\nSome retailers have responded with 'conscious' ranges, which are reassuring in tone but often account for a sliver of total output. A cynic might say that this is merely the industry buying itself a better conscience. The cynic may well be right. Still, the fashion for repair workshops and clothes-swapping among the young suggests that attitudes are shifting, albeit unevenly.",
+      "questions": [
+        {
+          "q": "What is the writer's main point?",
+          "options": [
+            "Shoppers feel more optimistic.",
+            "Clothes are now disposable.",
+            "Dresses seem more durable.",
+            "Evenings are worth planning."
+          ],
+          "answer": 1,
+          "explanation": "The writer says fast fashion has 'altered our sense of what clothing is for, converting it from something we keep into something we sample', so clothes are now treated as disposable."
+        },
+        {
+          "q": "What does the writer imply about the suffering of garment workers?",
+          "options": [
+            "It is poorly documented.",
+            "It has hurt sales badly.",
+            "It led to better pay.",
+            "It hardly changes sales."
+          ],
+          "answer": 3,
+          "explanation": "'A fact that, though well documented, appears to have remarkably little effect on sales.'"
+        },
+        {
+          "q": "What does the writer suggest in the fourth paragraph about responsibility for fast fashion?",
+          "options": [
+            "Rules need to change.",
+            "Shoppers are to blame.",
+            "Cheap buyers are vain.",
+            "Charity shops are guilty."
+          ],
+          "answer": 0,
+          "explanation": "Blaming shoppers is 'too neat'; many buy cheaply 'out of necessity rather than vanity'; 'less a change of heart than a change of rules'."
+        },
+        {
+          "q": "What is the writer's attitude to the retailers' 'conscious' ranges?",
+          "options": [
+            "impressed",
+            "furious",
+            "uncertain",
+            "sceptical"
+          ],
+          "answer": 3,
+          "explanation": "They are 'reassuring in tone' but 'a sliver of total output', and 'the cynic may well be right': the writer is sceptical."
+        }
+      ]
+    },
+    {
+      "type": "single",
+      "title": "Learning to live with the weather in our heads",
+      "genre": "blog",
+      "text": "A few weeks ago, a seventeen-year-old I mentor told me, quite matter-of-factly, that she wasn't sure she wanted children. When I asked why, she shrugged and said, 'Well, what would I be bringing them into?' I have been thinking about that shrug ever since.\n\nSurveys of young people suggest she is far from unusual. Large majorities report feeling worried about climate change, and many say the worry interferes with sleep or concentration. A backlash has predictably followed: some commentators insist 'climate anxiety' is a fashionable label for ordinary teenage angst, others that it is a pathology invented by therapists in want of clients.\n\nI think both reactions miss the point. Anxiety is not a malfunction when it is a proportionate response to a genuine threat. Psychologists distinguish between worry that paralyses and worry that mobilises: the former, marked by dread and futility, pushes people into avoidance; the latter, though uncomfortable, can fuel purposeful engagement that makes a person feel less helpless.\n\nWhat, then, helps? Not reassurance. Telling a teenager that 'it'll all be fine' is both unconvincing and faintly insulting, since she can read the same reports we do. Nor does relentless news consumption, which keeps the alarm ringing without offering a way to respond. Those who cope best have some outlet for action, along with a trusted adult willing to listen without hurrying to fix.\n\nIt is unfair that a generation that did so little to cause the problem is asked to carry so much of the emotional burden. If the adults in the room behaved as though they took the threat as seriously as the young do, the anxiety might feel less like a private affliction and more like a shared task.\n\nMy mentee, for the record, has joined a litter-picking group. She says it's not going to save the planet. She also says she sleeps better.",
+      "questions": [
+        {
+          "q": "What is the main purpose of the article?",
+          "options": [
+            "to show that teenagers are unusually pessimistic",
+            "to argue that climate anxiety is a fashionable label",
+            "to explain why reassurance always comforts young people",
+            "to argue that climate anxiety is a proportionate response"
+          ],
+          "answer": 3,
+          "explanation": "The writer says anxiety 'is not a malfunction when it is a proportionate response to a genuine threat', and that coping needs an outlet for action rather than reassurance."
+        },
+        {
+          "q": "What is the writer's view of the 'backlash' against the term 'climate anxiety'?",
+          "options": [
+            "It is fully deserved.",
+            "It is harmless fun.",
+            "It misses the point.",
+            "It is partly fair."
+          ],
+          "answer": 2,
+          "explanation": "'I think both reactions miss the point. Anxiety is not a malfunction when it is a proportionate response to a genuine threat.'"
+        },
+        {
+          "q": "What does the writer suggest about reassurance?",
+          "options": [
+            "It works best from adults.",
+            "It needs constant news.",
+            "It sounds hollow to teens.",
+            "It suits older teens."
+          ],
+          "answer": 2,
+          "explanation": "'Unconvincing and faintly insulting, since she can read the same reports we do.' The trusted adult is there to listen, not to reassure; news consumption is called unhelpful."
+        },
+        {
+          "q": "What is the purpose of the final paragraph?",
+          "options": [
+            "to prove litter-picking works",
+            "to show action eases worry",
+            "to criticise her small act",
+            "to deny any link to worry"
+          ],
+          "answer": 1,
+          "explanation": "'It's not going to save the planet. She also says she sleeps better.'"
+        }
+      ]
+    },
+    {
+      "type": "paired",
+      "title": "Powering down the old grid",
+      "textA": {
+        "title": "Faster, bolder, now",
+        "genre": "opinion piece",
+        "text": "Every few months a new report tells us that the energy transition is going too slowly, and every few months we respond by publishing another strategy. I should like to propose a radical alternative: build things. Solar and wind are now the cheapest sources of new electricity in most of the world; the technology is no longer the obstacle. The obstacle is a planning system in which a wind farm can spend longer in consultation than it will spend generating power.\n\nOpponents will say that rapid deployment rides roughshod over local feeling, and there is truth in that. But the costs of delay are not borne equally either. Each year that a gas plant keeps running is a year of emissions that cannot be recalled, and the households most exposed to volatile fuel prices are, as ever, the poorest. Nor should we be seduced by the idea that we can wait for a perfect solution, whether hydrogen or fusion, while the imperfect ones sit in the queue.\n\nStorage and grid upgrades are real challenges, but they are engineering challenges, and engineers have a habit of solving problems once someone is paid to do so. What they cannot do is solve a problem that politicians refuse to commission. I'd rather we erred on the side of building too much clean capacity too soon than watch another decade slip away in the name of caution.\n\nThere is also a question of fairness that the cautious rarely confront. Communities that host infrastructure should certainly share in the benefits, through lower bills or ownership stakes, but sharing benefits is not the same as granting a veto. A country that allows every ridge to be defended against every turbine will end up defending its fossil fuel habit instead."
+      },
+      "textB": {
+        "title": "What the turbines meant to Eskdale",
+        "genre": "local report",
+        "text": "When the energy company proposed twelve turbines on the ridge above Eskdale, it was greeted with a mixture of enthusiasm and dread. Three years on, the picture is more textured than either side predicted. The farm now supplies the equivalent of around eight thousand homes, and a community fund, financed by a proportion of its revenue, has paid for a new village hall roof and an insulation programme for older residents.\n\nThat is not to say everyone is content. Some residents still resent the way the project was announced, with leaflets arriving after the key decisions had been taken, and several feel the visual impact on the ridge has been underestimated. A few shopkeepers complained of noisy construction traffic. 'It wasn't that we were against green energy,' one told us, 'it's that nobody asked what we'd like.'\n\nThe developers acknowledge that they could have consulted more widely. Their second proposal, now being discussed, includes a shared-ownership model in which villagers may buy a stake in the turbines. Early indications are promising: a public meeting last month drew over two hundred people and, for the first time, produced more questions about returns than about the view. If the transition is to be both quick and fair, Eskdale suggests, the quickest route may not be to hurry past the community but to bring it along.\n\nAmong the lessons the developers say they have learnt is the value of showing, rather than telling. A scale model of the ridge, with the turbines in place, was displayed in the pub for a fortnight and was, by several accounts, more persuasive than the glossy leaflets. Another is that benefits need to be tangible: villagers who saw a new roof on the hall were quicker to forgive the lorries than those who were merely promised future dividends."
+      },
+      "questions": [
+        {
+          "q": "What is the writer of Text A's main complaint?",
+          "options": [
+            "slow planning approval",
+            "high renewable costs",
+            "unread official reports",
+            "slow fusion research"
+          ],
+          "answer": 0,
+          "explanation": "'A wind farm can spend longer in consultation than it will spend generating power'; solar and wind are already the cheapest, and the writer says not to wait for hydrogen or fusion."
+        },
+        {
+          "q": "How would the writer of Text A probably view the Eskdale residents' complaints about consultation?",
+          "options": [
+            "decisive and binding",
+            "proof of unpopularity",
+            "gas industry spin",
+            "valid but outweighed"
+          ],
+          "answer": 3,
+          "explanation": "Opponents have a point ('there is truth in that') but 'the costs of delay are not borne equally either'; sharing benefits 'is not the same as granting a veto'."
+        },
+        {
+          "q": "What does the phrase 'more textured' in Text B suggest?",
+          "options": [
+            "unexpected success",
+            "a clear failure",
+            "little evidence",
+            "mixed results"
+          ],
+          "answer": 3,
+          "explanation": "Reactions were 'more textured than either side predicted': real benefits (homes powered, village hall roof) alongside real grievances."
+        },
+        {
+          "q": "What view do both writers share?",
+          "options": [
+            "Act quickly on clean power.",
+            "Objectors deserve a veto.",
+            "Grid upgrades come first.",
+            "Leaflets are a waste."
+          ],
+          "answer": 0,
+          "explanation": "Text A urges us to 'build things' now; Text B concludes the transition should be 'both quick and fair'. Text A explicitly rejects a veto."
+        },
+        {
+          "q": "Which issue does Text B raise that Text A largely overlooks?",
+          "options": [
+            "involving residents early",
+            "fuel costs for poor homes",
+            "building capacity quickly",
+            "cutting emissions early"
+          ],
+          "answer": 0,
+          "explanation": "Text B concludes the quickest route is to 'bring [the community] along'; Text A treats consultation as an obstacle, and itself raises fuel prices, speed and emissions."
+        }
+      ]
+    },
+    {
+      "type": "paired",
+      "title": "Who is the city's green space for?",
+      "textA": {
+        "title": "Dig for the city",
+        "genre": "newspaper feature",
+        "text": "On a Saturday morning at the Linden Road allotments, the air smells of tomato leaves and woodsmoke. There are eighty-odd plots here, and a waiting list of nearly five hundred. 'I put my name down seven years ago,' says Mehmet, who has just been offered a half-plot, 'and I'd stopped believing it would happen.' He is not unusual: as more people want to grow their own produce, whether for taste, thrift or sheer stubbornness, demand has far outstripped supply.\n\nThe council's view is that land is limited, and the pressure from housing is relentless. But proponents of allotments argue that they deliver more than vegetables. Plots provide habitats for pollinators, cool the surrounding streets, soak up rainwater that would otherwise overload drains, and, perhaps most precious of all, create a sociable setting where neighbours who might never otherwise speak end up swapping seedlings and advice.\n\nThere is even a case that the space is productive in hard economic terms. A study by one university estimated that a well-tended plot can yield produce worth several hundred pounds a year, hardly a negligible sum for families squeezed by food prices. For gardeners like Mehmet, however, the point is less arithmetic than belonging. 'It's the only place where I feel like I'm doing something real,' he says, leaning on his spade.\n\nThe waiting lists, nevertheless, tell their own story. Campaigners point out that some neighbouring boroughs, which long ago gave up the struggle, now provide only a fraction of the plots per head that were available a generation ago. Once such land is built on, they argue, it is almost never replaced, whatever the promises made at the time, and the small, patient culture that grew up around it disappears with it."
+      },
+      "textB": {
+        "title": "The case for building on the margins",
+        "genre": "council briefing",
+        "text": "The borough faces a shortfall of some six thousand homes over the coming decade. In a densely developed area, there are few options: build higher on existing sites, convert commercial buildings, or release a limited amount of underused green land at the edge of the built area. This briefing sets out why the third option should not be dismissed out of hand.\n\nOpposition to any such release is understandable, and the council recognises the value that residents place on open space. However, not all green land is of equal worth. Several parcels identified in the review are poorly drained, inaccessible, or used by only a handful of people. Developing carefully selected parcels, on condition that equivalent green space is created or improved elsewhere, could provide homes while avoiding a net loss of recreation space.\n\nThe briefing therefore recommends a two-part approach: release a small number of sites, and use the proceeds to expand the allotment provision, plant street trees and improve existing parks. This, we believe, is the fairest way of reconciling two competing goods. Residents are invited to comment on the draft criteria until the end of next month.\n\nIt should be stressed that no decision has been taken. Any sites released would be subject to a full environmental assessment, including surveys of wildlife, and the scheme would be reviewed after five years to check that the promised improvements had been delivered. The council also accepts that trust in such commitments has been damaged by past experience, and has therefore proposed that an independent panel of residents oversee the use of the proceeds."
+      },
+      "questions": [
+        {
+          "q": "What is the main point of the first paragraph of Text A?",
+          "options": [
+            "Allotments are easy to get.",
+            "Mehmet distrusts the council.",
+            "Allotments are in high demand.",
+            "Most plots are half-sized."
+          ],
+          "answer": 2,
+          "explanation": "'Eighty-odd plots... a waiting list of nearly five hundred', and demand 'has far outstripped supply'. Mehmet's seven-year wait is one example, not distrust of the council."
+        },
+        {
+          "q": "What does 'less arithmetic than belonging' mean in Text A?",
+          "options": [
+            "Plots rarely pay for themselves.",
+            "Gardeners cannot do sums.",
+            "Belonging outweighs the money.",
+            "Mehmet feels like an outsider."
+          ],
+          "answer": 2,
+          "explanation": "After the financial point, 'the point is less arithmetic than belonging': the social value matters more."
+        },
+        {
+          "q": "How does the council briefing (Text B) view the sites it proposes to release?",
+          "options": [
+            "as vital wildlife habitat",
+            "as too small to matter",
+            "as of limited value",
+            "as sold to developers"
+          ],
+          "answer": 2,
+          "explanation": "'Poorly drained, inaccessible, or used by only a handful of people': of limited value as they stand."
+        },
+        {
+          "q": "What would the writers of both texts probably agree on?",
+          "options": [
+            "Unused land should be built on.",
+            "Users should pay for allotments.",
+            "Green space benefits residents.",
+            "Food growing beats housing."
+          ],
+          "answer": 2,
+          "explanation": "Text A lists benefits of plots; Text B 'recognises the value that residents place on open space'."
+        },
+        {
+          "q": "How might the writer of Text A react to the proposal in Text B?",
+          "options": [
+            "with relief about extra plots",
+            "with indifference to the plan",
+            "with approval of the building",
+            "with worry over lost space"
+          ],
+          "answer": 3,
+          "explanation": "Text A stresses scarcity and warns that built-on land is 'almost never replaced, whatever the promises'; Text B's promised allotments would not reassure that writer."
+        }
+      ]
+    }
+  ],
+  "writing": {
+    "t1": {
+      "version": "email",
+      "platform": "Email",
+      "instructions": "You are a member of your university's Environment Society. You have received the email below from the Head of Campus Services, who is asking for feedback on a plan to close the main campus road to cars. Write a reply email. You must: respond to the plan, and suggest a way of reducing the problems the plan may cause. Write about 70 words (maximum 90).",
+      "bullets": [
+        "Give your opinion on the plan to close the main campus road to cars",
+        "Suggest how the university could reduce the problems the plan may cause"
+      ],
+      "thread": [
+        {
+          "author": "Dr Fiona Marsh",
+          "role": "Head of Campus Services",
+          "text": "Dear Environment Society,\n\nWe are considering closing Founders Road to private vehicles from September, leaving only buses, bicycles and emergency vehicles. We expect less pollution, but some staff and disabled students may be affected. Before deciding, we would welcome your views and suggestions.\n\nKind regards,\nFiona Marsh"
+        }
+      ]
+    },
+    "t2": {
+      "genre": "report",
+      "title": "Report: Making our town centre greener and more sustainable",
+      "instructions": "Your town council has asked young residents to contribute to a report on how the town centre could become greener and more sustainable. Read the three sources in the Source material panel and write a formal report for the council. In your report, you should: compare the approaches described, evaluate their strengths and weaknesses, and recommend what the council should do. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts. Write about 250 words (maximum 300).",
+      "sources": [
+        {
+          "label": "A",
+          "title": "Green means growth",
+          "type": "article",
+          "text": "Traders often object to planting trees or pedestrianising streets, yet the evidence suggests they have little to fear. A study of twelve European towns found that streets with more greenery and wider pavements saw footfall rise by an average of fifteen per cent within two years. Shoppers stayed longer and spent more. 'Give people shade and a bench,' says retail analyst Joanna Pike, 'and they'll stop for a coffee.' Landscaping costs are high, but most towns recouped them within five years through higher business rates and lower pollution-related health spending. Critics counter that the figures come from prosperous, tourist-friendly places, and may not translate to struggling high streets."
+        },
+        {
+          "label": "B",
+          "title": "Survey of town-centre residents",
+          "type": "survey summary",
+          "text": "A survey of 1,200 residents asked what would most improve the town centre. Forty-one per cent chose 'more trees, planting and green spaces', thirty-three per cent 'better public transport' and twenty-two per cent 'cheaper or more parking'. Only four per cent named a ban on cars. Among those under thirty, support for greening rose to fifty-eight per cent, whereas over-sixty-fives prioritised parking and access (thirty-nine per cent). Many worried about cycling safety and the lack of shaded seating, and wanted assurance that new planting would be maintained, citing a Market Square flower bed neglected for two years. Respondents with mobility difficulties would support pedestrianisation only if drop-off points and accessible parking remained."
+        },
+        {
+          "label": "C",
+          "title": "The quiet success of Ashford's 'Living Streets'",
+          "type": "interview",
+          "text": "Interviewer: Ashford replaced a through road with planters, bike racks and seating three years ago. Was it controversial? Councillor Ruth Adeyemi: Very, with petitions and angry letters at first. But we kept the changes reversible, using movable planters, and a residents' panel decided where the benches went. Interviewer: And now? Councillor Adeyemi: Air-quality readings have improved by nearly a fifth and two new cafés have opened. It isn't flawless, though. Some traders say deliveries are harder, and rents have risen, which worries me. We are considering capping rent increases for existing tenants. You can't impose a transformation; you have to let people grow into it."
+        }
+      ]
+    }
   }
- ],
- "speaking": {
-  "t1": {
-   "questions": [
-    "Do you think people in your area make enough effort to look after the environment? Why, or why not?",
-    "How has the way you or your family travel around town changed over the last few years?",
-    "What could your local council do to encourage more people to leave their cars at home?"
-   ]
-  },
-  "t2": {
-   "followups": [
-    "What do you think is the most surprising or controversial aspect of what you've just told me?",
-    "How might attitudes towards this subject change over the next twenty years?",
-    "Is there anything about this topic that you feel is commonly misunderstood?"
-   ]
-  },
-  "t3": {
-   "partner": "your team leader",
-   "situation": "You work in the sustainability office of a large university. You have organised a 'Zero Waste Week' on campus, but the catering company has just told you it cannot supply the reusable containers you ordered. Your team leader has called you in to discuss what to do. You should explain the situation, suggest what could be done and respond to what your team leader says.",
-   "partnerLine": "Thanks for coming in. I've heard there's a problem with the containers for Zero Waste Week. Can you give me the picture, and tell me what you think we should do? The launch is only ten days away, so I'd like to hear your thinking.",
-   "newInfo": "That's helpful, thank you. Now, something else has just come up. The student union has offered to help, but they'd want to take over the publicity side of the week and put their own branding on everything. They're very enthusiastic, but it would mean we lose some control over the message.",
-   "newTask": "Tell your team leader what you think about the student union's offer and whether we should accept it."
-  },
-  "t4": {
-   "title": "Zero-waste shops",
-   "instructions": "Listen to two people talking about zero-waste shops. Summarise the main points: Why are some people enthusiastic about them? What problems do they face?",
-   "speakers": [
-    {
-     "name": "Nadia",
-     "voice": "female"
-    },
-    {
-     "name": "Callum",
-     "voice": "male"
-    }
-   ],
-   "script": [
-    {
-     "speaker": "Nadia",
-     "text": "So, Callum, you finally went to that new zero-waste shop on Mill Street, didn't you? I'm dying to hear what you made of it."
-    },
-    {
-     "speaker": "Callum",
-     "text": "Well, I went in with a fairly sceptical frame of mind, to be honest. I thought it'd be all preaching and no practicality. But I came out rather impressed. You take your own jars and bags, you weigh them, and you fill them with pretty much anything: pasta, lentils, washing-up liquid, even olive oil from a barrel."
-    },
-    {
-     "speaker": "Nadia",
-     "text": "Right, and that's exactly what draws me to them. I mean, think about how much packaging we throw away without a second thought. When you buy only what you need, in the quantity you need, you cut out the waste at the source. And a lot of people I know say they end up binning far less food as well, because they're not stuck with a kilo of rice when a recipe calls for two hundred grams."
-    },
-    {
-     "speaker": "Callum",
-     "text": "That's a fair point. The owner told me that most of her regulars say the same. But, er, she was also quite candid about the downsides. Prices, for one. Because she buys in smaller batches from independent suppliers, she can't match what the big supermarkets charge, so some customers come once, feel a bit of sticker shock, and never return."
-    },
-    {
-     "speaker": "Nadia",
-     "text": "Mm, I can see that. And I suppose it's inconvenient too, isn't it? You have to remember your containers, wash them, plan ahead. Not everyone has the time for that, especially people working long hours or looking after children."
-    },
-    {
-     "speaker": "Callum",
-     "text": "Exactly. She said that's the real hurdle, not so much the cost as the habit. Her feeling is that these shops will always be niche unless the larger chains start offering refill stations too, which, to be fair, a couple of them are now trialling."
-    },
-    {
-     "speaker": "Nadia",
-     "text": "Which would be a double-edged sword, wouldn't it? On the one hand it normalises the idea; on the other, it could squeeze the little independents out. Still, I'd rather see more refilling than less."
-    },
-    {
-     "speaker": "Callum",
-     "text": "Oh, I agree. Anyway, I've signed up for her workshop on making your own cleaning products."
-    },
-    {
-     "speaker": "Nadia",
-     "text": "Count me in, as long as I don't have to carry a jar home on the bus."
-    }
-   ],
-   "followup": "Would you be willing to change your shopping habits to reduce packaging, even if it cost you more time or money? Why, or why not?"
-  }
- },
- "listening": [
-  {
-   "type": "conversation",
-   "title": "The pocket park proposal",
-   "context": "Two colleagues, Mark and Julia, are chatting in the office kitchen about a plan to turn a disused car park into a small public park.",
-   "plays": 2,
-   "previewSeconds": 25,
-   "speakers": [
-    {
-     "name": "Mark",
-     "voice": "male"
-    },
-    {
-     "name": "Julia",
-     "voice": "female"
-    }
-   ],
-   "script": [
-    {
-     "speaker": "Mark",
-     "text": "Did you see the email about the car park behind the library? They're consulting people on turning it into a pocket park."
-    },
-    {
-     "speaker": "Julia",
-     "text": "I did, yeah. I know you've been, well, lukewarm on the idea."
-    },
-    {
-     "speaker": "Mark",
-     "text": "Lukewarm's a bit strong. I just wonder whether it's the best use of the space. It's a stone's throw from the high street, and we're desperately short of parking. Ask the traders, they say they're losing customers every week."
-    },
-    {
-     "speaker": "Julia",
-     "text": "Sure, but that's rather the argument for it, isn't it? Everyone assumes shops need cars, yet studies show people who walk or cycle spend less per visit but come far more often."
-    },
-    {
-     "speaker": "Mark",
-     "text": "Hm, I'd want to see our own figures first. Anyway, a tiny square of grass with three benches, will that really make any difference?"
-    },
-    {
-     "speaker": "Julia",
-     "text": "You'd be surprised. There was a project in Leeds where they put a little park on a derelict plot and antisocial behaviour nearby dropped noticeably. The place just looks cared for."
-    },
-    {
-     "speaker": "Mark",
-     "text": "Right, though that depends on who's keeping it cared for. That's my real worry. The council's maintenance budget is shrinking, so I can picture it going to seed within two years."
-    },
-    {
-     "speaker": "Julia",
-     "text": "That's fair, and the consultation asks about that. They're talking about getting local residents and the school involved, like the community garden on Albert Road."
-    },
-    {
-     "speaker": "Mark",
-     "text": "Ah, now that one has worked well, I'll give you that. So volunteers would do the planting and weeding?"
-    },
-    {
-     "speaker": "Julia",
-     "text": "Mostly, yes, with the council handling heavy stuff, like pruning trees."
-    },
-    {
-     "speaker": "Mark",
-     "text": "Okay, that does shift things a little. I just hate assuming green means good without asking who it serves."
-    },
-    {
-     "speaker": "Julia",
-     "text": "Which is why you should fill in the survey. If you've got doubts, say so, otherwise only enthusiasts like me respond."
-    },
-    {
-     "speaker": "Mark",
-     "text": "Fair enough. Send the link, and I'll put my objections in writing. Though if they build it, I'm eating lunch there daily."
-    }
-   ],
-   "questions": [
-    {
-     "q": "What is Mark's main reservation at the start of the conversation?",
-     "options": [
-      "poor public consultation",
-      "fewer library visitors",
-      "the high building cost",
-      "a shortage of parking"
-     ],
-     "answer": 3,
-     "explanation": "Mark wonders 'whether it's the best use of the space' given the town is 'desperately short of parking' and traders are losing customers."
-    },
-    {
-     "q": "Why does Julia mention the project in Leeds?",
-     "options": [
-      "to show small parks help",
-      "to warn about derelict plots",
-      "to prove shops earn more",
-      "to criticise the Leeds site"
-     ],
-     "answer": 0,
-     "explanation": "Antisocial behaviour dropped 'noticeably' because 'the place just looks cared for'. The shop-spending point came earlier and is separate."
-    },
-    {
-     "q": "What does Mark's comment about the community garden suggest?",
-     "options": [
-      "He resents the lost space.",
-      "He admits it succeeded.",
-      "He doubts it lasted.",
-      "He wants school control."
-     ],
-     "answer": 1,
-     "explanation": "'Ah, now that one has worked well, I'll give you that'; he then asks about volunteers and says 'that does shift things a little'."
-    },
-    {
-     "q": "What does Julia encourage Mark to do?",
-     "options": [
-      "to complete the survey",
-      "to campaign for the park",
-      "to question the traders",
-      "to join the volunteers"
-     ],
-     "answer": 0,
-     "explanation": "'You should fill in the survey. If you've got doubts, say so.' Mark agrees to 'put my objections in writing'."
-    }
-   ]
-  },
-  {
-   "type": "discussion",
-   "title": "Car-free city centres",
-   "context": "A radio presenter, Helen, discusses car-free city centres with an urban planner, Dr Rahul Mehta, and a small-business owner, Gareth Lloyd.",
-   "plays": 2,
-   "previewSeconds": 30,
-   "speakers": [
-    {
-     "name": "Helen",
-     "voice": "female"
-    },
-    {
-     "name": "Rahul",
-     "voice": "male"
-    },
-    {
-     "name": "Gareth",
-     "voice": "male"
-    }
-   ],
-   "script": [
-    {
-     "speaker": "Helen",
-     "text": "Hello and welcome to Urban Matters. Today we're asking whether city centres are better off without cars. Several European cities have gone down that road, and our council is mulling over a similar scheme. With me are Dr Rahul Mehta, an urban planner, and Gareth Lloyd, who runs a hardware shop in the centre. Rahul, let me start with you. What's the case in a nutshell?"
-    },
-    {
-     "speaker": "Rahul",
-     "text": "Well, the simplest way to put it is that streets are public space, and we've allowed one use, storing and moving private vehicles, to crowd out almost everything else. Remove that, and you free up room for cafés, trees, play, markets. Evidence from places like Ghent or Pontevedra is consistent: air quality improves, noise drops, and, contrary to what people fear, footfall tends to rise."
-    },
-    {
-     "speaker": "Helen",
-     "text": "Gareth, you look sceptical."
-    },
-    {
-     "speaker": "Gareth",
-     "text": "I'm not against the principle, Helen. I walk to work myself. But my customers buy paint, ladders, bags of compost. They're not carrying those home on the bus. If you take away the ability to pull up outside, you take away my business, simple as that."
-    },
-    {
-     "speaker": "Rahul",
-     "text": "I do understand that, and it's the most legitimate objection there is. Yet research tends to show retailers overestimate how many customers arrive by car. In one Bristol survey, traders guessed around sixty per cent, and the actual figure was closer to twenty."
-    },
-    {
-     "speaker": "Gareth",
-     "text": "With respect, that may be true for coffee shops. It isn't true for me. And surveys don't pay the rent."
-    },
-    {
-     "speaker": "Helen",
-     "text": "So is there a way of squaring that circle? Rahul?"
-    },
-    {
-     "speaker": "Rahul",
-     "text": "There is. Few successful schemes are absolute bans. They tend to include delivery windows in the early morning, plus blue-badge access and loading bays at the edges. Some cities offer click-and-collect points just outside the zone."
-    },
-    {
-     "speaker": "Gareth",
-     "text": "Now that, I could live with. What I couldn't stand is a scheme announced overnight, with a few bollards and a leaflet. We had that with the one-way system, and it was a shambles for months."
-    },
-    {
-     "speaker": "Helen",
-     "text": "So communication matters as much as the design."
-    },
-    {
-     "speaker": "Gareth",
-     "text": "More, perhaps. People put up with change if they feel it's being done with them rather than to them."
-    },
-    {
-     "speaker": "Rahul",
-     "text": "I'd agree, and trials help enormously. Temporary weekend closures, say. People discover they like the result, and opposition softens. In Oslo the initial reaction was bitterly hostile, and a few years later most residents wouldn't hear of going back."
-    },
-    {
-     "speaker": "Helen",
-     "text": "Though isn't there a risk a car-free centre becomes exclusive? Higher rents, boutiques, tourists, and locals squeezed out?"
-    },
-    {
-     "speaker": "Rahul",
-     "text": "It's a real risk, and one planners are sometimes too slow to acknowledge. Greening an area makes it desirable, and without protection for affordable housing and small businesses, you can end up pricing out the very people you set out to help."
-    },
-    {
-     "speaker": "Gareth",
-     "text": "Which is what I'm afraid of, frankly. Not the paving stones. The rent review afterwards."
-    },
-    {
-     "speaker": "Helen",
-     "text": "A sobering note to finish on, yet a useful one. Rahul, Gareth, thank you both."
-    },
-    {
-     "speaker": "Rahul",
-     "text": "Thank you."
-    }
-   ],
-   "questions": [
-    {
-     "q": "What does Rahul identify as the basic problem with city streets?",
-     "options": [
-      "Councils maintain them badly.",
-      "Markets occupy too much.",
-      "Shops avoid the area.",
-      "Cars dominate the space."
-     ],
-     "answer": 3,
-     "explanation": "'we've allowed one use, storing and moving private vehicles, to crowd out almost everything else.'"
-    },
-    {
-     "q": "Why does Gareth believe a car-free centre would hurt his business?",
-     "options": [
-      "Rents would soon rise.",
-      "His shop lacks bus links.",
-      "His goods are too bulky.",
-      "Bollards would deter people."
-     ],
-     "answer": 2,
-     "explanation": "His customers buy 'paint, ladders, bags of compost' and 'they're not carrying those home on the bus'. Rents are a later worry about gentrification."
-    },
-    {
-     "q": "What is the purpose of Rahul's reference to the Bristol survey?",
-     "options": [
-      "to prove bans raise takings",
-      "to show traders misjudge travel",
-      "to cast doubt on all research",
-      "to prove Gareth is plainly wrong"
-     ],
-     "answer": 1,
-     "explanation": "Traders guessed 'around sixty per cent' arrived by car; 'the actual figure was closer to twenty'. Gareth replies that it may not apply to him, and Rahul does not claim otherwise."
-    },
-    {
-     "q": "What does Gareth say about the way schemes are introduced?",
-     "options": [
-      "Rents should be frozen first.",
-      "People should be consulted.",
-      "Sudden bans work best.",
-      "Leaflets are quite enough."
-     ],
-     "answer": 1,
-     "explanation": "People accept change 'if they feel it's being done with them rather than to them'; he hated the one-way system announced 'overnight, with a few bollards and a leaflet'."
-    },
-    {
-     "q": "What example does Rahul give of opposition to such schemes fading?",
-     "options": [
-      "Ghent",
-      "Bristol",
-      "Oslo",
-      "Pontevedra"
-     ],
-     "answer": 2,
-     "explanation": "'In Oslo the initial reaction was bitterly hostile, and a few years later most residents wouldn't hear of going back.' The other cities are mentioned for different points."
-    },
-    {
-     "q": "What concern do Rahul and Gareth share at the end?",
-     "options": [
-      "fewer tourists",
-      "rising rents",
-      "late deliveries",
-      "careless cyclists"
-     ],
-     "answer": 1,
-     "explanation": "Rahul: 'pricing out the very people you set out to help'; Gareth: 'The rent review afterwards.'"
-    }
-   ]
-  },
-  {
-   "type": "talk",
-   "title": "Why we throw food away",
-   "context": "A food-policy researcher gives a lecture on household food waste. Afterwards, a listener summarises the talk for a friend.",
-   "plays": 1,
-   "previewSeconds": 30,
-   "speakers": [
-    {
-     "name": "Alice",
-     "voice": "female"
-    },
-    {
-     "name": "Daniel",
-     "voice": "male"
-    }
-   ],
-   "script": [
-    {
-     "speaker": "Alice",
-     "text": "Good evening, everyone. I'd like to begin with an uncomfortable statistic. Roughly a third of all food produced never gets eaten, and a surprisingly large share of that waste happens not in fields or factories but in our own kitchens. When I tell people this, they react with polite disbelief. Surely, they say, we're careful. Yet when my team asked households to keep a diary of what they discarded, the average family was binning the equivalent of several hundred pounds a year, much of it perfectly edible. So why does it happen? Popular opinion blames carelessness, and that plays a part. Personally, though, I consider our research points to something subtler, which we call the optimism problem. Most of us shop for the person we'd like to be, not the person we are. We buy kale and fresh herbs on Sunday with the best intentions, and by Thursday, after a long day and a takeaway, they've wilted in the fridge. Nobody is behaving irrationally; our plans are simply more ambitious than our evenings. The second culprit is confusion over dates. 'Best before' refers to quality; 'use by' refers to safety. Yet in our survey, over half of respondents treated both as interchangeable and threw away yoghurt that was entirely fine. One might expect rising prices to curb all this, yet the picture is mixed. Households under real financial pressure waste less because they must. For everyone else, a forgotten bag of salad barely registers. What works, and this is an approach I strongly support, isn't guilt. Campaigns that wag a finger are forgotten within weeks. Practical tools perform far better: clearer labels, smaller packs, and planning meals with a shopping list. Thank you."
-    },
-    {
-     "speaker": "Daniel",
-     "text": "Hey, did you make it to Alice Brennan's talk on household food waste? Let me give you the gist, because it was genuinely eye-opening. She began by explaining that roughly a third of all food goes uneaten, and a surprising share isn't lost on farms or in factories, it's binned in our kitchens. Most people assume they're careful, right? Yet in a diary study her team ran, typical households were throwing out edible food worth hundreds of pounds every year. What I really liked was how non-judgemental she was about the causes. She doesn't argue we're simply careless; she reckons we're overly optimistic shoppers. On Sunday we fill our trolley with fresh vegetables imagining we'll cook every evening, then get exhausted midweek and order a takeaway instead. That hit painfully close to home for me! The second big issue she highlighted is confusion over date labels. Lots of shoppers mix up 'best before', which only indicates taste and quality, with 'use by', which actually concerns safety. Honestly, I'm pretty sure I've chucked out perfectly good cheese because of that! She also noted that higher food prices haven't solved the problem: only families under serious financial strain cut down noticeably, while others barely register a wasted bag of salad. I completely agree with her main conclusion: lecturing people with guilt doesn't last. What actually changes habits is making sensible choices easy, through smaller portions, clearer packaging, and sticking to a weekly list. My only extra thought is that supermarkets deserve blame too for multi-buy offers that encourage overbuying, and I wish she'd covered that. Anyway, I'm writing a proper list before shopping tomorrow."
-    }
-   ],
-   "questions": [
-    {
-     "q": "Why did Alice ask households to keep food diaries?",
-     "options": [
-      "to compare rich and poor diets",
-      "to track weekly shopping budgets",
-      "to reveal hidden kitchen waste",
-      "to test smaller pack sizes"
-     ],
-     "answer": 2,
-     "explanation": "People reacted with 'polite disbelief', yet diaries showed the average family discarded 'several hundred pounds' of edible food a year."
-    },
-    {
-     "q": "What does Alice mean by 'the optimism problem'?",
-     "options": [
-      "buying for an ideal week",
-      "ignoring rising food prices",
-      "trusting expired date labels",
-      "preferring fresh vegetables"
-     ],
-     "answer": 0,
-     "explanation": "She explains 'we shop for the person we'd like to be', making dinner plans 'more ambitious than our evenings'."
-    },
-    {
-     "q": "What did Alice's survey reveal about date labels?",
-     "options": [
-      "Most buyers read safety advice.",
-      "Text on yoghurt was unclear.",
-      "Older shoppers wasted less dairy.",
-      "Many mixed up the labels."
-     ],
-     "answer": 3,
-     "explanation": "She states 'over half of respondents treated both as interchangeable' when distinguishing 'best before' (quality) and 'use by' (safety)."
-    },
-    {
-     "q": "What does Daniel admit in his summary?",
-     "options": [
-      "He refuses to write lists.",
-      "He ignores food price rises.",
-      "He has binned edible cheese.",
-      "He rarely cooks fresh greens."
-     ],
-     "answer": 2,
-     "explanation": "Daniel says: 'Honestly, I'm pretty sure I've chucked out perfectly good cheese because of that!' referring to date-label confusion."
-    },
-    {
-     "q": "What do both speakers agree on?",
-     "options": [
-      "Guilt rarely changes habits.",
-      "Multi-buy deals cause most waste.",
-      "Rising prices have solved waste.",
-      "Carelessness is the sole cause."
-     ],
-     "answer": 0,
-     "explanation": "Alice says 'What works... isn't guilt', and Daniel says 'I completely agree with her main conclusion: lecturing people with guilt doesn't last.'"
-    },
-    {
-     "q": "What is the main aim of Alice's talk?",
-     "options": [
-      "to criticise supermarket pricing",
-      "to explain causes and fixes",
-      "to promote strict weekly meal budgets",
-      "to warn about unsafe dairy food"
-     ],
-     "answer": 1,
-     "explanation": "Alice outlines why households waste food (optimism and date labels) and argues for 'practical tools' rather than guilt."
-    }
-   ]
-  },
-  {
-   "type": "talk",
-   "title": "Rewilding Britain's uplands",
-   "context": "An ecologist gives a talk on rewilding upland landscapes. Afterwards, a listener summarises it for a friend.",
-   "plays": 1,
-   "previewSeconds": 30,
-   "speakers": [
-    {
-     "name": "Ian",
-     "voice": "male"
-    },
-    {
-     "name": "Priya",
-     "voice": "female"
-    }
-   ],
-   "script": [
-    {
-     "speaker": "Ian",
-     "text": "Thank you. The word 'rewilding' has become something of a lightning rod, so let me say at the outset what it isn't. It isn't about sealing off a landscape and walking away, and it certainly isn't about turning farmers into villains. Personally, I consider it means restoring natural processes and letting nature do more of the work. Take the uplands. For centuries we've kept them in a state of arrested development, grazed so heavily that trees can't establish and the soil becomes compacted. Visually it's beautiful, yet ecologically it's thin. Where grazing pressure has been eased and native woodland allowed to return, the results can be startling. Within a decade, ground-nesting birds, insects and small mammals that had all but vanished began to reappear. Woodland also acts like a sponge: rain that once ran off bare hillsides and into villages downstream is held back, and several projects now report measurably lower flood peaks. There is carbon storage too, though I'd urge caution here; claims about how much carbon is captured are often wildly overstated. The harder questions, I would argue, are social rather than ecological. Rural communities have heard grand promises from outsiders before, and they are understandably wary. The schemes I support most strongly are the ones where local people are partners from the start, gaining jobs in tourism, woodland management and monitoring. Then there's the thorny matter of reintroducing predators such as lynx. Ecologically the case is strong, yet a farmer who lost lambs last spring is entitled to ask who pays. Similarly, beavers in English catchments slow streams and create wetlands at almost no cost, though landowners worry about waterlogged fields. Ultimately, honesty about trade-offs, rather than evangelism, is what will win people over."
-    },
-    {
-     "speaker": "Priya",
-     "text": "I caught Ian Calder's talk on rewilding Britain's uplands earlier, and honestly it was far more balanced than the usual public debate around rural land use. Usually people paint rewilding as either an instant miracle or a direct attack on farming life, so it was refreshing to hear him clarify straight away that it isn't about abandoning the countryside or blaming farmers. Basically, he explained that heavy sheep grazing has kept our hills looking scenic while leaving very little room for native trees or diverse wildlife. When grazing pressure is reduced, ground-nesting birds and insects bounce back surprisingly quickly, and returning woodland slows rainwater down, helping prevent severe flooding in valleys below. I'm really glad he warned against exaggerated carbon-storage figures too, because campaigners sometimes throw those numbers around far too carelessly. What resonated most with me, though, was his focus on working alongside local communities rather than imposing grand plans from outside. Without genuine jobs in woodland care, monitoring or tourism, rural residents simply won't buy into it. He didn't dodge the awkward conflicts either, like farmers worrying about lynx taking lambs, or beavers waterlogging lower fields. I'm still uneasy about releasing lynx myself, though I'd back a small trial if proper compensation were guaranteed. I'm actually taking several of his points back to our parish council next week, since we're currently arguing over a hill farm that's come up for sale. Half the village sees an exciting ecological opportunity; the others fear losing traditional livelihoods. His call to be honest about trade-offs, acknowledging that no single landscape can serve every purpose at once, is exactly what both camps need to hear."
-    }
-   ],
-   "questions": [
-    {
-     "q": "Why does Ian call the uplands 'in a state of arrested development'?",
-     "options": [
-      "They look scenic yet lack wildlife.",
-      "They were abandoned long ago.",
-      "Tourism damaged the soil.",
-      "Native trees grow rapidly."
-     ],
-     "answer": 0,
-     "explanation": "Ian says heavy grazing prevents trees establishing so 'Visually it's beautiful, yet ecologically it's thin.'"
-    },
-    {
-     "q": "What benefit of returning woodland does Ian highlight?",
-     "options": [
-      "higher profits for farmers",
-      "guaranteed carbon capture",
-      "cheaper landowner fencing",
-      "reduced valley flooding"
-     ],
-     "answer": 3,
-     "explanation": "Woodland 'acts like a sponge', holding rain back from 'villages downstream' and producing 'measurably lower flood peaks'."
-    },
-    {
-     "q": "Why does Ian mention a farmer losing lambs?",
-     "options": [
-      "to oppose predator releases",
-      "to blame local farmers",
-      "to show a fair concern",
-      "to warn about beavers"
-     ],
-     "answer": 2,
-     "explanation": "Ian notes that while the ecological case for lynx is strong, 'a farmer who lost lambs last spring is entitled to ask who pays'."
-    },
-    {
-     "q": "How does Priya feel about reintroducing lynx?",
-     "options": [
-      "Farmers exaggerate the risk.",
-      "Even trials are unacceptable.",
-      "She remains doubtful without pay.",
-      "Lynx could reduce flooding."
-     ],
-     "answer": 2,
-     "explanation": "Priya says: 'I'm still uneasy about releasing lynx myself, though I'd back a small trial if proper compensation were guaranteed.'"
-    },
-    {
-     "q": "What do both speakers agree on?",
-     "options": [
-      "Carbon claims are overstated.",
-      "Tourism should replace farming.",
-      "Locals oppose all rewilding.",
-      "Beavers ruin upland fields."
-     ],
-     "answer": 0,
-     "explanation": "Ian warns carbon claims are 'often wildly overstated', and Priya says she is 'really glad he warned against exaggerated carbon-storage figures'."
-    },
-    {
-     "q": "What is the main aim of Ian's talk?",
-     "options": [
-      "to urge councils to buy farms",
-      "to advocate honest, shared rewilding",
-      "to demand immediate lynx releases",
-      "to criticise sheep farming"
-     ],
-     "answer": 1,
-     "explanation": "Ian clarifies rewilding is not anti-farmer and concludes that 'honesty about trade-offs... is what will win people over', alongside local partnership."
-    }
-   ]
-  }
- ],
- "reading": [
-  {
-   "type": "single",
-   "title": "The true cost of a five-pound dress",
-   "genre": "article",
-   "text": "There is a particular kind of optimism in a rail of five-pound dresses. Each garment seems to promise a version of the evening ahead, and at that price the promise barely feels like a purchase. That is precisely the point. Fast fashion has not merely lowered the price of clothing; it has altered our sense of what clothing is for, converting it from something we keep into something we sample.\n\nThe industry's logic is deceptively simple. Rather than two seasons a year, leading online retailers release thousands of new styles every week, adjusting to demand. Such nimbleness requires suppliers to work to brutal deadlines and even more brutal margins, and it is the workers at the bottom of the chain who absorb the strain, a fact that, though well documented, appears to have remarkably little effect on sales.\n\nThe environmental accounts are no less sobering. A single cotton shirt can consume thousands of litres of water, and by some estimates a typical item is worn only seven or eight times before being discarded. Much of what is donated to charity shops proves unsellable and is shipped abroad, sometimes ending up in dumps in places that never asked for it.\n\nIt would be comforting to blame the shoppers, but that is too neat. Many who buy cheaply do so out of necessity rather than vanity, and sustainable alternatives remain the preserve of the comfortably off. What is needed is less a change of heart than a change of rules: honest labelling, longer warranties, and producers made financially liable for the waste they create.\n\nSome retailers have responded with 'conscious' ranges, which are reassuring in tone but often account for a sliver of total output. A cynic might say that this is merely the industry buying itself a better conscience. The cynic may well be right. Still, the fashion for repair workshops and clothes-swapping among the young suggests that attitudes are shifting, albeit unevenly.",
-   "questions": [
-    {
-     "q": "What point does the writer make in the first paragraph?",
-     "options": [
-      "Shoppers feel more optimistic.",
-      "Clothes are now disposable.",
-      "Dresses seem more durable.",
-      "Evenings are worth planning."
-     ],
-     "answer": 1,
-     "explanation": "Fast fashion 'has altered our sense of what clothing is for, converting it from something we keep into something we sample'. The optimism and the 'evening' are only the opening image."
-    },
-    {
-     "q": "What does the writer imply about the suffering of garment workers?",
-     "options": [
-      "It is poorly documented.",
-      "It has hurt sales badly.",
-      "It led to better pay.",
-      "It hardly changes sales."
-     ],
-     "answer": 3,
-     "explanation": "'A fact that, though well documented, appears to have remarkably little effect on sales.'"
-    },
-    {
-     "q": "What does the writer suggest in the fourth paragraph about responsibility for fast fashion?",
-     "options": [
-      "Rules need to change.",
-      "Shoppers are to blame.",
-      "Cheap buyers are vain.",
-      "Charity shops are guilty."
-     ],
-     "answer": 0,
-     "explanation": "Blaming shoppers is 'too neat'; many buy cheaply 'out of necessity rather than vanity'; 'less a change of heart than a change of rules'."
-    },
-    {
-     "q": "What is the writer's attitude to the retailers' 'conscious' ranges?",
-     "options": [
-      "impressed",
-      "furious",
-      "uncertain",
-      "sceptical"
-     ],
-     "answer": 3,
-     "explanation": "They are 'reassuring in tone' but 'a sliver of total output', and 'the cynic may well be right': the writer is sceptical."
-    }
-   ]
-  },
-  {
-   "type": "single",
-   "title": "Learning to live with the weather in our heads",
-   "genre": "blog",
-   "text": "A few weeks ago, a seventeen-year-old I mentor told me, quite matter-of-factly, that she wasn't sure she wanted children. When I asked why, she shrugged and said, 'Well, what would I be bringing them into?' I have been thinking about that shrug ever since.\n\nSurveys of young people suggest she is far from unusual. Large majorities report feeling worried about climate change, and many say the worry interferes with sleep or concentration. A backlash has predictably followed: some commentators insist 'climate anxiety' is a fashionable label for ordinary teenage angst, others that it is a pathology invented by therapists in want of clients.\n\nI think both reactions miss the point. Anxiety is not a malfunction when it is a proportionate response to a genuine threat. Psychologists distinguish between worry that paralyses and worry that mobilises: the former, marked by dread and futility, pushes people into avoidance; the latter, though uncomfortable, can fuel purposeful engagement that makes a person feel less helpless.\n\nWhat, then, helps? Not reassurance. Telling a teenager that 'it'll all be fine' is both unconvincing and faintly insulting, since she can read the same reports we do. Nor does relentless news consumption, which keeps the alarm ringing without offering a way to respond. Those who cope best have some outlet for action, along with a trusted adult willing to listen without hurrying to fix.\n\nIt is unfair that a generation that did so little to cause the problem is asked to carry so much of the emotional burden. If the adults in the room behaved as though they took the threat as seriously as the young do, the anxiety might feel less like a private affliction and more like a shared task.\n\nMy mentee, for the record, has joined a litter-picking group. She says it's not going to save the planet. She also says she sleeps better.",
-   "questions": [
-    {
-     "q": "Why does the writer begin with the story of the seventeen-year-old?",
-     "options": [
-      "to explain the mentoring",
-      "to criticise her choice",
-      "to show teens dislike children",
-      "to illustrate a common worry"
-     ],
-     "answer": 3,
-     "explanation": "The writer says 'she is far from unusual' and surveys back this up; the anecdote illustrates a widespread feeling."
-    },
-    {
-     "q": "What is the writer's view of the 'backlash' against the term 'climate anxiety'?",
-     "options": [
-      "It is fully deserved.",
-      "It is harmless fun.",
-      "It misses the point.",
-      "It is partly fair."
-     ],
-     "answer": 2,
-     "explanation": "'I think both reactions miss the point. Anxiety is not a malfunction when it is a proportionate response to a genuine threat.'"
-    },
-    {
-     "q": "What does the writer suggest about reassurance?",
-     "options": [
-      "It works best from adults.",
-      "It needs constant news.",
-      "It sounds hollow to teens.",
-      "It suits older teens."
-     ],
-     "answer": 2,
-     "explanation": "'Unconvincing and faintly insulting, since she can read the same reports we do.' The trusted adult is there to listen, not to reassure; news consumption is called unhelpful."
-    },
-    {
-     "q": "What is the purpose of the final paragraph?",
-     "options": [
-      "to prove litter-picking works",
-      "to show action eases worry",
-      "to criticise her small act",
-      "to deny any link to worry"
-     ],
-     "answer": 1,
-     "explanation": "'It's not going to save the planet. She also says she sleeps better.'"
-    }
-   ]
-  },
-  {
-   "type": "paired",
-   "title": "Powering down the old grid",
-   "textA": {
-    "title": "Faster, bolder, now",
-    "genre": "opinion piece",
-    "text": "Every few months a new report tells us that the energy transition is going too slowly, and every few months we respond by publishing another strategy. I should like to propose a radical alternative: build things. Solar and wind are now the cheapest sources of new electricity in most of the world; the technology is no longer the obstacle. The obstacle is a planning system in which a wind farm can spend longer in consultation than it will spend generating power.\n\nOpponents will say that rapid deployment rides roughshod over local feeling, and there is truth in that. But the costs of delay are not borne equally either. Each year that a gas plant keeps running is a year of emissions that cannot be recalled, and the households most exposed to volatile fuel prices are, as ever, the poorest. Nor should we be seduced by the idea that we can wait for a perfect solution, whether hydrogen or fusion, while the imperfect ones sit in the queue.\n\nStorage and grid upgrades are real challenges, but they are engineering challenges, and engineers have a habit of solving problems once someone is paid to do so. What they cannot do is solve a problem that politicians refuse to commission. I'd rather we erred on the side of building too much clean capacity too soon than watch another decade slip away in the name of caution.\n\nThere is also a question of fairness that the cautious rarely confront. Communities that host infrastructure should certainly share in the benefits, through lower bills or ownership stakes, but sharing benefits is not the same as granting a veto. A country that allows every ridge to be defended against every turbine will end up defending its fossil fuel habit instead."
-   },
-   "textB": {
-    "title": "What the turbines meant to Eskdale",
-    "genre": "local report",
-    "text": "When the energy company proposed twelve turbines on the ridge above Eskdale, it was greeted with a mixture of enthusiasm and dread. Three years on, the picture is more textured than either side predicted. The farm now supplies the equivalent of around eight thousand homes, and a community fund, financed by a proportion of its revenue, has paid for a new village hall roof and an insulation programme for older residents.\n\nThat is not to say everyone is content. Some residents still resent the way the project was announced, with leaflets arriving after the key decisions had been taken, and several feel the visual impact on the ridge has been underestimated. A few shopkeepers complained of noisy construction traffic. 'It wasn't that we were against green energy,' one told us, 'it's that nobody asked what we'd like.'\n\nThe developers acknowledge that they could have consulted more widely. Their second proposal, now being discussed, includes a shared-ownership model in which villagers may buy a stake in the turbines. Early indications are promising: a public meeting last month drew over two hundred people and, for the first time, produced more questions about returns than about the view. If the transition is to be both quick and fair, Eskdale suggests, the quickest route may not be to hurry past the community but to bring it along.\n\nAmong the lessons the developers say they have learnt is the value of showing, rather than telling. A scale model of the ridge, with the turbines in place, was displayed in the pub for a fortnight and was, by several accounts, more persuasive than the glossy leaflets. Another is that benefits need to be tangible: villagers who saw a new roof on the hall were quicker to forgive the lorries than those who were merely promised future dividends."
-   },
-   "questions": [
-    {
-     "q": "What is the writer of Text A's main complaint?",
-     "options": [
-      "slow planning approval",
-      "high renewable costs",
-      "unread official reports",
-      "slow fusion research"
-     ],
-     "answer": 0,
-     "explanation": "'A wind farm can spend longer in consultation than it will spend generating power'; solar and wind are already the cheapest, and the writer says not to wait for hydrogen or fusion."
-    },
-    {
-     "q": "How would the writer of Text A probably view the Eskdale residents' complaints about consultation?",
-     "options": [
-      "decisive and binding",
-      "proof of unpopularity",
-      "gas industry spin",
-      "valid but outweighed"
-     ],
-     "answer": 3,
-     "explanation": "Opponents have a point ('there is truth in that') but 'the costs of delay are not borne equally either'; sharing benefits 'is not the same as granting a veto'."
-    },
-    {
-     "q": "What does the phrase 'more textured' in Text B suggest?",
-     "options": [
-      "unexpected success",
-      "a clear failure",
-      "little evidence",
-      "mixed results"
-     ],
-     "answer": 3,
-     "explanation": "Reactions were 'more textured than either side predicted': real benefits (homes powered, village hall roof) alongside real grievances."
-    },
-    {
-     "q": "What view do both writers share?",
-     "options": [
-      "Act quickly on clean power.",
-      "Objectors deserve a veto.",
-      "Grid upgrades come first.",
-      "Leaflets are a waste."
-     ],
-     "answer": 0,
-     "explanation": "Text A urges us to 'build things' now; Text B concludes the transition should be 'both quick and fair'. Text A explicitly rejects a veto."
-    },
-    {
-     "q": "Which issue does Text B raise that Text A largely overlooks?",
-     "options": [
-      "involving residents early",
-      "fuel costs for poor homes",
-      "building capacity quickly",
-      "cutting emissions early"
-     ],
-     "answer": 0,
-     "explanation": "Text B concludes the quickest route is to 'bring [the community] along'; Text A treats consultation as an obstacle, and itself raises fuel prices, speed and emissions."
-    }
-   ]
-  },
-  {
-   "type": "paired",
-   "title": "Who is the city's green space for?",
-   "textA": {
-    "title": "Dig for the city",
-    "genre": "newspaper feature",
-    "text": "On a Saturday morning at the Linden Road allotments, the air smells of tomato leaves and woodsmoke. There are eighty-odd plots here, and a waiting list of nearly five hundred. 'I put my name down seven years ago,' says Mehmet, who has just been offered a half-plot, 'and I'd stopped believing it would happen.' He is not unusual: as more people want to grow their own produce, whether for taste, thrift or sheer stubbornness, demand has far outstripped supply.\n\nThe council's view is that land is limited, and the pressure from housing is relentless. But proponents of allotments argue that they deliver more than vegetables. Plots provide habitats for pollinators, cool the surrounding streets, soak up rainwater that would otherwise overload drains, and, perhaps most precious of all, create a sociable setting where neighbours who might never otherwise speak end up swapping seedlings and advice.\n\nThere is even a case that the space is productive in hard economic terms. A study by one university estimated that a well-tended plot can yield produce worth several hundred pounds a year, hardly a negligible sum for families squeezed by food prices. For gardeners like Mehmet, however, the point is less arithmetic than belonging. 'It's the only place where I feel like I'm doing something real,' he says, leaning on his spade.\n\nThe waiting lists, nevertheless, tell their own story. Campaigners point out that some neighbouring boroughs, which long ago gave up the struggle, now provide only a fraction of the plots per head that were available a generation ago. Once such land is built on, they argue, it is almost never replaced, whatever the promises made at the time, and the small, patient culture that grew up around it disappears with it."
-   },
-   "textB": {
-    "title": "The case for building on the margins",
-    "genre": "council briefing",
-    "text": "The borough faces a shortfall of some six thousand homes over the coming decade. In a densely developed area, there are few options: build higher on existing sites, convert commercial buildings, or release a limited amount of underused green land at the edge of the built area. This briefing sets out why the third option should not be dismissed out of hand.\n\nOpposition to any such release is understandable, and the council recognises the value that residents place on open space. However, not all green land is of equal worth. Several parcels identified in the review are poorly drained, inaccessible, or used by only a handful of people. Developing carefully selected parcels, on condition that equivalent green space is created or improved elsewhere, could provide homes while avoiding a net loss of recreation space.\n\nThe briefing therefore recommends a two-part approach: release a small number of sites, and use the proceeds to expand the allotment provision, plant street trees and improve existing parks. This, we believe, is the fairest way of reconciling two competing goods. Residents are invited to comment on the draft criteria until the end of next month.\n\nIt should be stressed that no decision has been taken. Any sites released would be subject to a full environmental assessment, including surveys of wildlife, and the scheme would be reviewed after five years to check that the promised improvements had been delivered. The council also accepts that trust in such commitments has been damaged by past experience, and has therefore proposed that an independent panel of residents oversee the use of the proceeds."
-   },
-   "questions": [
-    {
-     "q": "What is the main point of the first paragraph of Text A?",
-     "options": [
-      "Allotments are easy to get.",
-      "Mehmet distrusts the council.",
-      "Allotments are in high demand.",
-      "Most plots are half-sized."
-     ],
-     "answer": 2,
-     "explanation": "'Eighty-odd plots... a waiting list of nearly five hundred', and demand 'has far outstripped supply'. Mehmet's seven-year wait is one example, not distrust of the council."
-    },
-    {
-     "q": "What does 'less arithmetic than belonging' mean in Text A?",
-     "options": [
-      "Plots rarely pay for themselves.",
-      "Gardeners cannot do sums.",
-      "Belonging outweighs the money.",
-      "Mehmet feels like an outsider."
-     ],
-     "answer": 2,
-     "explanation": "After the financial point, 'the point is less arithmetic than belonging': the social value matters more."
-    },
-    {
-     "q": "How does the council briefing (Text B) view the sites it proposes to release?",
-     "options": [
-      "as vital wildlife habitat",
-      "as too small to matter",
-      "as of limited value",
-      "as sold to developers"
-     ],
-     "answer": 2,
-     "explanation": "'Poorly drained, inaccessible, or used by only a handful of people': of limited value as they stand."
-    },
-    {
-     "q": "What would the writers of both texts probably agree on?",
-     "options": [
-      "Unused land should be built on.",
-      "Users should pay for allotments.",
-      "Green space benefits residents.",
-      "Food growing beats housing."
-     ],
-     "answer": 2,
-     "explanation": "Text A lists benefits of plots; Text B 'recognises the value that residents place on open space'."
-    },
-    {
-     "q": "How might the writer of Text A react to the proposal in Text B?",
-     "options": [
-      "with relief about extra plots",
-      "with indifference to the plan",
-      "with approval of the building",
-      "with worry over lost space"
-     ],
-     "answer": 3,
-     "explanation": "Text A stresses scarcity and warns that built-on land is 'almost never replaced, whatever the promises'; Text B's promised allotments would not reassure that writer."
-    }
-   ]
-  }
- ],
- "writing": {
-  "t1": {
-   "version": "email",
-   "platform": "Email",
-   "instructions": "You are a member of your university's Environment Society. You have received the email below from the Head of Campus Services, who is asking for feedback on a plan to close the main campus road to cars. Write a reply email. You must: respond to the plan, and suggest a way of reducing the problems the plan may cause. Write about 70 words (maximum 90).",
-   "bullets": [
-    "Give your opinion on the plan to close the main campus road to cars",
-    "Suggest how the university could reduce the problems the plan may cause"
-   ],
-   "thread": [
-    {
-     "author": "Dr Fiona Marsh",
-     "role": "Head of Campus Services",
-     "text": "Dear members of the Environment Society,\n\nAs part of the university's sustainability strategy, we are considering closing Founders Road, the main route through campus, to all private vehicles from September. Only buses, bicycles and emergency vehicles would be allowed. We believe this would reduce pollution and make the campus safer and more pleasant, but we recognise that some staff, disabled students and those living off campus may be affected. Before we make a final decision, we would be grateful to hear your views, and any practical suggestions you may have for making the change work.\n\nKind regards,\nFiona Marsh"
-    }
-   ]
-  },
-  "t2": {
-   "genre": "report",
-   "title": "Report: Making our town centre greener and more sustainable",
-   "instructions": "Your town council has asked young residents to contribute to a report on how the town centre could become greener and more sustainable. Read the three sources below and write a report for the council. In your report, you should compare the approaches described, evaluate their strengths and weaknesses, and recommend what the council should do. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts. Write about 250-300 words.",
-   "sources": [
-    {
-     "label": "A",
-     "title": "Green means growth",
-     "type": "article",
-     "text": "Traders often object to planting trees or pedestrianising streets, yet the evidence suggests they have little to fear. A study of twelve European towns found that streets with more greenery and wider pavements saw footfall rise by an average of fifteen per cent within two years. Shoppers stayed longer and spent more. 'Give people shade and a bench,' says retail analyst Joanna Pike, 'and they'll stop for a coffee.' Landscaping costs are high, but most towns recouped them within five years through higher business rates and lower pollution-related health spending. Critics counter that the figures come from prosperous, tourist-friendly places, and may not translate to struggling high streets."
-    },
-    {
-     "label": "B",
-     "title": "Survey of town-centre residents",
-     "type": "survey summary",
-     "text": "A survey of 1,200 residents asked what would most improve the town centre. Forty-one per cent chose 'more trees, planting and green spaces', thirty-three per cent 'better public transport' and twenty-two per cent 'cheaper or more parking'. Only four per cent named a ban on cars. Among those under thirty, support for greening rose to fifty-eight per cent, whereas over-sixty-fives prioritised parking and access (thirty-nine per cent). Many worried about cycling safety and the lack of shaded seating, and wanted assurance that new planting would be maintained, citing a Market Square flower bed neglected for two years. Respondents with mobility difficulties would support pedestrianisation only if drop-off points and accessible parking remained."
-    },
-    {
-     "label": "C",
-     "title": "The quiet success of Ashford's 'Living Streets'",
-     "type": "interview",
-     "text": "Interviewer: Ashford replaced a through road with planters, bike racks and seating three years ago. Was it controversial? Councillor Ruth Adeyemi: Very, with petitions and angry letters at first. But we kept the changes reversible, using movable planters, and a residents' panel decided where the benches went. Interviewer: And now? Councillor Adeyemi: Air-quality readings have improved by nearly a fifth and two new cafés have opened. It isn't flawless, though. Some traders say deliveries are harder, and rents have risen, which worries me. We are considering capping rent increases for existing tenants. You can't impose a transformation; you have to let people grow into it."
-    }
-   ]
-  }
- }
 }

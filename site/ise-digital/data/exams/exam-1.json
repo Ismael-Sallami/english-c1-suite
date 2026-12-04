@@ -5,69 +5,63 @@
   "levelling": [
     {
       "type": "synonym",
-      "prompt": "candid",
+      "prompt": "gather",
       "options": [
-        "cheerful",
-        "naive",
-        "silent",
-        "frank"
+        "scatter",
+        "collect",
+        "forget",
+        "hide"
       ],
-      "answer": 3
+      "answer": 1,
+      "cefr": "B1"
+    },
+    {
+      "type": "complete",
+      "prompt": "I haven't seen him ___ last summer.",
+      "options": [
+        "since",
+        "for",
+        "during",
+        "from"
+      ],
+      "answer": 0,
+      "cefr": "B1"
     },
     {
       "type": "synonym",
-      "prompt": "reluctant",
+      "prompt": "persuade",
       "options": [
-        "unwilling",
-        "eager",
-        "exhausted",
-        "nervous"
+        "discourage",
+        "convince",
+        "exhaust",
+        "inform"
       ],
-      "answer": 0
+      "answer": 1,
+      "cefr": "B2"
     },
     {
       "type": "synonym",
-      "prompt": "mitigate",
+      "prompt": "postpone",
       "options": [
-        "worsen",
-        "predict",
-        "alleviate",
-        "overlook"
+        "cancel",
+        "announce",
+        "delay",
+        "arrange"
       ],
-      "answer": 2
+      "answer": 2,
+      "cefr": "B2"
     },
     {
-      "type": "synonym",
-      "prompt": "ubiquitous",
+      "type": "complete",
+      "prompt": "The manager insisted ___ the report before the meeting.",
       "options": [
-        "scarce",
-        "costly",
-        "omnipresent",
-        "outdated"
+        "on reading",
+        "to read",
+        "read",
+        "for reading"
       ],
-      "answer": 2
-    },
-    {
-      "type": "synonym",
-      "prompt": "ephemeral",
-      "options": [
-        "short-lived",
-        "fragile",
-        "mysterious",
-        "ancient"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "synonym",
-      "prompt": "scrutinise",
-      "options": [
-        "ignore",
-        "summarise",
-        "applaud",
-        "examine closely"
-      ],
-      "answer": 3
+      "answer": 0,
+      "cefr": "B2"
     },
     {
       "type": "synonym",
@@ -78,18 +72,32 @@
         "contagious",
         "sudden"
       ],
-      "answer": 1
+      "answer": 1,
+      "cefr": "C1"
+    },
+    {
+      "type": "complete",
+      "prompt": "Had the board ___ the warning signs, the crisis might have been avoided.",
+      "options": [
+        "heeded",
+        "heed",
+        "heeding",
+        "heeds"
+      ],
+      "answer": 0,
+      "cefr": "C1"
     },
     {
       "type": "synonym",
-      "prompt": "obdurate",
+      "prompt": "inadvertent",
       "options": [
-        "generous",
-        "stubborn",
-        "cunning",
-        "fragile"
+        "deliberate",
+        "accidental",
+        "frequent",
+        "important"
       ],
-      "answer": 1
+      "answer": 1,
+      "cefr": "C1"
     },
     {
       "type": "complete",
@@ -100,62 +108,8 @@
         "will have submitted",
         "would have submitted"
       ],
-      "answer": 3
-    },
-    {
-      "type": "complete",
-      "prompt": "She insisted ___ paid in advance for the freelance work.",
-      "options": [
-        "on being",
-        "to be",
-        "for being",
-        "that she is"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "complete",
-      "prompt": "No sooner ___ logged on than the whole system crashed.",
-      "options": [
-        "I had",
-        "did I",
-        "had I",
-        "have I"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "complete",
-      "prompt": "The new policy is thought ___ stress levels considerably since its introduction last year.",
-      "options": [
-        "reducing",
-        "to reduce",
-        "to have reduced",
-        "having reduced"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "complete",
-      "prompt": "I'd rather you ___ my password with anyone, even colleagues.",
-      "options": [
-        "didn't share",
-        "don't share",
-        "won't share",
-        "haven't shared"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "complete",
-      "prompt": "___ the traffic, we would have arrived at the client's office on time.",
-      "options": [
-        "Unless",
-        "Despite",
-        "Provided",
-        "But for"
-      ],
-      "answer": 3
+      "answer": 3,
+      "cefr": "C1"
     },
     {
       "type": "complete",
@@ -166,34 +120,109 @@
         "will review",
         "is reviewing"
       ],
-      "answer": 1
+      "answer": 1,
+      "cefr": "C1"
+    },
+    {
+      "type": "synonym",
+      "prompt": "ambivalent",
+      "options": [
+        "hostile",
+        "undecided",
+        "enthusiastic",
+        "indifferent"
+      ],
+      "answer": 1,
+      "cefr": "C2"
+    },
+    {
+      "type": "complete",
+      "prompt": "Not only ___ the deadline, but they also exceeded the budget.",
+      "options": [
+        "did they miss",
+        "they missed",
+        "they did miss",
+        "missed they"
+      ],
+      "answer": 0,
+      "cefr": "C2"
+    },
+    {
+      "type": "synonym",
+      "prompt": "rebuke",
+      "options": [
+        "praise",
+        "scold",
+        "ignore",
+        "deceive"
+      ],
+      "answer": 1,
+      "cefr": "C2"
+    },
+    {
+      "type": "complete",
+      "prompt": "No sooner ___ logged on than the whole system crashed.",
+      "options": [
+        "I had",
+        "did I",
+        "had I",
+        "have I"
+      ],
+      "answer": 2,
+      "cefr": "C2"
+    },
+    {
+      "type": "complete",
+      "prompt": "___ the traffic, we would have arrived at the client's office on time.",
+      "options": [
+        "Unless",
+        "Despite",
+        "Provided",
+        "But for"
+      ],
+      "answer": 3,
+      "cefr": "C2"
     }
   ],
   "speaking": {
     "t1": {
       "questions": [
-        "How do you usually keep in touch with friends or colleagues who live far away, and do you think technology has made those relationships easier to maintain?",
-        "Some people say they work better at home, others in a shared space. Where do you concentrate best, and why?",
-        "Do you think employers should let their staff decide where they work? Why, or why not?"
+        "How do you usually keep in touch with friends who live far away?",
+        "Where do you concentrate best, at home or in a shared office?",
+        "What is it about that environment that helps you focus?"
+      ],
+      "leads": [
+        "First, let me ask you about keeping in touch.",
+        "Thank you. Now, let's discuss a new topic.",
+        "I see."
       ]
     },
     "t2": {
       "followups": [
-        "What would you say is the most common misunderstanding people have about the subject you have just presented?",
-        "How might attitudes towards this topic change over the next decade?",
-        "Is there a point you would have liked to explore in more depth if you had more time, and why?"
+        "Thank you, that was interesting. What is the most common misunderstanding about this subject?",
+        "That's a good point. How might attitudes towards this topic change over the next decade?",
+        "I see. Is there a point you would have liked to explore in more depth, and why?"
       ]
     },
     "t3": {
       "partner": "your team leader",
-      "situation": "You work in the marketing department of a medium-sized company. A colleague has proposed using an AI tool that records team meetings and automatically produces summaries. You think it could save time, but you have a few reservations. You have been asked to meet your team leader to give your view on whether the team should try the tool for a month.",
-      "partnerLine": "Thanks for making time. I hear you've been looking at this AI note-taking tool that Marcus suggested. What's your honest view, and do you think we should trial it?",
-      "newInfo": "That's useful, thank you. There is a complication, though. Legal has just told me the tool stores recordings on servers outside the country, and two people in the team have said they would feel uncomfortable being recorded at all. I'd still like a decision by Friday.",
+      "situation": "You work in marketing at a medium-sized company. A colleague has proposed an AI tool that records team meetings and writes summaries. You have been asked to discuss it with your team leader.",
+      "bullets": [
+        "advise your team leader about the privacy risks of recording meetings",
+        "suggest a way to trial the tool for a month"
+      ],
+      "partnerLine": "Thanks for making time. What's your honest view of this AI note-taking tool, and should we trial it?",
+      "newInfo": "That's useful, thank you. There is a complication, though. Legal says the tool stores recordings on servers abroad, and two team members feel uncomfortable being recorded. I'd still like a decision by Friday.",
       "newTask": "React to this new information and suggest how the team could move forward."
     },
     "t4": {
       "title": "Older workers and new technology",
+      "lead": "Your friend has been listening to two people discussing older employees and new workplace technology. They want your help to understand it.",
       "instructions": "Listen to two people talking about older employees and new workplace technology. Summarise the main points: What difficulties do older employees face when new technology is introduced? What solutions do the speakers suggest?",
+      "bullets": [
+        "What do the speakers say makes it hard for older employees to adapt to new technology?",
+        "What advice would you give your friend about dealing with new workplace software?"
+      ],
       "speakers": [
         {
           "name": "Elaine",
@@ -250,7 +279,7 @@
           "text": "Ha, I'll remember that next time IT sends round a 'simple' new system."
         }
       ],
-      "followup": "Do you think employers have a responsibility to keep their staff's digital skills up to date, or should that be left to individuals?"
+      "followup": "That has set me thinking. What responsibility do employers have for keeping staff's digital skills up to date?"
     }
   },
   "listening": [
@@ -390,11 +419,11 @@
       "script": [
         {
           "speaker": "Helen",
-          "text": "Welcome to Working Lives. Today, the gig economy, a term stretched so far it now covers everything from food couriers to freelance copywriters. With me are Marcus Okafor, who researches labour markets, and Sofia Reyes, who spent six years delivering by bike and now coordinates a couriers' association. Marcus, is 'flexibility' the right word for what these platforms offer?"
+          "text": "Welcome to Working Lives. Today, the gig economy, a term stretched so far it now covers food couriers and freelance copywriters. With me are Marcus Okafor, who researches labour markets, and Sofia Reyes, who spent six years delivering by bike and now coordinates a couriers' association. Marcus, is 'flexibility' the right word for what these platforms offer?"
         },
         {
           "speaker": "Marcus",
-          "text": "It's the right word, but often only half the sentence. Flexibility for whom? Yes, a driver can log on at ten at night or six in the morning, and surveys show people value that. Yet the platform's algorithm flexes too. It adjusts pay, allocates jobs, penalises declined orders, all in ways the worker can't see. So the freedom is real, it's just lopsided."
+          "text": "It's the right word, but often only half the sentence. Flexibility for whom? A driver can log on at ten at night, and surveys show people value that. Yet the platform's algorithm flexes too. It adjusts pay, allocates jobs, penalises declined orders, all in ways the worker can't see. So the freedom is real, it's just lopsided."
         },
         {
           "speaker": "Helen",
@@ -410,7 +439,7 @@
         },
         {
           "speaker": "Helen",
-          "text": "Which brings us to the legal question. Several European courts have ruled that some workers are, in effect, employees. Marcus, is reclassification the answer?"
+          "text": "Several European courts have ruled that some workers are, in effect, employees. Marcus, is reclassification the answer?"
         },
         {
           "speaker": "Marcus",
@@ -446,7 +475,7 @@
         },
         {
           "speaker": "Helen",
-          "text": "A final thought: where do you see this in ten years?"
+          "text": "where do you see this in ten years?"
         },
         {
           "speaker": "Marcus",
@@ -729,15 +758,15 @@
       "text": "Ask a chief security officer what keeps her awake at night and you might expect talk of state-sponsored hackers or exotic malware. More often the answer is a sticky note. Despite billions spent on firewalls and encryption, an overwhelming share of breaches still begins with a human being doing something perfectly understandable: reusing a password, clicking a convincing link, holding a door open for a stranger carrying coffee.\n\nFor years the standard response was to lecture. Annual training modules were ticked off at speed so that employees could return to what they were paid to do, and researchers found that the effect on behaviour faded within months.\n\nA growing school of thought argues that the problem lies not with users but with design. Take passwords. Organisations demanded complexity, forced monthly changes and then professed surprise when staff produced 'Summer2024!' followed by 'Summer2025!'. Guidance from several national agencies has now reversed course, recommending long passphrases that change only when compromise is suspected. The aim is to make the secure choice the easy one.\n\nThat does not mean vigilance is redundant. Phishing messages have grown disconcertingly polished, and the old advice to look out for clumsy grammar is increasingly obsolete, now that generative tools can produce flawless prose. The more reliable habit, according to security trainers, is procedural rather than perceptual: never act on an urgent request for money or credentials through the channel it arrived by. Ring the person back on a number you already hold.\n\nPerhaps the most striking shift is cultural. At firms with the best records, employees who report a mistake are thanked rather than disciplined. One analyst likened it to the difference between a smoke alarm and a fire inspector: the first is valued precisely because it makes a noise, whereas the second is resented for finding fault. Security, in this view, is less a wall than a habit of candour.",
       "questions": [
         {
-          "q": "What is the purpose of the first paragraph?",
+          "q": "What is the writer's main point?",
           "options": [
-            "To name the main hacking threats",
-            "To criticise spending on firewalls",
-            "To explain the risk of sticky notes",
-            "To show human error causes breaches"
+            "Hackers using advanced malware cause most breaches today",
+            "Firewalls and encryption are now largely pointless for firms",
+            "Staff who make mistakes should face strict discipline",
+            "Security depends on better design and a culture of candour"
           ],
           "answer": 3,
-          "explanation": "Despite spending on firewalls, breaches 'still begin with a human being doing something perfectly understandable'."
+          "explanation": "The writer argues that better design, and a culture where mistakes are reported, matter more than lectures or blame."
         },
         {
           "q": "Why does the writer quote 'Summer2024!' followed by 'Summer2025!'?",
@@ -781,15 +810,15 @@
       "text": "When a teacher friend of mine recently set a take-home essay on the causes of the First World War, she received thirty submissions of such uniform, bloodless competence that she could have laminated them. Nobody had cheated, exactly, but something had gone out of the exercise, and she knew it.\n\nThe reflex response in many schools has been prohibition, backed by unreliable detection software. I find this doomed on two counts. First, the detectors produce false accusations, and it is disproportionately students writing in a second language whose prose is flagged, since fluent but simple English resembles machine output. Second, a ban treats the symptom. If a task can be completed convincingly by a chatbot in eight seconds, we should ask what exactly we thought we were measuring.\n\nThe more interesting question is what writing is for. Much of its value lies in the struggle: the discovery, halfway through a paragraph, that you don't actually believe what you set out to argue. Outsourcing the draft means outsourcing that discovery. Yet I would be wary of the opposite nostalgia, in which the unaided essay becomes a sacred rite. Calculators did not abolish mathematics; they moved the difficulty somewhere else.\n\nWhere, then, might the difficulty move? Some of the most promising experiments I have seen ask students to critique machine-generated answers, hunting for the invented citation and the confident non sequitur. Others restore the spoken word: a five-minute viva on one's own submission is hard to fake.\n\nNone of this is cheap. It demands smaller classes, more teacher time and more trust in teachers' judgement than recent policy has shown. But the alternative is an arms race that schools cannot win and a generation that learns to see education as a game of evasion. If that happens, the damage will not be to the essay but to the idea that thinking is worth doing slowly.",
       "questions": [
         {
-          "q": "Why does the writer say the essays could have been 'laminated'?",
+          "q": "What is the writer's main point?",
           "options": [
-            "To suggest they deserved preserving",
-            "To stress how bland they all were",
-            "To imply she would display them",
-            "To mock the students' tidy presentation"
+            "Schools should ban AI tools to protect the traditional essay",
+            "Detection software is reliable enough to police student writing",
+            "Essays have lost their value and should be abandoned entirely",
+            "Assessment should change rather than ban AI, testing thinking in new ways"
           ],
-          "answer": 1,
-          "explanation": "Thirty submissions of 'uniform, bloodless competence' - the image underlines their sameness and lack of life."
+          "answer": 3,
+          "explanation": "She says a ban treats the symptom and proposes new ways to assess thinking, such as critiquing machine answers or short vivas."
         },
         {
           "q": "What is the writer's second objection to banning AI?",
@@ -973,17 +1002,12 @@
     "t1": {
       "version": "forum",
       "platform": "Careers and Professional Skills course: discussion board, Module 6",
-      "instructions": "You are taking part in an online discussion for a course on professional skills. Read the messages below and write a post (about 70 words, maximum 90) contributing to the discussion. In your post you should respond to the points raised and give your own view on whether employers should look at candidates' social media profiles.",
+      "instructions": "You are taking part in an online discussion for a course on professional skills. Your tutor asks whether recruiters checking candidates' social media is sensible due diligence or an intrusion into private life. Read the messages below and write a post (about 70 words, maximum 90) contributing to the discussion. In your post you should respond to the points raised and give your own view on whether employers should look at candidates' social media profiles.",
       "bullets": [
         "Say whether you think employers are justified in checking candidates' social media profiles.",
         "Suggest how job applicants could manage their online presence."
       ],
       "thread": [
-        {
-          "author": "Dr Ellis",
-          "role": "Course tutor",
-          "text": "This week's question: increasingly, recruiters admit to checking applicants' social media before offering an interview. Is this sensible due diligence or an intrusion into private life?"
-        },
         {
           "author": "Nadia",
           "role": "Student",
@@ -992,14 +1016,14 @@
         {
           "author": "Jonas",
           "role": "Student",
-          "text": "I disagree. What you do in your free time says very little about how you'd perform at work, and recruiters may be influenced by things they have no right to consider, like religion or health."
+          "text": "I disagree. Free-time posts say little about how someone would perform at work, and recruiters may be swayed by things like religion or health."
         }
       ]
     },
     "t2": {
       "genre": "essay",
       "title": "Should coding be a compulsory subject in secondary schools?",
-      "instructions": "Your class has been studying the role of technology in education. Write an essay (about 250 words, maximum 300) for your teacher discussing whether coding should be a compulsory subject in secondary schools. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
+      "instructions": "Your class has been studying the role of technology in education. Write a formal essay of about 250 words (maximum 300) for your teacher discussing whether coding should be a compulsory subject in secondary schools. In your essay, you should: evaluate the benefits and drawbacks of making coding compulsory; make recommendations. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
       "sources": [
         {
           "label": "A",
