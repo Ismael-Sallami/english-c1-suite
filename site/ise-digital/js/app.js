@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612041926";
-import { fingerprint, chrome, Clock, TimeUp, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612041926";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612041926";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612041926";
-import { stopAudio, audioDuration } from "./audio.js?v=202612041926";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612041926";
-import { progressMap } from "./map.js?v=202612041926";
-import { statsHTML } from "./stats.js?v=202612041926";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612041926";
-import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612041926";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612041954";
+import { fingerprint, chrome, Clock, TimeUp, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612041954";
+import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612041954";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612041954";
+import { stopAudio, audioDuration } from "./audio.js?v=202612041954";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612041954";
+import { progressMap } from "./map.js?v=202612041954";
+import { statsHTML } from "./stats.js?v=202612041954";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612041954";
+import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612041954";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -44,12 +44,67 @@ async function route() {
       return talkTopic(decodeURIComponent(parts[1]));
     }
     if (parts[0] === "history") return history(parts[1]);
+    if (parts[0] === "oficial") return oficialPage();
     return hub();
   } catch (e) {
     console.error(e);
     $("#app").innerHTML = `<div class="wrap"><div class="notice">Error: ${esc(e.message)}</div><p style="margin-top:12px"><a class="btn" href="#/">Inicio</a></p></div>`;
   }
 }
+// Corrección de la copia local del examen oficial (local-oficial/hook.js deja las respuestas en localStorage).
+const OFI_LABEL = {
+  "5027P61669": "Question 1", "5027P61670": "Question 2", "5027P61671": "Question 3 (follow-up)",
+  "5027P63378": "Prepared talk", "5027P63379": "Talk follow-up question",
+  "5027P61672": "Response to partner", "5027P61673": "Response after new information", "5027P61674": "Extra",
+  "5027P61675": "Summary", "5027P61676": "Summary", "5027P61677": "Follow-up question",
+};
+const OFI_TIMES = { "speaking-t1": "3 questions, 30 s each", "speaking-t2": "2 min talk + 30 s follow-up", "speaking-t3": "15 s to think, 1 min to respond, then 30 s after new information", "speaking-t4": "30 s to think, 1 min summary, 1 min follow-up", "writing-t1": "5 minutes, about 70 words (max 90)", "writing-t2": "35 minutes, about 250 words (max 300)" };
+async function oficialPage({ regrade = false } = {}) {
+  let b = null;
+  try { b = JSON.parse(localStorage.getItem("ise-oficial-bundle") || "null"); } catch { b = null; }
+  const exam = { id: "oficial-c1c2", title: "Examen oficial de ejemplo C1-C2 (copia local)" };
+  if (!b) {
+    $("#app").innerHTML = `<div class="wrap stack"><h1>${esc(exam.title)}</h1><div class="notice">No hay respuestas guardadas. Haz el examen en <a href="/oficial/ISE-Digital/example-c1-c2/launch_html_delivery.html" target="_blank">la copia local</a> y pulsa el botón «Corregir con IA» (abajo a la izquierda).</div><a class="btn" href="#/">Inicio</a></div>`;
+    return;
+  }
+  const items = [];
+  for (const t of ["speaking-t1", "speaking-t2", "speaking-t3", "speaking-t4"]) {
+    const recs = b.speaking.filter((r) => r.task === t);
+    if (!recs.some((r) => (r.text || "").trim())) continue;
+    const response = recs.map((r) => `[${OFI_LABEL[r.id] || r.id}] (spoke ${r.seconds || 0}s)\n${r.text || "(no speech detected)"}`).join("\n\n");
+    const screens = [...new Set(recs.map((r) => r.screen).filter(Boolean))];
+    items.push({ task: t, response, context: { exam: "Trinity ISE Digital official C1-C2 example test", task: taskLabel(t), timing: OFI_TIMES[t], screensShownToCandidate: screens, note: "Prompts were spoken by the examiner; screen text is what the candidate saw. Responses are Whisper transcripts." } });
+  }
+  for (const w of b.writing) {
+    if (!(w.text || "").trim()) continue;
+    items.push({ task: w.task, response: w.text, context: { exam: "Trinity ISE Digital official C1-C2 example test", task: taskLabel(w.task), timing: OFI_TIMES[w.task], screenShownToCandidate: w.screen } });
+  }
+  const when = new Date(b.ts).toLocaleString("es-ES");
+  if (!items.length) {
+    $("#app").innerHTML = `<div class="wrap stack"><h1>${esc(exam.title)}</h1><div class="notice">Las respuestas del ${esc(when)} no tienen texto (¿micro sin permiso o Whisper sin respuesta?).</div><a class="btn" href="#/">Inicio</a></div>`;
+    return;
+  }
+  // Ya corregido: se muestra sin volver a gastar cuota (salvo «Reintentar»).
+  let ok, failed;
+  if (b.results && !regrade) ({ ok, failed } = b.results);
+  else {
+    const prevOk = regrade && b.results ? b.results.ok : [];
+    const todo = items.filter((it) => !prevOk.some((r) => r.task === it.task));
+    const res = await gradeNow(exam, todo, "Corrigiendo el examen oficial");
+    ok = [...prevOk, ...res.ok]; failed = res.failed;
+    b.results = { ok, failed };
+    localStorage.setItem("ise-oficial-bundle", JSON.stringify(b));
+  }
+  $("#app").innerHTML = `<div class="wrap stack">
+    <div class="topbar"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Examen oficial (local)</a><div class="top-actions"><a class="btn small ghost" href="#/history">Historial</a><a class="btn small" href="#/">Inicio</a></div></div>
+    <h1>${esc(exam.title)}</h1><p class="muted">Respuestas del ${esc(when)}. Nota calibrada igual que en el simulador.</p>
+    ${failed.length ? `<div class="notice">${failed.length} tarea(s) sin corregir: ${esc(failed[0].error || "")}</div><button class="btn primary" id="retry">Reintentar</button>` : ""}
+    ${gradedSections([...ok, ...failed])}
+    <a class="btn" href="#/">Volver al inicio</a></div>`;
+  $("#retry")?.addEventListener("click", () => oficialPage({ regrade: true }));
+  window.scrollTo(0, 0);
+}
+
 // Corregir un texto pegado (Writing T1/T2 de un examen). #/correct/exam-1/t1?t=<texto> lo lanza directamente.
 async function correctPage(examId, which) {
   const exam = await loadExam(examId);

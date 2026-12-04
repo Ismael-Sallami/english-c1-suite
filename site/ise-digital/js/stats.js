@@ -1,7 +1,7 @@
 // Aciertos por tipo de pregunta (Reading y Listening), con las etiquetas de data/tags.json.
 
-import { esc, getJSON, loadExam } from "./util.js?v=202612041926";
-import { fingerprint } from "./exam.js?v=202612041926";
+import { esc, getJSON, loadExam } from "./util.js?v=202612041954";
+import { fingerprint } from "./exam.js?v=202612041954";
 
 const LABEL = {
   "main-idea": ["Idea principal", "De qué trata el texto o la sección en conjunto."],

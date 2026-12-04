@@ -22,6 +22,7 @@ function walk(dir) {
   const out = [];
   for (const entry of readdirSync(dir)) {
     const full = resolve(dir, entry);
+    if (full === resolve(SITE, "oficial")) continue; // copia local del examen oficial (no se publica)
     if (statSync(full).isDirectory()) {
       out.push(...walk(full));
     } else {

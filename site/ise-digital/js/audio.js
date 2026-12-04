@@ -1,17 +1,23 @@
 // Audio del simulador: reproducción (MP3 pregenerados con Kokoro o, si faltan, voz del navegador)
 // y grabación de micrófono para Speaking.
 
-import { getJSON, store } from "./util.js?v=202612041926";
+import { getJSON, store } from "./util.js?v=202612041954";
 
 // Volumen global (1 = 100 %, hasta 2,5 = 250 % con amplificación Web Audio).
-export const getVolume = () => Number(store.get("volume", 1.6)) || 1.6;
+// Por defecto 1: con 1.6 la señal saturaba (clipping) y sonaba rara o "cortada".
+export const getVolume = () => Number(store.get("volume", 1)) || 1;
 export function setVolume(v) { store.set("volume", v); if (_gain) _gain.gain.value = v; }
 let _ctx = null, _gain = null;
 function boost(audioEl) {
   try {
     _ctx = _ctx || new (window.AudioContext || window.webkitAudioContext)();
     if (_ctx.state === "suspended") _ctx.resume();
-    if (!_gain) { _gain = _ctx.createGain(); _gain.connect(_ctx.destination); }
+    if (!_gain) {
+      // Limitador tras la ganancia: si subes el volumen, comprime los picos en vez de recortarlos.
+      const lim = _ctx.createDynamicsCompressor();
+      lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.1;
+      _gain = _ctx.createGain(); _gain.connect(lim); lim.connect(_ctx.destination);
+    }
     _gain.gain.value = getVolume();
     _ctx.createMediaElementSource(audioEl).connect(_gain);
   } catch { audioEl.volume = Math.min(1, getVolume()); }
