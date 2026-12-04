@@ -210,23 +210,33 @@ def extract_grade(text: str):
     return found
 
 
+_QUOTA_CACHE: dict = {}
+
+
+def headless_env() -> dict:
+    """Entorno sin pantalla ni navegador: si la sesión de agy caduca, no abre ventanas de inicio de sesión."""
+    env = os.environ.copy()
+    env.pop("DISPLAY", None)
+    env.pop("WAYLAND_DISPLAY", None)
+    env["BROWSER"] = "true"
+    return env
+
+
 def agy_remaining_pct() -> float | None:
+    """Cuota semanal restante de agy (%). None si no se puede leer (p. ej. sesión caducada). Caché de 10 min."""
+    if time.time() - _QUOTA_CACHE.get("t", 0) < 600:
+        return _QUOTA_CACHE.get("v")
     usage_script = Path.home() / ".claude-empresa" / "skills" / "orquestar-agentes" / "scripts" / "usage.sh"
+    value = None
     try:
-        proc = subprocess.run(
-            ["bash", str(usage_script), "--json"],
-            capture_output=True,
-            text=True,
-            timeout=120,
-            check=False,
-        )
-        if proc.returncode != 0:
-            return None
+        proc = subprocess.run(["bash", str(usage_script), "--json"], capture_output=True, text=True,
+                              timeout=90, check=False, stdin=subprocess.DEVNULL, env=headless_env())
         data = json.loads(proc.stdout)
-        value = data["agy"]["gemini-weekly"]["remaining_pct"]
-        return float(value)
+        value = float(data["agy"]["gemini-weekly"]["remaining_pct"])
     except Exception:
-        return None
+        value = None
+    _QUOTA_CACHE.update(t=time.time(), v=value)
+    return value
 
 
 def pick_grader() -> str:
@@ -234,9 +244,9 @@ def pick_grader() -> str:
     if ISE_GRADER in {"agy", "copilot", "haiku"}:
         return ISE_GRADER
     remaining = agy_remaining_pct()
-    if remaining is None or remaining >= ISE_AGY_MIN_PCT:
-        # Cuota desconocida: se intenta agy y, si agota cuota, salta a la reserva.
+    if remaining is not None and remaining >= ISE_AGY_MIN_PCT:
         return "agy"
+    # Sin cuota o sin poder leerla (sesión de agy caducada): reserva, sin abrir inicios de sesión.
     if shutil.which(COPILOT):
         return "copilot"
     if shutil.which(CLAUDE):
@@ -386,7 +396,8 @@ def run_grade(job_id: str, payload: dict) -> None:
     proc = None
     retry = False
     try:
-        proc = subprocess.Popen(cmd, cwd=job_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1)
+        proc = subprocess.Popen(cmd, cwd=job_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1,
+                                stdin=subprocess.DEVNULL, env=headless_env())
         killer = threading.Timer(GRADE_TIMEOUT + 60, proc.kill)
         killer.start()
         final_text, live, thinking = "", "", 0
@@ -436,9 +447,12 @@ def run_grade(job_id: str, payload: dict) -> None:
     except Exception as exc:  # noqa: BLE001
         if proc and proc.poll() is None:
             proc.kill()
-        quota_error = "cuota de antigravity agotada" in str(exc).lower() or "resource_exhausted" in str(exc).lower()
-        if quota_error and ISE_GRADER != "agy":
-            append_log(job_id, "Antigravity agotó la cuota: cambiando al corrector de reserva")
+        low = str(exc).lower()
+        quota_error = "cuota de antigravity agotada" in low or "resource_exhausted" in low
+        auth_error = "authentication" in low or "oauth" in low
+        if (quota_error or auth_error) and ISE_GRADER != "agy":
+            _QUOTA_CACHE.update(t=time.time(), v=None)
+            append_log(job_id, "Antigravity sin cuota o con la sesión caducada: cambiando al corrector de reserva")
             run_reserve(job_id, task, job_dir, t0, first="copilot")
         # Una respuesta mal formada de agy suele ser puntual: se reintenta una vez sola.
         elif "no devolvió una corrección válida" in str(exc) and not payload.get("_retried"):
