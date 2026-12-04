@@ -1,6 +1,6 @@
 // Chuleta de Writing: plantillas esquemáticas para Task 1 (online communication) y Task 2 (essay / report from sources).
 
-import { $, $$, esc } from "./util.js?v=202612031907";
+import { $, $$, esc } from "./util.js?v=202612041805";
 
 // Cada bloque: paso, qué hacer, opciones (elige 1) y el hueco propio.
 const T1 = {
@@ -192,7 +192,7 @@ export function speakCheatPage() {
   const tabs = ["t1", "t2", "t3", "t4", "any", "c1", "all"];
   const lab = { t1: "Task 1", t2: "Task 2", t3: "Task 3", t4: "Task 4", any: "Comodines", c1: "Extra C1", all: "Todo" };
   $("#app").innerHTML = `<div class="wrap stack cheat">
-    <div class="topbar no-print"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Chuleta Speaking</a><div class="top-actions"><a class="btn small" href="#/cheat">Chuleta Writing</a><button class="btn small" id="print">🖨 Imprimir</button><a class="btn small" href="#/">Volver</a></div></div>
+    <div class="topbar no-print"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Chuleta Speaking</a><div class="top-actions"><a class="btn small" href="#/cheat">Chuleta Writing</a><a class="btn small" href="#/cheat/mejoras">Mejoras C1</a><button class="btn small" id="print">🖨 Imprimir</button><a class="btn small" href="#/">Volver</a></div></div>
     <section class="hero"><h1>Chuleta de Speaking</h1><p>Frases para arrancar cada parte; el contenido lo pones tú. Elige 1–2 por bloque y practícalas en voz alta hasta que salgan solas.</p></section>
     <div class="tabs no-print">${tabs.map((k, i) => `<button class="tab ${i ? "" : "active"}" data-k="${k}">${lab[k]}</button>`).join("")}</div>
     ${tabs.slice(0, -1).map((k, i) => `<div id="sp-${k}" class="${i ? "hidden" : ""}">${speakSec(k)}</div>`).join("")}
@@ -200,5 +200,65 @@ export function speakCheatPage() {
   const show = (k) => tabs.slice(0, -1).forEach((x) => $(`#sp-${x}`).classList.toggle("hidden", k !== "all" && k !== x));
   $$(".tabs .tab").forEach((b) => b.addEventListener("click", () => { $$(".tabs .tab").forEach((x) => x.classList.toggle("active", x === b)); show(b.dataset.k); }));
   $("#print").onclick = () => { show("all"); setTimeout(() => window.print(), 50); };
+  window.scrollTo(0, 0);
+}
+
+// ------------------------------------------------------------ 25 mejoras B2 → C1/C2 para el speaking
+const UPG = [
+  ["I prefer... / I think that...", "I'd lean towards [X], largely because...", "Me inclinaría por [X], sobre todo porque...", "T1 · T2"],
+  ["It has pros and cons", "It's a bit of a double-edged sword: while [A], [B].", "Es un arma de doble filo: aunque [A], [B].", "T1 · T2"],
+  ["It depends on...", "To my mind, it really boils down to whether...", "A mi modo de ver, todo se reduce a si...", "T1 · T2"],
+  ["I understand, but...", "Much as I appreciate [A], I'd argue that...", "Por mucho que valore [A], diría que...", "T3"],
+  ["It's very complicated", "It's by no means a straightforward issue.", "No es ni mucho menos un asunto sencillo.", "T1 · T2"],
+  ["We have to try...", "It might be worth [verb-ing]...", "Quizá merezca la pena [hacer algo]...", "T3"],
+  ["It is better if we...", "We'd be far better off [verb-ing]...", "Saldríamos mucho mejor parados [haciendo algo]...", "T3"],
+  ["If [X], I agree", "Provided that [condition], I'd be happy to back...", "Siempre y cuando [condición], apoyaría...", "T3"],
+  ["We can find a middle point", "A sensible compromise would be to...", "Una solución intermedia sensata sería...", "T3"],
+  ["There are good reasons to...", "There's a strong case for [verb-ing]...", "Hay argumentos sólidos a favor de [hacer algo]...", "T2 · T4"],
+  ["I disagree with you", "While I see your point, I'm inclined to think...", "Aunque entiendo tu postura, me inclino a pensar que...", "T3"],
+  ["It doesn't matter if they complain", "I completely understand where they're coming from, so...", "Entiendo perfectamente de dónde viene su preocupación, así que...", "T3"],
+  ["They have to accept it", "Rather than forcing everyone, we could make it opt-in.", "En vez de obligar a todos, podríamos hacerlo voluntario.", "T3"],
+  ["That is a problem", "That does raise a valid concern about...", "Eso sí que plantea una duda razonable sobre...", "T3 · T4"],
+  ["We have to finish by Friday", "To keep us on track for [deadline], why don't we...?", "Para llegar a tiempo a [plazo], ¿por qué no...?", "T3"],
+  ["In 10 years, [X] will change", "Over the next decade, [X] is bound to shift towards...", "En la próxima década, [X] acabará desplazándose inevitablemente hacia...", "T2 follow-up · T4"],
+  ["People will stop using [A]", "We may well see a move away from [A] in favour of [B].", "Es muy posible que dejemos atrás [A] en favor de [B].", "T2 follow-up · T4"],
+  ["Maybe [X] will happen", "Chances are that [subject + verb]...", "Lo más probable es que...", "T1 · T4"],
+  ["Using too much [X] is bad", "In the long run, unchecked reliance on [X] could...", "A largo plazo, depender sin control de [X] podría...", "T2 · T4"],
+  ["We don't know if...", "It remains to be seen whether...", "Queda por ver si...", "T2 · T4"],
+  ["They said that...", "[Name] pointed out that...", "[Nombre] señaló que...", "T4"],
+  ["They asked if...", "[Name] questioned whether...", "[Nombre] puso en duda si...", "T4"],
+  ["One said X and the other said Y", "Whereas [A] stressed [X], [B] raised concerns about [Y].", "Mientras [A] hizo hincapié en [X], [B] mostró preocupación por [Y].", "T4"],
+  ["The important thing is...", "What really matters here is...", "Lo que de verdad importa aquí es...", "T1 · T2"],
+  ["Something interesting is...", "What strikes me most is that...", "Lo que más me llama la atención es que...", "T2"],
+  ["My advice is...", "If I were in your shoes, I'd probably...", "Si estuviera en tu lugar, probablemente...", "T4"],
+  ["You should...", "It might be a good idea to..., especially since...", "Podría ser buena idea..., sobre todo porque...", "T4"],
+  ["Ehh... I don't know...", "That's a tricky one. Off the top of my head, I'd say...", "Buena pregunta. Así de primeras, diría que...", "T1 · T2 follow-up"],
+  ["I mean... (and you get lost)", "Let me put that another way: ...", "Déjame decirlo de otra forma: ...", "Todas"],
+  ["Firstly... Secondly... Finally...", "Let me start with... Moving on to... Last but not least...", "Empezaré por... Pasando a... Por último...", "T2"],
+  ["In conclusion...", "So, the bottom line is that...", "En definitiva, ...", "T2 · T4"],
+  ["It was very good / bad", "It turned out to be far more [adj] than I'd expected.", "Resultó ser mucho más [adj] de lo que esperaba.", "T1"],
+  ["Not only this, also that", "Not only does it [verb], but it also [verb].", "No solo [hace algo], sino que también...", "T2 · T4"],
+];
+
+export function upgradesPage() {
+  $("#app").innerHTML = `<div class="wrap stack cheat">
+    <div class="topbar no-print"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Mejoras Speaking</a><div class="top-actions"><a class="btn small" href="#/cheat/speaking">Chuleta Speaking</a><button class="btn small" id="print">🖨 Imprimir</button><a class="btn small" href="#/">Volver</a></div></div>
+    <section class="hero"><h1>De B2 a C1/C2: 33 mejoras</h1><p>Cambia el hábito B2 (izquierda) por la expresión C1/C2. Practícalas una a una en voz alta con un ejemplo tuyo hasta que salgan solas; no metas más de 2–3 por tarea.</p></section>
+    <div class="tabs no-print" id="upg-f">${["Todas", "T1", "T2", "T3", "T4"].map((k, i) => `<button class="tab ${i ? "" : "active"}" data-k="${k}">${k}</button>`).join("")}
+      <label class="small" style="margin-left:auto;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="upg-hide"> Practicar: tapar la mejora (clic para ver)</label></div>
+    <section class="card flat cs-sec"><table class="cs-table cs-upg">
+      <thead><tr><th>#</th><th>En vez de (B2)</th><th>Mejora C1/C2</th><th>Significado</th><th>Tarea</th></tr></thead>
+      <tbody>${UPG.map(([a, b, c, t], i) => `<tr data-t="${esc(t)}"><td class="muted">${i + 1}</td><td class="muted"><s>${esc(a)}</s></td><td class="en"><b>${esc(b)}</b></td><td class="es">${esc(c)}</td><td class="small muted">${esc(t)}</td></tr>`).join("")}</tbody></table></section>
+  </div>`;
+  $("#print").onclick = () => window.print();
+  $$("#upg-f .tab").forEach((b) => b.addEventListener("click", () => {
+    $$("#upg-f .tab").forEach((x) => x.classList.toggle("active", x === b));
+    $$(".cs-upg tbody tr").forEach((r) => r.classList.toggle("hidden", b.dataset.k !== "Todas" && !r.dataset.t.includes(b.dataset.k) && !r.dataset.t.includes("Todas")));
+  }));
+  $("#upg-hide").addEventListener("change", (e) => {
+    $(".cs-upg").classList.toggle("quiz", e.target.checked);
+    $$(".cs-upg td.en").forEach((td) => td.classList.remove("shown"));
+  });
+  $$(".cs-upg td.en").forEach((td) => td.addEventListener("click", () => td.classList.toggle("shown")));
   window.scrollTo(0, 0);
 }

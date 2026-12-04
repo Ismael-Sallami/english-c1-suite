@@ -395,3 +395,9 @@ label.check input { width: 18px; height: 18px; accent-color: var(--tr-purple-2);
 /* Listas dentro de tarjetas/avisos: viñetas dentro del recuadro (especificidad 0: cualquier clase propia manda) */
 :where(.card, .notice, .prose, .hero, .panel, .modal, details) :where(ul, ol):not(.instructions ul, .theory ul) { padding-left: 22px; }
 :where(.card, .notice, .instructions, .prose, .hero, .panel, .modal, details) :where(li) { margin: 3px 0; }
+.cs-upg th, .cs-upg td { padding: 8px 10px 8px 0; vertical-align: top; border-bottom: 1px solid var(--line); text-align: left; }
+.cs-upg td.en { font-family: Georgia, serif; }
+@media (max-width: 760px) { .cs-upg thead { display: none; } .cs-upg tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); } .cs-upg td { display: block; border: 0; padding: 2px 0; } }
+.cs-upg.quiz td.en:not(.shown) b { color: transparent; text-shadow: 0 0 9px var(--ink); cursor: pointer; user-select: none; }
+.cs-upg td.en { transition: filter .15s; }
+@media print { .cs-upg.quiz td.en b { color: inherit !important; text-shadow: none !important; } }
