@@ -8,8 +8,8 @@ export function esc(s) {
 }
 
 /** Párrafos a partir de texto con \n\n. */
-export function paras(text) {
-  return String(text || "").split(/\n\s*\n/).map((p) => `<p>${esc(p.trim()).replace(/\n/g, "<br>")}</p>`).join("");
+export function paras(text, numbered = false) {
+  return String(text || "").split(/\n\s*\n/).map((p, i) => `<p>${numbered ? `<span class="pn">${i + 1}</span> ` : ""}${esc(p.trim()).replace(/\n/g, "<br>")}</p>`).join("");
 }
 
 /** Markdown mínimo: **negrita**, `code`, listas "- ", párrafos y ### títulos. */

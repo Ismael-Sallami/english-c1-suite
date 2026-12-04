@@ -1,7 +1,7 @@
 // Audio del simulador: reproducción (MP3 pregenerados con Kokoro o, si faltan, voz del navegador)
 // y grabación de micrófono para Speaking.
 
-import { getJSON, store } from "./util.js?v=202612041820";
+import { getJSON, store } from "./util.js?v=202612042237";
 
 // Volumen global (1 = 100 %, hasta 2,5 = 250 % con amplificación Web Audio).
 export const getVolume = () => Number(store.get("volume", 1.6)) || 1.6;
@@ -64,6 +64,7 @@ export async function audioDuration(key, fallbackWords = 0) {
   return out;
 }
 
+let stream = null; // micrófono (se cierra en abortAll)
 let current = null; // { stop(), el? }
 let currentRec = null; // MediaRecorder en curso
 
@@ -86,6 +87,32 @@ export function resumeAll() {
   try { current?.el && !current.el.ended && current.el.play(); } catch { /* nada */ }
   try { window.speechSynthesis && speechSynthesis.resume(); } catch { /* nada */ }
   try { if (currentRec?.state === "paused") currentRec.resume(); } catch { /* nada */ }
+}
+
+// ---------------------------------------------------------------- cancelación al cambiar de ruta
+let gen = 0;
+const abortFns = new Set();
+/** Generación actual: sube cada vez que se cambia de ruta. */
+export const getGen = () => gen;
+/** Registra un callback que se ejecuta una sola vez en el próximo cambio de ruta. */
+export function onAbort(fn) { abortFns.add(fn); return () => abortFns.delete(fn); }
+/**
+ * Cancela todo lo que esté en curso (flujos de examen, audio, grabación, pausa) al cambiar de ruta:
+ * para la grabación y cierra las pistas del micrófono, para el audio, quita la pausa y limpia los modales.
+ */
+export function abortAll() {
+  gen++;
+  const fns = [...abortFns];
+  abortFns.clear();
+  fns.forEach((f) => { try { f(); } catch { /* nada */ } });
+  try { if (currentRec && currentRec.state !== "inactive") currentRec.stop(); } catch { /* nada */ }
+  currentRec = null;
+  try { stream?.getTracks().forEach((t) => t.stop()); } catch { /* nada */ }
+  stream = null;
+  stopAudio();
+  pausedAt = null; pausedTotal = 0;
+  const modal = document.getElementById("modal-root");
+  if (modal) modal.innerHTML = "";
 }
 
 export function stopAudio() {
@@ -190,7 +217,6 @@ export function say(key, text, voice = "female", onProgress) {
 
 // ---------------------------------------------------------------- grabación
 
-let stream = null;
 export async function micReady() {
   if (stream) return true;
   try {
@@ -202,8 +228,10 @@ export async function micReady() {
 /** Graba `seconds` segundos. onTick(restante). Devuelve {blob, url, seconds}. Se puede cortar con .stop(). */
 export function record(seconds, onTick = () => {}) {
   let stopFn;
+  const g0 = gen;
   const promise = new Promise(async (resolve) => {
     const ok = await micReady();
+    if (g0 !== gen) { resolve({ blob: null, url: null, seconds: 0, error: "aborted" }); return; }
     if (!ok) { resolve({ blob: null, url: null, seconds: 0, error: "mic" }); return; }
     const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"].find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
     const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
@@ -233,12 +261,13 @@ export function record(seconds, onTick = () => {}) {
 /** Cuenta atrás visual sin grabar (tiempo de preparación). */
 export function countdown(seconds, onTick = () => {}) {
   let skip = false;
+  const g0 = gen;
   const p = new Promise((resolve) => {
     const t0 = activeNow();
     const timer = setInterval(() => {
       const left = seconds - (activeNow() - t0) / 1000;
-      onTick(Math.max(0, left));
-      if (left <= 0 || skip) { clearInterval(timer); resolve(); }
+      if (g0 === gen) onTick(Math.max(0, left));
+      if (left <= 0 || skip || g0 !== gen) { clearInterval(timer); resolve(); }
     }, 200);
   });
   p.skip = () => { skip = true; };

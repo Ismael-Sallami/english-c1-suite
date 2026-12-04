@@ -401,3 +401,7 @@ label.check input { width: 18px; height: 18px; accent-color: var(--tr-purple-2);
 .cs-upg.quiz td.en:not(.shown) b { color: transparent; text-shadow: 0 0 9px var(--ink); cursor: pointer; user-select: none; }
 .cs-upg td.en { transition: filter .15s; }
 @media print { .cs-upg.quiz td.en b { color: inherit !important; text-shadow: none !important; } }
+
+.pn { display: inline-block; min-width: 1.4em; margin-right: 4px; font-weight: 700; color: var(--tr-purple-2); font-variant-numeric: tabular-nums; }
+.warn10 { color: var(--bad); font-weight: 700; animation: blink 1s infinite; }
+.t4-bullets { margin: 4px 0 0 18px; }

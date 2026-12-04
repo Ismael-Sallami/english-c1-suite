@@ -1,6 +1,6 @@
 // Diccionario al pasar el ratón por los textos de Reading (solo en práctica y revisión) y mazo "Mis palabras".
 
-import { $, $$, esc, store, getJSON, toast } from "./util.js?v=202612041820";
+import { $, $$, esc, store, getJSON, toast } from "./util.js?v=202612042237";
 
 let _gloss = null;
 async function glossary() {
