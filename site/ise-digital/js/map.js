@@ -1,6 +1,6 @@
 // Mapa de progreso: qué está hecho (según el historial y lo marcado a mano) y plan diario hasta el examen.
 
-import { $, $$, esc, store, loadExamIndex, loadHistory, loadGrammar, cefrFromScore } from "./util.js?v=202612051820";
+import { $, $$, esc, store, loadExamIndex, loadHistory, loadGrammar, cefrFromScore, scaled } from "./util.js?v=202612051851";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 
@@ -29,6 +29,72 @@ const MANUAL = [
 
 const marks = () => store.get("map:marks", {});
 
+// Examen oficial clonado en local (local-oficial/): se hace por partes desde /oficial/.
+const OFICIAL = { id: "oficial-c1c2", title: "★ Examen oficial C1–C2 (copia local)", oficial: true };
+const OFI_PART_URL = { levelling: "levelling", speaking: "speaking", listening: "listening", reading: "reading", writing: "writing", mock: "" };
+const oficialHref = (mod) => `/oficial/ISE-Digital/example-c1-c2${OFI_PART_URL[mod] ? `-${OFI_PART_URL[mod]}` : ""}/launch_html_delivery.html`;
+
+/** Nota por destreza (0–150) de un examen con lo último que hiciste de cada parte. Mismos pesos que la corrección. */
+function examScores(hist, examId) {
+  const mine = hist.filter((a) => a.examId === examId).sort((a, b) => String(b.ts).localeCompare(String(a.ts))); // recientes primero
+  const last = (pred) => mine.find(pred);
+  // score 0 = corrección fallida o sin nota (no es una nota real)
+  const task = (t) => last((a) => a.kind === "graded" && a.task === t && a.score > 0)?.score;
+  const weighted = (pairs) => {
+    const got = pairs.map(([t, w]) => [task(t), w]).filter(([v]) => v != null);
+    return got.length ? { score: Math.round(got.reduce((n, [v, w]) => n + v * w, 0) / got.reduce((n, [, w]) => n + w, 0)), full: got.length === pairs.length } : null;
+  };
+  const objective = (mod) => {
+    const whole = last((a) => a.kind === "auto" && a.module === mod && !a.part && a.total);
+    const parts = {};
+    for (const a of mine) if (a.kind === "auto" && a.module === mod && a.part && a.total && !parts[a.part]) parts[a.part] = a;
+    const ps = Object.values(parts);
+    // El módulo entero cuenta si es más reciente que todas las partes sueltas.
+    if (whole && ps.every((a) => String(a.ts) < String(whole.ts))) return { score: scaled(whole.correct, whole.total), full: true };
+    if (!ps.length) return null;
+    return { score: scaled(ps.reduce((n, a) => n + a.correct, 0), ps.reduce((n, a) => n + a.total, 0)), full: ps.length >= 4 };
+  };
+  const out = {
+    Speaking: weighted([["speaking-t1", 1], ["speaking-t2", 1], ["speaking-t3", 1.5], ["speaking-t4", 1.5]]),
+    Listening: objective("listening"),
+    Reading: objective("reading"),
+    Writing: weighted([["writing-t1", 1], ["writing-t2", 1.5]]),
+  };
+  // Simulacro completo: sus notas por módulo cuentan si son más recientes.
+  const mock = last((a) => a.kind === "mock" && a.modules);
+  if (mock) for (const [k, v] of Object.entries(mock.modules)) {
+    const sk = k[0].toUpperCase() + k.slice(1);
+    if (sk in out && (!out[sk] || !out[sk].full)) out[sk] = { score: v, full: true };
+  }
+  return out;
+}
+
+const SK = ["Speaking", "Listening", "Reading", "Writing"];
+function scoresTableHTML(exams, hist) {
+  const rows = exams.map((e) => ({ e, sc: examScores(hist, e.id) })).filter((r) => SK.some((k) => r.sc[k]));
+  if (!rows.length) return `<p class="muted">Aún no hay notas. Haz un examen (o partes) y aparecerán aquí.</p>`;
+  const badge = (v) => v == null ? `<span class="muted">—</span>` : `<b>${v}</b> <span class="cefr ${v >= 105 ? "pass" : "fail"}">${cefrFromScore(v)}</span>`;
+  const complete = [];
+  const body = rows.map(({ e, sc }) => {
+    const vals = SK.map((k) => sc[k]?.score).filter((v) => v != null);
+    const isFull = SK.every((k) => sc[k]?.full);
+    const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+    const min = Math.min(...vals);
+    if (isFull) complete.push({ avg, min });
+    const verdict = !isFull ? `<span class="small muted">incompleto (${vals.length}/4 destrezas)</span>` : min >= 105 ? `<b style="color:var(--ok,#1a7f37)">C1 en todo ✓</b>` : avg >= 105 ? `<b style="color:#b26b00">C1 global, flojo en ${SK.filter((k) => sc[k].score < 105).join(", ")}</b>` : `<b style="color:var(--bad,#b42318)">Aún no C1</b>`;
+    return `<tr><td class="small"><b>${esc(e.title)}</b>${e.oficial ? ` <a class="small" href="#/oficial">ver</a>` : ""}</td>${SK.map((k) => `<td>${badge(sc[k]?.score)}${sc[k] && !sc[k].full ? '<span class="small muted" title="Faltan tareas o partes de esta destreza">*</span>' : ""}</td>`).join("")}
+      <td>${badge(avg)}</td><td>${badge(min)}</td><td>${verdict}</td></tr>`;
+  }).join("");
+  const sum = complete.length ? (() => {
+    const a = Math.round(complete.reduce((n, x) => n + x.avg, 0) / complete.length);
+    const m = Math.round(complete.reduce((n, x) => n + x.min, 0) / complete.length);
+    return `<p>Media de tus <b>${complete.length}</b> examen(es) completo(s): global ${badge(a)} · mínimo por destreza ${badge(m)}. ${m >= 105 ? "Vas con C1 en todas las destrezas." : a >= 105 ? "C1 global, pero alguna destreza por debajo: si la UGR exige C1 en cada una, refuérzala." : "Todavía por debajo de C1 de media."}</p>`;
+  })() : `<p class="small muted">Para la media hace falta algún examen completo (las 4 destrezas con todas sus partes).</p>`;
+  return `${sum}<div class="table-scroll"><table class="practice-table">
+    <thead><tr><th>Examen</th>${SK.map((k) => `<th>${k}</th>`).join("")}<th>Media</th><th>Mínimo</th><th>¿C1?</th></tr></thead><tbody>${body}</tbody></table></div>
+    <p class="small muted">Nota de cada destreza con lo último que hiciste de cada parte (Speaking = (T1+T2+1,5·T3+1,5·T4)/5, Writing = (T1+1,5·T2)/2,5, Listening/Reading = aciertos·150). * = faltan partes. C1 desde 105, C2 desde 130. Estimación, no nota oficial.</p>`;
+}
+
 /** Estado por examen y columna a partir del historial. */
 function computeDone(hist) {
   const done = {}; // `${examId}|${col}` -> {score}
@@ -49,7 +115,9 @@ function computeDone(hist) {
 }
 
 export async function progressMap() {
-  const [idx, hist, gram] = await Promise.all([loadExamIndex(), loadHistory(), loadGrammar()]);
+  const [idx0, hist, gram] = await Promise.all([loadExamIndex(), loadHistory(), loadGrammar()]);
+  const idx = idx0;
+  const allExams = [OFICIAL, ...idx0];
   const done = computeDone(hist);
   const m = marks();
   const isDone = (k) => !!done[k] || !!m[k];
@@ -70,9 +138,9 @@ export async function progressMap() {
     const k = `${e.id}|${c[0]}`;
     const d = done[k];
     const on = isDone(k);
-    const href = c[2] === "mock" ? `#/mock/${e.id}` : `#/practice/${e.id}/${c[2]}${c[3] ? `/${c[3]}` : ""}`;
+    const href = e.oficial ? oficialHref(c[2]) : c[2] === "mock" ? `#/mock/${e.id}` : `#/practice/${e.id}/${c[2]}${c[3] ? `/${c[3]}` : ""}`;
     const title = d ? `Hecho · ${d.score ?? ""}/150 ${d.score != null ? cefrFromScore(d.score) : ""}` : on ? "Marcado a mano" : "Pendiente · clic derecho para marcar";
-    return `<td><a class="mcell ${on ? "on" : ""} ${d && d.score != null && d.score < 105 ? "low" : ""}" data-k="${esc(k)}" href="${href}" title="${esc(title)}">${d && d.score != null ? d.score : on ? "✓" : "·"}</a></td>`;
+    return `<td><a ${e.oficial ? 'target="_blank" rel="noopener" ' : ""}class="mcell ${on ? "on" : ""} ${d && d.score != null && d.score < 105 ? "low" : ""}" data-k="${esc(k)}" href="${href}" title="${esc(title)}">${d && d.score != null ? d.score : on ? "✓" : "·"}</a></td>`;
   };
 
   $("#app").innerHTML = `<div class="wrap stack">
@@ -85,11 +153,14 @@ export async function progressMap() {
     <h2 class="section-title">Plan hasta el examen <span class="muted">se recalcula con lo que te queda</span></h2>
     ${planHTML(idx, isDone, gram, gDone, m, talkDone, days)}
 
+    <h2 class="section-title">Notas por examen <span class="muted">¿llegas al C1?</span></h2>
+    ${scoresTableHTML(allExams, hist)}
+
     <h2 class="section-title">Exámenes</h2>
     <div class="table-scroll"><table class="practice-table map-table">
       <thead><tr><th></th>${GROUPS.map(([g, n]) => `<th colspan="${n}">${g}</th>`).join("")}</tr>
       <tr><th>Examen</th>${COLS.map((c) => `<th class="small">${c[1]}</th>`).join("")}</tr></thead>
-      <tbody>${idx.map((e) => `<tr><td class="small"><b>${esc(e.title)}</b></td>${COLS.map((c) => cellHTML(e, c)).join("")}</tr>`).join("")}</tbody></table></div>
+      <tbody>${allExams.map((e) => `<tr><td class="small"><b>${esc(e.title)}</b></td>${COLS.map((c) => cellHTML(e, c)).join("")}</tr>`).join("")}</tbody></table></div>
 
     <h2 class="section-title">Gramática C1 <span class="muted">${nGram} de ${gram.topics.length} temas</span></h2>
     <div class="chips-wrap">${gram.topics.map((t) => `<a class="mchip ${gDone(t) || m[`g|${t.id}`] ? "on" : ""}" data-k="g|${esc(t.id)}" href="#/grammar/${esc(t.id)}">${esc(t.title)}</a>`).join("")}</div>
