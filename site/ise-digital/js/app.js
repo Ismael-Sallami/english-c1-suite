@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612051851";
-import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612051851";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612051851";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612051851";
-import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612051851";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612051851";
-import { progressMap } from "./map.js?v=202612051851";
-import { statsHTML } from "./stats.js?v=202612051851";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612051851";
-import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612051851";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612051921";
+import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612051921";
+import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612051921";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612051921";
+import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612051921";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612051921";
+import { progressMap } from "./map.js?v=202612051921";
+import { statsHTML } from "./stats.js?v=202612051921";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612051921";
+import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612051921";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -83,12 +83,22 @@ async function oficialPage({ regrade = false } = {}) {
   }
   const when = new Date(b.ts).toLocaleString("es-ES");
   const obj = b.objective || {};
+  // Clave local (local-oficial/keys.json, no se sube): repuntúa intentos guardados con claves antiguas.
+  try {
+    const keys = await (await fetch("/oficial/keys.json", { cache: "no-store" })).json();
+    const norm = (x) => String(x || "").toLowerCase().replace(/[^a-z]/g, "");
+    for (const o of Object.values(obj)) {
+      for (const it of o.items) if (keys[it.id]) { it.key = keys[it.id]; it.ok = !!it.chosen && norm(it.chosen).startsWith(norm(it.key).slice(0, 25)); }
+      const sc = o.items.filter((x) => x.ok !== null);
+      o.correct = sc.filter((x) => x.ok).length; o.total = sc.length; o.unscored = o.items.length - sc.length;
+    }
+  } catch { /* sin clave local: se usa la guardada */ }
   const objHTML = ["levelling", "listening", "reading"].filter((k) => obj[k]).map((k) => {
     const o = obj[k];
     const pct = o.total ? Math.round((100 * o.correct) / o.total) : 0;
     const wrong = o.items.filter((x) => x.ok === false || (x.ok === null && x.chosen));
     return `<section class="card"><h2>${OFI_PART[k]}: ${o.correct}/${o.total} correctas (${pct} %)</h2>
-      <p class="muted">${o.answered} respondidas${o.unscored ? ` · ${o.unscored} sin clave oficial (la demo no coincide con la clave publicada)` : ""}. Clave oficial de Trinity${k === "levelling" ? " (Levelling: resuelto a mano, Trinity no lo publica)" : ""}.</p>
+      <p class="muted">${o.answered} respondidas${o.unscored ? ` · ${o.unscored} sin clave` : ""}. ${k === "levelling" ? "Clave resuelta a mano (Trinity no la publica)." : k === "listening" ? "Clave oficial de Trinity; Listening 4 resuelto con la transcripción del audio (la clave publicada no coincide con esta demo)." : "Clave oficial de Trinity."}</p>
       ${wrong.length ? `<details open><summary>Fallos y dudas (${wrong.length})</summary><ol>${wrong.map((x) => `<li><div class="small muted">${esc((x.screen || "").split(/Available answer options/i)[0].replace(/\s+/g, " ").trim().slice(0, 260))}</div>Tu respuesta: <b>${esc(x.chosen || "(sin responder)")}</b>${x.key ? `<br>Correcta: <b>${esc(x.key)}</b>` : ""}</li>`).join("")}</ol></details>` : "<p>¡Sin fallos!</p>"}</section>`;
   }).join("");
   // Las partes objetivas se apuntan una vez en el Historial (Levelling, Listening y Reading del oficial).
