@@ -1,6 +1,6 @@
 // Mapa de progreso: qué está hecho (según el historial y lo marcado a mano) y plan diario hasta el examen.
 
-import { $, $$, esc, store, loadExamIndex, loadHistory, loadGrammar, cefrFromScore, scaled } from "./util.js?v=202612052352";
+import { $, $$, esc, store, loadExamIndex, loadHistory, loadGrammar, cefrFromScore, scaled } from "./util.js?v=202612052353";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 
@@ -48,11 +48,16 @@ function examScores(hist, examId) {
     const whole = last((a) => a.kind === "auto" && a.module === mod && !a.part && a.total);
     const parts = {};
     for (const a of mine) if (a.kind === "auto" && a.module === mod && a.part && a.total && !parts[a.part]) parts[a.part] = a;
-    const ps = Object.values(parts);
-    // El módulo entero cuenta si es más reciente que todas las partes sueltas.
-    if (whole && ps.every((a) => String(a.ts) < String(whole.ts))) return { score: scaled(whole.correct, whole.total), full: true };
-    if (!ps.length) return null;
-    return { score: scaled(ps.reduce((n, a) => n + a.correct, 0), ps.reduce((n, a) => n + a.total, 0)), full: ps.length >= 4 };
+    // Textos sueltos más recientes que el módulo entero sustituyen a ese texto; el resto de textos se
+    // estima con el porcentaje de aciertos del módulo entero (no guarda el desglose por texto).
+    const fresh = Object.values(parts).filter((a) => !whole || String(a.ts) > String(whole.ts));
+    if (whole) {
+      const fc = fresh.reduce((n, a) => n + a.correct, 0), ft = fresh.reduce((n, a) => n + a.total, 0);
+      const rest = Math.max(0, whole.total - ft);
+      return { score: scaled(fc + (whole.correct / whole.total) * rest, ft + rest), full: true, mixed: fresh.length > 0 };
+    }
+    if (!fresh.length) return null;
+    return { score: scaled(fresh.reduce((n, a) => n + a.correct, 0), fresh.reduce((n, a) => n + a.total, 0)), full: fresh.length >= 4 };
   };
   const out = {
     Speaking: weighted([["speaking-t1", 1], ["speaking-t2", 1], ["speaking-t3", 1.5], ["speaking-t4", 1.5]]),
@@ -82,7 +87,7 @@ function scoresTableHTML(exams, hist) {
     const min = Math.min(...vals);
     if (isFull) complete.push({ avg, min });
     const verdict = !isFull ? `<span class="small muted">incompleto (${vals.length}/4 destrezas)</span>` : min >= 105 ? `<b style="color:var(--ok,#1a7f37)">C1 en todo ✓</b>` : avg >= 105 ? `<b style="color:#b26b00">C1 global, flojo en ${SK.filter((k) => sc[k].score < 105).join(", ")}</b>` : `<b style="color:var(--bad,#b42318)">Aún no C1</b>`;
-    return `<tr><td class="small"><b>${esc(e.title)}</b>${e.oficial ? ` <a class="small" href="#/oficial">ver</a>` : ""}</td>${SK.map((k) => `<td>${badge(sc[k]?.score)}${sc[k] && !sc[k].full ? '<span class="small muted" title="Faltan tareas o partes de esta destreza">*</span>' : ""}</td>`).join("")}
+    return `<tr><td class="small"><b>${esc(e.title)}</b>${e.oficial ? ` <a class="small" href="#/oficial">ver</a>` : ""}</td>${SK.map((k) => `<td>${badge(sc[k]?.score)}${sc[k] && !sc[k].full ? '<span class="small muted" title="Faltan tareas o partes de esta destreza">*</span>' : sc[k]?.mixed ? '<span class="small muted" title="Combina textos repetidos sueltos con tu último módulo completo">†</span>' : ""}</td>`).join("")}
       <td>${badge(avg)}</td><td>${badge(min)}</td><td>${verdict}</td></tr>`;
   }).join("");
   const sum = complete.length ? (() => {
@@ -92,7 +97,7 @@ function scoresTableHTML(exams, hist) {
   })() : `<p class="small muted">Para la media hace falta algún examen completo (las 4 destrezas con todas sus partes).</p>`;
   return `${sum}<div class="table-scroll"><table class="practice-table">
     <thead><tr><th>Examen</th>${SK.map((k) => `<th>${k}</th>`).join("")}<th>Media</th><th>Mínimo</th><th>¿C1?</th></tr></thead><tbody>${body}</tbody></table></div>
-    <p class="small muted">Nota de cada destreza con lo último que hiciste de cada parte (Speaking = (T1+T2+1,5·T3+1,5·T4)/5, Writing = (T1+1,5·T2)/2,5, Listening/Reading = aciertos·150). * = faltan partes. C1 desde 105, C2 desde 130. Estimación, no nota oficial.</p>`;
+    <p class="small muted">Nota de cada destreza con lo último que hiciste de cada parte (Speaking = (T1+T2+1,5·T3+1,5·T4)/5, Writing = (T1+1,5·T2)/2,5, Listening/Reading = aciertos·150). * = faltan partes. † = combina textos repetidos sueltos con tu último módulo completo. C1 desde 105, C2 desde 130. Estimación, no nota oficial.</p>`;
 }
 
 /** Estado por examen y columna a partir del historial. */
