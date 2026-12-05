@@ -170,7 +170,8 @@ export async function loadHistory() {
   const byId = new Map();
   // Si un intento está en los dos sitios manda el del servidor (allí se corrigen notas a mano).
   for (const it of [...local, ...remote]) byId.set(it.id || it.ts, it);
-  const items = [...byId.values()];
+  // hidden: intento anulado en el servidor (p. ej. corrección mal formada); sin bandas tampoco vale.
+  const items = [...byId.values()].filter((it) => !it.hidden && !(it.kind === "graded" && it.result && !Array.isArray(it.result.criteria)));
   for (const it of items) if (it.kind === "graded" && it.result) {
     calibrateResult(it.task, it.result);
     it.score = Math.round(it.result.estimatedScore || 0); it.cefr = it.result.overallCefr;
