@@ -168,7 +168,8 @@ export async function loadHistory() {
   let remote = [];
   if (h.local) { try { remote = await getJSON("/api/history"); } catch { remote = []; } }
   const byId = new Map();
-  for (const it of [...remote, ...local]) byId.set(it.id || it.ts, it);
+  // Si un intento está en los dos sitios manda el del servidor (allí se corrigen notas a mano).
+  for (const it of [...local, ...remote]) byId.set(it.id || it.ts, it);
   const items = [...byId.values()];
   for (const it of items) if (it.kind === "graded" && it.result) {
     calibrateResult(it.task, it.result);
