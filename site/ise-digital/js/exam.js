@@ -1,10 +1,10 @@
 // Motor de examen: interfaz tipo Trinity (barra morada, reloj, "Items Attempted", Next solo hacia delante)
 // y los cinco módulos: Levelling, Speaking, Listening, Reading, Writing.
 
-import { cheatHTML, speakCheatHTML } from "./cheat.js?v=202612052351";
-import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202612052351";
-import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store, onOptionClick } from "./util.js?v=202612052351";
-import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll, onAbort } from "./audio.js?v=202612052351";
+import { cheatHTML, speakCheatHTML } from "./cheat.js?v=202612052352";
+import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202612052352";
+import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store, onOptionClick } from "./util.js?v=202612052352";
+import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll, onAbort } from "./audio.js?v=202612052352";
 
 export const CANDIDATE = () => store.get("candidate", "Ismael Sallami Moreno");
 

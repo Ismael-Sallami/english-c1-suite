@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612052351";
-import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612052351";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612052351";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612052351";
-import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612052351";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612052351";
-import { progressMap } from "./map.js?v=202612052351";
-import { statsHTML } from "./stats.js?v=202612052351";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612052351";
-import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612052351";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612052352";
+import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612052352";
+import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612052352";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612052352";
+import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612052352";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612052352";
+import { progressMap } from "./map.js?v=202612052352";
+import { statsHTML } from "./stats.js?v=202612052352";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612052352";
+import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612052352";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -98,6 +98,7 @@ async function oficialPage({ regrade = false } = {}) {
     const pct = o.total ? Math.round((100 * o.correct) / o.total) : 0;
     const wrong = o.items.filter((x) => x.ok === false || (x.ok === null && x.chosen));
     return `<section class="card"><h2>${OFI_PART[k]}: ${o.correct}/${o.total} correctas (${pct} %)</h2>
+      ${k !== "levelling" && o.items.some((x) => x.text) ? `<p class="small">${[1, 2, 3, 4].map((t) => { const its = o.items.filter((x) => x.text === t && x.ok !== null); if (!its.length) return ""; const done = its.some((x) => x.chosen); return `Texto ${t}: ${done ? `<b>${its.filter((x) => x.ok).length}/${its.length}</b>` : '<span class="muted">sin hacer</span>'}`; }).filter(Boolean).join(" · ")}</p>` : ""}
       <p class="muted">${o.answered} respondidas${o.unscored ? ` · ${o.unscored} sin clave` : ""}. ${k === "levelling" ? "Clave resuelta a mano (Trinity no la publica)." : k === "listening" ? "Clave oficial de Trinity; Listening 4 resuelto con la transcripción del audio (la clave publicada no coincide con esta demo)." : "Clave oficial de Trinity."}</p>
       ${wrong.length ? `<details open><summary>Fallos y dudas (${wrong.length})</summary><ol>${wrong.map((x) => `<li><div class="small muted">${esc((x.screen || "").split(/Available answer options/i)[0].replace(/\s+/g, " ").trim().slice(0, 260))}</div>Tu respuesta: <b>${esc(x.chosen || "(sin responder)")}</b>${x.key ? `<br>Correcta: <b>${esc(x.key)}</b>` : ""}</li>`).join("")}</ol></details>` : "<p>¡Sin fallos!</p>"}</section>`;
   }).join("");
@@ -105,12 +106,21 @@ async function oficialPage({ regrade = false } = {}) {
   b.saved = b.saved || {};
   for (const k of ["levelling", "listening", "reading"]) {
     const o = obj[k];
-    const sig = o && `${o.correct}/${o.total}`;
-    if (!o || !o.total || b.saved[k] === sig || b.saved[k] === true) continue; // true = guardado con la versión anterior
-    const score = scaled(o.correct, o.total);
-    // id fijo por intento y parte: si la nota cambia (clave corregida, parte rehecha) se sobrescribe.
-    await saveAttempt({ id: `ofi-${b.ts}-${k}`, ts: new Date(b.ts).toISOString(), kind: "auto", examId: "oficial-c1c2", module: k, part: "", correct: o.correct, total: o.total, score, cefr: cefrFromScore(score) });
-    b.saved[k] = sig;
+    if (!o || !o.total) continue;
+    // Listening/Reading: una entrada por texto, solo los textos que has contestado (hacer solo el texto 1
+    // no hunde la nota del módulo). Levelling (o intentos antiguos sin texto): el bloque entero.
+    const groups = {};
+    for (const it of o.items) if (it.ok !== null) (groups[k !== "levelling" && it.text ? it.text : ""] ||= []).push(it);
+    for (const [t, its] of Object.entries(groups)) {
+      if (!its.some((x) => x.chosen)) continue;
+      const correct = its.filter((x) => x.ok).length, total = its.length;
+      const key = t ? `${k}-${t}` : k, sig = `${correct}/${total}`;
+      if (b.saved[key] === sig || (!t && b.saved[k] === true)) continue;
+      const score = scaled(correct, total);
+      // id fijo por intento y parte: si la nota cambia (clave corregida, parte rehecha) se sobrescribe.
+      await saveAttempt({ id: `ofi-${b.ts}-${key}`, ts: new Date(b.ts).toISOString(), kind: "auto", examId: "oficial-c1c2", module: k, part: t, correct, total, score, cefr: cefrFromScore(score) });
+      b.saved[key] = sig;
+    }
     localStorage.setItem("ise-oficial-bundle", JSON.stringify(b));
   }
   if (!items.length && !objHTML) {
