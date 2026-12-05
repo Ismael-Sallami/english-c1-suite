@@ -1,6 +1,6 @@
 // Módulo extra de gramática C1: teoría, ejercicios con corrección inmediata y repaso de fallos.
 
-import { $, $$, esc, mdLite, store, shuffle, loadGrammar, saveAttempt, onOptionClick } from "./util.js?v=202612050022";
+import { $, $$, esc, mdLite, store, shuffle, loadGrammar, saveAttempt, onOptionClick } from "./util.js?v=202612051820";
 
 const norm = (s) => String(s || "").toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
 const expand = (s) => norm(s)

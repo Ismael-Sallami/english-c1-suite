@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612050022";
-import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612050022";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612050022";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612050022";
-import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612050022";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612050022";
-import { progressMap } from "./map.js?v=202612050022";
-import { statsHTML } from "./stats.js?v=202612050022";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612050022";
-import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612050022";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612051820";
+import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612051820";
+import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612051820";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612051820";
+import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612051820";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612051820";
+import { progressMap } from "./map.js?v=202612051820";
+import { statsHTML } from "./stats.js?v=202612051820";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612051820";
+import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612051820";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -45,7 +45,7 @@ async function route() {
       return talkTopic(decodeURIComponent(parts[1]));
     }
     if (parts[0] === "history") return history(parts[1]);
-    if (parts[0] === "oficial") return oficialPage();
+    if (parts[0].split("?")[0] === "oficial") return oficialPage();
     return hub();
   } catch (e) {
     console.error(e);
@@ -59,6 +59,7 @@ const OFI_LABEL = {
   "5027P61672": "Response to partner", "5027P61673": "Response after new information", "5027P61674": "Extra",
   "5027P61675": "Summary", "5027P61676": "Summary", "5027P61677": "Follow-up question",
 };
+const OFI_PART = { levelling: "Levelling", speaking: "Speaking", listening: "Listening", reading: "Reading", writing: "Writing" };
 const OFI_TIMES = { "speaking-t1": "3 questions, 30 s each", "speaking-t2": "2 min talk + 30 s follow-up", "speaking-t3": "15 s to think, 1 min to respond, then 30 s after new information", "speaking-t4": "30 s to think, 1 min summary, 1 min follow-up", "writing-t1": "5 minutes, about 70 words (max 90)", "writing-t2": "35 minutes, about 250 words (max 300)" };
 async function oficialPage({ regrade = false } = {}) {
   let b = null;
@@ -70,39 +71,63 @@ async function oficialPage({ regrade = false } = {}) {
   }
   const items = [];
   for (const t of ["speaking-t1", "speaking-t2", "speaking-t3", "speaking-t4"]) {
-    const recs = b.speaking.filter((r) => r.task === t);
+    const recs = (b.speaking || []).filter((r) => r.task === t);
     if (!recs.some((r) => (r.text || "").trim())) continue;
     const response = recs.map((r) => `[${OFI_LABEL[r.id] || r.id}] (spoke ${r.seconds || 0}s)\n${r.text || "(no speech detected)"}`).join("\n\n");
     const screens = [...new Set(recs.map((r) => r.screen).filter(Boolean))];
     items.push({ task: t, response, context: { exam: "Trinity ISE Digital official C1-C2 example test", task: taskLabel(t), timing: OFI_TIMES[t], screensShownToCandidate: screens, note: "Prompts were spoken by the examiner; screen text is what the candidate saw. Responses are Whisper transcripts." } });
   }
-  for (const w of b.writing) {
+  for (const w of b.writing || []) {
     if (!(w.text || "").trim()) continue;
     items.push({ task: w.task, response: w.text, context: { exam: "Trinity ISE Digital official C1-C2 example test", task: taskLabel(w.task), timing: OFI_TIMES[w.task], screenShownToCandidate: w.screen } });
   }
   const when = new Date(b.ts).toLocaleString("es-ES");
-  if (!items.length) {
+  const obj = b.objective || {};
+  const objHTML = ["levelling", "listening", "reading"].filter((k) => obj[k]).map((k) => {
+    const o = obj[k];
+    const pct = o.total ? Math.round((100 * o.correct) / o.total) : 0;
+    const wrong = o.items.filter((x) => x.ok === false || (x.ok === null && x.chosen));
+    return `<section class="card"><h2>${OFI_PART[k]}: ${o.correct}/${o.total} correctas (${pct} %)</h2>
+      <p class="muted">${o.answered} respondidas${o.unscored ? ` · ${o.unscored} sin clave oficial (la demo no coincide con la clave publicada)` : ""}. Clave oficial de Trinity${k === "levelling" ? " (Levelling: resuelto a mano, Trinity no lo publica)" : ""}.</p>
+      ${wrong.length ? `<details open><summary>Fallos y dudas (${wrong.length})</summary><ol>${wrong.map((x) => `<li><div class="small muted">${esc((x.screen || "").split(/Available answer options/i)[0].replace(/\s+/g, " ").trim().slice(0, 260))}</div>Tu respuesta: <b>${esc(x.chosen || "(sin responder)")}</b>${x.key ? `<br>Correcta: <b>${esc(x.key)}</b>` : ""}</li>`).join("")}</ol></details>` : "<p>¡Sin fallos!</p>"}</section>`;
+  }).join("");
+  // Las partes objetivas se apuntan una vez en el Historial (Levelling, Listening y Reading del oficial).
+  b.saved = b.saved || {};
+  for (const k of ["levelling", "listening", "reading"]) {
+    const o = obj[k];
+    if (!o || b.saved[k] || !o.total) continue;
+    const score = scaled(o.correct, o.total);
+    await saveAttempt({ kind: "auto", examId: "oficial-c1c2", module: k, part: "", correct: o.correct, total: o.total, score, cefr: cefrFromScore(score) });
+    b.saved[k] = true;
+    localStorage.setItem("ise-oficial-bundle", JSON.stringify(b));
+  }
+  if (!items.length && !objHTML) {
     $("#app").innerHTML = `<div class="wrap stack"><h1>${esc(exam.title)}</h1><div class="notice">Las respuestas del ${esc(when)} no tienen texto (¿micro sin permiso o Whisper sin respuesta?).</div><a class="btn" href="#/">Inicio</a></div>`;
     return;
   }
-  // Ya corregido: se muestra sin volver a gastar cuota (salvo «Reintentar»).
-  let ok, failed;
-  if (b.results && !regrade) ({ ok, failed } = b.results);
-  else {
-    const prevOk = regrade && b.results ? b.results.ok : [];
-    const todo = items.filter((it) => !prevOk.some((r) => r.task === it.task));
+  // Solo se corrige lo que aún no tiene nota (cada parte se corrige al terminarla); «Reintentar» repite lo fallido.
+  const prev = b.results || { ok: [], failed: [] };
+  const same = (r, it) => r.task === it.task && r._resp === it.response;
+  const todo = items.filter((it) => !prev.ok.some((r) => same(r, it)) && (regrade || !prev.failed.some((r) => same(r, it))));
+  let ok = prev.ok.filter((r) => items.some((it) => same(r, it))), failed = prev.failed.filter((r) => items.some((it) => same(r, it)) && !todo.some((t) => t.task === r.task));
+  if (todo.length) {
     const res = await gradeNow(exam, todo, "Corrigiendo el examen oficial");
-    ok = [...prevOk, ...res.ok]; failed = res.failed;
+    const tag = (r) => ({ ...r, _resp: (todo.find((t) => t.task === r.task) || {}).response });
+    ok = [...ok, ...res.ok.map(tag)]; failed = [...failed, ...res.failed.map(tag)];
     b.results = { ok, failed };
     localStorage.setItem("ise-oficial-bundle", JSON.stringify(b));
   }
+  const partsDone = (b.parts || []).map((k) => OFI_PART[k] || k).join(", ");
   $("#app").innerHTML = `<div class="wrap stack">
     <div class="topbar"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Examen oficial (local)</a><div class="top-actions"><a class="btn small ghost" href="#/history">Historial</a><a class="btn small" href="#/">Inicio</a></div></div>
-    <h1>${esc(exam.title)}</h1><p class="muted">Respuestas del ${esc(when)}. Nota calibrada igual que en el simulador.</p>
+    <h1>${esc(exam.title)}</h1><p class="muted">Intento del ${esc(when)}${partsDone ? ` · partes terminadas: ${esc(partsDone)}` : ""}. Speaking y Writing con la misma nota calibrada que el simulador.</p>
     ${failed.length ? `<div class="notice">${failed.length} tarea(s) sin corregir: ${esc(failed[0].error || "")}</div><button class="btn primary" id="retry">Reintentar</button>` : ""}
-    ${gradedSections([...ok, ...failed])}
+    ${objHTML}
+    ${ok.length || failed.length ? gradedSections([...ok, ...failed]) : ""}
+    ${ok.length || failed.length ? `<div><button class="btn" id="regrade-all">↻ Corregir Speaking y Writing de nuevo</button></div>` : ""}
     <a class="btn" href="#/">Volver al inicio</a></div>`;
   $("#retry")?.addEventListener("click", () => oficialPage({ regrade: true }));
+  $("#regrade-all")?.addEventListener("click", () => { b.results = null; localStorage.setItem("ise-oficial-bundle", JSON.stringify(b)); oficialPage({ regrade: true }); });
   window.scrollTo(0, 0);
 }
 
@@ -142,10 +167,14 @@ const SECTIONS = [
 ];
 // Tarjeta del examen oficial clonado (local-oficial/, servido en /oficial/ por el servidor local).
 const OFICIAL_URL = "/oficial/ISE-Digital/example-c1-c2/launch_html_delivery.html";
+const OFICIAL_PARTES = [["levelling", "Levelling", 10], ["speaking", "Speaking", 25], ["listening", "Listening", 30], ["reading", "Reading", 35], ["writing", "Writing", 45]];
 function oficialCard(local) {
+  const parte = ([id, name, min]) => `<a class="btn small" href="/oficial/ISE-Digital/example-c1-c2-${id}/launch_html_delivery.html" target="_blank" rel="noopener" title="Solo ${name}, ${min} min">${name}</a>`;
   return `<div class="card exam-card" style="border:2px solid #e0b100"><div class="num">★</div><h3>Examen oficial de ejemplo C1–C2</h3>
-    <div class="meta">El examen de Trinity tal cual (vídeos, audios, interfaz). Código ABCD1234 → OK. Al acabar el Speaking o el Writing pulsa «Corregir con IA» (abajo a la izquierda).${local ? "" : "<br><b>Solo funciona en local (./start.sh).</b>"}</div>
-    <div class="row" style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn primary small" href="${OFICIAL_URL}" target="_blank" rel="noopener">Abrir examen oficial</a><a class="btn small" href="#/oficial">Ver corrección</a></div></div>`;
+    <div class="meta">El examen de Trinity tal cual (vídeos, audios, interfaz). Código ABCD1234 → OK. Al terminar cada parte sale abajo «Ver corrección» con su nota (Levelling, Listening y Reading con la clave oficial; Speaking y Writing con IA).${local ? "" : "<br><b>Solo funciona en local (./start.sh).</b>"}</div>
+    <div class="row" style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn primary small" href="${OFICIAL_URL}" target="_blank" rel="noopener">Examen completo</a><a class="btn small" href="#/oficial">Ver corrección</a></div>
+    <div class="small muted" style="margin-top:6px">Solo una parte:</div>
+    <div class="row" style="display:flex;gap:6px;flex-wrap:wrap">${OFICIAL_PARTES.map(parte).join("")}</div></div>`;
 }
 
 async function hub() {
@@ -475,7 +504,7 @@ async function gradeNow(exam, items, title) {
   for (const r of results) {
     if (r.result) {
       ok.push(r);
-      await saveAttempt({ kind: "graded", task: r.task, examId: exam.id, score: Math.round(r.result.estimatedScore || 0), cefr: r.result.overallCefr, response: r.response, result: r.result, jobId: r.jobId, elapsed: r.elapsed });
+      await saveAttempt({ kind: "graded", task: r.task, examId: exam.id, score: Math.round(r.result.estimatedScore || 0), cefr: r.result.overallCefr, response: r.response, result: r.result, jobId: r.jobId, elapsed: r.elapsed, context: r.context });
     } else failed.push(r);
   }
   return { ok, failed };
@@ -500,9 +529,11 @@ async function gradeBundle(exam, items, { back }) {
     ${ok.length ? levelBar({ graded: ok }, "Nota de este módulo") : ""}
     ${failed.length && failed[0].error !== "NO_LOCAL" ? `<button class="btn primary" id="retry">Reintentar las ${failed.length} correcciones fallidas</button>` : ""}
     ${gradedSections([...ok, ...failed])}
+    <div><button class="btn" id="regrade-all">↻ Corregir todo de nuevo</button></div>
     ${(await Promise.all([...ok, ...failed].filter((x) => x.task.startsWith("writing")).sort(byTask).map((x) => modelAnswerHTML(exam.id, x.task)))).join("")}
     <a class="btn" href="${back}">Volver al inicio</a></div>`;
   $("#retry")?.addEventListener("click", () => gradeBundle(exam, failed.map(({ error, ...it }) => it), { back }));
+  $("#regrade-all")?.addEventListener("click", () => gradeBundle(exam, [...ok, ...failed].map(({ task, response, context }) => ({ task, response, context })), { back }));
   window.scrollTo(0, 0);
 }
 
@@ -749,13 +780,28 @@ function sparkline(points) {
     ${points.map((p, i) => `<circle cx="${xs(i)}" cy="${ys(p)}" r="3.5" fill="var(--accent)"/>`).join("")}</svg>`;
 }
 
+/** Contexto de corrección de una tarea a partir del examen (para recorregir intentos antiguos). */
+async function contextFor(examId, task) {
+  try {
+    const exam = await loadExam(examId);
+    const [fam, t] = task.split("-");
+    if (fam === "writing") return writingContext(exam, t);
+    return speakingContext(exam, t, {});
+  } catch { return {}; }
+}
+
 async function history(id) {
   const all = await loadHistory();
   if (id) {
     const a = all.find((x) => x.id === id);
     if (a?.kind === "graded") {
       $("#app").innerHTML = `<div class="wrap stack"><div class="topbar"><a class="brand" href="#/history"><span class="brand-mark">ISE</span>Historial</a><div class="top-actions"><a class="btn small" href="#/history">Volver</a></div></div>
-        <p class="muted">${esc(new Date(a.ts).toLocaleString("es-ES"))} · ${esc(a.examId || "")}</p>${feedbackHTML(a.task, a.result, { response: a.response })}</div>`;
+        <p class="muted">${esc(new Date(a.ts).toLocaleString("es-ES"))} · ${esc(a.examId || "")}</p>${feedbackHTML(a.task, a.result, { response: a.response })}
+        ${a.response ? `<div><button class="btn" id="regrade">↻ Corregir de nuevo</button>${a.context ? "" : ` <span class="small muted">(intento antiguo sin contexto guardado: se usa el del examen)</span>`}</div>` : ""}</div>`;
+      $("#regrade")?.addEventListener("click", async () => {
+        const ctx = a.context || (a.examId ? await contextFor(a.examId, a.task) : {});
+        gradeAndShow({ task: a.task, context: ctx, response: a.response, examId: a.examId, backHref: "#/history" });
+      });
       window.scrollTo(0, 0);
       return;
     }

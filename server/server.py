@@ -286,9 +286,28 @@ def cefr_from_score(score: float) -> str:
     return "A1"
 
 
+def score_from_bands(result: dict) -> dict:
+    """Si el corrector no da estimatedScore (Copilot a veces lo omite), se calcula con la media de bandas.
+
+    Recta medida con las correcciones de agy del historial (5-dic-2026): 3/3/3 -> ~87, 4/4/4 -> ~113.
+    """
+    if isinstance(result.get("estimatedScore"), (int, float)):
+        return result
+    bands = [c.get("band") for c in result.get("criteria") or [] if isinstance(c, dict) and isinstance(c.get("band"), (int, float))]
+    if not bands:
+        return result
+    score = round(min(150, max(0, 26.5 * sum(bands) / len(bands) + 7)))
+    result["estimatedScore"] = score
+    result["overallCefr"] = cefr_from_score(score)
+    result["scoreFromBands"] = True
+    return result
+
+
 def align_to_agy(task: str, grader: str, result: dict) -> dict:
     """Pasa la nota del corrector de reserva a la escala de agy (solo Copilot está medido)."""
     family = "speaking" if task.startswith("speaking") else "writing"
+    if not isinstance(result.get("estimatedScore"), (int, float)):
+        return score_from_bands(result)  # ya en escala agy
     raw = result.get("estimatedScore")
     if grader != "copilot" or not isinstance(raw, (int, float)):
         return result
@@ -460,6 +479,7 @@ def run_grade(job_id: str, payload: dict) -> None:
             if time.time() - t0 > GRADE_TIMEOUT + 50:
                 raise RuntimeError(f"agy tardó más de {GRADE_TIMEOUT}s")
             raise RuntimeError(f"agy no devolvió una corrección válida (rc={proc.returncode}). {err}")
+        result = score_from_bands(result)
         elapsed = round(time.time() - t0, 1)
         append_log(job_id, f"Corrección lista en {elapsed} s")
         update_job(job_id, status="done", result=result, elapsed=elapsed, model=f"agy:{MODEL}")

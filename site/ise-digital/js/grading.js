@@ -1,7 +1,7 @@
 // Corrección de Writing y Speaking con Antigravity (agy · Gemini Hydrogen) a través del servidor local.
 // Pantalla "Your response is being marked…" + página de corrección.
 
-import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612050022";
+import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612051820";
 
 const TASK_LABEL = {
   "writing-t1": "Writing · Task 1 · Written online communication",
@@ -178,7 +178,7 @@ export async function gradeAndShow({ task, context, response, examId, recordings
   // Si te fuiste a otra página mientras corregía, se guarda en el Historial pero no se pinta encima.
   if (location.hash !== here) {
     const r = res.result;
-    if (r) await saveAttempt({ kind: "graded", task, examId, score: Math.round(r.estimatedScore || 0), cefr: r.overallCefr, response, result: r, jobId, elapsed: res.elapsed });
+    if (r) await saveAttempt({ kind: "graded", task, examId, score: Math.round(r.estimatedScore || 0), cefr: r.overallCefr, response, result: r, jobId, elapsed: res.elapsed, context });
     return;
   }
   await renderResultPage(task, res, { response, recordings, copyWarnings, backHref, examId, context, jobId });
@@ -195,14 +195,16 @@ export async function renderResultPage(task, res, { response, recordings, copyWa
     return;
   }
   const r = res.result;
-  await saveAttempt({ kind: "graded", task, examId, score: Math.round(r.estimatedScore || 0), cefr: r.overallCefr, response, result: r, jobId, elapsed: res.elapsed });
+  await saveAttempt({ kind: "graded", task, examId, score: Math.round(r.estimatedScore || 0), cefr: r.overallCefr, response, result: r, jobId, elapsed: res.elapsed, context });
   app.innerHTML = `<div class="wrap stack">
     <div class="topbar"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Corrección</a>
-      <div class="top-actions"><a class="btn small ghost" href="#/history">Historial</a><a class="btn small" href="${backHref}">Volver</a></div></div>
+      <div class="top-actions"><button class="btn small ghost" id="regrade" title="Vuelve a corregir la misma respuesta">↻ Corregir de nuevo</button><a class="btn small ghost" href="#/history">Historial</a><a class="btn small" href="${backHref}">Volver</a></div></div>
     ${feedbackHTML(task, r, { response, recordings, copyWarnings })}
     ${await modelAnswerHTML(examId, task)}
-    <p class="small muted">Corregido por ${esc(graderName(res.model))} en ${esc(res.elapsed)} s.</p>
+    <p class="small muted">Corregido por ${esc(graderName(res.model))} en ${esc(res.elapsed)} s.${r.scoreFromBands ? " Nota calculada con la media de bandas (el corrector no la dio)." : ""}</p>
+    <div><button class="btn" id="regrade2">↻ Corregir de nuevo</button></div>
   </div>`;
+  for (const b of ["#regrade", "#regrade2"]) $(b).onclick = () => gradeAndShow({ task, context, response, examId, recordings, copyWarnings, backHref });
   window.scrollTo(0, 0);
 }
 
