@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612051954";
-import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612051954";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612051954";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612051954";
-import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612051954";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612051954";
-import { progressMap } from "./map.js?v=202612051954";
-import { statsHTML } from "./stats.js?v=202612051954";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612051954";
-import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612051954";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612052351";
+import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612052351";
+import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612052351";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612052351";
+import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612052351";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612052351";
+import { progressMap } from "./map.js?v=202612052351";
+import { statsHTML } from "./stats.js?v=202612052351";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612052351";
+import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612052351";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -119,6 +119,8 @@ async function oficialPage({ regrade = false } = {}) {
   }
   // Solo se corrige lo que aún no tiene nota (cada parte se corrige al terminarla); «Reintentar» repite lo fallido.
   const prev = b.results || { ok: [], failed: [] };
+  // Correcciones mal formadas guardadas antes del arreglo (sin bandas): se repiten.
+  prev.ok = prev.ok.filter((r) => Array.isArray(r.result?.criteria) && r.result.criteria.length);
   const same = (r, it) => r.task === it.task && r._resp === it.response;
   const todo = items.filter((it) => !prev.ok.some((r) => same(r, it)) && (regrade || !prev.failed.some((r) => same(r, it))));
   let ok = prev.ok.filter((r) => items.some((it) => same(r, it))), failed = prev.failed.filter((r) => items.some((it) => same(r, it)) && !todo.some((t) => t.task === r.task));

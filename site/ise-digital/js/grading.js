@@ -1,7 +1,7 @@
 // Corrección de Writing y Speaking con Antigravity (agy · Gemini Hydrogen) a través del servidor local.
 // Pantalla "Your response is being marked…" + página de corrección.
 
-import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612051954";
+import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612052351";
 
 const TASK_LABEL = {
   "writing-t1": "Writing · Task 1 · Written online communication",
@@ -123,7 +123,9 @@ function gauge(score) {
 /** HTML de una corrección individual. extra = {response, recordings[], copyWarnings[]} */
 export function feedbackHTML(task, r, extra = {}) {
   const pass = (r.estimatedScore || 0) >= 105;
-  const crit = (r.criteria || []).map((c) => `
+  const arr = (x) => (Array.isArray(x) ? x : []); // un corrector puede devolver basura: nunca romper la página
+  r = { ...r, criteria: arr(r.criteria).filter((c) => c && typeof c === "object"), errors: arr(r.errors), strengths: arr(r.strengths), improvements: arr(r.improvements), usefulExpressions: arr(r.usefulExpressions) };
+  const crit = r.criteria.map((c) => `
     <div class="crit"><div><b>${esc(c.name)}</b>${pips(Math.round(c.band), Math.round(c.maxBand || 5))}<span class="small muted">Band ${esc(c.band)} / ${esc(c.maxBand)}</span></div>
     <div>${esc(c.justification)}</div></div>`).join("");
   const errs = (r.errors || []).length

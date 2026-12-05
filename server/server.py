@@ -286,6 +286,17 @@ def cefr_from_score(score: float) -> str:
     return "A1"
 
 
+def check_result(result: dict) -> dict:
+    """Rechaza correcciones mal formadas (p. ej. Copilot devolviendo el esquema en vez de los criterios)."""
+    crit = result.get("criteria") if isinstance(result, dict) else None
+    if not isinstance(crit, list) or not crit or not all(isinstance(c, dict) and isinstance(c.get("band"), (int, float)) for c in crit):
+        raise RuntimeError("la corrección no trae las bandas de los criterios")
+    for k in ("strengths", "improvements", "errors", "usefulExpressions"):
+        if k in result and not isinstance(result[k], list):
+            result[k] = []
+    return result
+
+
 def score_from_bands(result: dict) -> dict:
     """Si el corrector no da estimatedScore (Copilot a veces lo omite), se calcula con la media de bandas.
 
@@ -385,6 +396,13 @@ def run_reserve(job_id: str, task: str, job_dir: Path, t0: float, first: str = "
             append_log(job_id, f"Usando corrector de reserva: {grader}")
             update_job(job_id, grader=grader)
             result = run_copilot(prompt, job_dir) if grader == "copilot" else run_haiku(prompt, job_dir)
+            try:
+                result = check_result(result)
+            except RuntimeError:
+                if grader != "copilot":
+                    raise
+                append_log(job_id, "Copilot devolvió una corrección incompleta; repitiendo una vez")
+                result = check_result(run_copilot(prompt, job_dir))
             result = align_to_agy(task, grader, result)
             elapsed = round(time.time() - t0, 1)
             model = "copilot:auto" if grader == "copilot" else "haiku"
@@ -479,7 +497,7 @@ def run_grade(job_id: str, payload: dict) -> None:
             if time.time() - t0 > GRADE_TIMEOUT + 50:
                 raise RuntimeError(f"agy tardó más de {GRADE_TIMEOUT}s")
             raise RuntimeError(f"agy no devolvió una corrección válida (rc={proc.returncode}). {err}")
-        result = score_from_bands(result)
+        result = score_from_bands(check_result(result))
         elapsed = round(time.time() - t0, 1)
         append_log(job_id, f"Corrección lista en {elapsed} s")
         update_job(job_id, status="done", result=result, elapsed=elapsed, model=f"agy:{MODEL}")
