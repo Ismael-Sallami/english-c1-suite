@@ -56,3 +56,5 @@ Al iniciar una corrección, `server/server.py` consulta la cuota semanal restant
 La calibración ya está aplicada en el prompt y en los ficheros del job, con las muestras oficiales de Trinity. No añadas instrucciones de severidad nuevas ni cambies el esquema de resultado. Para recalibrar, modifica únicamente las fuentes calibradas y el prompt compartido, y verifica la equivalencia contra las mismas muestras oficiales; el corrector de reserva debe seguir recibiendo exactamente el mismo contenido.
 
 Con Copilot, la nota bruta se pasa a la escala de agy antes de guardarla (`COPILOT_TO_AGY` en `server/server.py`, medida recorrigiendo 10 tareas ya corregidas por agy): writing +7 puntos, speaking `0,665·nota + 47,4`. La nota original queda en `graderRawScore`. Haiku no está medido y se usa sin ajuste.
+
+Antes de cada corrección la web pregunta el modelo (Automático, Antigravity, Copilot o Claude Haiku), muestra la cuota semanal de Antigravity (`/api/quota`) y recuerda la última elección. Si eliges uno concreto, se usa ese sin saltar a otro.

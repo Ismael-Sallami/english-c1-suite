@@ -379,9 +379,11 @@ def run_haiku(prompt: str, job_dir: Path) -> dict:
     return result
 
 
-def run_reserve(job_id: str, task: str, job_dir: Path, t0: float, first: str = "copilot") -> bool:
+def run_reserve(job_id: str, task: str, job_dir: Path, t0: float, first: str = "copilot", only: bool = False) -> bool:
     prompt = reserve_prompt(task)
-    if first == "haiku" or ISE_GRADER == "haiku":
+    if only:  # el usuario eligió este corrector: sin saltar a otro
+        candidates = [first]
+    elif first == "haiku" or ISE_GRADER == "haiku":
         candidates = ["haiku"]
     elif ISE_GRADER == "copilot":
         candidates = ["copilot"]
@@ -426,14 +428,15 @@ def run_grade(job_id: str, payload: dict) -> None:
     schema_path = job_dir / "schema.json"
     schema_path.write_text(json.dumps(GRADE_SCHEMA))
 
-    chosen = pick_grader()
+    forced = payload.get("grader") if payload.get("grader") in {"agy", "copilot", "haiku"} else None
+    chosen = forced or pick_grader()
     if chosen != "agy":
         update_job(job_id, status="queued", log=[log_line("En cola: esperando a que termine la corrección anterior")])
         GRADE_SLOT.acquire()
         update_job(job_id, status="running", log=[log_line(f"Lanzando corrector de reserva ({chosen})")], live="", grader=chosen)
         t0 = time.time()
         try:
-            run_reserve(job_id, task, job_dir, t0, first=chosen)
+            run_reserve(job_id, task, job_dir, t0, first=chosen, only=bool(forced))
         finally:
             GRADE_SLOT.release()
         return
@@ -507,8 +510,9 @@ def run_grade(job_id: str, payload: dict) -> None:
         low = str(exc).lower()
         quota_error = "cuota de antigravity agotada" in low or "resource_exhausted" in low
         auth_error = "authentication" in low or "oauth" in low
-        if (quota_error or auth_error) and ISE_GRADER != "agy":
+        if auth_error:
             remember_quota(None)
+        if (quota_error or auth_error) and ISE_GRADER != "agy" and not forced:
             append_log(job_id, "Antigravity sin cuota o con la sesión caducada: cambiando al corrector de reserva")
             run_reserve(job_id, task, job_dir, t0, first="copilot")
         # Una respuesta mal formada de agy suele ser puntual: se reintenta una vez sola.
@@ -628,6 +632,10 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_header("Location", "/ise-digital/")
             self.end_headers()
             return
+        if self.path == "/api/quota":
+            pct = agy_remaining_pct()
+            return self._json({"agy": pct, "min": ISE_AGY_MIN_PCT,
+                               "auto": "agy" if pct is not None and pct >= ISE_AGY_MIN_PCT else "copilot"})
         if self.path == "/api/health":
             return self._json({
                 "local": True,

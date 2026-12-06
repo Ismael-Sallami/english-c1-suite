@@ -1,7 +1,7 @@
 // Corrección de Writing y Speaking con Antigravity (agy · Gemini Hydrogen) a través del servidor local.
 // Pantalla "Your response is being marked…" + página de corrección.
 
-import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612052353";
+import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612061002";
 
 const TASK_LABEL = {
   "writing-t1": "Writing · Task 1 · Written online communication",
@@ -26,8 +26,46 @@ const STEPS = [
 export async function startGrade(task, context, response) {
   const h = await health();
   if (!h.local) throw new Error("NO_LOCAL");
-  const { jobId } = await postJSON("/api/grade", { task, context, response });
+  const grader = await chooseGrader();
+  const { jobId } = await postJSON("/api/grade", { task, context, response, grader });
   return jobId;
+}
+
+// Antes de corregir se pregunta con qué modelo. Se recuerda la última elección; en un examen completo
+// (varias tareas seguidas) se pregunta una sola vez.
+const GRADER_KEY = "ise.grader";
+let pendingChoice = null;
+function chooseGrader() {
+  if (pendingChoice) return pendingChoice;
+  pendingChoice = new Promise(async (resolve) => {
+    let q = {};
+    try { q = await (await fetch("/api/quota", { cache: "no-store" })).json(); } catch { /* sin datos */ }
+    const pct = typeof q.agy === "number" ? `${Math.round(q.agy)} % semanal` : "cuota desconocida";
+    const autoName = q.auto === "agy" ? "Antigravity" : "Copilot";
+    const last = localStorage.getItem(GRADER_KEY) || "auto";
+    const opts = [
+      ["auto", "Automático", `Ahora usaría ${autoName} (Antigravity si le queda ≥ ${q.min ?? 10} %)`],
+      ["agy", "Antigravity", `Gemini Hydrogen · ${pct}`],
+      ["copilot", "Copilot", "Nota ajustada a la escala de Antigravity"],
+      ["haiku", "Claude Haiku", "Sin ajuste de escala (más severo)"],
+    ];
+    const box = document.createElement("div");
+    box.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9999";
+    box.innerHTML = `<div class="card" style="max-width:440px;width:92%;background:#fff;color:#111;padding:20px;border-radius:14px">
+      <h3 style="margin-top:0">¿Con qué modelo corrijo?</h3>
+      <div class="stack" style="gap:8px">${opts.map(([k, n, d]) => `<button class="btn${k === last ? " primary" : ""}" data-g="${k}" style="text-align:left;width:100%">
+        <b>${n}</b><br><span class="small" style="opacity:.8">${esc(d)}</span></button>`).join("")}</div></div>`;
+    document.body.appendChild(box);
+    box.addEventListener("click", (e) => {
+      const g = e.target.closest("[data-g]")?.dataset.g;
+      if (!g) return;
+      localStorage.setItem(GRADER_KEY, g);
+      box.remove();
+      setTimeout(() => { pendingChoice = null; }, 1500);
+      resolve(g === "auto" ? null : g);
+    });
+  });
+  return pendingChoice;
 }
 
 export async function waitJob(jobId, onTick = () => {}) {
