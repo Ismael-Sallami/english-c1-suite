@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Práctica de Memoria · Kit Final Trinity ISE Digital C1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=IBM+Plex+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f1420;
+    --plum:#50144b;
+    --plum-2:#7a2d73;
+    --plum-soft:#f3e6f1;
+    --amber:#d98e04;
+    --amber-dark:#8f5600;
+    --amber-soft:#fdf1d8;
+    --good:#1d6b3a;
+    --good-soft:#e6f4ec;
+    --bad:#b42318;
+    --bad-soft:#fdecec;
+    --paper:#fbf8f3;
+    --line:#e3d6e1;
+    --muted:#655463;
+  }
+  @page{
+    size:A4;
+    margin:9mm 9mm 10mm;
+    @bottom-left{content:"Práctica de Memoria · Kit Final Trinity ISE Digital C1";font:600 7pt 'IBM Plex Mono',monospace;color:#8f7e8d}
+    @bottom-right{content:"Pág. " counter(page) " / " counter(pages);font:600 7pt 'IBM Plex Mono',monospace;color:#8f7e8d}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    font-family:'IBM Plex Sans Condensed',system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.48;
+    color:var(--ink);
+    background:#f4eff3;
+    max-width:1320px;
+    margin:0 auto;
+    padding:20px 28px 56px;
+  }
+
+  /* Barra superior */
+  .suite-toolbar{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    padding:12px 18px;margin-bottom:20px;border-radius:12px;
+    background:var(--paper);border:1.5pt solid var(--plum);
+    font:600 15px 'IBM Plex Sans Condensed',sans-serif;
+  }
+  .suite-toolbar .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .suite-btn{
+    display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;
+    border:1pt solid var(--line);background:#fff;color:var(--plum);text-decoration:none;cursor:pointer;
+    font:600 14.5px 'IBM Plex Sans Condensed',sans-serif;
+  }
+  .suite-btn:hover{background:var(--plum-soft);border-color:var(--plum)}
+  .suite-btn.primary{background:var(--plum);color:#fff;border-color:var(--plum)}
+  .suite-btn.primary:hover{background:var(--plum-2)}
+
+  .sheet{
+    background:#fff;
+    padding:26px 32px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 4px 18px rgba(80,20,75,.07);
+  }
+
+  /* Cabecera */
+  .masthead{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:20px;
+    align-items:end;
+    padding-bottom:14px;
+    margin-bottom:18px;
+    border-bottom:2pt solid var(--plum);
+  }
+  .masthead h1{
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:900;
+    font-size:30px;
+    line-height:1.05;
+    color:var(--plum);
+    letter-spacing:-.02em;
+  }
+  .masthead h1 em{font-style:normal;color:var(--amber)}
+  .masthead .sub{font-size:15px;color:var(--muted);margin-top:6px}
+  .kpis{display:flex;gap:10px;flex-wrap:wrap}
+  .kpi{
+    border:0.7pt solid var(--line);
+    border-radius:8px;
+    padding:8px 14px;
+    background:var(--paper);
+    text-align:center;
+  }
+  .kpi .v{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:19px;line-height:1;color:var(--plum);white-space:nowrap}
+  .kpi .l{font:700 10.5px 'IBM Plex Mono',monospace;color:var(--muted);margin-top:3px;white-space:nowrap}
+  .kpi.hl{background:var(--amber-soft);border-color:var(--amber)}
+  .kpi.hl .v{color:var(--amber-dark)}
+
+  /* Controles de practica */
+  .controls{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    padding:12px 14px;margin-bottom:16px;border-radius:10px;
+    background:var(--paper);border:0.8pt solid var(--line);
+  }
+  .tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .tab{
+    padding:7px 14px;border-radius:999px;border:1pt solid var(--line);background:#fff;
+    color:var(--muted);font:600 14.5px 'IBM Plex Sans Condensed',sans-serif;cursor:pointer;
+  }
+  .tab.active{background:var(--plum);color:#fff;border-color:var(--plum)}
+  .mode-pill{display:flex;gap:4px;background:#fff;padding:4px;border-radius:9px;border:1pt solid var(--line)}
+  .mode-btn{
+    padding:7px 13px;border-radius:7px;border:0;background:transparent;cursor:pointer;
+    font:600 14.5px 'IBM Plex Sans Condensed',sans-serif;color:var(--muted);
+  }
+  .mode-btn.active{background:var(--amber-soft);color:var(--amber-dark)}
+  .actions-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+  .mini-btn{
+    padding:7px 13px;border-radius:7px;border:1pt solid var(--line);background:#fff;cursor:pointer;
+    font:600 14px 'IBM Plex Sans Condensed',sans-serif;color:var(--plum);
+  }
+  .mini-btn:hover{background:var(--plum-soft)}
+  .mini-btn.good{background:var(--good);color:#fff;border-color:var(--good)}
+  .mini-btn.good:hover{filter:brightness(1.06)}
+
+  /* Tarjetas */
+  .stack{display:flex;flex-direction:column;gap:18px}
+  .tile{
+    break-inside:avoid;
+    background:#fffdfb;
+    border:0.75pt solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .tile > h2{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:18.5px;line-height:1.15;
+    padding:11px 16px;background:var(--plum-soft);color:var(--plum);
+  }
+  .tile.amber > h2{background:var(--amber-soft);color:var(--amber-dark)}
+  .tile.dark > h2{background:var(--plum);color:#fff}
+  .tile .body{padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+  .badge{
+    font:700 11.5px 'IBM Plex Mono',monospace;letter-spacing:.03em;
+    padding:3px 10px;border-radius:999px;background:#fff;color:var(--plum);
+    border:0.5pt solid var(--plum);white-space:nowrap;
+  }
+  .tile.dark .badge{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)}
+  .tile.amber .badge{color:var(--amber-dark);border-color:var(--amber)}
+
+  /* Item de practica */
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    20%,60%{transform:translateX(-5px)}
+    40%,80%{transform:translateX(5px)}
+  }
+  .item{
+    padding:14px 18px;
+    border-radius:10px;
+    background:var(--paper);
+    border:1.5px solid transparent;
+    border-left:5px solid var(--plum);
+    break-inside:avoid;
+    transition:border-color .15s,background .15s,box-shadow .15s;
+  }
+  .item.key{border-left-color:var(--amber);background:#fffaf0}
+  .item.ok{border-color:#15803d;border-left-width:6px;background:#e8f7ee}
+  .item.bad{border-color:#dc2626;border-left-width:6px;background:#fee4e2;box-shadow:0 0 0 3px rgba(220,38,38,.14)}
+  .item.shake{animation:shake .28s ease}
+
+  .item-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px}
+  .item-label{font:700 12.5px 'IBM Plex Mono',monospace;text-transform:uppercase;color:var(--plum-2)}
+  .status-pill{
+    display:none;font:700 11.5px 'IBM Plex Mono',monospace;padding:2px 9px;border-radius:999px;white-space:nowrap;
+  }
+  .item.ok .status-pill{display:inline-block;background:#15803d;color:#fff}
+  .item.bad .status-pill{display:inline-block;background:#dc2626;color:#fff}
+  .item-es{font-size:14.5px;color:var(--muted);font-style:italic;margin-bottom:8px}
+
+  .cloze-line{font-size:16.5px;line-height:1.9;color:var(--ink)}
+  .blank{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:15px;
+    font-weight:600;
+    color:var(--plum);
+    background:#fff;
+    border:1.5px solid var(--plum-2);
+    border-radius:6px;
+    padding:4px 10px;
+    margin:0 3px;
+    min-width:110px;
+    outline:none;
+    transition:border-color .15s,background .15s,box-shadow .15s;
+  }
+  .blank:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(217,142,4,.22)}
+  .blank.ok{border:2px solid #15803d;background:#dcfce7;color:#14532d;font-weight:700}
+  .blank.bad{border:2px solid #dc2626;background:#fecaca;color:#7f1d1d;font-weight:700;box-shadow:0 0 0 3px rgba(220,38,38,.2)}
+
+  .full-box{
+    width:100%;
+    min-height:64px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:15px;
+    padding:10px 12px;
+    border-radius:8px;
+    border:1.5px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+    resize:vertical;
+    outline:none;
+    transition:border-color .15s,background .15s,box-shadow .15s;
+  }
+  .full-box:focus{border-color:var(--plum);box-shadow:0 0 0 3px rgba(80,20,75,.12)}
+  .full-box.ok{border:2px solid #15803d;background:#f0fdf4;color:#14532d}
+  .full-box.bad{border:2px solid #dc2626;background:#fef2f2;color:#7f1d1d;box-shadow:0 0 0 3px rgba(220,38,38,.16)}
+  .full-box.tall{min-height:98px}
+
+  /* Feedback palabra a palabra en vivo */
+  .live-bar{
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+    margin-top:8px;padding:8px 10px;border-radius:8px;
+    background:#fff;border:1pt solid var(--line);min-height:38px;
+  }
+  .live-count{
+    margin-left:auto;font:700 12px 'IBM Plex Mono',monospace;color:var(--muted);white-space:nowrap;
+  }
+  .w-chip{
+    display:inline-flex;align-items:center;gap:4px;
+    font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:600;
+    padding:3px 8px;border-radius:6px;border:1.5px solid transparent;
+  }
+  .w-chip.ok{background:#dcfce7;border-color:#15803d;color:#14532d}
+  .w-chip.typing{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-dark)}
+  .w-chip.bad{background:#fecaca;border-color:#dc2626;color:#7f1d1d;font-weight:700;box-shadow:0 0 0 2px rgba(220,38,38,.18)}
+  .w-chip.empty{background:transparent;border:0;color:var(--muted);font-family:'IBM Plex Sans Condensed',sans-serif;font-style:italic;font-weight:500;padding:0}
+
+  .item-foot{
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;
+  }
+  .btn-xs{
+    padding:5px 11px;border-radius:6px;border:0.8pt solid var(--line);background:#fff;
+    color:var(--plum);font:600 13.5px 'IBM Plex Sans Condensed',sans-serif;cursor:pointer;
+  }
+  .btn-xs:hover{background:var(--plum-soft)}
+  .answer-reveal{
+    margin-top:9px;padding:10px 14px;border-radius:7px;
+    background:#fff;border:0.8pt dashed var(--plum-2);
+    font-size:15px;color:var(--plum);display:none;
+  }
+  .answer-reveal.show{display:block}
+  .ph{font-weight:700;color:var(--amber-dark);background:var(--amber-soft);padding:1px 5px;border-radius:4px}
+
+  .hidden{display:none!important}
+
+  @media screen and (max-width: 900px){
+    body{padding:12px 12px 40px}
+    .sheet{padding:16px}
+    .masthead{grid-template-columns:1fr}
+  }
+
+  @media print{
+    .suite-toolbar,.controls,.actions-row,.item-foot,.no-print{display:none!important}
+    body{background:#fff;padding:0;margin:0;max-width:none;font-size:8.6pt;line-height:1.3}
+    .sheet{padding:0;border:0;box-shadow:none;border-radius:0}
+    .masthead h1{font-size:18pt}
+    .masthead .sub{font-size:8.3pt}
+    .tile > h2{font-size:9.8pt;padding:1.4mm 2.3mm}
+    .tile .body{padding:1.6mm 2.2mm;gap:1.8mm}
+    .item{padding:1.4mm 2mm}
+    .item-label{font-size:7pt}
+    .item-es{font-size:8pt;margin-bottom:1mm}
+    .cloze-line{font-size:9pt;line-height:1.55}
+    .blank{border:0;border-bottom:1pt solid var(--ink);border-radius:0;background:transparent;min-width:85px;font-size:8.4pt;padding:0 4px}
+    .full-box{border:0.7pt dashed var(--muted);min-height:36px;font-size:8.4pt}
+    .full-box.tall{min-height:58px}
+    .answer-reveal{display:none!important}
+  }
+</style>
+</head>
+<body>
+
+<nav class="suite-toolbar no-print" aria-label="Navegación">
+  <div class="grp">
+    <a class="suite-btn" href="../ise-digital/">← Simulador ISE</a>
+    <a class="suite-btn" href="./">📄 Ver Kit completo (Web)</a>
+    <a class="suite-btn" href="./Kit_Final_Trinity_ISE_Digital_C1.pdf" download>⬇ PDF</a>
+  </div>
+  <div class="grp">
+    <button type="button" class="suite-btn primary" onclick="window.print()">🖨 Imprimir ficha</button>
+  </div>
+</nav>
+
+<main class="sheet">
+  <header class="masthead">
+    <div>
+      <h1>Práctica de Memoria · <em>Kit Final C1</em></h1>
+      <p class="sub">Lee la traducción arriba y escribe la frase entera en inglés. Se comprueba <b>palabra a palabra mientras escribes</b> (verde = bien, rojo = fallo). Si te atascas, pulsa <b>💡 Siguiente palabra</b>. Los huecos como <code>[tema]</code> o <code>[tu idea propia]</code> valen <b>con o sin corchetes</b> (o poniendo <code>x</code>).</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi hl"><div class="v" id="kpi-score">0 / 0</div><div class="l">COMPLETADOS</div></div>
+      <div class="kpi"><div class="v" id="kpi-mode">ESCRIBIR TODO</div><div class="l">MODO ACTIVO</div></div>
+    </div>
+  </header>
+
+  <div class="controls no-print">
+    <div class="tabs" id="sec-tabs">
+      <button type="button" class="tab active" data-sec="speaking">Speaking (16 frases)</button>
+      <button type="button" class="tab" data-sec="talk">Task 2 (ChatGPT)</button>
+      <button type="button" class="tab" data-sec="writing">Writing (3 Esqueletos)</button>
+      <button type="button" class="tab" data-sec="c1">Arsenal C1 (8 estructuras)</button>
+      <button type="button" class="tab" data-sec="all">Todo junto</button>
+    </div>
+    <div class="mode-pill" role="group" aria-label="Modo de práctica">
+      <button type="button" class="mode-btn active" data-mode="full" title="Escribe toda la estructura de memoria, comprobando palabra a palabra">Escribir todo (1 a 1)</button>
+      <button type="button" class="mode-btn" data-mode="cloze" title="Rellena solo los huecos clave">Solo huecos clave</button>
+    </div>
+  </div>
+
+  <div class="actions-row no-print">
+    <button type="button" class="mini-btn good" id="check-all">✓ Comprobar todo lo visible</button>
+    <button type="button" class="mini-btn" id="toggle-answers">👁 Mostrar / ocultar soluciones</button>
+    <button type="button" class="mini-btn" id="reset-all">↺ Limpiar todo</button>
+    <span class="sub" style="margin:0 0 0 auto;font-size:13px;color:var(--muted)"><b>Enter</b> = comprobar y saltar al siguiente si está completo · <b>Shift+Enter</b> = salto de línea.</span>
+  </div>
+
+  <div id="practice-root" class="stack"></div>
+</main>
+
+<script>
+const SECTIONS = [
+  {
+    id: "speaking",
+    title: "Speaking · Las 16 expresiones universales",
+    badge: "Comodines + T1 + T2 + T3 (×1,5) + T4 (×1,5)",
+    tone: "",
+    items: [
+      {
+        label: "Comodín · Ganar tiempo",
+        es: "Esa es difícil. Así de primeras, diría que...",
+        key: true,
+        parts: ["That's a ", ["tricky"], " one. ", ["Off the top of my head"], ", I'd say..."],
+        full: "That's a tricky one. Off the top of my head, I'd say..."
+      },
+      {
+        label: "Comodín · Reformular",
+        es: "Déjame decirlo de otra forma: lo que quiero decir es...",
+        parts: ["Let me ", ["put that another way"], ": what I mean is..."],
+        full: "Let me put that another way: what I mean is..."
+      },
+      {
+        label: "Comodín · Matizar complejidad",
+        es: "No es ni mucho menos un asunto sencillo.",
+        parts: ["It's ", ["by no means"], " a ", ["straightforward"], " issue."],
+        full: "It's by no means a straightforward issue."
+      },
+      {
+        label: "Task 1 · Preferencia",
+        es: "Me inclinaría por [X], sobre todo porque...",
+        key: true,
+        parts: ["I'd ", ["lean towards"], " [X], ", ["largely because"], "..."],
+        full: "I'd lean towards [X], largely because..."
+      },
+      {
+        label: "Task 1 · Ventajas y desventajas",
+        es: "Es un arma de doble filo: aunque [A], [B].",
+        key: true,
+        parts: ["It's a bit of a ", ["double-edged sword"], ": ", ["while"], " [A], [B]."],
+        full: "It's a bit of a double-edged sword: while [A], [B]."
+      },
+      {
+        label: "Task 1 · Depende de...",
+        es: "A mi modo de ver, todo se reduce a si...",
+        parts: ["To my mind, it really ", ["boils down to"], " ", ["whether"], "..."],
+        full: "To my mind, it really boils down to whether..."
+      },
+      {
+        label: "Task 2 · Hilo de la charla",
+        es: "En primer lugar... / Dicho esto... / En resumen...",
+        parts: [["First of all"], "... / ", ["That said"], "... / ", ["To sum up"], ", ..."],
+        full: "First of all... / That said... / To sum up, ..."
+      },
+      {
+        label: "Task 2 · Destacar idea",
+        es: "Lo que más me llama la atención es que...",
+        key: true,
+        parts: [["What strikes me most"], " is that..."],
+        full: "What strikes me most is that..."
+      },
+      {
+        label: "Task 2 Follow-up · Futuro incierto",
+        es: "Queda por ver si...",
+        parts: ["It ", ["remains to be seen"], " ", ["whether"], "..."],
+        full: "It remains to be seen whether..."
+      },
+      {
+        label: "Task 3 (×1,5) · Discrepar con diplomacia",
+        es: "Aunque entiendo tu postura, me inclino a pensar que...",
+        key: true,
+        parts: [["While I see your point"], ", I'm ", ["inclined to think"], "..."],
+        full: "While I see your point, I'm inclined to think..."
+      },
+      {
+        label: "Task 3 (×1,5) · Concesión elegante",
+        es: "Por mucho que valore [A], diría que...",
+        key: true,
+        parts: [["Much as"], " I ", ["appreciate"], " [A], I'd argue that..."],
+        full: "Much as I appreciate [A], I'd argue that..."
+      },
+      {
+        label: "Task 3 (×1,5) · Validar / empatizar",
+        es: "Entiendo perfectamente de dónde viene su preocupación, así que...",
+        parts: ["I completely understand ", ["where you're coming from"], ", so..."],
+        full: "I completely understand where you're coming from, so..."
+      },
+      {
+        label: "Task 3 (×1,5) · Acuerdo + condición + nueva info",
+        es: "Una solución intermedia sensata sería... / Siempre que [X], apoyaría...",
+        parts: ["A ", ["sensible compromise"], " would be to... / ", ["Provided that"], " [X], I'd back..."],
+        full: "A sensible compromise would be to... / Provided that [X], I'd back..."
+      },
+      {
+        label: "Task 4 (×1,5) · Abrir resumen (sin 'about')",
+        es: "Los hablantes trataban [X]. [A] señaló que...",
+        key: true,
+        parts: ["The speakers were ", ["discussing"], " [X]. [A] ", ["pointed out"], " that..."],
+        full: "The speakers were discussing [X]. [A] pointed out that..."
+      },
+      {
+        label: "Task 4 (×1,5) · Contrastar dos posturas",
+        es: "Mientras [A] recalcó [X], [B] mostró preocupación por [Y].",
+        key: true,
+        parts: [["Whereas"], " [A] stressed [X], [B] ", ["raised concerns about"], " [Y]."],
+        full: "Whereas [A] stressed [X], [B] raised concerns about [Y]."
+      },
+      {
+        label: "Task 4 (×1,5) · Follow-up 1 min",
+        es: "Si dependiera de mí, yo... / En la próxima década, [X] acabará virando hacia...",
+        parts: [["If it were up to me"], ", I'd... / Over the next decade, [X] is ", ["bound to"], " shift towards..."],
+        full: "If it were up to me, I'd... / Over the next decade, [X] is bound to shift towards..."
+      }
+    ]
+  },
+  {
+    id: "talk",
+    title: "Tu Task 2 · ChatGPT & AI (guion literal)",
+    badge: "5 bloques · 194 palabras · nivel 115 C1",
+    tone: "amber",
+    items: [
+      {
+        label: "Bloque 1 · Hook + Tesis (0:00–0:25)",
+        es: "Cuando se lanzó ChatGPT a finales de 2022, alcanzó 100 millones de usuarios en solo dos meses. Mi postura es que es una herramienta, pero en absoluto neutral.",
+        key: true,
+        tall: true,
+        parts: ["When ChatGPT was launched ", ["at the end of 2022"], ", it reached a hundred million users in just two months. Since then, people have been asking whether artificial intelligence is a powerful tool or an apocalyptic threat. My view is that it is a tool, but ", ["by no means a neutral one"], "."],
+        full: "When ChatGPT was launched at the end of 2022, it reached a hundred million users in just two months. Since then, people have been asking whether artificial intelligence is a powerful tool or an apocalyptic threat. My view is that it is a tool, but by no means a neutral one."
+      },
+      {
+        label: "Bloque 2 · Ventajas (0:25–0:55)",
+        es: "En primer lugar, los beneficios son innegables (medicina, programación, traducción, y tú como estudiante de ingeniería usándola de tutor).",
+        tall: true,
+        parts: [["First of all"], ", the benefits are ", ["undeniable"], ". In medicine, AI can detect some cancers ", ["on scans"], " earlier than doctors. In everyday work, it ", ["speeds up"], " coding and translation. As an engineering student, I use it as a ", ["tutor"], ", which frees up time for genuinely creative work."],
+        full: "First of all, the benefits are undeniable. In medicine, AI can detect some cancers on scans earlier than doctors. In everyday work, it speeds up coding and translation. As an engineering student, I use it as a tutor, which frees up time for genuinely creative work."
+      },
+      {
+        label: "Bloque 3 · Riesgos reales (0:55–1:25)",
+        es: "Dicho esto, los riesgos son reales (empleos, deepfakes, sesgos). El peligro no son máquinas rebelándose, sino humanos usándolas mal.",
+        tall: true,
+        parts: [["That said"], ", the risks are real, although they are not the ones we see in science-fiction films. The main concerns are job losses, deepfakes during elections and biased decisions. In other words, the danger is not machines rebelling against us, ", ["but humans misusing them"], "."],
+        full: "That said, the risks are real, although they are not the ones we see in science-fiction films. The main concerns are job losses, deepfakes during elections and biased decisions. In other words, the danger is not machines rebelling against us, but humans misusing them."
+      },
+      {
+        label: "Bloque 4 · Qué hacer (1:25–1:45)",
+        es: "Entonces, ¿qué deberíamos hacer? Regulación sensata (Ley de IA de la UE), alfabetización en IA y supervisión humana.",
+        tall: true,
+        parts: [["So what should we do"], "? I believe we need ", ["sensible regulation"], ", like the European Union's AI Act, AI literacy at school, and a ", ["human in the loop"], " whenever a decision affects people's lives."],
+        full: "So what should we do? I believe we need sensible regulation, like the European Union's AI Act, AI literacy at school, and a human in the loop whenever a decision affects people's lives."
+      },
+      {
+        label: "Bloque 5 · Cierre (1:45–2:00)",
+        es: "En resumen, la IA es un arma de doble filo. Que sea bendición o amenaza depende por completo de nosotros.",
+        key: true,
+        parts: [["To sum up"], ", AI is a ", ["double-edged sword"], ". ", ["Whether"], " it becomes a blessing or a threat ", ["depends entirely on"], " us."],
+        full: "To sum up, AI is a double-edged sword. Whether it becomes a blessing or a threat depends entirely on us."
+      }
+    ]
+  },
+  {
+    id: "writing",
+    title: "Writing · Los 3 Esqueletos Universales",
+    badge: "Essay + Report + Task 1 (Foro / Email / Chat)",
+    tone: "",
+    items: [
+      {
+        label: "Essay ¶1 · Intro + Tesis",
+        es: "Si [tema] debería [acción] se ha vuelto objeto de gran debate. Mientras unos sostienen [A], otros defienden [B]. Este ensayo argumentará que [tesis], siempre que [condición].",
+        key: true,
+        tall: true,
+        parts: [["Whether"], " [tema] should [acción] has become a matter of ", ["considerable debate"], ". While some maintain that [A], others ", ["contend that"], " [B]. This essay will argue that [tesis], ", ["provided that"], " [condición]."],
+        full: "Whether [tema] should [acción] has become a matter of considerable debate. While some maintain that [A], others contend that [B]. This essay will argue that [tesis], provided that [condición]."
+      },
+      {
+        label: "Essay ¶2 · A favor + Text A",
+        es: "Un argumento sólido a favor es que [idea]. Como señala el autor del Texto A, [idea de Text A con tus palabras]. Un claro ejemplo de esto es [ejemplo].",
+        tall: true,
+        parts: ["One ", ["compelling argument"], " in favour of [tema] is that [idea]. ", ["As the writer of Text A points out"], ", [idea de Text A con tus palabras]. A clear ", ["illustration"], " of this is [ejemplo]."],
+        full: "One compelling argument in favour of [tema] is that [idea]. As the writer of Text A points out, [idea de Text A con tus palabras]. A clear illustration of this is [ejemplo]."
+      },
+      {
+        label: "Essay ¶3 · Contra + Text B + Refutación",
+        es: "Por otro lado, el Texto B advierte de que [riesgo]. Es cierto que [concesión]. Sin embargo, esta preocupación puede resolverse mediante [refutación].",
+        tall: true,
+        parts: ["On the other hand, Text B ", ["warns that"], " [riesgo]. ", ["Admittedly"], ", [concesión]. ", ["Nevertheless"], ", this concern can be addressed by [refutación]."],
+        full: "On the other hand, Text B warns that [riesgo]. Admittedly, [concesión]. Nevertheless, this concern can be addressed by [refutación]."
+      },
+      {
+        label: "Essay ¶4 · Tu idea propia + Text C",
+        es: "Lo que suele pasarse por alto, sin embargo, es [tu idea propia]. Esta visión aparece también en el Texto C, que destaca [idea de Text C con tus palabras].",
+        tall: true,
+        parts: [["What is often overlooked"], ", however, is [tu idea propia]. This perspective is ", ["echoed in Text C"], ", which ", ["highlights"], " [idea de Text C con tus palabras]."],
+        full: "What is often overlooked, however, is [tu idea propia]. This perspective is echoed in Text C, which highlights [idea de Text C con tus palabras]."
+      },
+      {
+        label: "Essay ¶5 · Conclusión",
+        es: "En conjunto, los beneficios superan a los inconvenientes siempre que [condición]. Solo [haciendo X] podremos garantizar [resultado].",
+        key: true,
+        parts: [["On balance"], ", the benefits of [tema] ", ["outweigh the drawbacks"], ", as long as [condición]. ", ["Only by"], " [-ing] ", ["can we"], " ensure [resultado]."],
+        full: "On balance, the benefits of [tema] outweigh the drawbacks, as long as [condición]. Only by [-ing] can we ensure [resultado]."
+      },
+      {
+        label: "Report · Título + 1. Introduction",
+        es: "El objetivo de este informe es evaluar [tema], basándose en tres fuentes, y plantear recomendaciones prácticas para [destinatario].",
+        tall: true,
+        parts: ["Report on [tema]. ", ["The aim of this report is to"], " evaluate [tema], ", ["drawing on three sources"], ", and to ", ["put forward"], " practical recommendations for [destinatario]."],
+        full: "Report on [tema]. The aim of this report is to evaluate [tema], drawing on three sources, and to put forward practical recommendations for [destinatario]."
+      },
+      {
+        label: "Report · 2. Findings + 3. Challenges",
+        es: "Según el Texto A... Además, el Texto C indica... Es ampliamente reconocido... / Pese a estas ventajas, persisten varios problemas. El Texto B subraya...",
+        tall: true,
+        parts: [["According to Text A"], ", [ventaja]. Furthermore, Text C indicates that [dato]. ", ["It is widely acknowledged that"], " [matiz]. ", ["Despite these benefits"], ", several issues remain. Text B ", ["highlights the fact that"], " [problema]."],
+        full: "According to Text A, [ventaja]. Furthermore, Text C indicates that [dato]. It is widely acknowledged that [matiz]. Despite these benefits, several issues remain. Text B highlights the fact that [problema]."
+      },
+      {
+        label: "Report · 4. Recommendations",
+        es: "A la vista de lo anterior, se aconsejan estos pasos: Debería darse prioridad a... / Se recomienda encarecidamente que [entidad] haga... / Si se adoptan estas medidas...",
+        key: true,
+        tall: true,
+        parts: [["In light of the above"], ", the following steps are advised: ", ["Priority should be given to"], " [medida 1]. It is strongly ", ["recommended that"], " [entidad] [verbo base + medida 2]. ", ["Should these measures be adopted"], ", [beneficio final]."],
+        full: "In light of the above, the following steps are advised: Priority should be given to [medida 1]. It is strongly recommended that [entidad] [verbo base + medida 2]. Should these measures be adopted, [beneficio final]."
+      },
+      {
+        label: "Task 1 (A · Foro) · Neutro",
+        es: "Hola [Nombre], gracias por sacar esto — tienes razón en [tema]. Personalmente diría que... Además... ¿Qué opináis los demás?",
+        tall: true,
+        parts: ["Hi [Nombre], ", ["thanks for raising this"], " — you make a ", ["fair point"], " about [tema]. Personally, I'd argue that [bullet 1]. In addition, [bullet 2]. ", ["What do the rest of you think"], "?"],
+        full: "Hi [Nombre], thanks for raising this — you make a fair point about [tema]. Personally, I'd argue that [bullet 1]. In addition, [bullet 2]. What do the rest of you think?"
+      },
+      {
+        label: "Task 1 (B · Email) · Formal / semi-formal",
+        es: "Estimado [Nombre], le escribo en relación con... Me preguntaba si sería posible... / Disculpe por... Estaría encantado de... Quedo a la espera.",
+        tall: true,
+        parts: ["Dear [Nombre], ", ["I am writing regarding"], " [asunto]. [Bullet 1: ", ["I was wondering whether"], " it would be possible to... / Please accept my apologies for...]. [Bullet 2: ", ["I would be happy to"], "...] ", ["I look forward to hearing from you"], ". Kind regards, Ismael"],
+        full: "Dear [Nombre], I am writing regarding [asunto]. [Bullet 1: I was wondering whether it would be possible to... / Please accept my apologies for...]. [Bullet 2: I would be happy to...] I look forward to hearing from you. Kind regards, Ismael"
+      },
+      {
+        label: "Task 1 (C · Chat de grupo) · Informal",
+        es: "Hey [Nombre], no te preocupes... ¿Qué tal si...? Además, ¿le importaría a alguien...? Si alguien necesita una mano, ¡que avise!",
+        tall: true,
+        parts: ["Hey [Nombre], don't worry — [reacción]! ", ["How about we"], " [bullet 1]? Also, ", ["would someone mind"], " [bullet 2] by [día]? ", ["Should anyone need a hand"], ", just let me know!"],
+        full: "Hey [Nombre], don't worry — [reacción]! How about we [bullet 1]? Also, would someone mind [bullet 2] by [día]? Should anyone need a hand, just let me know!"
+      }
+    ]
+  },
+  {
+    id: "c1",
+    title: "Writing · Las 8 Estructuras C1 Todoterreno",
+    badge: "Mete al menos 3 por Task 2",
+    tone: "dark",
+    items: [
+      {
+        label: "1 · Inversión (Not only)",
+        es: "No solo [X] hace [algo], sino que también...",
+        key: true,
+        parts: [["Not only does"], " [X] [verbo], ", ["but it also"], " [verbo]..."],
+        full: "Not only does [X] [verbo], but it also [verbo]..."
+      },
+      {
+        label: "2 · Inversión de cierre (Only by)",
+        es: "Solo [haciendo algo] podremos [verbo]...",
+        key: true,
+        parts: [["Only by"], " [-ing] ", ["can we"], " [verbo]..."],
+        full: "Only by [-ing] can we [verbo]..."
+      },
+      {
+        label: "3 · Condicional invertida",
+        es: "Si [entidad] adoptara esto... / Si [X] llegara a [hacer algo]...",
+        parts: [["Should"], " [entidad] adopt this, ... / ", ["Were"], " [X] ", ["to"], " [verbo], ..."],
+        full: "Should [entidad] adopt this, ... / Were [X] to [verbo], ..."
+      },
+      {
+        label: "4 · Cleft sentence (énfasis)",
+        es: "Lo que más importa es que... / Lo que suele pasarse por alto es...",
+        parts: [["What matters most is"], " that... / ", ["What is often overlooked is"], "..."],
+        full: "What matters most is that... / What is often overlooked is..."
+      },
+      {
+        label: "5 · Concesiva elegante",
+        es: "Es cierto que [X]. Sin embargo... / Por mucho que [A] parezca...",
+        parts: [["Admittedly"], ", [X]. ", ["Nevertheless"], ", ... / ", ["Much as"], " [A] may seem..."],
+        full: "Admittedly, [X]. Nevertheless, ... / Much as [A] may seem..."
+      },
+      {
+        label: "6 · Pasiva impersonal",
+        es: "Está ampliamente reconocido que... / Se cree que [X] ha...",
+        parts: [["It is widely acknowledged that"], "... / [X] ", ["is thought to"], " have..."],
+        full: "It is widely acknowledged that... / [X] is thought to have..."
+      },
+      {
+        label: "7 · Oración de participio",
+        es: "Habiendo sopesado ambos lados... / Dado que...",
+        parts: [["Having weighed up"], " both sides, ... / ", ["Given that"], "..."],
+        full: "Having weighed up both sides, ... / Given that..."
+      },
+      {
+        label: "8 · Relativa de enlace",
+        es: "..., lo cual significa que... / ..., logrando así...",
+        parts: ["..., ", ["which means that"], "... / ..., ", ["thereby"], " [verbo -ing]..."],
+        full: "..., which means that... / ..., thereby [verbo -ing]..."
+      }
+    ]
+  }
+];
+
+let curSec = "speaking";
+let curMode = "full";
+
+const stripAccents = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+const norm = (s) => stripAccents(s)
+  .toLowerCase()
+  .replace(/[’‘]/g, "'")
+  .replace(/[“”]/g, '"')
+  .replace(/[.?!,:;]+$/g, "")
+  .replace(/\s+/g, " ")
+  .trim();
+
+const escHtml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const fmtText = (s) => s.replace(/(\[[^\]]+\])/g, '<span class="ph">$1</span>');
+
+// Divide la frase en palabras manteniendo los huecos [corchetes] como un solo bloque y quitando guiones/barras sueltas.
+function tokenize(str) {
+  const raw = String(str || "").match(/\[[^\]]+\]|[^\s]+/g) || [];
+  return raw.filter((t) => !/^[-—/.,;:?!…]+$/.test(t));
+}
+
+function normWord(w) {
+  return stripAccents(w)
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[“”"]/g, "")
+    .replace(/^[.,;:?!…(]+|[.,;:?!…)]+$/g, "")
+    .trim();
+}
+
+function isPlaceholder(tok) {
+  const clean = String(tok || "").replace(/[.,;:?!…]+$/g, "").trim();
+  return /^\[[^\]]+\]$/.test(clean);
+}
+
+function placeholderInnerWords(tok) {
+  const clean = String(tok || "").replace(/[.,;:?!…]+$/g, "").trim();
+  return tokenize(clean.slice(1, -1));
+}
+
+function wordMatches(gotRaw, targetRaw) {
+  const g = normWord(gotRaw);
+  const t = normWord(targetRaw);
+  if (!g) return false;
+  if (isPlaceholder(targetRaw)) {
+    const inner = normWord(t.slice(1, -1));
+    return g === t || g === inner || g === "x" || g === "..." || /^[a-z0-9_-]+$/i.test(g);
+  }
+  return g === t;
+}
+
+function wordIsPrefix(gotRaw, targetRaw) {
+  const g = normWord(gotRaw);
+  const t = normWord(targetRaw);
+  if (!g) return false;
+  if (isPlaceholder(targetRaw)) {
+    const inner = normWord(t.slice(1, -1));
+    return t.startsWith(g) || inner.startsWith(g) || "[".startsWith(g) || "x".startsWith(g) || /^[a-z0-9_-]+$/i.test(g);
+  }
+  return t.startsWith(g);
+}
+
+function render() {
+  const root = document.getElementById("practice-root");
+  const list = curSec === "all" ? SECTIONS : SECTIONS.filter((s) => s.id === curSec);
+
+  root.innerHTML = list.map((sec) => `
+    <section class="tile ${sec.tone}" data-sec="${sec.id}">
+      <h2><span>${sec.title}</span><span class="badge">${sec.badge}</span></h2>
+      <div class="body">
+        ${sec.items.map((it, idx) => {
+          const itemId = `${sec.id}-${idx}`;
+          const tTokens = tokenize(it.full);
+          const content = curMode === "cloze"
+            ? `<div class="cloze-line">${it.parts.map((p, bi) => {
+                if (typeof p === "string") return fmtText(p);
+                const ans = p[0];
+                const w = Math.max(115, Math.min(360, ans.length * 11.5));
+                return `<input type="text" class="blank" style="width:${w}px" data-ans="${ans.replace(/"/g, "&quot;")}" autocomplete="off" spellcheck="false" aria-label="${it.label} hueco ${bi + 1}">`;
+              }).join("")}</div>`
+            : `<textarea class="full-box ${it.tall ? "tall" : ""}" data-full="${it.full.replace(/"/g, "&quot;")}" placeholder="Empieza a escribir en inglés... se comprobará palabra por palabra abajo (Enter = comprobar)" spellcheck="false"></textarea>
+               <div class="live-bar no-print"><span class="w-chip empty">Escribe arriba para ver cada palabra en verde o rojo...</span><span class="live-count">0 / ${tTokens.length} palabras</span></div>`;
+
+          return `<div class="item ${it.key ? "key" : ""}" id="${itemId}">
+            <div class="item-top"><span class="item-label">${it.label}</span><span class="status-pill"></span></div>
+            <div class="item-es">${it.es}</div>
+            ${content}
+            <div class="item-foot">
+              <button type="button" class="btn-xs check-one">✓ Comprobar</button>
+              <button type="button" class="btn-xs hint-one">${curMode === "cloze" ? "💡 Pista (1.ª letra)" : "💡 Siguiente palabra"}</button>
+              <button type="button" class="btn-xs show-one">👁 Ver respuesta</button>
+            </div>
+            <div class="answer-reveal">${fmtText(it.full)}</div>
+          </div>`;
+        }).join("")}
+      </div>
+    </section>
+  `).join("");
+
+  bindItems();
+  updateScore();
+}
+
+function triggerShake(el) {
+  el.classList.remove("shake");
+  void el.offsetWidth;
+  el.classList.add("shake");
+}
+
+function setCardStatus(el, state, msg = "") {
+  el.classList.toggle("ok", state === "ok");
+  el.classList.toggle("bad", state === "bad");
+  const pill = el.querySelector(".status-pill");
+  if (pill) pill.textContent = state === "ok" ? "✓ Correcto" : state === "bad" ? msg : "";
+  if (state === "bad") triggerShake(el);
+}
+
+// Evalúa palabra por palabra en vivo tolerando huecos [con] o sin corchetes.
+function evalLiveWords(el, { finalize = false } = {}) {
+  const box = el.querySelector(".full-box");
+  const bar = el.querySelector(".live-bar");
+  const targetTokens = tokenize(box.dataset.full);
+  const rawVal = box.value;
+  const endsWithSpace = /\s$/.test(rawVal);
+  const gotTokens = tokenize(rawVal);
+
+  let chips = [];
+  let hasError = false;
+  let completedTargets = 0;
+  let prefixOkGot = 0;
+  let prefixTargetIdx = 0;
+  let prefixSubIdx = 0;
+  let prefixBroken = false;
+
+  let gi = 0;
+  let ti = 0;
+
+  while (gi < gotTokens.length) {
+    if (ti >= targetTokens.length) {
+      hasError = true;
+      prefixBroken = true;
+      chips.push(`<span class="w-chip bad">✗ ${escHtml(gotTokens[gi])} (sobra)</span>`);
+      gi++;
+      continue;
+    }
+
+    const t = targetTokens[ti];
+    const g = gotTokens[gi];
+    const isLastTyping = !finalize && !endsWithSpace && gi === gotTokens.length - 1;
+
+    if (!isPlaceholder(t)) {
+      if (wordMatches(g, t)) {
+        completedTargets++;
+        ti++;
+        gi++;
+        if (!prefixBroken) {
+          prefixOkGot = gi;
+          prefixTargetIdx = ti;
+          prefixSubIdx = 0;
+        }
+        chips.push(`<span class="w-chip ok">✓ ${escHtml(g)}</span>`);
+      } else if (isLastTyping && wordIsPrefix(g, t)) {
+        prefixBroken = true;
+        chips.push(`<span class="w-chip typing">⋯ ${escHtml(g)}</span>`);
+        gi++;
+      } else {
+        hasError = true;
+        prefixBroken = true;
+        chips.push(`<span class="w-chip bad">✗ ${escHtml(g)}</span>`);
+        gi++;
+        ti++;
+      }
+      continue;
+    }
+
+    // Hueco [placeholder]: acepta [con corchetes], 'x', o sus palabras sin corchetes una a una.
+    const innerWords = placeholderInnerWords(t);
+    const gClean = String(g || "").replace(/[.,;:?!…]+$/g, "").trim();
+
+    if (/^\[/.test(gClean) || normWord(g) === "x" || gClean === "...") {
+      if (/^\[/.test(gClean) && !/\]$/.test(gClean) && isLastTyping) {
+        prefixBroken = true;
+        chips.push(`<span class="w-chip typing">⋯ ${escHtml(g)}</span>`);
+        gi++;
+      } else if (wordMatches(g, t)) {
+        completedTargets++;
+        ti++;
+        gi++;
+        if (!prefixBroken) {
+          prefixOkGot = gi;
+          prefixTargetIdx = ti;
+          prefixSubIdx = 0;
+        }
+        chips.push(`<span class="w-chip ok">✓ ${escHtml(g)}</span>`);
+      } else {
+        hasError = true;
+        prefixBroken = true;
+        chips.push(`<span class="w-chip bad">✗ ${escHtml(g)}</span>`);
+        gi++;
+        ti++;
+      }
+      continue;
+    }
+
+    if (innerWords.length <= 1) {
+      if (wordMatches(g, t)) {
+        completedTargets++;
+        ti++;
+        gi++;
+        if (!prefixBroken) {
+          prefixOkGot = gi;
+          prefixTargetIdx = ti;
+          prefixSubIdx = 0;
+        }
+        chips.push(`<span class="w-chip ok">✓ ${escHtml(g)}</span>`);
+      } else if (isLastTyping && wordIsPrefix(g, t)) {
+        prefixBroken = true;
+        chips.push(`<span class="w-chip typing">⋯ ${escHtml(g)}</span>`);
+        gi++;
+      } else {
+        hasError = true;
+        prefixBroken = true;
+        chips.push(`<span class="w-chip bad">✗ ${escHtml(g)}</span>`);
+        gi++;
+        ti++;
+      }
+      continue;
+    }
+
+    // Hueco multipalabra escrito sin corchetes (ej. "tu idea propia"): emparejamos palabra a palabra.
+    let subMatched = 0;
+    let subPartial = false;
+    while (subMatched < innerWords.length && gi + subMatched < gotTokens.length) {
+      const sg = gotTokens[gi + subMatched];
+      const st = innerWords[subMatched];
+      const sgLast = !finalize && !endsWithSpace && (gi + subMatched) === gotTokens.length - 1;
+      if (normWord(sg) === normWord(st)) {
+        chips.push(`<span class="w-chip ok">✓ ${escHtml(sg)}</span>`);
+        subMatched++;
+      } else if (sgLast && normWord(st).startsWith(normWord(sg))) {
+        chips.push(`<span class="w-chip typing">⋯ ${escHtml(sg)}</span>`);
+        subPartial = true;
+        subMatched++;
+        break;
+      } else {
+        break;
+      }
+    }
+
+    if (subMatched === innerWords.length && !subPartial) {
+      completedTargets++;
+      ti++;
+      gi += subMatched;
+      if (!prefixBroken) {
+        prefixOkGot = gi;
+        prefixTargetIdx = ti;
+        prefixSubIdx = 0;
+      }
+    } else if (subMatched > 0) {
+      gi += subMatched;
+      if (subPartial) {
+        prefixBroken = true;
+      } else if (gi < gotTokens.length) {
+        hasError = true;
+        prefixBroken = true;
+        chips.push(`<span class="w-chip bad">✗ ${escHtml(gotTokens[gi])}</span>`);
+        gi++;
+        ti++;
+      } else {
+        if (!prefixBroken) {
+          prefixOkGot = gi;
+          prefixTargetIdx = ti;
+          prefixSubIdx = subMatched;
+        }
+        if (finalize) hasError = true;
+      }
+    } else {
+      if (isLastTyping && normWord(innerWords[0]).startsWith(normWord(g))) {
+        prefixBroken = true;
+        chips.push(`<span class="w-chip typing">⋯ ${escHtml(g)}</span>`);
+        gi++;
+      } else {
+        hasError = true;
+        prefixBroken = true;
+        chips.push(`<span class="w-chip bad">✗ ${escHtml(g)}</span>`);
+        gi++;
+        ti++;
+      }
+    }
+  }
+
+  const allDone = !hasError && ti === targetTokens.length && completedTargets === targetTokens.length;
+
+  bar.innerHTML = (chips.length
+    ? chips.join("")
+    : `<span class="w-chip empty">Escribe arriba para ver cada palabra en verde o rojo...</span>`)
+    + `<span class="live-count">${completedTargets} / ${targetTokens.length} bloques</span>`;
+
+  box.classList.toggle("ok", allDone);
+  box.classList.toggle("bad", hasError);
+
+  if (allDone) {
+    setCardStatus(el, "ok");
+  } else if (hasError) {
+    setCardStatus(el, "bad", "✗ Palabra incorrecta");
+  } else if (finalize) {
+    setCardStatus(el, "bad", `✗ Faltan palabras (${completedTargets}/${targetTokens.length})`);
+    box.classList.add("bad");
+  } else {
+    setCardStatus(el, "none");
+  }
+
+  updateScore();
+  return { prefixOkGot, prefixTargetIdx, prefixSubIdx, allDone, hasError, targetTokens };
+}
+
+function checkItem(el) {
+  if (curMode === "cloze") {
+    let allOk = true;
+    for (const inp of el.querySelectorAll(".blank")) {
+      const ok = norm(inp.value) === norm(inp.dataset.ans);
+      inp.classList.toggle("ok", ok);
+      inp.classList.toggle("bad", !ok);
+      if (!ok) allOk = false;
+    }
+    setCardStatus(el, allOk ? "ok" : "bad", "✗ Revisa los huecos en rojo");
+    updateScore();
+    return allOk;
+  }
+  const res = evalLiveWords(el, { finalize: true });
+  return res.allDone;
+}
+
+function focusNextCard(el) {
+  const cards = [...document.querySelectorAll(".item")];
+  const next = cards[cards.indexOf(el) + 1];
+  if (!next) return;
+  const target = next.querySelector(".blank:not(.ok)") || next.querySelector(".full-box");
+  if (target) {
+    target.focus();
+    next.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
+function updateScore() {
+  const items = [...document.querySelectorAll(".item")];
+  const done = items.filter((el) => el.classList.contains("ok")).length;
+  document.getElementById("kpi-score").textContent = `${done} / ${items.length}`;
+  document.getElementById("kpi-mode").textContent = curMode === "cloze" ? "HUECOS" : "ESCRIBIR TODO";
+}
+
+function bindItems() {
+  document.querySelectorAll(".item").forEach((el) => {
+    el.querySelector(".check-one").onclick = () => checkItem(el);
+    el.querySelector(".show-one").onclick = () => {
+      el.querySelector(".answer-reveal").classList.toggle("show");
+    };
+    el.querySelector(".hint-one").onclick = () => {
+      if (curMode === "cloze") {
+        for (const inp of el.querySelectorAll(".blank")) {
+          if (norm(inp.value) !== norm(inp.dataset.ans)) {
+            const words = inp.dataset.ans.split(" ");
+            inp.placeholder = words.map((w) => w[0] + "...").join(" ");
+            inp.value = "";
+            inp.classList.remove("bad");
+            inp.focus();
+            break;
+          }
+        }
+      } else {
+        const box = el.querySelector(".full-box");
+        const { prefixOkGot, prefixTargetIdx, prefixSubIdx, targetTokens } = evalLiveWords(el);
+        const gotTokens = tokenize(box.value);
+        const keep = gotTokens.slice(0, prefixOkGot);
+        let moreAfter = false;
+        if (prefixTargetIdx < targetTokens.length) {
+          const nextTok = targetTokens[prefixTargetIdx];
+          if (prefixSubIdx > 0 && isPlaceholder(nextTok)) {
+            const inner = placeholderInnerWords(nextTok);
+            keep.push(inner[prefixSubIdx]);
+            moreAfter = prefixSubIdx + 1 < inner.length || prefixTargetIdx + 1 < targetTokens.length;
+          } else {
+            keep.push(nextTok);
+            moreAfter = prefixTargetIdx + 1 < targetTokens.length;
+          }
+        }
+        box.value = keep.join(" ") + (moreAfter ? " " : "");
+        evalLiveWords(el);
+        box.focus();
+        box.setSelectionRange(box.value.length, box.value.length);
+      }
+    };
+
+    const blanks = [...el.querySelectorAll(".blank")];
+    blanks.forEach((inp, idx) => {
+      inp.addEventListener("input", () => {
+        inp.classList.remove("bad", "ok");
+        setCardStatus(el, "none");
+      });
+      inp.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        const ok = norm(inp.value) === norm(inp.dataset.ans);
+        inp.classList.toggle("ok", ok);
+        inp.classList.toggle("bad", !ok);
+        if (!ok) {
+          setCardStatus(el, "bad", "✗ Ese hueco no coincide");
+          inp.focus();
+          return;
+        }
+        const pending = blanks.find((b, bi) => bi > idx && !b.classList.contains("ok")) || blanks.find((b) => !b.classList.contains("ok"));
+        if (pending && norm(pending.value) === "") {
+          pending.focus();
+          return;
+        }
+        if (checkItem(el)) focusNextCard(el);
+      });
+    });
+
+    const fullBox = el.querySelector(".full-box");
+    if (fullBox) {
+      fullBox.addEventListener("input", () => {
+        evalLiveWords(el);
+      });
+      fullBox.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          if (checkItem(el)) focusNextCard(el);
+        }
+      });
+    }
+  });
+}
+
+document.querySelectorAll("#sec-tabs .tab").forEach((btn) => {
+  btn.onclick = () => {
+    curSec = btn.dataset.sec;
+    document.querySelectorAll("#sec-tabs .tab").forEach((b) => b.classList.toggle("active", b === btn));
+    render();
+  };
+});
+
+document.querySelectorAll(".mode-btn").forEach((btn) => {
+  btn.onclick = () => {
+    curMode = btn.dataset.mode;
+    document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    render();
+  };
+});
+
+document.getElementById("check-all").onclick = () => {
+  document.querySelectorAll(".item").forEach((el) => checkItem(el));
+};
+
+let answersShown = false;
+document.getElementById("toggle-answers").onclick = () => {
+  answersShown = !answersShown;
+  document.querySelectorAll(".answer-reveal").forEach((r) => r.classList.toggle("show", answersShown));
+};
+
+document.getElementById("reset-all").onclick = () => {
+  answersShown = false;
+  render();
+};
+
+render();
+</script>
+</body>
+</html>

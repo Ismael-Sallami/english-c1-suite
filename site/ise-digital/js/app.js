@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612061002";
-import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612061002";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612061002";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612061002";
-import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612061002";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612061002";
-import { progressMap } from "./map.js?v=202612061002";
-import { statsHTML } from "./stats.js?v=202612061002";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612061002";
-import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612061002";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612071700";
+import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612071700";
+import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612071700";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612071700";
+import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612071700";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612071700";
+import { progressMap } from "./map.js?v=202612071700";
+import { statsHTML } from "./stats.js?v=202612071700";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612071700";
+import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612071700";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -248,6 +248,7 @@ async function hub() {
 
     <h2 class="section-title">Más</h2>
     <div class="grid">
+      <div class="card" style="border-color:var(--tr-purple-2)"><h3>★ Kit Final Trinity C1 (Todo en 1)</h3><div class="meta">4 caras A4 con traducciones: 16 expresiones Speaking, tu Task 2 de ChatGPT literal, esqueletos Essay/Report/Task 1 y arsenal C1</div><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn small primary" href="../kit-final/">Ver web / Imprimir</a><a class="btn small" href="../kit-final/practica.html">✍ Practicar de memoria</a><a class="btn small" href="../kit-final/Kit_Final_Trinity_ISE_Digital_C1.pdf" download>PDF</a></div></div>
       <a class="card" href="#/map" style="text-decoration:none"><h3>Mapa de progreso</h3><div class="meta">Qué llevas hecho, notas por tarea y plan diario hasta el 10 de diciembre</div><span class="btn small primary">Ver mapa</span></a>
       <a class="card" href="#/cheat/mejoras" style="text-decoration:none"><h3>Mejoras Speaking B2 → C1</h3><div class="meta">Cambia cada hábito B2 por su expresión C1/C2, con significado y tarea donde usarla</div><span class="btn small primary">Ver mejoras</span></a>
       <a class="card" href="#/cheat/speaking" style="text-decoration:none"><h3>Chuleta Speaking</h3><div class="meta">Frases y conectores por tarea, con traducción: arrancar, desarrollar, ganar tiempo y cerrar</div><span class="btn small primary">Abrir chuleta</span></a>

@@ -1,8 +1,8 @@
 // Speaking Task 2 · Prepared talk: temas propios, notas que se llevan al examen, guion modelo y ensayo cronometrado.
 
-import { $, esc, paras, fmtTime, store, toast, getJSON, health, wordCount } from "./util.js?v=202612061002";
-import { record, say, micReady, stopAudio } from "./audio.js?v=202612061002";
-import { gradeAndShow, noServerHTML } from "./grading.js?v=202612061002";
+import { $, esc, paras, fmtTime, store, toast, getJSON, health, wordCount } from "./util.js?v=202612071700";
+import { record, say, micReady, stopAudio } from "./audio.js?v=202612071700";
+import { gradeAndShow, noServerHTML } from "./grading.js?v=202612071700";
 
 const GENERIC_FOLLOWUPS = [
   "What advice would you give to someone who wants to learn more about this topic?",

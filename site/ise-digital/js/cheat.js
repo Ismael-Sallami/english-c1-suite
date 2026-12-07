@@ -1,6 +1,6 @@
 // Chuleta de Writing: plantillas esquemáticas para Task 1 (online communication) y Task 2 (essay / report from sources).
 
-import { $, $$, esc } from "./util.js?v=202612061002";
+import { $, $$, esc } from "./util.js?v=202612071700";
 
 // Cada bloque: paso, qué hacer, opciones (elige 1) y el hueco propio.
 const T1 = {
@@ -119,7 +119,7 @@ export function cheatHTML(which) {
 
 export function cheatPage() {
   $("#app").innerHTML = `<div class="wrap stack cheat">
-    <div class="topbar no-print"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Chuleta Writing</a><div class="top-actions"><button class="btn small" id="print">🖨 Imprimir</button><a class="btn small" href="#/">Volver</a></div></div>
+    <div class="topbar no-print"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Chuleta Writing</a><div class="top-actions"><a class="btn small" href="../kit-final/">Kit Final (Web)</a><a class="btn small" href="../kit-final/practica.html">Practicar Kit</a><button class="btn small" id="print">🖨 Imprimir</button><a class="btn small" href="#/">Volver</a></div></div>
     <section class="hero"><h1>Chuleta de Writing</h1>
       <p><b>Formato fijo:</b> Task 1 = mensaje online (post, email o chat) de 70–90 palabras. Task 2 = <b>essay</b> o <b>report</b> a partir de 3 fuentes, 250–300 palabras. Elige una opción de cada bloque, escribe tú las frases marcadas con ✍ y repite palabras del enunciado. No suenes a plantilla: adapta cada frase al tema.</p></section>
     <div class="tabs no-print">${["t1", "essay", "report", "all"].map((k, i) => `<button class="tab ${i ? "" : "active"}" data-k="${k}">${{ t1: "Task 1", essay: "Essay", report: "Report", all: "Todo" }[k]}</button>`).join("")}</div>
@@ -202,7 +202,7 @@ export function speakCheatPage() {
   const tabs = ["t1", "t2", "t3", "t4", "any", "c1", "all"];
   const lab = { t1: "Task 1", t2: "Task 2", t3: "Task 3", t4: "Task 4", any: "Comodines", c1: "Extra C1", all: "Todo" };
   $("#app").innerHTML = `<div class="wrap stack cheat">
-    <div class="topbar no-print"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Chuleta Speaking</a><div class="top-actions"><a class="btn small" href="#/cheat">Chuleta Writing</a><a class="btn small" href="#/cheat/mejoras">Mejoras C1</a><button class="btn small" id="print">🖨 Imprimir</button><a class="btn small" href="#/">Volver</a></div></div>
+    <div class="topbar no-print"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Chuleta Speaking</a><div class="top-actions"><a class="btn small" href="../kit-final/">Kit Final (Web)</a><a class="btn small" href="../kit-final/practica.html">Practicar Kit</a><a class="btn small" href="#/cheat">Chuleta Writing</a><a class="btn small" href="#/cheat/mejoras">Mejoras C1</a><button class="btn small" id="print">🖨 Imprimir</button><a class="btn small" href="#/">Volver</a></div></div>
     <section class="hero"><h1>Chuleta de Speaking</h1><p>Frases para arrancar cada parte; el contenido lo pones tú. Elige 1–2 por bloque y practícalas en voz alta hasta que salgan solas.</p></section>
     ${topHTML("Top 5 para el examen", TOP_SP)}
     <div class="tabs no-print">${tabs.map((k, i) => `<button class="tab ${i ? "" : "active"}" data-k="${k}">${lab[k]}</button>`).join("")}</div>
@@ -262,7 +262,7 @@ const TOP_UPG = [
 
 export function upgradesPage() {
   $("#app").innerHTML = `<div class="wrap stack cheat">
-    <div class="topbar no-print"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Mejoras Speaking</a><div class="top-actions"><a class="btn small" href="#/cheat/speaking">Chuleta Speaking</a><button class="btn small" id="print">🖨 Imprimir</button><a class="btn small" href="#/">Volver</a></div></div>
+    <div class="topbar no-print"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Mejoras Speaking</a><div class="top-actions"><a class="btn small" href="../kit-final/">Kit Final (Web)</a><a class="btn small" href="../kit-final/practica.html">Practicar Kit</a><a class="btn small" href="#/cheat/speaking">Chuleta Speaking</a><button class="btn small" id="print">🖨 Imprimir</button><a class="btn small" href="#/">Volver</a></div></div>
     <section class="hero"><h1>De B2 a C1/C2: 33 mejoras</h1><p>Cambia el hábito B2 (izquierda) por la expresión C1/C2. Practícalas una a una en voz alta con un ejemplo tuyo hasta que salgan solas; no metas más de 2–3 por tarea.</p></section>
     ${topHTML("Top 5 mejoras (apréndete estas primero)", TOP_UPG)}
     <div class="tabs no-print" id="upg-f">${["Todas", "T1", "T2", "T3", "T4"].map((k, i) => `<button class="tab ${i ? "" : "active"}" data-k="${k}">${k}</button>`).join("")}

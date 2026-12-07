@@ -1,7 +1,7 @@
 // Audio del simulador: reproducción (MP3 pregenerados con Kokoro o, si faltan, voz del navegador)
 // y grabación de micrófono para Speaking.
 
-import { getJSON, store } from "./util.js?v=202612061002";
+import { getJSON, store } from "./util.js?v=202612071700";
 
 // Volumen global (1 = 100 %, hasta 2,5 = 250 % con amplificación Web Audio).
 // Por defecto 1: con 1.6 la señal saturaba (clipping) y sonaba rara o "cortada".

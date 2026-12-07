@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit Final · Trinity ISE Digital C1 (Todo en 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=IBM+Plex+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f1420;
+    --plum:#50144b;
+    --plum-2:#7a2d73;
+    --plum-soft:#f3e6f1;
+    --amber:#d98e04;
+    --amber-dark:#8f5600;
+    --amber-soft:#fdf1d8;
+    --good:#1d6b3a;
+    --good-soft:#e6f4ec;
+    --bad:#b42318;
+    --bad-soft:#fdecec;
+    --paper:#fbf8f3;
+    --line:#e3d6e1;
+    --muted:#655463;
+  }
+  @page{
+    size:A4;
+    margin:8mm 8mm 9mm;
+    @bottom-left{content:"Kit Final · Trinity ISE Digital C1 (Speaking + Task 2 ChatGPT + Writing)";font:600 6.8pt 'IBM Plex Mono',monospace;color:#8f7e8d}
+    @bottom-right{content:"Pág. " counter(page) " / " counter(pages);font:600 6.8pt 'IBM Plex Mono',monospace;color:#8f7e8d}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    font-family:'IBM Plex Sans Condensed',system-ui,sans-serif;
+    font-size:8.35pt;
+    line-height:1.26;
+    color:var(--ink);
+    background:#fff;
+  }
+
+  /* Barra de navegacion en pantalla (oculta al imprimir) */
+  .suite-toolbar{
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+    padding:8px 12px;margin-bottom:14px;border-radius:10px;
+    background:var(--paper);border:1.5pt solid var(--plum);
+    font:600 9.2pt 'IBM Plex Sans Condensed',sans-serif;
+  }
+  .suite-toolbar .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .suite-btn{
+    display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:6px;
+    border:1pt solid var(--line);background:#fff;color:var(--plum);text-decoration:none;cursor:pointer;
+    font:600 9pt 'IBM Plex Sans Condensed',sans-serif;
+  }
+  .suite-btn:hover{background:var(--plum-soft);border-color:var(--plum)}
+  .suite-btn.primary{background:var(--plum);color:#fff;border-color:var(--plum)}
+  .suite-btn.primary:hover{background:var(--plum-2)}
+
+  @media screen{
+    body{max-width:1360px;margin:0 auto;padding:20px 28px 56px;background:#f4eff3;font-size:15.5px;line-height:1.5}
+    .suite-toolbar{padding:12px 18px;margin-bottom:20px;border-radius:12px;font-size:15px}
+    .suite-btn{padding:8px 14px;border-radius:8px;font-size:14.5px}
+    .sheet{
+      background:#fff;
+      padding:28px 32px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      margin-bottom:26px;
+      box-shadow:0 4px 18px rgba(80,20,75,.07);
+    }
+    .masthead{gap:20px;padding-bottom:14px;margin-bottom:18px}
+    .masthead h1{font-size:32px}
+    .masthead .sub{font-size:15px;margin-top:6px}
+    .kpis{gap:10px}
+    .kpi{padding:8px 14px;border-radius:8px}
+    .kpi .v{font-size:18px}
+    .kpi .l{font-size:10.5px;margin-top:3px}
+    .stack{gap:18px}
+    .cols-2,.cols-3,.cols-asym{gap:16px}
+    .tile{border-radius:12px}
+    .tile > h2{font-size:18px;padding:11px 16px}
+    .tile .body{padding:14px 18px 16px}
+    .badge{font-size:11px;padding:3px 10px}
+    h3{font-size:12px;margin:12px 0 6px}
+    .tip{font-size:14px;margin-bottom:10px}
+    .note{font-size:13.5px;margin-top:10px}
+    .tr,.tr-inline{font-size:13.5px;margin-top:3px}
+    li{padding-left:14px;margin:5px 0}
+    li::before{left:2px;top:9px;width:5px;height:5px}
+    table{font-size:14.5px}
+    td,th{padding:8px 10px}
+    th{font-size:11.5px}
+    .expr-list{gap:10px}
+    .expr{padding:10px 14px;border-radius:8px;border-left-width:4px}
+    .expr .en{font-size:15.5px}
+    .expr .en code{font-size:15px}
+    .expr .meta{font-size:13.5px;margin-top:4px}
+    .radar-grid{gap:8px 22px;font-size:14px}
+    .radar-item{padding-top:6px}
+    .notes-card{padding:16px 20px;border-radius:10px;font-size:15px;line-height:1.5}
+    .notes-card .nt-head{font-size:12px;margin-bottom:10px}
+    .notes-card .nt-block{margin-bottom:10px;padding-left:12px}
+    .road-step{grid-template-columns:96px 1fr;gap:14px;padding:10px 0;font-size:15px;line-height:1.48}
+    .road-time{font-size:12px;padding:5px 8px;border-radius:6px}
+    .skel-p{padding:12px 16px;border-radius:8px;margin-bottom:10px;font-size:15px;line-height:1.5}
+    .skel-tag{font-size:11.5px;padding:2px 8px;border-radius:5px;margin-right:6px}
+    .chips{gap:8px}
+    .chips span{font-size:13.5px;padding:4px 10px;border-radius:6px}
+    .check li{padding-left:28px}
+    .check li::before{font-size:13px;top:1px}
+    .callout{padding:14px 18px;border-radius:10px;font-size:14.5px;line-height:1.48}
+  }
+  @media screen and (max-width: 920px){
+    body{padding:12px 12px 40px}
+    .sheet{padding:16px}
+    .masthead,.cols-2,.cols-3,.cols-asym,.radar-grid{grid-template-columns:1fr}
+  }
+  @media print{
+    .suite-toolbar{display:none!important}
+    body{background:#fff;padding:0;margin:0;max-width:none}
+    .sheet{page-break-after:always;break-after:page;padding:0;border:0;margin:0;box-shadow:none}
+    .sheet:last-of-type{page-break-after:auto;break-after:auto}
+  }
+
+  /* Cabeceras de pagina */
+  .masthead{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:4mm;
+    align-items:end;
+    padding-bottom:2.1mm;
+    margin-bottom:2.5mm;
+    border-bottom:2pt solid var(--plum);
+  }
+  .masthead h1{
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:900;
+    font-size:18pt;
+    line-height:.98;
+    color:var(--plum);
+    letter-spacing:-.02em;
+  }
+  .masthead h1 em{font-style:normal;color:var(--amber)}
+  .masthead .sub{font-size:8.1pt;color:var(--muted);margin-top:.8mm}
+  .kpis{display:flex;gap:1.5mm;flex-wrap:wrap}
+  .kpi{
+    border:0.7pt solid var(--line);
+    border-radius:1.4mm;
+    padding:.9mm 1.9mm;
+    background:var(--paper);
+    text-align:center;
+  }
+  .kpi .v{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:9.8pt;line-height:1;color:var(--plum);white-space:nowrap}
+  .kpi .l{font:700 5.7pt 'IBM Plex Mono',monospace;color:var(--muted);margin-top:.35mm;white-space:nowrap}
+  .kpi.hl{background:var(--amber-soft);border-color:var(--amber)}
+  .kpi.hl .v{color:var(--amber-dark)}
+
+  /* Grid y tarjetas */
+  .cols-2{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm}
+  .cols-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.2mm}
+  .cols-asym{display:grid;grid-template-columns:.86fr 1.14fr;gap:2.4mm}
+  .stack{display:flex;flex-direction:column;gap:2.2mm}
+
+  .tile{
+    break-inside:avoid;
+    background:#fffdfb;
+    border:0.75pt solid var(--line);
+    border-radius:2mm;
+    overflow:hidden;
+  }
+  .tile > h2{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:2mm;
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:800;
+    font-size:9.5pt;
+    line-height:1.1;
+    padding:1.3mm 2.3mm;
+    background:var(--plum-soft);
+    color:var(--plum);
+  }
+  .tile.dark > h2{background:var(--plum);color:#fff}
+  .tile.amber > h2{background:var(--amber-soft);color:var(--amber-dark)}
+  .tile.good > h2{background:var(--good-soft);color:var(--good)}
+  .tile .body{padding:1.45mm 2.1mm 1.7mm}
+
+  .badge{
+    font:700 5.8pt 'IBM Plex Mono',monospace;
+    letter-spacing:.03em;
+    padding:.3mm 1.2mm;
+    border-radius:999px;
+    background:#fff;
+    color:var(--plum);
+    border:0.5pt solid var(--plum);
+    white-space:nowrap;
+  }
+  .tile.dark .badge{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)}
+  .tile.amber .badge{color:var(--amber-dark);border-color:var(--amber)}
+  .tile.good .badge{color:var(--good);border-color:var(--good)}
+
+  h3{
+    font:700 6.6pt 'IBM Plex Mono',monospace;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:var(--plum-2);
+    margin:1.3mm 0 .5mm;
+  }
+  h3:first-child{margin-top:0}
+  b,strong{font-weight:700;color:var(--plum)}
+  .k{font-weight:700;color:var(--amber-dark);background:var(--amber-soft);padding:0 .6mm;border-radius:.6mm}
+  .tip{font-size:7.65pt;color:var(--muted);margin-bottom:1mm;line-height:1.22}
+  .note{font-size:7.45pt;color:var(--muted);margin-top:.9mm;line-height:1.22}
+  .tr{display:block;font-size:7.35pt;color:var(--muted);font-style:italic;margin-top:.25mm;line-height:1.2}
+  .tr-inline{font-size:7.4pt;color:var(--muted);font-style:italic}
+
+  /* Listas y tablas */
+  ul{list-style:none}
+  li{padding-left:2.5mm;position:relative;margin:.4mm 0}
+  li::before{content:"";position:absolute;left:.4mm;top:1.55mm;width:1mm;height:1mm;border-radius:50%;background:var(--amber)}
+
+  table{width:100%;border-collapse:collapse;font-size:7.85pt}
+  td,th{padding:.7mm 1mm;vertical-align:top;border-top:0.5pt solid var(--line);text-align:left}
+  tr:first-child td,tr:first-child th{border-top:0}
+  th{font:700 6.3pt 'IBM Plex Mono',monospace;color:var(--plum-2);text-transform:uppercase;white-space:nowrap}
+
+  .expr-list{display:flex;flex-direction:column;gap:.9mm}
+  .expr{
+    padding:.8mm 1.2mm;
+    border-radius:1.2mm;
+    background:var(--paper);
+    border-left:2.2pt solid var(--plum);
+  }
+  .expr.key{border-left-color:var(--amber);background:#fffaf0}
+  .expr .en{font-weight:700;color:var(--ink);font-size:8.2pt}
+  .expr .en code{font-family:'IBM Plex Mono',monospace;font-size:7.85pt;color:var(--plum);font-weight:600}
+  .expr .meta{display:flex;justify-content:space-between;gap:2mm;font-size:7.25pt;color:var(--muted);margin-top:.2mm}
+  .expr .b2{color:var(--bad);text-decoration:line-through}
+
+  /* Radar errores */
+  .radar-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7mm 2.3mm;font-size:7.55pt}
+  .radar-item{border-top:0.5pt dashed var(--line);padding-top:.6mm}
+  .radar-item:nth-child(1),.radar-item:nth-child(2){border-top:0;padding-top:0}
+  .wrong{color:var(--bad);text-decoration:line-through}
+  .right{color:var(--good);font-weight:700}
+
+  /* Topic notes (hoja para copiar a mano) */
+  .notes-card{
+    background:#fffef8;
+    border:1.2pt dashed var(--amber);
+    border-radius:2mm;
+    padding:1.7mm 2.2mm;
+    font-size:7.85pt;
+    line-height:1.27;
+  }
+  .notes-card .nt-head{
+    font:700 6.6pt 'IBM Plex Mono',monospace;
+    text-transform:uppercase;
+    color:var(--amber-dark);
+    margin-bottom:.9mm;
+    display:flex;justify-content:space-between;gap:2mm;
+  }
+  .notes-card .nt-block{margin-bottom:.9mm;padding-left:1.6mm;border-left:1.5pt solid var(--line)}
+  .notes-card .nt-block:last-child{margin-bottom:0}
+
+  /* Roadmap hablado Task 2 */
+  .road-step{
+    display:grid;grid-template-columns:14mm 1fr;gap:1.5mm;
+    padding:.85mm 0;border-top:0.5pt dashed var(--line);
+    font-size:7.85pt;line-height:1.25;
+  }
+  .road-step:first-child{border-top:0;padding-top:0}
+  .road-time{
+    font:700 6.6pt 'IBM Plex Mono',monospace;
+    color:var(--plum);background:var(--plum-soft);
+    border-radius:1mm;padding:.45mm .8mm;text-align:center;align-self:start;
+  }
+
+  /* Esqueletos Writing */
+  .skel-p{
+    padding:.95mm 1.35mm;
+    border-radius:1.2mm;
+    background:var(--paper);
+    border:0.5pt solid var(--line);
+    margin-bottom:.95mm;
+    font-size:7.9pt;
+    line-height:1.27;
+  }
+  .skel-p:last-child{margin-bottom:0}
+  .skel-tag{
+    display:inline-block;
+    font:700 6.2pt 'IBM Plex Mono',monospace;
+    background:var(--plum);color:#fff;
+    padding:.18mm 1mm;border-radius:.8mm;margin-right:1mm;
+  }
+  .skel-tag.amb{background:var(--amber-dark)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:.8mm}
+  .chips span{
+    background:var(--plum-soft);color:var(--plum);
+    border-radius:.8mm;padding:.25mm 1.1mm;font-size:7.45pt;font-weight:600;
+  }
+
+  .check li::before{content:"[ ]";font:700 6.8pt 'IBM Plex Mono',monospace;background:none;width:auto;height:auto;top:.1mm;left:0;color:var(--plum)}
+  .check li{padding-left:5.2mm}
+
+  .callout{
+    background:var(--plum);color:#f9eef7;border-radius:1.8mm;padding:1.45mm 2.2mm;font-size:7.75pt;line-height:1.26;
+  }
+  .callout b{color:#ffd27a}
+</style>
+</head>
+<body>
+
+<nav class="suite-toolbar" aria-label="Navegación de English C1 Suite">
+  <div class="grp">
+    <a class="suite-btn" href="../ise-digital/">← Simulador ISE</a>
+    <a class="suite-btn" href="../">Suite C1</a>
+    <a class="suite-btn" href="../writing-cheatsheet/">Chuleta Writing A4</a>
+  </div>
+  <div class="grp">
+    <a class="suite-btn" href="./practica.html">✍ Practicar de memoria</a>
+    <button type="button" class="suite-btn" onclick="window.print()">🖨 Imprimir (2 folios doble cara)</button>
+    <a class="suite-btn primary" href="./Kit_Final_Trinity_ISE_Digital_C1.pdf" download>⬇ Descargar PDF</a>
+  </div>
+</nav>
+
+<!-- ==================== PÁGINA 1: SPEAKING KIT MÍNIMO ==================== -->
+<section class="sheet">
+  <header class="masthead">
+    <div>
+      <h1>Kit Final · <em>Speaking C1</em></h1>
+      <p class="sub">16 expresiones universales con traducción (en vez de 33): valen para cualquier tema. Úsalas con contracciones naturales (<i>I'm, it's, I'd, don't</i>).</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi hl"><div class="v">105/150</div><div class="l">UMBRAL C1</div></div>
+      <div class="kpi"><div class="v">T1 + T2 · ×1</div><div class="l">PESO SIMPLE</div></div>
+      <div class="kpi"><div class="v">T3 · ×1,5</div><div class="l">INTERACTING</div></div>
+      <div class="kpi"><div class="v">T4 · ×1,5</div><div class="l">SUMMARISING</div></div>
+    </div>
+  </header>
+
+  <div class="stack">
+    <section class="tile dark">
+      <h2><span>Comodines universales (cualquier tarea)</span><span class="badge">3 frases salvavidas</span></h2>
+      <div class="body" style="background:#fffdfb;color:var(--ink)">
+        <div class="cols-3">
+          <div class="expr key">
+            <div class="en"><code>That's a tricky one. Off the top of my head, I'd say...</code></div>
+            <div class="meta"><span>Esa es difícil. Así de primeras, diría que...</span></div>
+          </div>
+          <div class="expr">
+            <div class="en"><code>Let me put that another way: what I mean is...</code></div>
+            <div class="meta"><span>Déjame decirlo de otra forma: lo que quiero decir es...</span></div>
+          </div>
+          <div class="expr">
+            <div class="en"><code>It's by no means a straightforward issue.</code></div>
+            <div class="meta"><span>No es ni mucho menos un asunto sencillo.</span><span class="b2">very complicated</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cols-2">
+      <section class="tile">
+        <h2><span>Task 1 · Responding</span><span class="badge">3 × 30 s · peso ×1</span></h2>
+        <div class="body">
+          <p class="tip"><b>Fórmula fija (3 frases):</b> Respuesta directa + Razón + Ejemplo personal.</p>
+          <div class="expr-list">
+            <div class="expr key">
+              <div class="en"><code>I'd lean towards [X], largely because...</code></div>
+              <div class="meta"><span>Me inclinaría por [X], sobre todo porque...</span><span class="b2">I prefer...</span></div>
+            </div>
+            <div class="expr key">
+              <div class="en"><code>It's a bit of a double-edged sword: while [A], [B].</code></div>
+              <div class="meta"><span>Arma de doble filo: aunque [A], [B] (/sɔːd/, w muda).</span><span class="b2">pros and cons</span></div>
+            </div>
+            <div class="expr">
+              <div class="en"><code>To my mind, it really boils down to whether...</code></div>
+              <div class="meta"><span>A mi modo de ver, todo se reduce a si...</span><span class="b2">It depends on...</span></div>
+            </div>
+          </div>
+          <p class="note">Ejemplo rápido: <b>"For instance, in my own experience..."</b> <i>(Por ejemplo, en mi experiencia...)</i>.</p>
+        </div>
+      </section>
+
+      <section class="tile">
+        <h2><span>Task 2 · Prepared Talk</span><span class="badge">2 min + 30 s · peso ×1</span></h2>
+        <div class="body">
+          <p class="tip"><b>Fórmula fija:</b> Hook + 3 puntos con notas en papel + Conclusión. Follow-up = 30 s directos.</p>
+          <div class="expr-list">
+            <div class="expr">
+              <div class="en"><code>First of all... / That said... / To sum up, ...</code></div>
+              <div class="meta"><span>En primer lugar... / Dicho esto... / En resumen...</span><span class="b2">Firstly... In conclusion...</span></div>
+            </div>
+            <div class="expr key">
+              <div class="en"><code>What strikes me most is that...</code></div>
+              <div class="meta"><span>Lo que más me llama la atención es que...</span><span class="b2">Something interesting is...</span></div>
+            </div>
+            <div class="expr">
+              <div class="en"><code>It remains to be seen whether...</code></div>
+              <div class="meta"><span>Queda por ver si... (ideal para el follow-up).</span><span class="b2">We don't know if...</span></div>
+            </div>
+          </div>
+          <p class="note">Tu charla literal de ChatGPT con su traducción está en la <b>Pág. 2</b>.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="cols-2">
+      <section class="tile amber">
+        <h2><span>Task 3 · Interacting</span><span class="badge">15 s + 1 min + 30 s · peso ×1,5</span></h2>
+        <div class="body">
+          <p class="tip"><b>Clave de banda:</b> Responde a la <b>función exacta</b> (disculpa, queja, propuesta). Sin ignorar al otro.</p>
+          <div class="expr-list">
+            <div class="expr key">
+              <div class="en"><code>While I see your point, I'm inclined to think...</code></div>
+              <div class="meta"><span>Aunque entiendo tu postura, me inclino a pensar que...</span><span class="b2">I disagree</span></div>
+            </div>
+            <div class="expr key">
+              <div class="en"><code>Much as I appreciate [A], I'd argue that...</code></div>
+              <div class="meta"><span>Por mucho que valore [A], diría que...</span><span class="b2">I understand, but...</span></div>
+            </div>
+            <div class="expr">
+              <div class="en"><code>I completely understand where you're coming from, so...</code></div>
+              <div class="meta"><span>Entiendo de dónde viene tu duda, así que... (Disculpa: <b>"I'm really sorry about [X]..."</b>)</span></div>
+            </div>
+            <div class="expr">
+              <div class="en"><code>A sensible compromise would be to... / Provided that [X], I'd back...</code></div>
+              <div class="meta"><span>Una solución intermedia sensata sería... / Siempre que [X], apoyaría...</span></div>
+            </div>
+          </div>
+          <p class="note">Con la nueva info (30 s): <b>"Given that, we'd be far better off [verb-ing]..."</b> <i>(Dado eso, saldríamos mucho mejor parados...)</i></p>
+        </div>
+      </section>
+
+      <section class="tile amber">
+        <h2><span>Task 4 · Summarising</span><span class="badge">30 s + 1 min + 1 min · peso ×1,5</span></h2>
+        <div class="body">
+          <p class="tip"><b>Estructura obligatoria (1 min):</b> Tema en 1 frase → Hablante A vs. B → Coincidencia / Consejo.</p>
+          <div class="expr-list">
+            <div class="expr key">
+              <div class="en"><code>The speakers were discussing [X]. [A] pointed out that...</code></div>
+              <div class="meta"><span>Los hablantes trataban [X]. [A] señaló que... (Nunca "discussing about")</span></div>
+            </div>
+            <div class="expr key">
+              <div class="en"><code>Whereas [A] stressed [X], [B] raised concerns about [Y].</code></div>
+              <div class="meta"><span>Mientras [A] recalcó [X], [B] mostró preocupación por [Y].</span><span class="b2">One said X...</span></div>
+            </div>
+            <div class="expr">
+              <div class="en"><code>If it were up to me, I'd... / Over the next decade, [X] is bound to...</code></div>
+              <div class="meta"><span>Si dependiera de mí, yo... / En la próxima década, [X] acabará...</span></div>
+            </div>
+          </div>
+          <p class="note"><b>Ojo al audio:</b> apunta 3 palabras clave por hablante mientras escuchas (solo suena 1 vez).</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="tile dark">
+      <h2><span>Tu Radar Personal de Fallos (sacado de tus grabaciones en el simulador)</span><span class="badge">Cero errores fáciles</span></h2>
+      <div class="body" style="background:#fffdfb;color:var(--ink)">
+        <div class="radar-grid">
+          <div class="radar-item"><span class="wrong">discussing about / talk about that</span> → <span class="right">discussing [X] / pointed out that</span></div>
+          <div class="radar-item"><span class="wrong">on the top of my head</span> → <span class="right">off the top of my head</span></div>
+          <div class="radar-item"><span class="wrong">far more engagements</span> → <span class="right">far more engagement</span> (incontable)</div>
+          <div class="radar-item"><span class="wrong">can lost the control</span> → <span class="right">might lose control</span> (modal + forma base)</div>
+          <div class="radar-item"><span class="wrong">get used to use it</span> → <span class="right">get used to using it</span> (to + -ing)</div>
+          <div class="radar-item"><span class="wrong">the technology / the society</span> → <span class="right">technology / society</span> (en general, sin "the")</div>
+          <div class="radar-item"><span class="wrong">these kind of things / she think</span> → <span class="right">this kind of thing / she thinks</span></div>
+          <div class="radar-item"><span class="wrong">I like a lot my setup</span> → <span class="right">I like my setup a lot</span> (no separar verbo y objeto)</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ==================== PÁGINA 2: TU TASK 2 CHATGPT LITERAL + TRADUCCIÓN ==================== -->
+<section class="sheet">
+  <header class="masthead">
+    <div>
+      <h1>Tu Task 2 · <em>ChatGPT &amp; AI</em></h1>
+      <p class="sub">Tu guion preparado literal (con el que ya sacas 114–115 C1) + traducción al español + tus Topic Notes para copiar en papel.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi hl"><div class="v">2:00 min</div><div class="l">194 PALABRAS</div></div>
+      <div class="kpi"><div class="v">30 s</div><div class="l">FOLLOW-UP</div></div>
+      <div class="kpi"><div class="v">C1 · 115</div><div class="l">TU NOTA REAL</div></div>
+    </div>
+  </header>
+
+  <div class="stack">
+    <div class="cols-asym">
+      <div class="notes-card">
+        <div class="nt-head"><span>1. Topic Notes (para tu papel)</span><span>Solo keywords</span></div>
+        <div class="nt-block"><b>HOOK:</b> ChatGPT 2022 → 100M users in 2 months.<br>Tool or threat? → <b>Tool, by no means neutral.</b></div>
+        <div class="nt-block"><b>1 · BENEFITS (tool):</b><br>
+          - Medicine: earlier cancer detection on scans<br>
+          - Work &amp; me: coding, translation, engineering student → <b>AI as tutor</b>, creative work
+        </div>
+        <div class="nt-block"><b>2 · RISKS (vs. sci-fi):</b><br>
+          - Job losses, deepfakes (elections), biased decisions<br>
+          - Not machines rebelling → <b>humans misusing them</b>
+        </div>
+        <div class="nt-block"><b>3 · WHAT TO DO:</b><br>
+          - Sensible regulation (<b>EU AI Act</b>), AI literacy at school, <b>human in the loop</b>
+        </div>
+        <div class="nt-block"><b>CONCLUSION:</b> Double-edged sword → blessing or threat depends entirely on us.</div>
+      </div>
+
+      <section class="tile">
+        <h2><span>2. Tu charla literal + traducción</span><span class="badge">Tu versión de 115 C1</span></h2>
+        <div class="body">
+          <div class="road-step">
+            <span class="road-time">0:00–0:25<br>Hook</span>
+            <div>"When ChatGPT was launched at the end of 2022, it reached a hundred million users in just two months. Since then, people have been asking whether artificial intelligence is a powerful tool or an apocalyptic threat. My view is that it is a tool, <b>but by no means a neutral one</b>."
+            <span class="tr">Cuando se lanzó ChatGPT a finales de 2022, alcanzó 100 millones de usuarios en solo dos meses. Desde entonces, la gente se pregunta si la IA es una herramienta poderosa o una amenaza apocalíptica. Mi postura es que es una herramienta, pero en absoluto neutral.</span></div>
+          </div>
+          <div class="road-step">
+            <span class="road-time">0:25–0:55<br>Ventajas</span>
+            <div>"<b>First of all</b>, the benefits are undeniable. In medicine, AI can detect some cancers on scans earlier than doctors. In everyday work, it speeds up coding and translation. As an engineering student, I use it as a <b>tutor</b>, which frees up time for genuinely creative work."
+            <span class="tr">En primer lugar, los beneficios son innegables. En medicina, la IA detecta ciertos cánceres en escáneres antes que los médicos. En el trabajo diario, acelera la programación y la traducción. Como estudiante de ingeniería, la uso como tutor, lo que libera tiempo para trabajo realmente creativo.</span></div>
+          </div>
+          <div class="road-step">
+            <span class="road-time">0:55–1:25<br>Riesgos</span>
+            <div>"<b>That said</b>, the risks are real, although they are not the ones we see in science-fiction films. The main concerns are job losses, deepfakes during elections and biased decisions. In other words, <b>the danger is not machines rebelling against us, but humans misusing them</b>."
+            <span class="tr">Dicho esto, los riesgos son reales, aunque no sean los de las películas de ciencia ficción. Preocupan la pérdida de empleos, los deepfakes en elecciones y las decisiones sesgadas. Es decir, el peligro no son máquinas rebelándose, sino humanos usándolas mal.</span></div>
+          </div>
+          <div class="road-step">
+            <span class="road-time">1:25–1:45<br>Qué hacer</span>
+            <div>"<b>So what should we do?</b> I believe we need sensible regulation, like the European Union's AI Act, AI literacy at school, and a <b>human in the loop</b> whenever a decision affects people's lives."
+            <span class="tr">Entonces, ¿qué deberíamos hacer? Creo que necesitamos regulación sensata, como la Ley de IA de la UE, alfabetización en IA en la escuela y supervisión humana siempre que una decisión afecte a la vida de la gente.</span></div>
+          </div>
+          <div class="road-step">
+            <span class="road-time">1:45–2:00<br>Cierre</span>
+            <div>"<b>To sum up</b>, AI is a <b>double-edged sword</b>. Whether it becomes a blessing or a threat depends entirely on us."
+            <span class="tr">En resumen, la IA es un arma de doble filo. Que acabe siendo una bendición o una amenaza depende por completo de nosotros.</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="callout">
+      <b>Ojo de tus grabaciones reales (para no perder décimas):</b> pronuncia claro <b>undeniable</b> /ˌʌndɪˈnaɪəbl/ (no "unknown"), <b>tutor</b> /ˈtjuːtə/ (no "tutorial"), <b>sensible</b> /ˈsensəbl/ (sensata, ¡no "sensual"!), <b>on scans</b> (sin "the") y <b>speeds up</b> (acelera, no "spins up"). Si acabas pronto, añade: <i>"After all, AI won't replace people; people using AI will replace people who don't."</i>
+    </div>
+
+    <section class="tile amber">
+      <h2><span>3. Follow-up de 30 s · Las 5 preguntas típicas + traducción</span><span class="badge">Directa + Razón + C1</span></h2>
+      <div class="body">
+        <table>
+          <thead>
+            <tr><th style="width:27%">Pregunta del examinador</th><th>Respuesta modelo de 30 s + traducción</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>1. Should AI be allowed in schools and universities?</b><span class="tr">¿Debería permitirse la IA en colegios y universidades?</span></td>
+              <td>"<b>I'd lean towards</b> allowing it, <b>provided that</b> students use it as a tutor rather than a shortcut. If it replaces critical thinking, learning suffers." <span class="tr-inline">→ Me inclinaría por permitirla, siempre que se use como tutor y no como atajo; si sustituye al pensamiento crítico, el aprendizaje se resiente.</span></td>
+            </tr>
+            <tr>
+              <td><b>2. Which jobs are most at risk in the next ten years?</b><span class="tr">¿Qué empleos corren más riesgo en 10 años?</span></td>
+              <td>"<b>Off the top of my head, I'd say</b> routine admin or basic translation. <b>Over the next decade,</b> work <b>is bound to shift towards</b> supervising AI tools." <span class="tr-inline">→ Así de primeras, diría tareas administrativas rutinarias o traducción básica. En la próxima década, el trabajo virará inevitablemente hacia supervisar herramientas de IA.</span></td>
+            </tr>
+            <tr>
+              <td><b>3. Who is responsible when an AI makes a serious mistake?</b><span class="tr">¿Quién es responsable de un fallo grave de una IA?</span></td>
+              <td>"<b>To my mind, it really boils down to</b> accountability. Both the company and the human overseeing it share responsibility — keeping a <b>human in the loop</b> is essential." <span class="tr-inline">→ A mi modo de ver, todo se reduce a la rendición de cuentas: empresa y supervisor humano comparten responsabilidad.</span></td>
+            </tr>
+            <tr>
+              <td><b>4. How do you check if AI information is reliable?</b><span class="tr">¿Cómo compruebas si lo que dice la IA es fiable?</span></td>
+              <td>"Since chatbots can hallucinate, <b>it's by no means</b> infallible. Whenever I use ChatGPT for coding or essays, I cross-check against official docs or primary sources." <span class="tr-inline">→ Como pueden alucinar, no es ni mucho menos infalible: siempre contrasto con documentación oficial o fuentes primarias.</span></td>
+            </tr>
+            <tr>
+              <td><b>5. Advice to someone wanting to learn more about AI?</b><span class="tr">¿Qué aconsejas a quien quiera aprender más de IA?</span></td>
+              <td>"<b>It might be worth</b> experimenting with ChatGPT on real tasks while learning where models fail. Knowing the limits matters just as much as writing prompts." <span class="tr-inline">→ Quizá merezca la pena probar ChatGPT en tareas reales mientras aprendes dónde fallan los modelos: conocer los límites importa tanto como los prompts.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ==================== PÁGINA 3: WRITING ESQUELETOS UNIVERSALES ==================== -->
+<section class="sheet">
+  <header class="masthead">
+    <div>
+      <h1>Writing · <em>Los 3 Esqueletos</em></h1>
+      <p class="sub">Adaptables a cualquier tema, con traducción. En ISE Digital Task 2 solo salen <b>Essay</b> o <b>Report</b> (formales); <b>"el otro"</b> es <b>Task 1</b> (Foro / Email / Chat).</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">5 min</div><div class="l">T1 · 70–90 W · ×1</div></div>
+      <div class="kpi hl"><div class="v">35 min</div><div class="l">T2 · 250–300 W · ×1,5</div></div>
+      <div class="kpi"><div class="v">0 copias</div><div class="l">MÁX. 3 W SEGUIDAS</div></div>
+    </div>
+  </header>
+
+  <div class="stack">
+    <div class="cols-2">
+      <section class="tile">
+        <h2><span>Task 2 · ESSAY</span><span class="badge">Formal · sin títulos · 250–290 w</span></h2>
+        <div class="body">
+          <div class="skel-p"><span class="skel-tag">¶1 Intro ~40w</span>Whether <span class="k">[tema]</span> should <span class="k">[acción]</span> has become a matter of considerable debate. While some maintain that <span class="k">[A]</span>, others contend that <span class="k">[B]</span>. This essay will argue that <span class="k">[tesis]</span>, provided that <span class="k">[condición]</span>.
+          <span class="tr">Si [tema] debería [acción] se ha vuelto objeto de gran debate. Mientras unos sostienen [A], otros defienden [B]. Este ensayo argumentará que [tesis], siempre que [condición].</span></div>
+
+          <div class="skel-p"><span class="skel-tag">¶2 A favor + Text A ~70w</span>One compelling argument in favour of <span class="k">[tema]</span> is that <span class="k">[idea]</span>. As the writer of <b>Text A</b> points out, <span class="k">[idea de Text A con tus palabras]</span>. A clear illustration of this is <span class="k">[ejemplo]</span>.
+          <span class="tr">Un argumento sólido a favor es que [idea]. Como señala el autor del Texto A, [idea de Text A con tus palabras]. Un claro ejemplo de esto es [ejemplo].</span></div>
+
+          <div class="skel-p"><span class="skel-tag">¶3 Contra + Text B ~70w</span>On the other hand, <b>Text B</b> warns that <span class="k">[riesgo]</span>. Admittedly, <span class="k">[concesión]</span>. Nevertheless, this concern can be addressed by <span class="k">[refutación]</span>.
+          <span class="tr">Por otro lado, el Texto B advierte de que [riesgo]. Es cierto que [concesión]. Sin embargo, esta preocupación puede resolverse mediante [refutación].</span></div>
+
+          <div class="skel-p"><span class="skel-tag">¶4 Tu idea + Text C ~50w</span>What is often overlooked, however, is <span class="k">[tu idea propia]</span>. This perspective is echoed in <b>Text C</b>, which highlights <span class="k">[idea de Text C con tus palabras]</span>.
+          <span class="tr">Lo que suele pasarse por alto, sin embargo, es [tu idea]. Esta visión aparece también en el Texto C, que destaca [idea de Text C con tus palabras].</span></div>
+
+          <div class="skel-p"><span class="skel-tag">¶5 Cierre ~40w</span>On balance, the benefits of <span class="k">[tema]</span> outweigh the drawbacks, as long as <span class="k">[condición]</span>. Only by <span class="k">[-ing]</span> can we ensure <span class="k">[resultado]</span>.
+          <span class="tr">En conjunto, los beneficios superan a los inconvenientes siempre que [condición]. Solo [haciendo X] podremos garantizar [resultado].</span></div>
+          <p class="note">Sin contracciones. Si hay solo 2 fuentes, usa A y B en ¶2–¶3 y deja ¶4 para tu idea propia.</p>
+        </div>
+      </section>
+
+      <section class="tile amber">
+        <h2><span>Task 2 · REPORT</span><span class="badge">Formal · con título y subtítulos</span></h2>
+        <div class="body">
+          <div class="skel-p"><span class="skel-tag amb">Title + 1. Introduction ~40w</span><b>Report on <span class="k">[tema]</span></b><br><b>1. Introduction:</b> The aim of this report is to evaluate <span class="k">[tema]</span>, drawing on three sources, and to put forward practical recommendations for <span class="k">[destinatario]</span>.
+          <span class="tr">El objetivo de este informe es evaluar [tema], basándose en tres fuentes, y plantear recomendaciones prácticas para [destinatario].</span></div>
+
+          <div class="skel-p"><span class="skel-tag amb">2. Key Benefits and Findings ~70w</span>According to <b>Text A</b>, <span class="k">[ventaja]</span>. Furthermore, <b>Text C</b> indicates that <span class="k">[segundo dato]</span>. It is widely acknowledged that <span class="k">[matiz propio]</span>.
+          <span class="tr">Según el Texto A, [ventaja]. Además, el Texto C indica que [dato]. Es ampliamente reconocido que [matiz propio].</span></div>
+
+          <div class="skel-p"><span class="skel-tag amb">3. Challenges and Drawbacks ~65w</span>Despite these benefits, several issues remain. <b>Text B</b> highlights the fact that <span class="k">[problema]</span>. In addition, <span class="k">[obstáculo propio]</span>.
+          <span class="tr">Pese a estas ventajas, persisten varios problemas. El Texto B subraya el hecho de que [problema]. Asimismo, [obstáculo propio].</span></div>
+
+          <div class="skel-p"><span class="skel-tag amb">4. Recommendations ~80w</span>In light of the above, the following steps are advised:<br>
+          • Priority should be given to <span class="k">[medida 1]</span>. <span class="tr-inline">(Debería darse prioridad a...)</span><br>
+          • It is strongly recommended that <span class="k">[entidad]</span> (should) <span class="k">[verbo base + medida 2]</span>. <span class="tr-inline">(Se recomienda encarecidamente que...)</span><br>
+          Should these measures be adopted, <span class="k">[beneficio final]</span>. <span class="tr-inline">(Si se adoptan estas medidas...)</span></div>
+          <p class="note">Tono impersonal (sin <i>"I think"</i>). Viñetas cortas solo en el apartado 4.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="tile dark">
+      <h2><span>Esqueleto 3 · Task 1 ("El otro"): Written Online Communication</span><span class="badge">5 min · 70–88 palabras (máx. 90) · peso ×1</span></h2>
+      <div class="body" style="background:#fffdfb;color:var(--ink)">
+        <p class="tip">Te toca <b>UNA</b> de estas tres versiones. Nombra a quien escribió, resuelve los <b>2 bullets</b> y no pases de 90 palabras.</p>
+        <div class="cols-3">
+          <div class="skel-p">
+            <span class="skel-tag">A · Foro (neutro)</span><br>
+            Hi <span class="k">[Nombre]</span>, thanks for raising this — you make a fair point about <span class="k">[tema]</span>.<br>
+            Personally, I'd argue that <span class="k">[postura + bullet 1]</span>. In addition, <span class="k">[bullet 2]</span>. What do the rest of you think?
+            <span class="tr">Gracias por sacar esto, tienes razón en [tema]. Personalmente diría que... Además... ¿Qué opináis los demás?</span>
+          </div>
+          <div class="skel-p">
+            <span class="skel-tag">B · Email (formal / semi)</span><br>
+            Dear <span class="k">[Nombre]</span>, I am writing regarding <span class="k">[asunto]</span>. <span class="k">[Bullet 1:</span> I was wondering whether it would be possible to... / Please accept my apologies for...<span class="k">]</span>. <span class="k">[Bullet 2:</span> I would be happy to...<span class="k">]</span> I look forward to hearing from you. Kind regards, Ismael
+            <span class="tr">Le escribo en relación con... Me preguntaba si sería posible... / Disculpe por... Estaría encantado de... Quedo a la espera de su respuesta.</span>
+          </div>
+          <div class="skel-p">
+            <span class="skel-tag">C · Chat de grupo (informal)</span><br>
+            Hey <span class="k">[Nombre]</span>, don't worry — <span class="k">[reacción]</span>! How about we <span class="k">[propuesta bullet 1]</span>? Also, would someone mind <span class="k">[petición bullet 2]</span> by <span class="k">[día]</span>? Should anyone need a hand, just let me know!
+            <span class="tr">No te preocupes... ¿Qué tal si...? Además, ¿le importaría a alguien...? Si alguien necesita una mano, ¡que avise!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="callout">
+      <b>Reparto del reloj (40 min):</b> <b>0:00–0:05</b> Task 1 (1 min leer bullets · 3 min escribir 70–85 w · 1 min revisar) · <b>0:05–0:40</b> Task 2 (5 min leer fuentes y apuntar 1 idea de A, B, C + 1 tuya · 25 min redactar sobre el esqueleto · 5 min contar palabras y cazar fallos).
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PÁGINA 4: WRITING ARSENAL C1 + TRADUCCIONES + CHECKLIST ==================== -->
+<section class="sheet">
+  <header class="masthead">
+    <div>
+      <h1>Writing · <em>Arsenal C1 &amp; Checklist</em></h1>
+      <p class="sub">Estructuras todoterreno con su traducción (valen para cualquier tema), cómo parafrasear las fuentes y repaso de los últimos 2 minutos.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi hl"><div class="v">3+ C1</div><div class="l">POR TASK 2</div></div>
+      <div class="kpi"><div class="v">3 fuentes</div><div class="l">+ IDEA PROPIA</div></div>
+      <div class="kpi"><div class="v">2–3 min</div><div class="l">REPASO FINAL</div></div>
+    </div>
+  </header>
+
+  <div class="stack">
+    <section class="tile dark">
+      <h2><span>8 Estructuras C1 todoterreno (mete al menos 3 por Task 2)</span><span class="badge">Con traducción</span></h2>
+      <div class="body" style="background:#fffdfb;color:var(--ink)">
+        <div class="cols-2">
+          <table>
+            <tr><th>Inversión 1</th><td><b>Not only does</b> [X] [verbo], <b>but</b> it <b>also</b> [verbo]...<span class="tr">No solo [X] hace..., sino que también...</span></td></tr>
+            <tr><th>Inversión 2</th><td><b>Only by</b> [-ing] <b>can</b> we [verbo]...<span class="tr">Solo [haciendo algo] podremos... (oro para el cierre)</span></td></tr>
+            <tr><th>Cond. invertida</th><td><b>Should</b> [entidad] adopt this, ... / <b>Were</b> [X] <b>to</b> [verbo], ...<span class="tr">Si [entidad] adoptara esto... / Si [X] llegara a...</span></td></tr>
+            <tr><th>Cleft (énfasis)</th><td><b>What matters most is</b> that... / <b>What is often overlooked is</b>...<span class="tr">Lo que más importa es que... / Lo que suele olvidarse es...</span></td></tr>
+          </table>
+          <table>
+            <tr><th>Concesiva</th><td><b>Admittedly,</b> [X]. <b>Nevertheless,</b> ... / <b>Much as</b> [A] may seem...<span class="tr">Es cierto que [X]. Sin embargo... / Por mucho que [A] parezca...</span></td></tr>
+            <tr><th>Impersonal</th><td><b>It is widely acknowledged that</b>... / [X] <b>is thought to</b> have...<span class="tr">Está ampliamente reconocido que... / Se cree que [X] ha...</span></td></tr>
+            <tr><th>Participio</th><td><b>Having weighed up</b> both sides, ... / <b>Given that</b>...<span class="tr">Habiendo sopesado ambos lados... / Dado que...</span></td></tr>
+            <tr><th>Relativa enlace</th><td>..., <b>which means that</b>... / ..., <b>thereby</b> [verbo -ing]...<span class="tr">..., lo cual significa que... / ..., logrando así...</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="cols-2">
+      <section class="tile amber">
+        <h2><span>Citar las 3 fuentes sin plagiar</span><span class="badge">Máx. 3 palabras literales</span></h2>
+        <div class="body">
+          <h3>Fórmulas rápidas</h3>
+          <ul>
+            <li><b>According to Text A,</b> ... <span class="tr-inline">(Según el Texto A...)</span></li>
+            <li><b>As the author of Text B warns,</b> ... <span class="tr-inline">(Como advierte el autor de B...)</span></li>
+            <li><b>Text C illustrates the fact that</b>... <span class="tr-inline">(El Texto C ilustra que...)</span></li>
+            <li><b>Both Text A and C agree that</b>..., <b>whereas Text B</b>... <span class="tr-inline">(Ambos coinciden..., mientras B...)</span></li>
+          </ul>
+          <h3>Verbos C1 (con traducción)</h3>
+          <div class="chips">
+            <span>argue (sostener)</span><span>contend (defender)</span><span>highlight (destacar)</span><span>warn (advertir)</span><span>acknowledge (admitir)</span><span>question (cuestionar)</span>
+          </div>
+          <h3>4 trucos de paráfrasis en 10 s</h3>
+          <ul>
+            <li><b>Sinónimo:</b> <i>costly → expensive / ban → prohibit</i></li>
+            <li><b>Cambiar categoría:</b> <i>reduce → a reduction in</i></li>
+            <li><b>Activa ↔ Pasiva:</b> <i>Schools teach X → X is taught in schools</i></li>
+            <li><b>Invertir orden:</b> empieza por la consecuencia.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tile">
+        <h2><span>Conectores y vocabulario B2 → C1</span><span class="badge">Con traducción</span></h2>
+        <div class="body">
+          <table>
+            <tr><th>Añadir</th><td><b>furthermore · moreover</b> <span class="tr-inline">(además)</span> · <b>in addition to + -ing</b> <span class="tr-inline">(además de)</span></td></tr>
+            <tr><th>Contraste</th><td><b>nevertheless</b> <span class="tr-inline">(sin embargo)</span> · <b>whereas</b> <span class="tr-inline">(mientras que)</span> · <b>conversely</b> <span class="tr-inline">(por el contrario)</span></td></tr>
+            <tr><th>Causa/Efecto</th><td><b>owing to</b> <span class="tr-inline">(debido a)</span> · <b>given that</b> <span class="tr-inline">(dado que)</span> · <b>consequently · hence</b> <span class="tr-inline">(por tanto)</span></td></tr>
+            <tr><th>Cierre</th><td><b>on balance</b> <span class="tr-inline">(en conjunto)</span> · <b>in light of the above</b> <span class="tr-inline">(a la vista de lo anterior)</span></td></tr>
+          </table>
+          <h3>Sube el vocabulario (B2 → C1)</h3>
+          <table>
+            <tr><td><s>big / a lot of</s></td><td><b>substantial · considerable</b> <span class="tr-inline">(considerable)</span> · <b>numerous</b> <span class="tr-inline">(numerosos)</span></td></tr>
+            <tr><td><s>good / bad</s></td><td><b>beneficial · worthwhile</b> <span class="tr-inline">(útil)</span> / <b>detrimental · harmful</b> <span class="tr-inline">(perjudicial)</span></td></tr>
+            <tr><td><s>important</s></td><td><b>crucial · vital · essential</b> <span class="tr-inline">(esencial)</span></td></tr>
+            <tr><td><s>problem / help</s></td><td><b>issue · drawback</b> <span class="tr-inline">(inconveniente)</span> / <b>foster · facilitate</b> <span class="tr-inline">(impulsar)</span></td></tr>
+            <tr><td><s>more and more</s></td><td><b>increasingly</b> <span class="tr-inline">(cada vez más)</span> · <b>a growing number of</b></td></tr>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="cols-2">
+      <section class="tile">
+        <h2><span>Errores a cazar</span><span class="badge">Tuyos + hispanohablantes</span></h2>
+        <div class="body">
+          <div class="radar-grid">
+            <div class="radar-item"><span class="wrong">double-edge / benfits / adecuate</span> → <span class="right">double-edged / benefits / adequate</span></div>
+            <div class="radar-item"><span class="wrong">people is / jobs is</span> → <span class="right">people are / jobs are</span></div>
+            <div class="radar-item"><span class="wrong">Should your profile is</span> → <span class="right">Should your profile be</span></div>
+            <div class="radar-item"><span class="wrong">according to me / I am agree</span> → <span class="right">in my view / I agree</span></div>
+            <div class="radar-item"><span class="wrong">depend of / discuss about</span> → <span class="right">depend on / discuss [X]</span></div>
+            <div class="radar-item"><span class="wrong">actually (= actualmente)</span> → <span class="right">currently / nowadays</span></div>
+            <div class="radar-item"><span class="wrong">informations / advices</span> → <span class="right">information / advice</span></div>
+            <div class="radar-item"><span class="wrong">contractions in Essay/Report</span> → <span class="right">solo en T1 (chat/foro)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tile good">
+        <h2><span>Checklist últimos 2 minutos</span><span class="badge">Antes de pulsar Next</span></h2>
+        <div class="body">
+          <ul class="check">
+            <li><b>Bullets:</b> ¿he respondido a TODAS las partes que pide el enunciado?</li>
+            <li><b>Palabras:</b> T1 entre <b>65 y 88</b> · T2 entre <b>245 y 295</b> (nunca pases el máximo).</li>
+            <li><b>Fuentes (T2):</b> ¿aparecen <b>todas</b> las fuentes + <b>1 idea propia</b> + 0 copias literales?</li>
+            <li><b>Formato y tono:</b> Essay = párrafos sin títulos; Report = título + subtítulos + recomendaciones; T2 siempre formal.</li>
+            <li><b>Nivel C1:</b> ¿hay al menos 3 estructuras del bloque de arriba?</li>
+            <li><b>Limpieza:</b> revisar 3.ª persona (<i>-s</i>), plurales, artículos (<i>society</i> sin <i>the</i>) y ortografía básica.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div class="callout">
+      <b>Plan exprés hasta el examen (3 días):</b> <b>Día 1</b>: repasa en voz alta las 16 frases de la Pág. 1 y ensaya tu Task 2 literal de ChatGPT (Pág. 2) mirando solo las Topic Notes. <b>Día 2</b>: haz 1 práctica de T3 + T4 (peso ×1,5) y 1 Writing completo con los esqueletos de la Pág. 3. <b>Día 3</b>: lectura limpia de estas 4 caras y descanso.
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
