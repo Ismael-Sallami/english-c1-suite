@@ -432,7 +432,7 @@ async function speakingItems(exam, r, { silentNoServer = false } = {}) {
     $("#tp").textContent = `Transcribing ${k} of ${recsAll.length}…`;
     if (!rec.blob || rec.blob.size < 1000) { rec.text = ""; continue; }
     try {
-      const resp = await fetch("/api/transcribe", { method: "POST", headers: { "Content-Type": rec.blob.type || "audio/webm" }, body: rec.blob });
+      const resp = await fetch("/api/transcribe", { method: "POST", headers: { "Content-Type": rec.blob.type || "audio/webm", "X-Prompt": encodeURIComponent(rec.label || "") }, body: rec.blob });
       const d = await resp.json();
       rec.text = d.error ? "" : d.text || "";
     } catch { rec.text = ""; }

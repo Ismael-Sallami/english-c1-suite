@@ -87,10 +87,10 @@ export async function talkTopic(id) {
   window.scrollTo(0, 0);
 }
 
-async function transcribe(blob) {
+async function transcribe(blob, label = "") {
   if (!blob || blob.size < 1000) return "";
   try {
-    const r = await fetch("/api/transcribe", { method: "POST", headers: { "Content-Type": blob.type || "audio/webm" }, body: blob });
+    const r = await fetch("/api/transcribe", { method: "POST", headers: { "Content-Type": blob.type || "audio/webm", "X-Prompt": encodeURIComponent(label) }, body: blob });
     const d = await r.json();
     return d.error ? "" : d.text || "";
   } catch { return ""; }
@@ -148,7 +148,7 @@ export async function talkRehearse(id) {
       return;
     }
     $("#app").innerHTML = `<div class="marking"><div class="box"><div class="spinner"></div><h2>Processing your recordings…</h2><p style="opacity:.85">Transcribing with Whisper</p></div></div>`;
-    for (const r of recs) r.text = await transcribe(r.blob);
+    for (const r of recs) r.text = await transcribe(r.blob, r.label);
     const wpm = talk.seconds ? Math.round((wordCount(recs[0].text) / talk.seconds) * 60) : 0;
     const response = recs.map((x) => `[${x.label}] (spoke ${x.seconds || 0}s)\n${x.text || "(no speech detected)"}`).join("\n\n");
     const context = { note: `Response is a speech-to-text transcript of timed recordings. Speaking rate of the talk: about ${wpm} words per minute.`, task: "Delivering a prepared talk", timing: "2-minute talk on a topic chosen and prepared by the candidate + 1 follow-up question, 30 seconds", topic: t.title, followup: fq, candidateNotes: notesOf(t) };

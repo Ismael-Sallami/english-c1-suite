@@ -226,7 +226,7 @@ export function say(key, text, voice = "female", onProgress) {
 export async function micReady() {
   if (stream) return true;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: true } });
     return true;
   } catch { return false; }
 }

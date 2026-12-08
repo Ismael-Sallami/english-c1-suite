@@ -42,8 +42,10 @@ JOBS_DIR = DATA_DIR / "jobs"
 MODEL = os.environ.get("ISE_GRADER_MODEL", "gemini-4-hydrogen-high")
 AGY = os.environ.get("AGY_BIN") or shutil.which("agy") or str(Path.home() / ".local/bin/agy")
 GRADE_TIMEOUT = int(os.environ.get("ISE_GRADE_TIMEOUT", "600"))
-WHISPER_MODEL = os.environ.get("ISE_WHISPER_MODEL", "small.en")
-WHISPER_DEVICE = os.environ.get("ISE_WHISPER_DEVICE", "cpu")  # "cuda" solo si hay CUDA 12 y VRAM libre
+WHISPER_MODEL = os.environ.get("ISE_WHISPER_MODEL", "mobiuslabsgmbh/faster-whisper-large-v3-turbo")
+WHISPER_CPU_MODEL = os.environ.get("ISE_WHISPER_CPU_MODEL", "medium.en")  # si la gráfica no está libre
+WHISPER_DEVICE = os.environ.get("ISE_WHISPER_DEVICE", "auto")  # auto = gráfica si tiene >= 1,4 GB libres
+AUDIO_DIR = DATA_DIR / "audio"
 ISE_GRADER = os.environ.get("ISE_GRADER", "auto").strip().lower()
 ISE_AGY_MIN_PCT = int(os.environ.get("ISE_AGY_MIN_PCT", "10"))
 COPILOT = os.environ.get("COPILOT_BIN") or shutil.which("copilot") or "copilot"
@@ -564,33 +566,49 @@ def update_job(job_id: str, **fields) -> None:
 # --------------------------------------------------------------------------- whisper
 
 
+def gpu_free_mb() -> int:
+    try:
+        out = subprocess.run(["nvidia-smi", "--query-gpu=memory.free", "--format=csv,noheader,nounits"],
+                             capture_output=True, text=True, timeout=5).stdout
+        return int(out.split()[0])
+    except Exception:  # noqa: BLE001
+        return 0
+
+
 def get_whisper():
     global _WHISPER
     with _WHISPER_LOCK:
         if _WHISPER is None:
             from faster_whisper import WhisperModel  # type: ignore
             threads = int(os.environ.get("ISE_THREADS", "2"))  # nunca todos los núcleos
-            if WHISPER_DEVICE == "cuda":
+            if WHISPER_DEVICE in ("cuda", "auto") and gpu_free_mb() >= 1400:
                 try:
                     _WHISPER = WhisperModel(WHISPER_MODEL, device="cuda", compute_type="int8_float16", local_files_only=True)
-                except Exception:
+                    import numpy as np
+                    list(_WHISPER.transcribe(np.zeros(16000, np.float32), language="en")[0])  # falla aquí si faltan libs CUDA
+                    sys.stderr.write(f"[whisper] {WHISPER_MODEL} en GPU\n")
+                except Exception as exc:  # noqa: BLE001
+                    sys.stderr.write(f"[whisper] GPU no disponible ({exc}); uso CPU\n")
                     _WHISPER = None
             if _WHISPER is None:
-                name = WHISPER_MODEL if WHISPER_DEVICE == "cpu" else "small.en"
+                name = WHISPER_CPU_MODEL if WHISPER_DEVICE != "cpu" else WHISPER_MODEL
                 # Primero el modelo ya descargado, sin tocar la red: en redes que bloquean IPv6 o Hugging Face
                 # la comprobación de versión se queda colgada y la transcripción nunca empieza.
                 try:
                     _WHISPER = WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=threads, local_files_only=True)
                 except Exception:
-                    _WHISPER = WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=threads)
+                    _WHISPER = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=threads, local_files_only=True)
+                sys.stderr.write(f"[whisper] {name} en CPU\n")
         return _WHISPER
 
 
-def transcribe(data: bytes, suffix: str) -> dict:
-    with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as f:
-        f.write(data)
-        path = f.name
-    try:
+def transcribe(data: bytes, suffix: str, prompt: str = "") -> dict:
+    # Se guarda cada grabación para poder volver a transcribirla o revisarla.
+    AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+    saved = AUDIO_DIR / (time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6] + suffix)
+    saved.write_bytes(data)
+    path = str(saved)
+    if True:
         # Decodificar con ffmpeg (evita incompatibilidades de PyAV): 16 kHz mono float32.
         import numpy as np
         raw = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-threads", "1", "-i", path,
@@ -598,11 +616,13 @@ def transcribe(data: bytes, suffix: str) -> dict:
                              capture_output=True, check=True).stdout
         audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
         model = get_whisper()
-        segments, info = model.transcribe(audio, language="en", vad_filter=True, beam_size=5)
+        # La pregunta como contexto: acierta más con el vocabulario del tema.
+        # condition_on_previous_text=False evita que repita o "arregle" frases.
+        segments, info = model.transcribe(audio, language="en", vad_filter=True, beam_size=5,
+                                          initial_prompt=(prompt[:400] or None),
+                                          condition_on_previous_text=False)
         text = " ".join(s.text.strip() for s in segments).strip()
-        return {"text": text, "duration": round(info.duration, 1)}
-    finally:
-        os.unlink(path)
+        return {"text": text, "duration": round(info.duration, 1), "audio": saved.name}
 
 
 def whisper_available() -> bool:
@@ -693,7 +713,9 @@ class Handler(SimpleHTTPRequestHandler):
             ctype = self.headers.get("Content-Type", "audio/webm")
             suffix = ".ogg" if "ogg" in ctype else ".wav" if "wav" in ctype else ".webm"
             try:
-                return self._json(transcribe(self._body(), suffix))
+                from urllib.parse import unquote
+                prompt = unquote(self.headers.get("X-Prompt", ""))
+                return self._json(transcribe(self._body(), suffix, prompt))
             except Exception as exc:  # noqa: BLE001
                 return self._json({"error": f"Whisper falló: {exc}"}, 500)
         if self.path == "/api/history":
