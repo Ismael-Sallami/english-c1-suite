@@ -130,7 +130,11 @@ def build_prompt(task: str) -> str:
     medium = (
         "The candidate's answer is an automatic speech-to-text TRANSCRIPT of a timed recording "
         "(times and durations are in task.json). Ignore punctuation/capitalisation and obvious "
-        "transcription artefacts. You cannot hear pronunciation: assess the Delivery criterion only from "
+        "transcription artefacts. Spelling does not exist in speech: a non-word or misspelling that sounds like a "
+        "correct word (e.g. 'greenier' for 'greener', 'their' for 'there') is a transcription artefact, NOT a "
+        "candidate error: never list it in errors, never lower a band for it, and in minimalC1Version write the "
+        "correct word silently. Only count it as an error if the transcript clearly shows a real grammar/word "
+        "choice problem (e.g. 'more green' instead of 'greener'). You cannot hear pronunciation: assess the Delivery criterion only from "
         "fluency evidence in the transcript (fillers, false starts, length relative to the time allowed) "
         "and say so in its justification."
         if speaking else
