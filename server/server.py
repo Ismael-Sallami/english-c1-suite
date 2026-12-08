@@ -70,8 +70,8 @@ TASK_NAMES = {
 
 GRADE_SCHEMA = {
     "type": "object",
-    "required": ["criteria", "overallCefr", "estimatedScore", "summary", "strengths",
-                 "improvements", "errors", "improvedVersion"],
+    "required": ["criteria", "overallCefr", "estimatedScore", "quickReason", "minimalC1Version", "summary",
+                 "strengths", "improvements", "errors", "improvedVersion"],
     "properties": {
         "criteria": {
             "type": "array",
@@ -88,6 +88,8 @@ GRADE_SCHEMA = {
         },
         "overallCefr": {"type": "string"},
         "estimatedScore": {"type": "number"},
+        "quickReason": {"type": "string"},
+        "minimalC1Version": {"type": "string"},
         "summary": {"type": "string"},
         "strengths": {"type": "array", "items": {"type": "string"}},
         "improvements": {"type": "array", "items": {"type": "string"}},
@@ -162,6 +164,14 @@ Rules:
 - summary, strengths, improvements and justifications: write them IN SPANISH, concrete, referring to the rubric
   descriptors. improvements must be actionable for next time (what exactly to add/change).
 - usefulExpressions: 5–8 C1-level English phrases the candidate could have used for this exact task.
+- quickReason: IN SPANISH, at most 2 short sentences: why this score, and the one thing that most holds the
+  response back from the next level. No band numbers, no lists.
+- minimalC1Version: the candidate's OWN response (in English) with the MINIMUM edits needed to reach a solid C1
+  (about 105-115): fix the errors that lower the mark, and add at most 1-3 short missing elements (e.g. a concrete
+  example, a linking phrase, the missing part of the task). Keep their words, ideas, order and length (within
+  about 15 %); do NOT rewrite sentences that are already acceptable, do not upgrade vocabulary just for style.
+  If the response is already C1 or above, only fix the errors. Keep the same paragraph/section breaks and any
+  bracketed section labels. For speaking, keep a natural spoken style (based on the transcript).
 - improvedVersion: rewrite the candidate's response at solid C1/C2 level, in English, keeping their ideas and
   respecting the task's word limit (for speaking: what an excellent spoken answer of the same length would be).
 

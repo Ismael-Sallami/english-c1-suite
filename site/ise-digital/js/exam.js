@@ -1,10 +1,10 @@
 // Motor de examen: interfaz tipo Trinity (barra morada, reloj, "Items Attempted", Next solo hacia delante)
 // y los cinco módulos: Levelling, Speaking, Listening, Reading, Writing.
 
-import { cheatHTML, speakCheatHTML } from "./cheat.js?v=202612071700";
-import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202612071700";
-import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store, onOptionClick } from "./util.js?v=202612071700";
-import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll, onAbort } from "./audio.js?v=202612071700";
+import { cheatHTML, speakCheatHTML } from "./cheat.js?v=202612081947";
+import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202612081947";
+import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store, onOptionClick } from "./util.js?v=202612081947";
+import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll, onAbort } from "./audio.js?v=202612081947";
 
 export const CANDIDATE = () => store.get("candidate", "Ismael Sallami Moreno");
 
@@ -418,20 +418,22 @@ function editor(ui, { max, target, draftKey }) {
   const saved = draftKey ? store.get(draftKey, "") : "";
   if (saved) { ta.value = saved; toast("Borrador recuperado"); }
   const upd = () => {
-    if (draftKey) store.set(draftKey, ta.value);
     let n = wordCount(ta.value);
     if (n > max) { // límite de entrada como en el examen real (mismo criterio que el contador)
       let v = ta.value;
-      while (wordCount(v) > max) v = v.replace(/\s*\S+\s*$/, "");
+      while (wordCount(v) > max) {
+        const next = v.replace(/\s*\S+\s*$/, "");
+        if (next === v) break;
+        v = next;
+      }
       ta.value = v;
       n = wordCount(v);
     }
+    if (draftKey) store.set(draftKey, ta.value);
     wc.querySelector("span").textContent = `Word Count: ${n}`;
     wc.classList.toggle("over", n >= max);
   };
   ta.addEventListener("input", upd);
-  ta.addEventListener("paste", (e) => { e.preventDefault(); toast("Paste is disabled in this test."); });
-  ta.addEventListener("drop", (e) => e.preventDefault());
   upd();
   ta.focus();
   return ta;
@@ -457,7 +459,7 @@ export async function runWriting(exam, ui, only = null, { clockFor, cheat = fals
   const w = exam.writing;
   const out = { module: "writing" };
   const doT1 = only == null || only === "t1", doT2 = only == null || only === "t2";
-  await intro(ui, "Writing", `<p>There ${doT1 && doT2 ? "are two tasks" : "is one task"}.${doT1 && doT2 ? " Spend about <b>5 minutes</b> on Task 1 and about <b>35 minutes</b> on Task 2." : ""}</p><p class="small">Copying and pasting is disabled. The word counter stops you at the maximum.</p>`);
+  await intro(ui, "Writing", `<p>There ${doT1 && doT2 ? "are two tasks" : "is one task"}.${doT1 && doT2 ? " Spend about <b>5 minutes</b> on Task 1 and about <b>35 minutes</b> on Task 2." : ""}</p><p class="small">The word counter stops you at the maximum.</p>`);
   const total = (doT1 ? 1 : 0) + (doT2 ? 1 : 0);
   let n = 0;
   if (doT1) {

@@ -1,7 +1,7 @@
 // Corrección de Writing y Speaking con Antigravity (agy · Gemini Hydrogen) a través del servidor local.
 // Pantalla "Your response is being marked…" + página de corrección.
 
-import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612071700";
+import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612081947";
 
 const TASK_LABEL = {
   "writing-t1": "Writing · Task 1 · Written online communication",
@@ -158,6 +158,29 @@ function gauge(score) {
   return `<div class="gauge" style="--p:${(s / 150) * 100};--g-col:${col}"><div><b>${s}</b><span class="small muted">/ 150</span></div></div>`;
 }
 
+/** Diff por palabras (LCS): <del> lo que quitas, <ins> lo que añades. Conserva saltos de línea. */
+export function wordDiffHTML(a, b) {
+  const tok = (t) => String(t || "").match(/\n+|[^\s]+/g) || [];
+  const A = tok(a), B = tok(b);
+  if (A.length * B.length > 4e6) return esc(b); // texto enorme: sin diff
+  const n = A.length, m = B.length, L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; let i = 0, j = 0;
+  const w = (t) => (t.startsWith("\n") ? t.replace(/\n/g, "<br>") : esc(t));
+  const push = (kind, t) => { const last = out[out.length - 1]; if (last && last.kind === kind && !t.startsWith("\n")) last.t.push(t); else out.push({ kind, t: [t] }); };
+  while (i < n && j < m) {
+    if (A[i] === B[j]) { push("=", A[i]); i++; j++; }
+    else if (L[i + 1][j] >= L[i][j + 1]) push("-", A[i++]);
+    else push("+", B[j++]);
+  }
+  while (i < n) push("-", A[i++]);
+  while (j < m) push("+", B[j++]);
+  return out.map((g) => {
+    const txt = g.t.map(w).join(" ").replace(/ ?<br> ?/g, "<br>");
+    return g.kind === "=" ? txt : g.kind === "-" ? `<del class="dmin">${txt}</del>` : `<ins class="dmin">${txt}</ins>`;
+  }).join(" ").replace(/ ?<br> ?/g, "<br>");
+}
+
 /** HTML de una corrección individual. extra = {response, recordings[], copyWarnings[]} */
 export function feedbackHTML(task, r, extra = {}) {
   const pass = (r.estimatedScore || 0) >= 105;
@@ -172,19 +195,29 @@ export function feedbackHTML(task, r, extra = {}) {
     }</tbody></table></div>`
     : `<p class="muted">No se han detectado errores de lengua.</p>`;
   const recs = (extra.recordings || []).filter((x) => x.url).map((x) => `<div class="small"><b>${esc(x.label)}</b><br><audio controls src="${x.url}" style="width:100%"></audio></div>`).join("");
+  const minimal = r.minimalC1Version && extra.response ? `<section class="card flat stack">
+      <h3>Tu respuesta con los cambios mínimos para C1</h3>
+      <p class="small muted">Tu texto casi igual: <del class="dmin">tachado</del> = quitar · <ins class="dmin">verde</ins> = añadir. Aprende estos cambios primero.</p>
+      <div class="prose diff-min">${wordDiffHTML(extra.response, r.minimalC1Version)}</div>
+      <details><summary class="small">Ver la versión mínima sin marcas</summary><div class="prose" style="margin-top:8px">${esc(r.minimalC1Version)}</div></details>
+    </section>` : "";
   return `
   <section class="card flat stack">
     <div class="score-hero">${gauge(r.estimatedScore)}
       <div>
         <div class="small muted">${esc(taskLabel(task))}</div>
         <h2 style="margin:4px 0 8px">Nivel estimado <span class="cefr ${pass ? "pass" : "fail"}">${esc(r.overallCefr || cefrFromScore(r.estimatedScore))}</span></h2>
+        <p><b>${esc(r.quickReason || r.summary)}</b></p>
         ${r.rawScore != null ? `<p class="small muted">Nota calibrada con muestras oficiales de Trinity (el corrector dio ${Math.round(r.rawScore)}).</p>` : ""}
-        <p>${esc(r.summary)}</p>
         <p class="small muted" style="margin-top:6px">C1 empieza en 105/150 · C2 en 130. Estimación de un modelo de IA con la rating scale oficial: orientativa, no oficial.</p>
       </div>
     </div>
   </section>
   ${(extra.copyWarnings || []).length ? `<div class="copy-warn">⚠ Fragmentos casi literales de las fuentes (no puntúan): ${extra.copyWarnings.map((w) => `“${esc(w)}”`).join(" · ")}</div>` : ""}
+  ${minimal}
+  <details class="card flat full-fb" ${minimal ? "" : "open"}><summary style="cursor:pointer;font-weight:700">Ver corrección completa (criterios, errores, expresiones, versión C1/C2)</summary>
+  <div class="stack" style="margin-top:14px">
+  ${r.quickReason ? `<section class="card flat"><h3>Resumen</h3><p>${esc(r.summary)}</p></section>` : ""}
   <section class="card flat"><h3>Criterios (rating scale oficial)</h3>${crit}</section>
   <div class="two-col">
     <section class="card flat"><h3>Puntos fuertes</h3><ul class="list-clean good">${(r.strengths || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul></section>
@@ -195,7 +228,8 @@ export function feedbackHTML(task, r, extra = {}) {
   <div class="two-col">
     <section class="card flat"><h3>Tu respuesta</h3>${recs ? `<div class="stack" style="margin-bottom:12px">${recs}</div>` : ""}<div class="prose">${esc(extra.response || "")}</div></section>
     <section class="card flat"><h3>Versión mejorada (C1/C2)</h3><div class="prose">${esc(r.improvedVersion || "")}</div></section>
-  </div>`;
+  </div>
+  </div></details>`;
 }
 
 export function noServerHTML() {

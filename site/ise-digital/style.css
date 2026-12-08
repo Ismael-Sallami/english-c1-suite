@@ -408,3 +408,9 @@ label.check input { width: 18px; height: 18px; accent-color: var(--tr-purple-2);
 .pn { display: inline-block; min-width: 1.4em; margin-right: 4px; font-weight: 700; color: var(--tr-purple-2); font-variant-numeric: tabular-nums; }
 .warn10 { color: var(--bad); font-weight: 700; animation: blink 1s infinite; }
 .t4-bullets { margin: 4px 0 0 18px; }
+
+/* Corrección: versión con cambios mínimos para C1 */
+del.dmin { background: #fde2e1; color: #9b1c1c; text-decoration: line-through; border-radius: 3px; padding: 0 2px; }
+ins.dmin { background: #dcfce7; color: #14532d; text-decoration: none; border-radius: 3px; padding: 0 2px; font-weight: 600; }
+.diff-min { line-height: 1.9; }
+details.full-fb > summary { list-style: revert; }
