@@ -1,7 +1,7 @@
 // Corrección de Writing y Speaking con Antigravity (agy · Gemini Hydrogen) a través del servidor local.
 // Pantalla "Your response is being marked…" + página de corrección.
 
-import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612081947";
+import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612082021";
 
 const TASK_LABEL = {
   "writing-t1": "Writing · Task 1 · Written online communication",
@@ -23,13 +23,68 @@ const STEPS = [
 ];
 
 /** Lanza un trabajo de corrección. Devuelve jobId o lanza error (p. ej. sin servidor local). */
-export async function startGrade(task, context, response) {
+export async function startGrade(task, context, response, audio = null) {
   const h = await health();
   if (!h.local) throw new Error("NO_LOCAL");
+  if (audio && audio.length) {
+    // Antigravity escucha las grabaciones: corrige él (sin menú de modelo) y devuelve su propia transcripción.
+    const listing = audio.map((a) => `[${a.label}] (spoke ${a.seconds || 0}s)\n(audio file: ${a.file})`).join("\n\n");
+    const { jobId } = await postJSON("/api/grade", { task, context, response: listing, grader: "agy", audio: audio.map((a) => a.file) });
+    return jobId;
+  }
   const grader = await chooseGrader();
   const { jobId } = await postJSON("/api/grade", { task, context, response, grader });
   return jobId;
 }
+
+// Speaking: antes de transcribir se elige la vía. "agy" = Antigravity escucha el audio y corrige;
+// "gpu" = Whisper local transcribe y luego se elige el modelo corrector como siempre.
+const SPK_KEY = "ise.speakingMode";
+function chooseSpeakingMode() {
+  return new Promise((resolve) => {
+    const last = localStorage.getItem(SPK_KEY) || "gpu";
+    const opts = [
+      ["agy", "Antigravity escucha el audio", "Transcribe y corrige él mismo, también la pronunciación. Gasta algo más de cuota."],
+      ["gpu", "Transcribir con Whisper (GPU local)", "Gratis. Después eliges el modelo que corrige el texto."],
+    ];
+    const box = document.createElement("div");
+    box.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9999";
+    box.innerHTML = `<div class="card" style="max-width:440px;width:92%;background:#fff;color:#111;padding:20px;border-radius:14px">
+      <h3 style="margin-top:0">¿Cómo corrijo tu Speaking?</h3>
+      <div class="stack" style="gap:8px">${opts.map(([k, n, d]) => `<button class="btn${k === last ? " primary" : ""}" data-m="${k}" style="text-align:left;width:100%">
+        <b>${n}</b><br><span class="small" style="opacity:.8">${esc(d)}</span></button>`).join("")}</div></div>`;
+    document.body.appendChild(box);
+    box.addEventListener("click", (e) => {
+      const m = e.target.closest("[data-m]")?.dataset.m;
+      if (!m) return;
+      localStorage.setItem(SPK_KEY, m);
+      box.remove();
+      resolve(m);
+    });
+  });
+}
+
+/** Procesa grabaciones de Speaking según la vía elegida. Rellena rec.text (gpu) o rec.file (agy). Devuelve la vía. */
+export async function processRecordings(recs, setStatus = () => {}) {
+  const mode = await chooseSpeakingMode();
+  let k = 0;
+  for (const rec of recs) {
+    k++;
+    setStatus(mode === "agy" ? `Uploading ${k} of ${recs.length}…` : `Transcribing ${k} of ${recs.length}…`);
+    if (!rec.blob || rec.blob.size < 1000) { rec.text = ""; continue; }
+    try {
+      const headers = { "Content-Type": rec.blob.type || "audio/webm", "X-Prompt": encodeURIComponent(rec.label || "") };
+      if (mode === "agy") headers["X-No-Transcribe"] = "1";
+      const d = await (await fetch("/api/transcribe", { method: "POST", headers, body: rec.blob })).json();
+      rec.text = d.error ? "" : d.text || "";
+      if (mode === "agy" && d.audio) rec.file = d.audio;
+    } catch { rec.text = ""; }
+  }
+  return mode;
+}
+
+/** Lista de audios para startGrade (solo vía agy). */
+export const audioOf = (recs) => (recs || []).filter((r) => r.file).map((r) => ({ label: r.label, seconds: r.seconds, file: r.file }));
 
 // Antes de corregir se pregunta con qué modelo. Se recuerda la última elección; en un examen completo
 // (varias tareas seguidas) se pregunta una sola vez.
@@ -238,10 +293,10 @@ export function noServerHTML() {
 }
 
 /** Corrige una tarea suelta (modo práctica): pantalla de carga + informe + guardado en historial. */
-export async function gradeAndShow({ task, context, response, examId, recordings = [], copyWarnings = [], backHref = "#/" }) {
+export async function gradeAndShow({ task, context, response, examId, recordings = [], copyWarnings = [], backHref = "#/", audio = null }) {
   const here = location.hash;
   let jobId;
-  try { jobId = await startGrade(task, context, response); }
+  try { jobId = await startGrade(task, context, response, audio); }
   catch (e) {
     $("#app").innerHTML = `<div class="wrap stack"><h1>${esc(taskLabel(task))}</h1>${e.message === "NO_LOCAL" ? noServerHTML() : `<div class="notice">${esc(e.message)}</div>`}
       <section class="card flat"><h3>Tu respuesta</h3><div class="prose">${esc(response)}</div></section>
@@ -249,23 +304,24 @@ export async function gradeAndShow({ task, context, response, examId, recordings
     return;
   }
   const [res] = await markingScreen([{ task, jobId }]);
+  if (res.result?.transcript) response = res.result.transcript; // vía agy: la transcripción la hizo él
   // Si te fuiste a otra página mientras corregía, se guarda en el Historial pero no se pinta encima.
   if (location.hash !== here) {
     const r = res.result;
     if (r) await saveAttempt({ kind: "graded", task, examId, score: Math.round(r.estimatedScore || 0), cefr: r.overallCefr, response, result: r, jobId, elapsed: res.elapsed, context });
     return;
   }
-  await renderResultPage(task, res, { response, recordings, copyWarnings, backHref, examId, context, jobId });
+  await renderResultPage(task, res, { response, recordings, copyWarnings, backHref, examId, context, jobId, audio });
 }
 
-export async function renderResultPage(task, res, { response, recordings, copyWarnings, backHref, examId, context, jobId }) {
+export async function renderResultPage(task, res, { response, recordings, copyWarnings, backHref, examId, context, jobId, audio = null }) {
   const app = $("#app");
   if (res.error) {
     app.innerHTML = `<div class="wrap stack"><h1>No se pudo corregir</h1><div class="notice">${esc(res.error)}</div>
       <p class="muted">Suele deberse a la cuota de Antigravity (ventana de 5 h). Tu respuesta:</p>
       <section class="card flat"><div class="prose">${esc(response)}</div></section>
       <div class="row" style="display:flex;gap:8px"><button class="btn primary" id="retry">Reintentar corrección</button><a class="btn" href="${backHref}">Volver</a></div></div>`;
-    $("#retry").onclick = () => gradeAndShow({ task, context, response, examId, recordings, copyWarnings, backHref });
+    $("#retry").onclick = () => gradeAndShow({ task, context, response, examId, recordings, copyWarnings, backHref, audio });
     return;
   }
   const r = res.result;
@@ -278,7 +334,7 @@ export async function renderResultPage(task, res, { response, recordings, copyWa
     <p class="small muted">Corregido por ${esc(graderName(res.model))} en ${esc(res.elapsed)} s.${r.scoreFromBands ? " Nota calculada con la media de bandas (el corrector no la dio)." : ""}</p>
     <div><button class="btn" id="regrade2">↻ Corregir de nuevo</button></div>
   </div>`;
-  for (const b of ["#regrade", "#regrade2"]) $(b).onclick = () => gradeAndShow({ task, context, response, examId, recordings, copyWarnings, backHref });
+  for (const b of ["#regrade", "#regrade2"]) $(b).onclick = () => gradeAndShow({ task, context, response, examId, recordings, copyWarnings, backHref, audio });
   window.scrollTo(0, 0);
 }
 

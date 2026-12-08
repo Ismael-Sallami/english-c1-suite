@@ -1,8 +1,8 @@
 // Speaking Task 2 · Prepared talk: temas propios, notas que se llevan al examen, guion modelo y ensayo cronometrado.
 
-import { $, esc, paras, fmtTime, store, toast, getJSON, health, wordCount } from "./util.js?v=202612081947";
-import { record, say, micReady, stopAudio } from "./audio.js?v=202612081947";
-import { gradeAndShow, noServerHTML } from "./grading.js?v=202612081947";
+import { $, esc, paras, fmtTime, store, toast, getJSON, health, wordCount } from "./util.js?v=202612082021";
+import { record, say, micReady, stopAudio } from "./audio.js?v=202612082021";
+import { gradeAndShow, noServerHTML, processRecordings, audioOf } from "./grading.js?v=202612082021";
 
 const GENERIC_FOLLOWUPS = [
   "What advice would you give to someone who wants to learn more about this topic?",
@@ -147,11 +147,11 @@ export async function talkRehearse(id) {
         <a class="btn" href="${back}">Volver</a></div>`;
       return;
     }
-    $("#app").innerHTML = `<div class="marking"><div class="box"><div class="spinner"></div><h2>Processing your recordings…</h2><p style="opacity:.85">Transcribing with Whisper</p></div></div>`;
-    for (const r of recs) r.text = await transcribe(r.blob, r.label);
+    $("#app").innerHTML = `<div class="marking"><div class="box"><div class="spinner"></div><h2>Processing your recordings…</h2><p id="tp" style="opacity:.85">Preparing…</p></div></div>`;
+    const mode = await processRecordings(recs, (x) => { const el = document.getElementById("tp"); if (el) el.textContent = x; });
     const wpm = talk.seconds ? Math.round((wordCount(recs[0].text) / talk.seconds) * 60) : 0;
     const response = recs.map((x) => `[${x.label}] (spoke ${x.seconds || 0}s)\n${x.text || "(no speech detected)"}`).join("\n\n");
     const context = { note: `Response is a speech-to-text transcript of timed recordings. Speaking rate of the talk: about ${wpm} words per minute.`, task: "Delivering a prepared talk", timing: "2-minute talk on a topic chosen and prepared by the candidate + 1 follow-up question, 30 seconds", topic: t.title, followup: fq, candidateNotes: notesOf(t) };
-    return gradeAndShow({ task: "speaking-t2", context, response, examId: "talk", recordings: recs, backHref: back });
+    return gradeAndShow({ task: "speaking-t2", context, response, examId: "talk", recordings: recs, backHref: back, audio: mode === "agy" ? audioOf(recs) : null });
   };
 }

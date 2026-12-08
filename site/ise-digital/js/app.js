@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612081947";
-import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612081947";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612081947";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612081947";
-import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612081947";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612081947";
-import { progressMap } from "./map.js?v=202612081947";
-import { statsHTML } from "./stats.js?v=202612081947";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612081947";
-import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612081947";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612082021";
+import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612082021";
+import { startGrade, processRecordings, audioOf, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612082021";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612082021";
+import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612082021";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612082021";
+import { progressMap } from "./map.js?v=202612082021";
+import { statsHTML } from "./stats.js?v=202612082021";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612082021";
+import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612082021";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -425,24 +425,14 @@ async function speakingItems(exam, r, { silentNoServer = false } = {}) {
       <a class="btn" href="#/">Volver</a></div>`;
     return null;
   }
-  $("#app").innerHTML = `<div class="marking"><div class="box"><div class="spinner"></div><h2>Processing your recordings…</h2><p id="tp" style="opacity:.85">Transcribing with Whisper</p></div></div>`;
-  let k = 0;
-  for (const rec of recsAll) {
-    k++;
-    $("#tp").textContent = `Transcribing ${k} of ${recsAll.length}…`;
-    if (!rec.blob || rec.blob.size < 1000) { rec.text = ""; continue; }
-    try {
-      const resp = await fetch("/api/transcribe", { method: "POST", headers: { "Content-Type": rec.blob.type || "audio/webm", "X-Prompt": encodeURIComponent(rec.label || "") }, body: rec.blob });
-      const d = await resp.json();
-      rec.text = d.error ? "" : d.text || "";
-    } catch { rec.text = ""; }
-  }
+  $("#app").innerHTML = `<div class="marking"><div class="box"><div class="spinner"></div><h2>Processing your recordings…</h2><p id="tp" style="opacity:.85">Preparing…</p></div></div>`;
+  const mode = await processRecordings(recsAll, (t) => { const el = $("#tp"); if (el) el.textContent = t; });
   return tasks
     .filter((t) => r[t].recs.some((x) => x.blob && x.blob.size > 1000))
     .map((t) => {
       const recs = r[t].recs;
       const response = recs.map((x) => `[${x.label}] (spoke ${x.seconds || 0}s)\n${x.text || "(no speech detected)"}`).join("\n\n");
-      return { task: `speaking-${t}`, context: speakingContext(exam, t, r[t]), response, recordings: recs };
+      return { task: `speaking-${t}`, context: speakingContext(exam, t, r[t]), response, recordings: recs, audio: mode === "agy" ? audioOf(recs) : null };
     });
 }
 
@@ -521,13 +511,14 @@ async function gradeNow(exam, items, title) {
   if (!h.local) return { ok: [], failed: items.map((it) => ({ ...it, error: "NO_LOCAL" })) };
   const jobs = [], failed = [];
   for (const it of items) {
-    try { jobs.push({ ...it, jobId: await startGrade(it.task, it.context, it.response) }); }
+    try { jobs.push({ ...it, jobId: await startGrade(it.task, it.context, it.response, it.audio) }); }
     catch (e) { failed.push({ ...it, error: e.message }); }
   }
   const results = jobs.length ? await markingScreen(jobs, title) : [];
   const ok = [];
   for (const r of results) {
     if (r.result) {
+      if (r.result.transcript) r.response = r.result.transcript; // vía agy: transcripción de Antigravity
       ok.push(r);
       await saveAttempt({ kind: "graded", task: r.task, examId: exam.id, score: Math.round(r.result.estimatedScore || 0), cefr: r.result.overallCefr, response: r.response, result: r.result, jobId: r.jobId, elapsed: r.elapsed, context: r.context });
     } else failed.push(r);
@@ -558,7 +549,7 @@ async function gradeBundle(exam, items, { back }) {
     ${(await Promise.all([...ok, ...failed].filter((x) => x.task.startsWith("writing")).sort(byTask).map((x) => modelAnswerHTML(exam.id, x.task)))).join("")}
     <a class="btn" href="${back}">Volver al inicio</a></div>`;
   $("#retry")?.addEventListener("click", () => gradeBundle(exam, failed.map(({ error, ...it }) => it), { back }));
-  $("#regrade-all")?.addEventListener("click", () => gradeBundle(exam, [...ok, ...failed].map(({ task, response, context }) => ({ task, response, context })), { back }));
+  $("#regrade-all")?.addEventListener("click", () => gradeBundle(exam, [...ok, ...failed].map(({ task, response, context, audio }) => ({ task, response, context, audio })), { back }));
   window.scrollTo(0, 0);
 }
 

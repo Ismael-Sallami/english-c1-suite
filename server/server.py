@@ -91,6 +91,7 @@ GRADE_SCHEMA = {
         "overallCefr": {"type": "string"},
         "estimatedScore": {"type": "number"},
         "quickReason": {"type": "string"},
+        "transcript": {"type": "string"},
         "minimalC1Version": {"type": "string"},
         "summary": {"type": "string"},
         "strengths": {"type": "array", "items": {"type": "string"}},
@@ -125,11 +126,20 @@ _WHISPER_LOCK = threading.Lock()
 # --------------------------------------------------------------------------- grading
 
 
-def build_prompt(task: str) -> str:
+def build_prompt(task: str, audio: bool = False) -> str:
     """Instrucciones para el examinador. Los datos van en ficheros del directorio de trabajo."""
     name = TASK_NAMES[task]
     speaking = task.startswith("speaking")
     medium = (
+        "The candidate's answer is AUDIO: response.txt lists, for each timed recording, its label, duration and "
+        "the name of an audio file in this folder. LISTEN to every audio file with your file viewing tool (never "
+        "guess its content). Put in the field transcript a faithful verbatim transcript in the same format as "
+        "response.txt ([label] (spoke Ns) then the words), keeping the candidate's real errors, fillers (um, er) "
+        "and false starts: do NOT correct anything. Mark from what you HEAR: Delivery covers pronunciation, "
+        "word and sentence stress, intonation, fluency and pace, so assess them and say so in its justification. "
+        "In errors, quote from your transcript and include clear pronunciation errors (type 'pronunciation'). "
+        "minimalC1Version is based on your transcript."
+        if speaking and audio else
         "The candidate's answer is an automatic speech-to-text TRANSCRIPT of a timed recording "
         "(times and durations are in task.json). Ignore punctuation/capitalisation and obvious "
         "transcription artefacts. Spelling does not exist in speech: a non-word or misspelling that sounds like a "
@@ -441,10 +451,14 @@ def run_grade(job_id: str, payload: dict) -> None:
     shutil.copy(RUBRICS / TASK_RUBRIC[task], job_dir / "rubric.txt")
     (job_dir / "task.json").write_text(json.dumps(payload.get("context", {}), ensure_ascii=False, indent=2))
     (job_dir / "response.txt").write_text(payload.get("response", ""))
+    audio = [a for a in (payload.get("audio") or []) if isinstance(a, str) and re.fullmatch(r"[\w.-]+", a)
+             and (AUDIO_DIR / a).is_file()]
+    for a in audio:
+        shutil.copy(AUDIO_DIR / a, job_dir / a)
     schema_path = job_dir / "schema.json"
     schema_path.write_text(json.dumps(GRADE_SCHEMA))
 
-    forced = payload.get("grader") if payload.get("grader") in {"agy", "copilot", "haiku"} else None
+    forced = "agy" if audio else (payload.get("grader") if payload.get("grader") in {"agy", "copilot", "haiku"} else None)
     chosen = forced or pick_grader()
     if chosen != "agy":
         update_job(job_id, status="queued", log=[log_line("En cola: esperando a que termine la corrección anterior")])
@@ -463,7 +477,7 @@ def run_grade(job_id: str, payload: dict) -> None:
     # stream-json: cada evento de agy llega en vivo y se muestra en el panel de la web.
     cmd = wrap + [AGY, "--model", MODEL, "--output-format", "stream-json", "--json-schema", str(schema_path),
            "--print-timeout", f"{GRADE_TIMEOUT}s", "--sandbox", "--mode", "plan",
-           "-p", build_prompt(task)]
+           "-p", build_prompt(task, audio=bool(audio))]
     update_job(job_id, status="queued", log=[log_line("En cola: esperando a que termine la corrección anterior")])
     GRADE_SLOT.acquire()
     update_job(job_id, status="running", log=[log_line("Lanzando Antigravity (" + MODEL + ")")], live="", grader="agy")
@@ -493,6 +507,7 @@ def run_grade(job_id: str, payload: dict) -> None:
                     params = (st.get("tool_info") or {}).get("parameters") or {}
                     target = Path(str(params.get("Path") or params.get("path") or "")).name
                     what = {"rubric.txt": "la rating scale oficial", "task.json": "la tarea", "response.txt": "tu respuesta"}.get(target, target)
+                    if re.search(r"\.(webm|ogg|wav|mp3)$", target): what = "tu grabación (escuchando)"
                     append_log(job_id, f"Leyendo {what}" if what else f"Usando {st.get('tool_name')}")
                 elif st.get("step_type") == "agent_response":
                     if st.get("text_delta"):
@@ -583,6 +598,11 @@ def get_whisper():
             threads = int(os.environ.get("ISE_THREADS", "2"))  # nunca todos los núcleos
             if WHISPER_DEVICE in ("cuda", "auto") and gpu_free_mb() >= 1400:
                 try:
+                    # ctranslate2 busca cuBLAS 12; viene en el paquete pip nvidia-cublas-cu12 del entorno.
+                    import ctypes, glob as _glob
+                    for lib in ("libcublasLt.so.12", "libcublas.so.12"):
+                        for f in _glob.glob(str(Path(sys.prefix) / "lib/python3*/site-packages/nvidia/cublas/lib" / lib)):
+                            ctypes.CDLL(f, mode=ctypes.RTLD_GLOBAL)
                     _WHISPER = WhisperModel(WHISPER_MODEL, device="cuda", compute_type="int8_float16", local_files_only=True)
                     import numpy as np
                     list(_WHISPER.transcribe(np.zeros(16000, np.float32), language="en")[0])  # falla aquí si faltan libs CUDA
@@ -711,7 +731,12 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json({"jobId": job_id})
         if self.path == "/api/transcribe":
             ctype = self.headers.get("Content-Type", "audio/webm")
-            suffix = ".ogg" if "ogg" in ctype else ".wav" if "wav" in ctype else ".webm"
+            suffix = ".ogg" if "ogg" in ctype else ".wav" if "wav" in ctype else ".mp3" if "mpeg" in ctype else ".webm"
+            if self.headers.get("X-No-Transcribe") == "1":  # vía Antigravity: solo guardar el audio
+                AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+                name = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6] + suffix
+                (AUDIO_DIR / name).write_bytes(self._body())
+                return self._json({"text": "", "audio": name})
             try:
                 from urllib.parse import unquote
                 prompt = unquote(self.headers.get("X-Prompt", ""))
