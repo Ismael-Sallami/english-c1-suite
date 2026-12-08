@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612082021";
-import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612082021";
-import { startGrade, processRecordings, audioOf, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612082021";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612082021";
-import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612082021";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612082021";
-import { progressMap } from "./map.js?v=202612082021";
-import { statsHTML } from "./stats.js?v=202612082021";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612082021";
-import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612082021";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612082049";
+import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612082049";
+import { startGrade, processRecordings, audioOf, wordDiffHTML, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612082049";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612082049";
+import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612082049";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612082049";
+import { progressMap } from "./map.js?v=202612082049";
+import { statsHTML } from "./stats.js?v=202612082049";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612082049";
+import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612082049";
 
 const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
@@ -192,6 +192,42 @@ const SECTIONS = [
 // Tarjeta del examen oficial clonado (local-oficial/, servido en /oficial/ por el servidor local).
 const OFICIAL_URL = "/oficial/ISE-Digital/example-c1-c2/launch_html_delivery.html";
 const OFICIAL_PARTES = [["levelling", "Levelling", 10], ["speaking", "Speaking", 25], ["listening", "Listening", 30], ["reading", "Reading", 35], ["writing", "Writing", 45]];
+// ---------------------------------------------------------------- mis writings (se añaden solos desde el Historial)
+
+const WR_HIDE = "ise.myWritings.hidden";
+function myWritingsHTML(hist) {
+  const hidden = new Set(store.get(WR_HIDE) || []);
+  const list = hist.filter((a) => a.kind === "graded" && String(a.task || "").startsWith("writing") && a.result && (a.score || 0) >= 20 && !hidden.has(a.id))
+    .sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+  if (!list.length) return "";
+  const nMin = list.filter((a) => a.result.minimalC1Version).length;
+  const item = (a) => {
+    const r = a.result, pass = (a.score || 0) >= 105;
+    const body = r.minimalC1Version
+      ? `${r.quickReason ? `<p><b>${esc(r.quickReason)}</b></p>` : ""}
+         <p class="small muted"><del class="dmin">tachado</del> = quitar · <ins class="dmin">verde</ins> = añadir</p>
+         <div class="prose diff-min">${wordDiffHTML(a.response, r.minimalC1Version)}</div>
+         <details><summary class="small">Versión mínima limpia</summary><div class="prose" style="margin-top:8px">${esc(r.minimalC1Version)}</div></details>`
+      : `<p class="small muted">Corrección antigua, sin versión de cambios mínimos. Abre la corrección y pulsa «↻ Corregir de nuevo» para tenerla.</p>
+         <details><summary class="small">Versión mejorada (C1/C2, reescrita)</summary><div class="prose" style="margin-top:8px">${esc(r.improvedVersion || "")}</div></details>
+         <details><summary class="small">Tu texto</summary><div class="prose" style="margin-top:8px">${esc(a.response || "")}</div></details>`;
+    return `<details class="card flat" data-wid="${esc(a.id)}"><summary style="cursor:pointer"><b>${esc(taskLabel(a.task))}</b> · ${esc(a.examId || "")} · ${esc(new Date(a.ts).toLocaleDateString("es-ES"))}
+      · <span class="cefr ${pass ? "pass" : "fail"}">${esc(a.cefr || cefrFromScore(a.score))}</span> ${Math.round(a.score)}/150${r.minimalC1Version ? " · ✎ cambios mínimos" : ""}</summary>
+      <div class="stack" style="margin-top:12px">${body}
+      <div class="row" style="display:flex;gap:8px"><a class="btn small" href="#/history/${esc(a.id)}">Corrección completa</a><button class="btn small ghost" data-wr-hide="${esc(a.id)}">Quitar de la lista</button></div></div></details>`;
+  };
+  return `<h2 class="section-title" id="mis-writings">Mis writings corregidos <span class="muted">${list.length} · ${nMin} con cambios mínimos para C1 · se añaden solos al corregir</span></h2>
+    <div class="stack">${list.map(item).join("")}</div>`;
+}
+
+document.addEventListener("click", (e) => {
+  const id = e.target.closest?.("[data-wr-hide]")?.dataset.wrHide;
+  if (!id) return;
+  store.set(WR_HIDE, [...new Set([...(store.get(WR_HIDE) || []), id])]);
+  e.target.closest("details[data-wid]")?.remove();
+  toast("Quitado de «Mis writings» (sigue en el Historial)");
+});
+
 function oficialCard(local) {
   const parte = ([id, name, min]) => `<a class="btn small" href="/oficial/ISE-Digital/example-c1-c2-${id}/launch_html_delivery.html" target="_blank" rel="noopener" title="Solo ${name}, ${min} min">${name}</a>`;
   return `<div class="card exam-card" style="border:2px solid #e0b100"><div class="num">★</div><h3>Examen oficial de ejemplo C1–C2</h3>
@@ -260,6 +296,7 @@ async function hub() {
       <a class="card" href="../writing-library/" style="text-decoration:none"><h3>Biblioteca de writings</h3><div class="meta">Respuestas oficiales puntuadas y modelos C1</div><span class="btn small">Abrir</span></a>
       <a class="card" href="../writing-cheatsheet/" style="text-decoration:none"><h3>Chuleta A4 (resumen denso)</h3><div class="meta">Versión de una página para imprimir: esqueletos, conectores y checklist</div><span class="btn small">Abrir</span></a>
     </div>
+    ${myWritingsHTML(hist)}
     <footer class="foot">Contenido original generado para practicar; formato basado en la guía oficial ISE Digital y su demo. La puntuación es una estimación, no un resultado oficial de Trinity.</footer>
   </div>`;
   $("#theme").onclick = () => {
