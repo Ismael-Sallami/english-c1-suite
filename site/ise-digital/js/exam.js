@@ -1,10 +1,10 @@
 // Motor de examen: interfaz tipo Trinity (barra morada, reloj, "Items Attempted", Next solo hacia delante)
 // y los cinco módulos: Levelling, Speaking, Listening, Reading, Writing.
 
-import { cheatHTML, speakCheatHTML } from "./cheat.js?v=202612090927";
-import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202612090927";
-import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store, onOptionClick } from "./util.js?v=202612090927";
-import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll, onAbort } from "./audio.js?v=202612090927";
+import { cheatHTML, speakCheatHTML } from "./cheat.js?v=202612090930";
+import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202612090930";
+import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store, onOptionClick } from "./util.js?v=202612090930";
+import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll, onAbort } from "./audio.js?v=202612090930";
 
 export const CANDIDATE = () => store.get("candidate", "Ismael Sallami Moreno");
 
@@ -337,15 +337,17 @@ export async function runListening(exam, ui, only = null, { onTaskDone } = {}) {
       ta.oninput = () => { noteText = ta.value; };
       $("#note-btn", ui.body).onclick = () => ta.classList.toggle("hidden");
     };
-    // 1) Instrucciones y vista previa de las preguntas (se mantiene como en el examen oficial).
+    // Como el examen oficial: una sola pantalla desde el principio, con instrucciones, reproductor y todas las
+    // preguntas con sus opciones ya seleccionables (durante las instrucciones, la lectura y el audio).
+    const keys = t.questions.map((_, k) => `${t.i}-${k}`);
     ui.page(`<div class="l-page">${head}
       <div class="l-inst"><b>Instructions</b><p>${esc(inst.filter((x) => !/seconds to read|after the tone/.test(x)).join(" "))}</p>
         <ul>${inst.filter((x) => /seconds to read|after the tone/.test(x)).map((x) => `<li>${esc(x).replace(/(\d+ seconds)/, "<b>$1</b>")}</li>`).join("")}</ul></div>
-      <ul class="l-stems">${t.questions.map((q) => `<li>${esc(q.q)}</li>`).join("")}</ul>
-      ${noteHTML}${playerHTML("Read the questions")}</div>`);
+      ${playerHTML("Read the questions")}
+      <div class="l-questions">${t.questions.map((q, k) => mcHTML(q, k + 1, keys[k])).join("")}</div>${noteHTML}</div>`);
     ui.showNext(false);
     bindNote();
-    upd();
+    bindMC(ui.body, answers, upd); upd();
     // En modo práctica, evita que el reloj caduque mientras suenan instrucciones y cuenta atrás.
     if (ui.practice) ui.setClockFloor?.(30);
     let stopped = false;
@@ -357,12 +359,6 @@ export async function runListening(exam, ui, only = null, { onTaskDone } = {}) {
       await ui.skippable(wait, { onSkip: () => wait.skip(), label: "Start ›" });
       if (cd()) cd().textContent = "";
       await ui.guard(beep());
-      // 2) Como el examen oficial: todas las preguntas en una pantalla mientras suena el audio; Next al terminar.
-      const keys = t.questions.map((_, k) => `${t.i}-${k}`);
-      ui.page(`<div class="l-page">${head}${playerHTML("Listen")}
-        <div class="l-questions">${t.questions.map((q, k) => mcHTML(q, k + 1, keys[k])).join("")}</div>${noteHTML}</div>`);
-      bindNote();
-      bindMC(ui.body, answers, upd); upd();
       const setSt = (x) => { const e = $("#st", ui.body); if (e) e.textContent = x; };
       const setBar = (x) => { const e = $("#ab", ui.body); if (e) e.style.width = `${x * 100}%`; };
       const audioP = (async () => {
