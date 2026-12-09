@@ -138,7 +138,8 @@ def build_prompt(task: str, audio: bool = False) -> str:
         "and false starts: do NOT correct anything. Mark from what you HEAR: Delivery covers pronunciation, "
         "word and sentence stress, intonation, fluency and pace, so assess them and say so in its justification. "
         "In errors, quote from your transcript and include clear pronunciation errors (type 'pronunciation'). "
-        "minimalC1Version is based on your transcript."
+        "minimalC1Version is based on your transcript. Listen to each file directly with your file viewer, at most "
+        "twice; do NOT run commands, convert, slow down or split the audio: finish the marking in a few minutes."
         if speaking and audio else
         "The candidate's answer is an automatic speech-to-text TRANSCRIPT of a timed recording "
         "(times and durations are in task.json). Ignore punctuation/capitalisation and obvious "
