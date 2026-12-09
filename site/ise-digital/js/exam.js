@@ -1,10 +1,10 @@
 // Motor de examen: interfaz tipo Trinity (barra morada, reloj, "Items Attempted", Next solo hacia delante)
 // y los cinco módulos: Levelling, Speaking, Listening, Reading, Writing.
 
-import { cheatHTML, speakCheatHTML } from "./cheat.js?v=202612090908";
-import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202612090908";
-import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store, onOptionClick } from "./util.js?v=202612090908";
-import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll, onAbort } from "./audio.js?v=202612090908";
+import { cheatHTML, speakCheatHTML } from "./cheat.js?v=202612090927";
+import { applyGlossary, glossOn, setGlossOn, hideTip, enableSelectionSave, clearSelectionSave } from "./gloss.js?v=202612090927";
+import { $, $$, esc, paras, fmtTime, sleep, wordCount, confirmModal, toast, store, onOptionClick } from "./util.js?v=202612090927";
+import { play, say, stopAudio, record, countdown, micReady, getVolume, setVolume, beep, micLevel, pauseAll, resumeAll, onAbort } from "./audio.js?v=202612090927";
 
 export const CANDIDATE = () => store.get("candidate", "Ismael Sallami Moreno");
 
@@ -232,7 +232,7 @@ export async function runLevelling(exam, ui) {
 export async function runReading(exam, ui, only = null, { onTaskDone, gloss = false } = {}) {
   const tasks = exam.reading.map((t, i) => ({ ...t, i })).filter((t) => only == null || t.i === only);
   const total = tasks.reduce((n, t) => n + t.questions.length, 0);
-  await intro(ui, "Reading", `<p>There are ${tasks.length} reading task${tasks.length > 1 ? "s" : ""} and ${total} questions.</p><p class="small">The text opens in a separate panel: click <b>Click here to open the text</b>. You will see one question at a time. Click an option to choose it. You cannot go back to a previous question or task.</p>`);
+  await intro(ui, "Reading", `<p>There are ${tasks.length} reading task${tasks.length > 1 ? "s" : ""} and ${total} questions.</p><p class="small">The text opens in a separate panel: click <b>Click here to open the text</b>. All the questions for each text are on one screen: scroll down to see them. Click an option to choose it. You cannot go back to a previous question or task.</p>`);
   const answers = ui.track(ui.restored ? { ...ui.restored } : {});
   let done = 0;
   const upd = () => ui.progress(Object.keys(answers).length, total);
@@ -246,13 +246,13 @@ export async function runReading(exam, ui, only = null, { onTaskDone, gloss = fa
          <div data-text="B" class="reading-text hidden"><div class="r-bar">Reading Text B</div><h3>${esc(t.textB.title)}</h3>${paras(t.textB.text, true)}</div>`
       : `<div class="reading-text"><div class="r-bar">Reading Text</div><h3>${esc(t.title)}</h3>${paras(t.text, true)}</div>`;
     let drawerOpen = false, tab = "A";
-    for (let k = 0; k < t.questions.length; k++) {
-      const key = `${t.i}-${k}`;
-      const last = k === t.questions.length - 1;
-      ui.page(`<h2 class="task-head">${paired ? "Reading a paired text" : "Reading a single text"} 📖 <span class="small muted">· Question ${k + 1} of ${t.questions.length}</span></h2>
-        <div class="r-inst"><b>Instructions</b><ul><li>${paired ? "Read the texts and answer the questions." : "Read the text and answer the question."}</li></ul>
+    {
+      // Como el examen oficial: todas las preguntas del texto en una pantalla (con scroll) y el texto en el panel.
+      const keys = t.questions.map((_, k) => `${t.i}-${k}`);
+      ui.page(`<h2 class="task-head">${paired ? "Reading a paired text" : "Reading a single text"} 📖 <span class="small muted">· ${t.questions.length} questions</span></h2>
+        <div class="r-inst"><b>Instructions</b><ul><li>${paired ? "Read the texts and answer the questions." : "Read the text and answer the questions."}</li></ul>
           <button class="btn small" id="open-txt" style="margin-top:8px">📄 Click here to open the text</button></div>
-        <div class="panel" style="max-width:720px"><div class="q-help"><b>Question</b><ul><li>Click on an answer option to choose your answer.</li><li>Click on a different answer option to change your answer.</li></ul></div>${mcHTML(t.questions[k], k + 1, key)}</div>
+        <div class="panel" style="max-width:720px"><div class="q-help"><b>Questions</b><ul><li>Click on an answer option to choose your answer.</li><li>Click on a different answer option to change your answer.</li><li>Scroll down to see all the questions.</li></ul></div>${t.questions.map((q, k) => mcHTML(q, k + 1, keys[k])).join("")}</div>
         <aside class="sources-drawer" id="r-drawer"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>Reading text panel</b><button class="btn small" id="close-txt">Close text</button></div>${textHTML}</aside>`);
       const drawer = $("#r-drawer", ui.body);
       const setOpen = (o) => { drawerOpen = o; drawer.classList.toggle("open", o); ui.body.classList.toggle("with-drawer", o); };
@@ -274,8 +274,8 @@ export async function runReading(exam, ui, only = null, { onTaskDone, gloss = fa
         enableSelectionSave(drawer, exam.id);
       }
       bindMC(ui.body, answers, upd); upd();
-      const lastOfAll = last && t === tasks[tasks.length - 1];
-      try { await ui.waitNext({ unanswered: () => (answers[key] == null ? 1 : 0), label: lastOfAll ? "Finish ›" : "Next ›" }); }
+      const lastOfAll = t === tasks[tasks.length - 1];
+      try { await ui.waitNext({ unanswered: () => keys.filter((k) => answers[k] == null).length, label: lastOfAll ? "Finish ›" : "Next ›" }); }
       catch (e) { if (e instanceof TimeUp) break taskLoop; throw e; }
       finally { hideTip(); clearSelectionSave(); }
     }
@@ -318,7 +318,7 @@ export async function runListening(exam, ui, only = null, { onTaskDone } = {}) {
   const tasks = exam.listening.map((t, i) => ({ ...t, i })).filter((t) => only == null || t.i === only);
   const total = tasks.reduce((n, t) => n + t.questions.length, 0);
   await intro(ui, "Listening", `<p>There ${tasks.length > 1 ? "are" : "is"} ${tasks.length} listening task${tasks.length > 1 ? "s" : ""} and ${total} questions. This part takes no more than <b>20 minutes</b>.</p>
-    <p class="small">You will have time to read the questions before each recording. Then you will see one question at a time: answer <b>while you listen</b>. The recording cannot be paused and <b>you cannot go back to previous questions</b>. <b>Next</b> is disabled while the recording is playing. Use the <b>Notepad</b> if you want. Put your headphones on.</p>`);
+    <p class="small">You will have time to read the questions before each recording. Then all the questions stay on screen: answer <b>while you listen</b>. The recording cannot be paused and <b>you cannot go back to a previous task</b>. <b>Next</b> becomes active when the recording ends or when you have answered all the questions. Use the <b>Notepad</b> if you want. Put your headphones on.</p>`);
   const answers = ui.track(ui.restored ? { ...ui.restored } : {});
   const upd = () => ui.progress(Object.keys(answers).length, total);
   for (const t of tasks) {
@@ -357,36 +357,36 @@ export async function runListening(exam, ui, only = null, { onTaskDone } = {}) {
       await ui.skippable(wait, { onSkip: () => wait.skip(), label: "Start ›" });
       if (cd()) cd().textContent = "";
       await ui.guard(beep());
-      // 2) Una pregunta por pantalla; el audio empieza con la primera y Next se activa cuando termina.
-      let audioP = Promise.resolve();
-      for (let k = 0; k < t.questions.length; k++) {
-        const q = t.questions[k], key = `${t.i}-${k}`;
-        ui.page(`<div class="l-page">${head}${k === 0 ? playerHTML("Listen") : ""}
-          <div class="l-questions">${mcHTML(q, k + 1, key)}</div>${noteHTML}</div>`);
-        bindNote();
-        bindMC(ui.body, answers, upd); upd();
-        if (k === 0) {
-          const setSt = (x) => { const e = $("#st", ui.body); if (e) e.textContent = x; };
-          const setBar = (x) => { const e = $("#ab", ui.body); if (e) e.style.width = `${x * 100}%`; };
-          audioP = (async () => {
-            try {
-              for (let p = 1; p <= plays && !stopped && !ui.aborted(); p++) {
-                setSt(`▶ Playing (${p} of ${plays})`); setBar(0);
-                await ui.hold(play(`${exam.id}/listening-${t.i + 1}`, t.script, t.speakers, setBar));
-                if (p < plays && !stopped && !ui.aborted()) {
-                  setSt("Now listen again");
-                  await sleep(1500);
-                  if (!stopped && !ui.aborted()) await say("common/listen-again", "Now listen again.");
-                  if (!stopped && !ui.aborted()) await sleep(800);
-                }
-              }
-              if (!stopped && !ui.aborted()) { setBar(1); setSt("Recording finished. Choose your answer, then click Next."); }
-            } catch { /* nada: si el flujo se corta, Next ya está rechazado */ }
-          })();
-        }
-        const lastOfTask = k === t.questions.length - 1;
-        await ui.waitNext({ label: lastOfTask && t === tasks[tasks.length - 1] ? "Finish ›" : "Next ›", enabled: false, enableWhen: audioP, unanswered: () => (answers[key] == null ? 1 : 0) });
-      }
+      // 2) Como el examen oficial: todas las preguntas en una pantalla mientras suena el audio; Next al terminar.
+      const keys = t.questions.map((_, k) => `${t.i}-${k}`);
+      ui.page(`<div class="l-page">${head}${playerHTML("Listen")}
+        <div class="l-questions">${t.questions.map((q, k) => mcHTML(q, k + 1, keys[k])).join("")}</div>${noteHTML}</div>`);
+      bindNote();
+      bindMC(ui.body, answers, upd); upd();
+      const setSt = (x) => { const e = $("#st", ui.body); if (e) e.textContent = x; };
+      const setBar = (x) => { const e = $("#ab", ui.body); if (e) e.style.width = `${x * 100}%`; };
+      const audioP = (async () => {
+        try {
+          for (let p = 1; p <= plays && !stopped && !ui.aborted(); p++) {
+            setSt(`▶ Playing (${p} of ${plays})`); setBar(0);
+            await ui.hold(play(`${exam.id}/listening-${t.i + 1}`, t.script, t.speakers, setBar));
+            if (p < plays && !stopped && !ui.aborted()) {
+              setSt("Now listen again");
+              await sleep(1500);
+              if (!stopped && !ui.aborted()) await say("common/listen-again", "Now listen again.");
+              if (!stopped && !ui.aborted()) await sleep(800);
+            }
+          }
+          if (!stopped && !ui.aborted()) { setBar(1); setSt("Recording finished. Check your answers, then click Next."); }
+        } catch { /* nada: si el flujo se corta, Next ya está rechazado */ }
+      })();
+      // Next se activa al terminar el audio o en cuanto estén contestadas todas las preguntas de la tarea.
+      const allAnswered = new Promise((res) => {
+        const chk = () => { if (keys.every((k) => answers[k] != null)) { ui.body.removeEventListener("click", chk); res(); } };
+        ui.body.addEventListener("click", chk); ui.body.addEventListener("keyup", chk); chk();
+      });
+      await ui.waitNext({ label: t === tasks[tasks.length - 1] ? "Finish ›" : "Next ›", enabled: false, enableWhen: Promise.race([audioP, allAnswered]), unanswered: () => keys.filter((k) => answers[k] == null).length });
+      stopped = true; stopAudio(); // si pasas antes de que acabe, el audio se corta
       ui.showNext(false);
     } catch (e) {
       stopped = true; stopAudio();

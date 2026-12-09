@@ -414,3 +414,6 @@ del.dmin { background: #fde2e1; color: #9b1c1c; text-decoration: line-through; b
 ins.dmin { background: #dcfce7; color: #14532d; text-decoration: none; border-radius: 3px; padding: 0 2px; font-weight: 600; }
 .diff-min { line-height: 1.9; }
 details.full-fb > summary { list-style: revert; }
+
+/* El panel de texto no tapa la barra inferior (botón Next) */
+.sources-drawer { bottom: 60px; }
