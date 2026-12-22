@@ -1,30 +1,64 @@
 /*
- * MODELOS C1 de elaboración propia para consignas oficiales de Trinity ISE Digital
- * (examen de ejemplo C1-C2, demo oficial y guías de corrección) y alguna consigna de práctica.
- * Escritos para leer y aprender: lenguaje natural y preciso, dentro del límite de palabras.
+ * Consignas, fuentes y textos de elaboración propia para practicar Trinity ISE Digital C1.
+ * Siguen el formato público del examen, pero no reproducen consignas ni respuestas de Trinity.
+ * origin: 'model' = modelo C1 · 'b2' = respuesta de nivel B2 con errores anotados, para comparar.
  */
 window.WRITINGS = window.WRITINGS || [];
 
+const T1_WORDS = '~70 (máx. 90) · 5 min';
+const T2_WORDS = '~250 (máx. 300) · 35 min';
+const T2_RULES = ['Use ideas from the texts and add ideas of your own.', 'Do not copy phrases from the texts.'];
+
 const PROMPT_FORUM_ADS = {
-  text: 'Read these messages from an online discussion. Write an answer and respond to both your teacher and Luke.',
+  text: 'Read the posts in your class forum. Write a post that replies to your teacher and to Luke.',
   thread: [
-    { who: 'Ms Davies', role: 'teacher', text: 'Hello class! Here is the topic we are discussing this week: Nowadays, we see advertising everywhere we look. How does this affect our society? Please write your opinion below.' },
-    { who: 'Luke', text: 'I don’t think adverts have a strong effect on people at all. We can ignore them if we want to.' },
+    { who: 'Ms Davies', role: 'teacher', text: 'This week I would like us to talk about advertising. It is on our phones, our streets and even our clothes. What does that do to us as a society?' },
+    { who: 'Luke', text: 'Honestly, not much. If an advert bores me, I just look away.' },
   ],
-  words: '~70 (máx. 90) · 5 min',
-  origin: 'Consigna oficial · guía “How to prepare for ISE Digital C1–C2” (es la tarea 1 del examen de ejemplo C1‑C2)',
+  words: T1_WORDS,
+};
+
+const PROMPT_FORUM_MAXINE = {
+  text: 'Read the posts in your class forum. Write a post that replies to your teacher and to Maxine.',
+  thread: [
+    { who: 'Ms Lang', role: 'teacher', text: 'Our topic this week is online tracking. Websites, apps and public bodies record a lot of what we do on the internet. Should that worry us?' },
+    { who: 'Maxine', text: 'It worries me. Whoever holds all that information could use it to control what we do.' },
+  ],
+  words: T1_WORDS,
+};
+
+const PROMPT_EMAIL_CAFETERIA = {
+  text: 'Reply to this email from your school. In your reply:',
+  bullets: ['say how comfortable you find the new cafeteria', 'suggest an improvement to the menu'],
+  thread: [{ who: 'Mrs Sanders · Catering', text: 'Hello everyone, The new cafeteria has now been open for four weeks, and I would love to know how you are finding it. All comments are welcome. Mrs Sanders' }],
+  words: T1_WORDS,
+};
+
+const PROMPT_CHAT_MIA = {
+  text: 'Your group has to produce a school newspaper. Write a message to the group. In your message:',
+  bullets: ['reply to Mia', 'suggest what to include'],
+  thread: [{ who: 'Mia', text: 'Does anyone our age actually read a newspaper? I say we ask the teacher if we can build a website.' }],
+  groupTitle: 'Group chat · School newspaper',
+  words: T1_WORDS,
 };
 
 const SUMMER_SOURCES = [
-  { label: 'Text A', title: 'Loxford School Website: Careers Advice', content: 'If you have never had a job before, you might want to think about looking for one this summer. Although it is nice to have a break from your studies, you could be acquiring new skills instead, benefitting your future career as well as your bank account. Summer jobs provide you with the opportunity to work with others and learn new things. If you have trouble getting up for class, a summer job will help you to become more responsible as others will depend on you. Even filling in an application form or being interviewed is good practice. Remember, it is not just about the money. Don’t delay! Click on the following link for information. If you need further advice, book a tutorial with one of our team.' },
-  { label: 'Text B', title: 'Student Magazine: Tania’s Blog — Final day at work', content: 'Some might be surprised to hear this, but I am actually quite glad the summer is nearly over. I’m looking forward to going back to school and having more free time. Despite putting aside money for university next year, it’s been exhausting. Everyone is off in August, so the restaurants are always crowded. As a result, I’ve had to work long shifts, but now I am worrying about completing my summer assignments in time. However, I have met some great people. When you work as a team, you learn a lot about getting on with others, especially when under pressure. I’m actually going to meet up with some of them next month. My boss was also really proud of the way I dealt with customers too – it’s helped me to be more confident. I found it hard to turn down extra shifts, but now I realise that it’s also important to find the right balance. After all, you can’t do the same thing for all of the summer holidays.' },
+  { label: 'Text A', title: 'School careers page', content: 'A summer job pays you, but the money is the least of it. You will learn to turn up on time, because colleagues are counting on you, and you will find out how to work alongside people you did not choose. Do not wait for the perfect post, either: every form you complete and every interview you attend is practice for the career you want later. Our advisers can help you to get started.' },
+  { label: 'Text B', title: 'Tania’s blog · My last shift', content: 'Today I hung up my apron for the last time. August in a busy restaurant is no joke. My shifts kept getting longer, I never managed to refuse an extra one, and my school assignments are still sitting on my desk. I am worn out. Even so, I have saved a good part of what I need for university, made friends I hope to keep, and discovered that I can stay calm with a difficult customer. Next year I will do it again, but for fewer weeks.' },
 ];
 
 const CAREER_SOURCES = [
-  { label: 'Text A', title: 'Tips to hire the best candidate — Business Today, Stephen Moore', content: 'In today’s competitive market, hiring managers must make sure their recruitment strategy brings in the best employees. Most managers look for candidates with many years of experience. After all, it is said that it takes about 10,000 hours of training for someone to become a specialist in their field. But here are some suggestions for what else managers should consider when hiring new staff. Avoid candidates who have changed career many times during their working life. They might not be reliable. Check their personality, as they must fit with the rest of your staff. Consider candidates who are fast learners or work hard, even if they don’t have the right skills or experience yet.' },
-  { label: 'Text B', title: 'Career Talk — Edith Wright', content: 'Ever since I was a girl, I wanted to be a teacher. Both my parents were teachers and I loved helping my brother with his homework. I worked hard at school and then did a teaching course at university. But in my first year of teaching, I realised I didn’t have the right personality. My early decision to be a teacher made me unhappy, so I investigated other jobs. Luckily, I found a new direction for my life – I’m now a scientist. Changing careers wasn’t easy. It took me 10 years and different courses to find the perfect path, but that long journey was important. I now know what my interests and abilities are, I learnt many different skills, and I’m better at solving problems. But the most important thing I’ve learned is that it’s never too late to find what makes you happy. Today, I work in a small team, and I never get bored as I’m always doing something different.' },
-  { label: 'Text C', title: 'How to become a great athlete — www.allaboutsports.com', content: 'I read a book about becoming a great athlete recently. Some information was rather obvious, like getting friends and family to encourage and help you. Two things I found most useful were: Start as soon as you can – you’ll be more confident. Repeat the same training frequently – you’ll improve quicker. If you’re young and want to become an athlete, it’s an interesting book to read. — Sandie, Liverpool' },
+  { label: 'Text A', title: 'Business magazine · Hiring well', content: 'Recruiters love a long CV, and there is some logic in it: experts are often said to need around ten thousand hours of practice. Yet experience is not everything. A person who learns quickly and works hard can overtake a more qualified colleague within months. Before you reject a candidate for lack of experience, ask how they deal with something they have never done before.' },
+  { label: 'Text B', title: 'Edith Wright · A change of direction', content: 'Everyone in my family taught, so I trained as a teacher without ever asking myself whether I would enjoy it. Within a year I knew that the classroom was not for me. I spent the next decade studying in the evenings and trying other jobs until I reached the laboratory where I work today. I do not regret the detour, since it taught me what I am good at, but I wish I had explored more before choosing.' },
+  { label: 'Text C', title: 'Sports website · Reader review', content: 'This guide for young athletes has two messages. The first is to begin early, because confidence grows with every season. The second is to train little and often, since regular sessions bring faster progress than occasional heroic ones. Not very original, but useful if you are just starting out.' },
 ];
+
+const PROMPT_CAREER = {
+  text: 'Write a formal essay for your tutor in response to this statement: The sooner young people decide on a career and prepare for it, the better. How far do you agree?',
+  bullets: T2_RULES,
+  sources: CAREER_SOURCES,
+  words: '~250 (máx. 300) · 35 min',
+};
 
 window.WRITINGS.push(
   /* ======================= T1 · FORO ======================= */
@@ -63,7 +97,7 @@ window.WRITINGS.push(
   },
   {
     id: 'mo-forum-tracking', task: 1, type: 'forum', origin: 'model',
-    title: 'Internet tracking — versión C1 (compárala con las oficiales)', prompt: PROMPT_FORUM_MAXINE,
+    title: 'Internet tracking (C1)', prompt: PROMPT_FORUM_MAXINE,
     paras: [
       { role: 'Responde a la profesora', sents: [
         ['Interesting topic, Ms Lang!', '¡Tema interesante, Ms Lang!'],
@@ -78,7 +112,7 @@ window.WRITINGS.push(
       ] },
     ],
     marks: [
-      ['Interesting topic, Ms Lang!', 'c1', 'Saluda a la profesora: así responde a las dos personas (lo que no hizo la respuesta oficial 2).'],
+      ['Interesting topic, Ms Lang!', 'c1', 'Saluda a la profesora: así responde a las dos personas (lo que no hace la versión B2).'],
       ['In my view', 'link', 'En mi opinión (mejor que “according to me”).'],
       ['in itself', 'voc', 'en sí mismo'],
       ['what matters is', 'c1', 'Cleft sentence: “lo que importa es…”.'],
@@ -90,7 +124,7 @@ window.WRITINGS.push(
       ['demand clear rules', 'voc', 'exigir normas claras'],
     ],
     notes: [
-      'Compárala con la oficial 1 (Content 4): aquí hay un <b>ejemplo concreto</b> (las carreteras) y una <b>propuesta</b>, así que el lector no se queda con dudas.',
+      'Compárala con la versión B2: aquí hay un <b>ejemplo concreto</b> (las carreteras) y una <b>propuesta</b>, así que el lector no se queda con dudas.',
       'Desacuerdo educado: “I understand your concern… However…”.',
     ],
   },
@@ -98,7 +132,7 @@ window.WRITINGS.push(
   /* ======================= T1 · EMAIL ======================= */
   {
     id: 'mo-email-cafeteria', task: 1, type: 'email', origin: 'model',
-    title: 'Cafeteria feedback — versión C1', prompt: PROMPT_EMAIL_CAFETERIA,
+    title: 'Cafeteria feedback (C1)', prompt: PROMPT_EMAIL_CAFETERIA,
     paras: [
       { role: 'Saludo', sents: [['Dear Mrs Sanders,', 'Estimada Sra. Sanders:']] },
       { role: 'Bullet 1 · comodidad', sents: [
@@ -123,7 +157,7 @@ window.WRITINGS.push(
       ['Kind regards,', 'c1', 'Despedida neutra-formal.'],
     ],
     notes: [
-      'Mismo contenido que la oficial 4 (Content 5), pero <b>sin repetir “maybe you can add”</b> y sin errores → Language 5.',
+      'Mismo contenido que la versión B2, pero <b>sin repetir “maybe you can”</b> y sin errores.',
       'Un párrafo para cada bullet. Conector “As for…” para pasar al segundo.',
     ],
   },
@@ -167,7 +201,7 @@ window.WRITINGS.push(
   /* ======================= T1 · CHAT ======================= */
   {
     id: 'mo-chat-mia', task: 1, type: 'chat', origin: 'model',
-    title: 'Newspaper or website? — versión C1 matizada', prompt: PROMPT_CHAT_MIA,
+    title: 'Newspaper or website? (C1)', prompt: PROMPT_CHAT_MIA,
     paras: [
       { role: 'Responde a Mia (acuerdo parcial)', sents: [
         ['Good point, Mia — hardly anyone reads paper newspapers these days.', 'Buena observación, Mia: hoy en día casi nadie lee periódicos en papel.'],
@@ -190,20 +224,19 @@ window.WRITINGS.push(
       ['would also make it feel more personal', 'c1', 'make + objeto + verbo sin “to” (make it feel).'],
     ],
     notes: [
-      'Diferencia con la oficial 6: aquí el acuerdo es <b>parcial</b> (propone un compromiso), que también es válido y muestra más matiz.',
+      'Diferencia con la versión B2: aquí el acuerdo es <b>parcial</b> (propone un compromiso), que también es válido y muestra más matiz.',
       'Termina implicando a otro miembro del grupo (Kai): interacción real.',
     ],
   },
   {
     id: 'mo-chat-bookclub', task: 1, type: 'chat', origin: 'model',
-    title: 'Organise a book club (demo oficial)',
+    title: 'Organise a book club',
     prompt: {
-      text: 'You are working on a group project for school. Write a message to your group to:',
-      bullets: ['respond to Lilly', 'ask the group to help you with something'],
-      groupTitle: 'Group project: Organise a book club',
-      thread: [{ who: 'Lilly', text: 'I’m worried about time. We only have two weeks and there’s so much to do!' }],
+      text: 'Your group is setting up a book club at school. Write a message to the group. In your message:',
+      bullets: ['reply to Lilly', 'ask the group for help with one task'],
+      groupTitle: 'Group chat · Book club',
+      thread: [{ who: 'Lilly', text: 'Is anyone else panicking? The first meeting is in a fortnight and we haven’t even picked a book.' }],
       words: '~70 (máx. 90) · 5 min',
-      origin: 'Consigna de la demo oficial de Trinity (Writing example tasks)',
     },
     paras: [
       { role: 'Responde a Lilly (tranquiliza)', sents: [
@@ -237,13 +270,12 @@ window.WRITINGS.push(
   /* ======================= T2 · REPORT ======================= */
   {
     id: 'mo-report-summer', task: 2, type: 'report', origin: 'model',
-    title: 'Summer employment for students (examen de ejemplo C1‑C2)',
+    title: 'Summer employment for students',
     prompt: {
-      text: 'Write a formal report for a youth employment office about summer employment for students. In your report, you should:',
-      bullets: ['evaluate the benefits and drawbacks of summer employment', 'make recommendations', 'You MUST use ideas from the texts AND your own ideas.', 'You MUST NOT copy from the texts.'],
+      text: 'Your local youth employment office wants to know whether students gain from working in the summer. Write a formal report for the office. In your report:',
+      bullets: ['assess the advantages and disadvantages of summer jobs', 'recommend what the office should do', ...T2_RULES],
       sources: SUMMER_SOURCES,
       words: '~250 (máx. 300) · 35 min',
-      origin: 'Consigna oficial · examen de ejemplo C1‑C2 (“MAT_DW_T2R_24_0046 Summer Employment”) y guía “How to prepare”',
     },
     paras: [
       { role: 'Título', heading: 'Summer Employment for Students', sents: [] },
@@ -303,7 +335,7 @@ window.WRITINGS.push(
       ['strike a healthy balance between', 'voc', 'encontrar un equilibrio sano entre'],
     ],
     notes: [
-      'Mismo esquema que el report oficial de banda máxima: <b>Introducción → Beneficios → Inconvenientes → Recomendaciones → Conclusión</b>.',
+      'Esquema de report que funciona siempre: <b>Introducción → Beneficios → Inconvenientes → Recomendaciones → Conclusión</b>.',
       '<b>Síntesis</b>: el Text B no se cita aparte, sino que confirma (“This is supported by…”) o contradice (“However, the same account reveals…”) al Text A.',
       'Las recomendaciones son ideas propias que nacen de los problemas detectados: así se ve el pensamiento crítico.',
     ],
@@ -312,14 +344,8 @@ window.WRITINGS.push(
   /* ======================= T2 · ESSAY ======================= */
   {
     id: 'mo-essay-career', task: 2, type: 'essay', origin: 'model',
-    title: 'Preparing for a career early (demo oficial)',
-    prompt: {
-      text: 'Write a formal essay for your course tutor, developing an argument on the following topic: Young people must start preparing for their future career as early as possible. To what extent do you agree or disagree?',
-      bullets: ['You MUST use ideas from the texts AND your own ideas.', 'You MUST NOT copy from the texts.'],
-      sources: CAREER_SOURCES,
-      words: '~250 (máx. 300) · 35 min',
-      origin: 'Consigna oficial de la demo de Trinity (Writing example tasks)',
-    },
+    title: 'Preparing for a career early (C1)',
+    prompt: PROMPT_CAREER,
     paras: [
       { role: 'Intro · contexto + tesis matizada', sents: [
         ['Choosing a career is one of the most important decisions young people face, and many believe that the earlier they start preparing, the better.', 'Elegir una carrera profesional es una de las decisiones más importantes que afrontan los jóvenes, y muchos creen que cuanto antes empiecen a prepararse, mejor.'],
@@ -375,7 +401,7 @@ window.WRITINGS.push(
       ['Only by combining', 'c1', 'Inversión: Only by + -ing + auxiliar + sujeto (can young people…).'],
     ],
     notes: [
-      'Estructura “To what extent”: <b>tesis matizada → a favor → en contra → solución propia → conclusión</b>.',
+      'Estructura “How far do you agree?”: <b>tesis matizada → a favor → en contra → solución propia → conclusión</b>.',
       'Las tres fuentes aparecen <b>transformadas</b>: ninguna frase copiada y cada una con su verbo (claimed, suggests, shows, recommends).',
       'Truco C1: usar <b>la misma fuente para los dos lados</b> (Text A apoya la experiencia, pero también contrata a gente sin experiencia).',
     ],

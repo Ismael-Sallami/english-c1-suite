@@ -442,3 +442,12 @@ a.countdown { text-decoration: none; }
 .self-crit label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
 .self-crit input { margin-top: 5px; flex: none; }
 .hub-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+@media (max-width: 760px) {
+  .parts-table, .parts-table tbody, .parts-table tr, .parts-table td { display: block; }
+  .parts-table thead { display: none; }
+  .parts-table td { border-bottom: 0; padding: 6px 12px; }
+  .parts-table tr:not(.sec-row) { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .parts-table .exam-name { font-weight: 700; }
+  .parts-table td[data-label] { display: grid; grid-template-columns: 82px 1fr; gap: 8px; }
+  .parts-table td[data-label]::before { content: attr(data-label); font-size: .82rem; color: var(--muted); padding-top: 4px; }
+}

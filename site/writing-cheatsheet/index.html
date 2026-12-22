@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ISE Digital · Writing C1 — Chuleta</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234a2a7a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'%3EC1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=IBM+Plex+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=block" rel="stylesheet">
@@ -142,6 +143,11 @@
   .suite-btn.primary:hover{background:var(--plum-2)}
   @media screen{
     body{max-width:1240px;margin:0 auto;padding:12px 14px 28px}
+  }
+  @media screen and (max-width:700px){
+    .legend{flex-wrap:wrap;white-space:normal}
+    .tile,.tile .body{min-width:0;overflow-x:auto}
+    table{max-width:100%}
   }
   @media print{
     .suite-toolbar{display:none!important}

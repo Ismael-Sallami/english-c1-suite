@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep, daysToExam } from "./util.js?v=202612230043";
-import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612230043";
-import { startGrade, processRecordings, audioOf, wordDiffHTML, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML, selfAssessHTML, wireSelfAssess, recordingsHTML } from "./grading.js?v=202612230043";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612230043";
-import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612230043";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612230043";
-import { progressMap } from "./map.js?v=202612230043";
-import { statsHTML } from "./stats.js?v=202612230043";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612230043";
-import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612230043";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep, daysToExam } from "./util.js?v=202612230053";
+import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612230053";
+import { startGrade, processRecordings, audioOf, wordDiffHTML, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML, selfAssessHTML, wireSelfAssess, recordingsHTML } from "./grading.js?v=202612230053";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612230053";
+import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612230053";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612230053";
+import { progressMap } from "./map.js?v=202612230053";
+import { statsHTML } from "./stats.js?v=202612230053";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612230053";
+import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612230053";
 
 const MODULES = [
   { id: "levelling", name: "Levelling", tasks: [] },
@@ -183,9 +183,9 @@ route();
 
 const SECTIONS = [
   { id: "fundamental", name: "Formato examen", sub: "empieza por aquí",
-    desc: "Tres simulacros ajustados al examen de ejemplo que publica Trinity: duración, longitud de los textos, Speaking guiado y Levelling de B1 a C2." },
+    desc: "Tres simulacros con la estructura, los tiempos y la dificultad habituales del examen." },
   { id: "extra", name: "Práctica adicional", sub: "mismo formato y tiempos",
-    desc: "Dos simulacros más para seguir practicando. El Levelling se centra en C1 y C2." },
+    desc: "Dos simulacros más, con otros temas, para seguir practicando." },
   { id: "exigente", name: "Nivel exigente", sub: "C1 alto y C2",
     desc: "Textos más densos, más inferencia, distractores más finos y Listening más rápido." },
 ];
@@ -295,11 +295,11 @@ async function hub() {
     <p class="small muted">Antes del examen, haz también el <a href="${TRINITY_SAMPLE}" target="_blank" rel="noopener">examen de ejemplo de Trinity</a> en su propia plataforma.</p>
 
     <h2 class="section-title" id="parts">Práctica por partes <span class="muted">un módulo entero o una sola tarea, con su tiempo</span></h2>
-    <div class="table-scroll"><table class="practice-table"><thead><tr><th>Examen</th>${MODULES.map((m) => `<th>${m.name}</th>`).join("")}</tr></thead><tbody>
+    <div class="table-scroll"><table class="practice-table parts-table"><thead><tr><th>Examen</th>${MODULES.map((m) => `<th>${m.name}</th>`).join("")}</tr></thead><tbody>
     ${SECTIONS.map((sec) => {
       const list = idx.filter((e) => (e.section || "extra") === sec.id);
       if (!list.length) return "";
-      return `<tr class="sec-row"><td colspan="${MODULES.length + 1}"><b>${sec.name}</b></td></tr>` + list.map((e) => `<tr><td><span class="small">${esc(e.title)}</span></td>${MODULES.map((m) => `<td><div class="task-links">
+      return `<tr class="sec-row"><td colspan="${MODULES.length + 1}"><b>${sec.name}</b></td></tr>` + list.map((e) => `<tr><td class="exam-name"><span class="small">${esc(e.title)}</span></td>${MODULES.map((m) => `<td data-label="${m.name}"><div class="task-links">
       <a href="#/practice/${e.id}/${m.id}" class="${doneKey.has(`${e.id}|${m.id}|`) ? "done" : ""}">${m.tasks.length ? "Módulo" : "Hacer"}</a>
       ${m.tasks.map(([t, l]) => `<a href="#/practice/${e.id}/${m.id}/${t}" title="${esc(l)}" class="${doneKey.has(`${e.id}|${m.id}|${t}`) ? "done" : ""}">${esc(l)}</a>`).join("")}</div></td>`).join("")}</tr>`).join("");
     }).join("")}
@@ -313,7 +313,7 @@ async function hub() {
       ${link("#/cheat/mejoras", "Speaking: de B2 a C1", "Expresiones que suben el nivel de lo que ya dices")}
       ${link("#/talk", "Charla del Speaking Task 2", "Prepara tu tema, escribe tus notas y ensaya con reloj")}
       ${link("#/vocab", "Mis palabras", "Vocabulario que guardas del Reading, con repaso espaciado")}
-      ${link("../writing-library/", "Biblioteca de writings", "Respuestas puntuadas y modelos C1 anotados")}
+      ${link("../writing-library/", "Biblioteca de writings", "Modelos C1 y respuestas B2 con errores anotados")}
       ${link("../kit-final/", "Kit final", "Repaso de cuatro páginas para los últimos días, web y PDF")}
       ${link("../writing-cheatsheet/", "Chuleta de Writing en A4", "Resumen de una hoja para imprimir")}
     </div>

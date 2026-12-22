@@ -242,7 +242,8 @@ body.clean .mk{background:none!important;box-shadow:none!important;text-decorati
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.enter{animation:none}*{transition:none!important}}
 
-@media (max-width:1100px){.grid{grid-template-columns:1fr}.side{position:static}}
+main,.grid>*,.compare>*{min-width:0}
+@media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
 @media (max-width:860px){
   .app{grid-template-columns:1fr}
   aside.lib{position:fixed;inset:0 20% 0 0;z-index:70;transform:translateX(-105%);transition:transform .25s;height:100vh;box-shadow:var(--shadow)}
@@ -252,7 +253,8 @@ body.clean .mk{background:none!important;box-shadow:none!important;text-decorati
   .para{grid-template-columns:1fr;gap:4px}
   .role{padding-top:0}
   .prose{font-size:17.5px}
-  .compare{grid-template-columns:1fr}
+  .compare{grid-template-columns:minmax(0,1fr)}
+  .topbar .tabs,.topbar>div{flex-wrap:wrap}
   .head{grid-template-columns:1fr}
 }
 </style>
@@ -266,7 +268,7 @@ body.clean .mk{background:none!important;box-shadow:none!important;text-decorati
         <a class="chip" href="../writing-cheatsheet/" style="text-decoration:none">Chuleta C1</a>
       </div>
       <h1>Writing<br><span>Library</span></h1>
-      <p>Respuestas oficiales puntuadas por Trinity y modelos C1 anotados. Pasa el ratón por cualquier frase para traducirla.</p>
+      <p>Modelos C1 y respuestas B2 con los errores anotados. Pasa el ratón por cualquier frase, o tócala, para traducirla. Material propio, no oficial. Trinity publica <a href="../ise-digital/recursos.html">respuestas corregidas</a> en sus guías.</p>
     </div>
     <div class="progress">
       <div class="row"><span>Leídos</span><b id="progTxt">0 / 0</b></div>
@@ -314,8 +316,8 @@ body.clean .mk{background:none!important;box-shadow:none!important;text-decorati
 <div class="tip" id="tip" role="tooltip"></div>
 <div class="toast" id="toast"></div>
 
-<script src="data_oficial.js"></script>
 <script src="data_modelos.js"></script>
+<script src="data_b2.js"></script>
 <script>
 (() => {
   'use strict';
@@ -397,15 +399,15 @@ body.clean .mk{background:none!important;box-shadow:none!important;text-decorati
         html += `<button class="item ${state.read.has(w.id) ? 'read' : ''}" data-id="${w.id}" aria-current="${state.current === w.id}">
           <span class="dot" aria-hidden="true"></span>
           <span><span class="t">${esc(w.title)}</span>
-            <span class="m">${w.origin === 'official' ? '<span class="badge b-off">OFICIAL</span>' : '<span class="badge b-mod">MODELO C1</span>'}
+            <span class="m">${w.origin === 'b2' ? '<span class="badge b-off">B2 CON ERRORES</span>' : '<span class="badge b-mod">MODELO C1</span>'}
             ${b !== null ? `<span>nota ${Math.round(b * 100)}%</span>` : ''}<span>${words(w)} w</span></span></span>
           <span class="fav">${state.fav.has(w.id) ? '★' : ''}</span>
         </button>`;
       }
     }
     list.innerHTML = html || '<p style="padding:12px;color:var(--muted)">Nada con este filtro.</p>';
-    $('#progTxt').textContent = `${state.read.size} / ${W.length}`;
-    $('#progBar').style.width = `${(state.read.size / W.length) * 100}%`;
+    $('#progTxt').textContent = `${[...state.read].filter(byId).length} / ${W.length}`;
+    $('#progBar').style.width = `${([...state.read].filter(byId).length / W.length) * 100}%`;
     const cb = $('#continueBtn');
     const last = state.last && byId(state.last);
     if (last) {
@@ -463,7 +465,7 @@ body.clean .mk{background:none!important;box-shadow:none!important;text-decorati
         <div class="head">
           <div>
             <div class="kicker"><span class="badge b-t">${TYPE[w.type].task}</span><span>${TYPE[w.type].es}</span>·
-              ${w.origin === 'official' ? '<span class="badge b-off">RESPUESTA OFICIAL DE CANDIDATO</span>' : '<span class="badge b-mod">MODELO C1 (PROPIO)</span>'}
+              ${w.origin === 'b2' ? '<span class="badge b-off">B2 CON ERRORES ANOTADOS</span>' : '<span class="badge b-mod">MODELO C1</span>'}
               <span class="wc">· ${words(w)} palabras</span></div>
             <h2>${esc(w.title)}</h2>
           </div>
@@ -533,18 +535,18 @@ body.clean .mk{background:none!important;box-shadow:none!important;text-decorati
 
   /* ---------- comparar ---------- */
   function renderCompare(a, b) {
-    const pairs = { 'of-email-3': 'of-email-4', 'of-chat-5': 'of-chat-6', 'of-essay-1': 'of-essay-3', 'of-report-5': 'of-report-7', 'of-forum-2': 'mo-forum-tracking' };
-    a = a || 'of-report-5'; b = b || pairs[a] || 'of-report-7';
+    const pairs = { 'b2-email-cafeteria': 'mo-email-cafeteria', 'b2-chat-mia': 'mo-chat-mia', 'b2-essay-career': 'mo-essay-career', 'b2-forum-tracking': 'mo-forum-tracking' };
+    a = a || 'b2-essay-career'; b = b || pairs[a] || 'mo-essay-career';
     const opt = (sel) => W.map((w) => `<option value="${w.id}" ${w.id === sel ? 'selected' : ''}>${TYPE[w.type].es} · ${esc(w.title)}</option>`).join('');
     const col = (id, side) => {
       const w = byId(id);
       return `<div class="card"><select data-side="${side}">${opt(id)}</select>
-        <div class="mini-score">${w.scores ? Object.entries(w.scores).map(([k, [v, m]]) => `<span>${esc(k)} ${v}/${m}</span>`).join('') : '<span>Modelo C1</span>'}<span>${words(w)} palabras</span></div>
+        <div class="mini-score">${w.scores ? Object.entries(w.scores).map(([k, [v, m]]) => `<span>${esc(k)} ${v}/${m}</span>`).join('') : `<span>${w.origin === 'b2' ? 'Nivel B2' : 'Modelo C1'}</span>`}<span>${words(w)} palabras</span></div>
         ${w.paras.map((p, i) => `<p class="prose" style="margin:0 0 10px"><span class="wc">¶${i + 1} ${esc(p.role)}</span><br>${p.heading ? `<b>${esc(p.heading)}</b><br>` : ''}${p.sents.map((s) => `<span class="s" data-id="${w.id}">${markup(s[0], w.marks || [])}</span>`).join(' ')}</p>`).join('')}
         <ul class="notes">${(w.notes || []).slice(0, 2).map((n) => `<li>${n}</li>`).join('')}</ul></div>`;
     };
-    $('#view').innerHTML = `<div class="enter"><div class="head"><div><div class="kicker">misma consigna, distinta nota</div><h2>Comparar</h2></div></div>
-      <p style="margin:-6px 0 16px;color:var(--muted)">Pon lado a lado una respuesta floja y una de nota alta para ver qué cambia.</p>
+    $('#view').innerHTML = `<div class="enter"><div class="head"><div><div class="kicker">misma consigna, distinto nivel</div><h2>Comparar</h2></div></div>
+      <p style="margin:-6px 0 16px;color:var(--muted)">Pon lado a lado una respuesta B2 y su modelo C1 para ver qué cambia.</p>
       <div class="compare">${col(a, 'a')}${col(b, 'b')}</div></div>`;
     $('#view').querySelectorAll('select').forEach((s) => s.addEventListener('change', () => {
       const na = $('#view select[data-side="a"]').value, nb = $('#view select[data-side="b"]').value; renderCompare(na, nb);
@@ -661,8 +663,8 @@ body.clean .mk{background:none!important;box-shadow:none!important;text-decorati
     if (e.key === 'l' || e.key === 'L') $('#tClean').click();
   });
 
-  // Orden de la biblioteca: por tipo; dentro, los oficiales primero.
-  W.sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type) || (a.origin === b.origin ? 0 : a.origin === 'official' ? -1 : 1));
+  // Orden de la biblioteca: por tipo; dentro, los modelos C1 primero.
+  W.sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type) || (a.origin === b.origin ? 0 : a.origin === 'model' ? -1 : 1));
   setView('read', state.last && byId(state.last) ? state.last : W[0].id);
 })();
 </script>

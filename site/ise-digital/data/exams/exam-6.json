@@ -5,36 +5,63 @@
  "levelling": [
   {
    "type": "synonym",
-   "prompt": "spurious",
+   "prompt": "illness",
    "options": [
-    "tentative",
-    "bogus",
-    "obscure",
-    "genuine"
+    "accident",
+    "pain",
+    "medicine",
+    "disease"
    ],
-   "answer": 1
+   "answer": 3,
+   "cefr": "B1"
+  },
+  {
+   "type": "complete",
+   "prompt": "Eating is not ___ inside the laboratory.",
+   "options": [
+    "let",
+    "agreed",
+    "accept",
+    "allowed"
+   ],
+   "answer": 3,
+   "cefr": "B1"
   },
   {
    "type": "synonym",
-   "prompt": "equivocal",
+   "prompt": "outcome",
    "options": [
-    "definitive",
-    "belligerent",
-    "ambiguous",
-    "frugal"
+    "result",
+    "cause",
+    "method",
+    "reason"
    ],
-   "answer": 2
+   "answer": 0,
+   "cefr": "B2"
   },
   {
-   "type": "synonym",
-   "prompt": "obfuscate",
+   "type": "complete",
+   "prompt": "These samples must ___ in a cold room at all times.",
    "options": [
-    "obscure",
-    "clarify",
-    "accelerate",
-    "alleviate"
+    "have kept",
+    "keep",
+    "be kept",
+    "be keeping"
    ],
-   "answer": 0
+   "answer": 2,
+   "cefr": "B2"
+  },
+  {
+   "type": "complete",
+   "prompt": "Despite ___ tired, the volunteers finished the last test.",
+   "options": [
+    "to feel",
+    "they felt",
+    "feeling",
+    "felt"
+   ],
+   "answer": 2,
+   "cefr": "B2"
   },
   {
    "type": "synonym",
@@ -45,73 +72,8 @@
     "postpone",
     "substantiate"
    ],
-   "answer": 3
-  },
-  {
-   "type": "complete",
-   "prompt": "No sooner ___ the results been published than other laboratories tried to replicate them.",
-   "options": [
-    "have",
-    "did",
-    "had",
-    "were"
-   ],
-   "answer": 2
-  },
-  {
-   "type": "synonym",
-   "prompt": "intractable",
-   "options": [
-    "fragile",
-    "insoluble",
-    "tangible",
-    "transient"
-   ],
-   "answer": 1
-  },
-  {
-   "type": "complete",
-   "prompt": "___ the drug to be approved, it would transform the treatment of the disease.",
-   "options": [
-    "Should",
-    "Had",
-    "Unless",
-    "Were"
-   ],
-   "answer": 3
-  },
-  {
-   "type": "complete",
-   "prompt": "The findings, ___ preliminary, have attracted considerable attention from clinicians.",
-   "options": [
-    "albeit",
-    "despite",
-    "whereas",
-    "however"
-   ],
-   "answer": 0
-  },
-  {
-   "type": "synonym",
-   "prompt": "perfunctory",
-   "options": [
-    "punctual",
-    "thorough",
-    "hostile",
-    "cursory"
-   ],
-   "answer": 3
-  },
-  {
-   "type": "complete",
-   "prompt": "The ethics committee insisted that every participant ___ fully informed of the risks.",
-   "options": [
-    "being",
-    "was being",
-    "be",
-    "will be"
-   ],
-   "answer": 2
+   "answer": 3,
+   "cefr": "C1"
   },
   {
    "type": "synonym",
@@ -122,7 +84,20 @@
     "innate",
     "notorious"
    ],
-   "answer": 0
+   "answer": 0,
+   "cefr": "C1"
+  },
+  {
+   "type": "complete",
+   "prompt": "The findings, ___ preliminary, have attracted considerable attention from clinicians.",
+   "options": [
+    "albeit",
+    "despite",
+    "whereas",
+    "however"
+   ],
+   "answer": 0,
+   "cefr": "C1"
   },
   {
    "type": "complete",
@@ -133,7 +108,8 @@
     "umbrage",
     "objection"
    ],
-   "answer": 1
+   "answer": 1,
+   "cefr": "C1"
   },
   {
    "type": "synonym",
@@ -144,37 +120,81 @@
     "voluntary",
     "effective"
    ],
-   "answer": 3
+   "answer": 3,
+   "cefr": "C1"
+  },
+  {
+   "type": "synonym",
+   "prompt": "spurious",
+   "options": [
+    "tentative",
+    "bogus",
+    "obscure",
+    "genuine"
+   ],
+   "answer": 1,
+   "cefr": "C2"
+  },
+  {
+   "type": "synonym",
+   "prompt": "obfuscate",
+   "options": [
+    "obscure",
+    "clarify",
+    "accelerate",
+    "alleviate"
+   ],
+   "answer": 0,
+   "cefr": "C2"
+  },
+  {
+   "type": "synonym",
+   "prompt": "intractable",
+   "options": [
+    "fragile",
+    "insoluble",
+    "tangible",
+    "transient"
+   ],
+   "answer": 1,
+   "cefr": "C2"
   },
   {
    "type": "complete",
-   "prompt": "Little ___ the researchers suspect that the compound would prove so toxic.",
+   "prompt": "___ the drug to be approved, it would transform the treatment of the disease.",
    "options": [
-    "had",
-    "were",
-    "did",
-    "do"
+    "Should",
+    "Had",
+    "Unless",
+    "Were"
    ],
-   "answer": 2
+   "answer": 3,
+   "cefr": "C2"
   },
   {
-   "type": "complete",
-   "prompt": "The vaccine is thought ___ thousands of lives during the last outbreak.",
+   "type": "synonym",
+   "prompt": "perfunctory",
    "options": [
-    "to have saved",
-    "to save",
-    "having saved",
-    "to be saving"
+    "punctual",
+    "thorough",
+    "hostile",
+    "cursory"
    ],
-   "answer": 0
+   "answer": 3,
+   "cefr": "C2"
   }
  ],
  "speaking": {
   "t1": {
    "questions": [
-    "How much attention do you pay to health advice you come across online or in the news, and how do you decide what to believe?",
-    "Have you ever changed a daily habit, such as your sleep, diet or exercise, because of something you learnt about science or health? What happened?",
-    "Looking back, was that change worth the effort, and would you recommend it to other people? Why, or why not?"
+    "How do you decide whether to believe health advice you find online or in the news?",
+    "Have you ever changed a daily habit, such as your diet or sleep, for your health?",
+    "Was that change worth the effort? Why, or why not?"
+   ],
+   "leads": [
+    "First, let me ask you about health advice.",
+    "Thank you. Now, let's discuss a new topic.",
+    "I see."
    ]
   },
   "t2": {
@@ -186,10 +206,14 @@
   },
   "t3": {
    "partner": "the laboratory manager",
-   "situation": "You are a postgraduate student working part-time as a research assistant in a university sleep laboratory. The lab is about to start a study in which volunteers spend three nights sleeping in the lab while their brain activity is recorded. You have been asked to plan how to recruit thirty participants. You think the payment currently offered is too low to attract anyone except students. You are meeting the laboratory manager to give your recommendations.",
-   "partnerLine": "Thanks for coming in. So, we need thirty volunteers for the three-night study by the end of next month. What do you suggest, and do you think the payment we're offering will be enough?",
-   "newInfo": "Right, I can see where you're coming from. But I've just heard back from the ethics committee. They're worried that a bigger payment might pressure people into ignoring the risks, and they also want at least a third of the participants to be over sixty. And we can't move the start date.",
-   "newTask": "React to the new information and suggest how the lab could still recruit the volunteers it needs."
+   "situation": "You are a research assistant in a university sleep laboratory. You need thirty volunteers to spend three nights in the lab, and you think the payment is too low. You are meeting the laboratory manager.",
+   "partnerLine": "Thanks for coming in. We need thirty volunteers by the end of next month. Will the payment we're offering be enough?",
+   "newInfo": "I see your point. But the ethics committee says a bigger payment could make people ignore the risks. They also want a third of the volunteers to be over sixty.",
+   "newTask": "React to the new information and suggest how the lab could still find its volunteers.",
+   "bullets": [
+    "explain why the payment may not attract enough volunteers",
+    "suggest where the lab could look for participants"
+   ]
   },
   "t4": {
    "title": "Pig organs for human patients",
@@ -242,7 +266,12 @@
      "text": "Agreed. A miracle cure it isn't. Not yet, anyway."
     }
    ],
-   "followup": "Do you think it is acceptable to use animals in this way if it saves human lives? Why, or why not?"
+   "followup": "Do you think it is acceptable to use animals in this way if it saves human lives? Why, or why not?",
+   "lead": "Your friend is preparing a class debate on using animal organs in human patients. You have found a conversation on the subject.",
+   "bullets": [
+    "What benefits and concerns do the speakers mention about pig organ transplants?",
+    "What advice would you give your friend about presenting such a sensitive subject?"
+   ]
   }
  },
  "listening": [
@@ -966,24 +995,24 @@
     {
      "author": "Dr Mensah",
      "role": "Course tutor",
-     "text": "This week: home genetic testing kits. For under a hundred pounds, you can post off a saliva sample and learn about your ancestry and some of your health risks. Empowering, or a risk to privacy and peace of mind?"
+     "text": "This week: home genetic testing kits. Useful, or a risk to privacy and peace of mind?"
     },
     {
      "author": "Clara",
      "role": "Student",
-     "text": "I did one last year and found it fascinating. Knowing I have a higher risk of type 2 diabetes has actually made me take exercise more seriously."
+     "text": "I did one last year. Learning I'm at higher risk of diabetes made me exercise more."
     },
     {
      "author": "Tariq",
      "role": "Student",
-     "text": "I'm wary. These companies keep your DNA, and some have shared data with drug firms. Also, a 'higher risk' result without a doctor to explain it could cause a lot of unnecessary anxiety."
+     "text": "I'm wary. These companies keep your DNA, and a worrying result with no doctor to explain it could cause real anxiety."
     }
    ]
   },
   "t2": {
    "genre": "essay",
    "title": "Should organ donation be based on an opt-out system?",
-   "instructions": "Your class has been discussing ethical questions in medicine. Your tutor has asked you to write an essay of approximately 250 words (maximum 300 words) discussing whether everyone should be treated as an organ donor unless they have registered a refusal. Read the three texts below. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
+   "instructions": "Your class has been discussing ethical questions in medicine. Your tutor has asked you to write a formal essay of approximately 250 words (maximum 300 words) discussing whether everyone should be treated as an organ donor unless they have registered a refusal. Read the three texts in the Source material panel. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
    "sources": [
     {
      "label": "A",
