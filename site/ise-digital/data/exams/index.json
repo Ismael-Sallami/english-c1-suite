@@ -101,7 +101,7 @@
  },
  {
   "id": "exam-6",
-  "title": "Exigente 1",
+  "title": "Mock Exam 6",
   "theme": "Science, medicine and ethics (demanding level): antibiotic resistance, germline gene editing, open-label placebos, alternatives to animal testing, longevity research, chronotherapy and sleep, biobank consent, payment of trial volunteers, home genetic testing, opt-out organ donation, xenotransplantation",
   "t1": "forum",
   "t2": "essay",
@@ -121,7 +121,7 @@
  },
  {
   "id": "exam-7",
-  "title": "Exigente 2",
+  "title": "Mock Exam 7",
   "theme": "Economics, society and politics (demanding level): housing markets and inheritance, universal basic income pilots, behavioural economics and nudges, inequality and positional goods, trust in institutions and official statistics, compulsory voting, cashless societies",
   "t1": "chat",
   "t2": "essay",
@@ -141,7 +141,7 @@
  },
  {
   "id": "exam-8",
-  "title": "Exigente 3",
+  "title": "Mock Exam 8",
   "theme": "Culture, language and mind: linguistic relativity, museum replicas after restitution, the attention economy, memory and nostalgia, literary translation and AI, the value of boredom",
   "t1": "chat",
   "t2": "report",

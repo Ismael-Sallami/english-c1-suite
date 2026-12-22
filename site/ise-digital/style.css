@@ -417,3 +417,28 @@ details.full-fb > summary { list-style: revert; }
 
 /* El panel de texto no tapa la barra inferior (botón Next) */
 .sources-drawer { bottom: 60px; }
+
+/* ------------------------------------------------------------------ portada pública y autoevaluación */
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+a.countdown { text-decoration: none; }
+.how h2 { font-size: 1.15rem; margin-bottom: 12px; }
+.how dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 24px; }
+.how dt { font-weight: 700; }
+.how dd { color: var(--muted); font-size: .92rem; }
+.exam-group + .exam-group { margin-top: 28px; }
+.exam-group > p { margin: 2px 0 12px; }
+.exam-group + p { margin-top: 18px; }
+.exam-card { display: flex; flex-direction: column; }
+.exam-card .row { margin-top: auto; }
+.exam-card .pending { color: var(--tr-purple-2); }
+.link-card { text-decoration: none; transition: transform .12s, box-shadow .12s; }
+.link-card:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--shadow-col); }
+.link-card .meta { margin-bottom: 0; }
+.foot p + p { margin-top: 8px; }
+.exam-date { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0; font-weight: 600; }
+.exam-date .ex-input { width: auto; }
+.self-crit { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.self-crit legend { font-weight: 700; padding: 0 6px; }
+.self-crit label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.self-crit input { margin-top: 5px; flex: none; }
+.hub-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }

@@ -1,8 +1,8 @@
 // Speaking Task 2 · Prepared talk: temas propios, notas que se llevan al examen, guion modelo y ensayo cronometrado.
 
-import { $, esc, paras, fmtTime, store, toast, getJSON, health, wordCount } from "./util.js?v=202612090930";
-import { record, say, micReady, stopAudio } from "./audio.js?v=202612090930";
-import { gradeAndShow, noServerHTML, processRecordings, audioOf } from "./grading.js?v=202612090930";
+import { $, esc, paras, fmtTime, store, toast, getJSON, health, wordCount } from "./util.js?v=202612230043";
+import { record, say, micReady, stopAudio } from "./audio.js?v=202612230043";
+import { gradeAndShow, processRecordings, audioOf } from "./grading.js?v=202612230043";
 
 const GENERIC_FOLLOWUPS = [
   "What advice would you give to someone who wants to learn more about this topic?",
@@ -33,11 +33,11 @@ export async function talkHome() {
   const topics = await allTopics();
   const cur = examTopic();
   $("#app").innerHTML = `<div class="wrap stack">
-    ${topbar("Mi charla · Speaking T2")}
+    ${topbar("Charla · Speaking Task 2")}
     <section class="hero"><h1>Delivering a prepared talk</h1>
       <p>En el examen hablas <b>2 minutos</b> sobre un tema que eliges y preparas tú, y después respondes a <b>una pregunta de seguimiento en 30 segundos</b>. Puedes llevar tus <b>topic notes</b> en papel (la guía oficial del candidato las permite), pero no puedes leer un guion memorizado.</p></section>
     <section class="card flat"><h3>Claves</h3><ul>${d.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>
-    <h2 class="section-title">Mis temas <span class="muted">el marcado con ★ es el que usa la Task 2 de los exámenes</span></h2>
+    <h2 class="section-title">Temas <span class="muted">el marcado con ★ es el que usa la Task 2 de los exámenes</span></h2>
     <div class="grid">${topics.map((t) => `<a class="card" href="#/talk/${encodeURIComponent(t.id)}" style="text-decoration:none">
       <h3>${cur && cur === t.title ? "★ " : ""}${esc(t.title)}</h3>
       <div class="meta">${t.custom ? "Tema propio" : "Notas, guion modelo y preguntas de seguimiento"}</div><span class="btn small primary">Preparar y ensayar</span></a>`).join("")}</div>
@@ -61,7 +61,7 @@ export async function talkTopic(id) {
   if (!t) { location.hash = "#/talk"; return; }
   const using = examTopic() === t.title;
   $("#app").innerHTML = `<div class="wrap stack">
-    ${topbar("Mi charla", "#/talk")}
+    ${topbar("Charla", "#/talk")}
     <h1 style="margin:0">${esc(t.title)}</h1>
     <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
       <a class="btn primary" href="#/talk/${encodeURIComponent(t.id)}/rehearse">🎙 Ensayar: 2 min + follow-up</a>
@@ -141,8 +141,13 @@ export async function talkRehearse(id) {
     if (location.hash !== here) return;
     const recs = [{ label: `Talk: ${t.title}`, ...talk }, { label: `Follow-up: ${fq}`, ...fol }];
     const h = await health();
-    if (!h.local || !h.whisper) {
-      $("#app").innerHTML = `<div class="wrap stack">${topbar("Ensayo grabado", back)}${noServerHTML()}
+    if (!h.local) {
+      const context = { task: "Delivering a prepared talk", topic: t.title, followup: fq };
+      const response = recs.map((x) => `[${x.label}] (${x.seconds || 0} s grabados)`).join("\n");
+      return gradeAndShow({ task: "speaking-t2", context, response, examId: "talk", recordings: recs, backHref: back });
+    }
+    if (!h.whisper) {
+      $("#app").innerHTML = `<div class="wrap stack">${topbar("Ensayo grabado", back)}<div class="notice">La transcripción (Whisper) no está disponible en el servidor local. Puedes escuchar tus grabaciones aquí.</div>
         ${recs.filter((x) => x.url).map((x) => `<div class="card flat"><b>${esc(x.label)}</b> · ${x.seconds}s<audio controls src="${x.url}" style="width:100%;margin-top:6px"></audio></div>`).join("")}
         <a class="btn" href="${back}">Volver</a></div>`;
       return;

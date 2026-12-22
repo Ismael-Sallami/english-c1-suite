@@ -108,7 +108,7 @@ window.WRITINGS.push(
       { role: 'Bullet 2 · menú', sents: [
         ['As for the menu, it would be great if you could offer more healthy and vegetarian options, as well as gluten-free dishes for students with allergies.', 'En cuanto al menú, sería estupendo que pudieran ofrecer más opciones sanas y vegetarianas, además de platos sin gluten para los alumnos con alergias.'],
       ] },
-      { role: 'Despedida', sents: [['Kind regards,', 'Un saludo cordial,'], ['Ismael', 'Ismael']] },
+      { role: 'Despedida', sents: [['Kind regards,', 'Un saludo cordial,'], ['Alex', 'Alex']] },
     ],
     marks: [
       ['Dear Mrs Sanders,', 'c1', 'Saludo formal-neutro a una profesora.'],
@@ -146,7 +146,7 @@ window.WRITINGS.push(
         ['Would it be possible to submit it next Wednesday instead?', '¿Sería posible entregarlo el próximo miércoles?'],
         ['I would be happy to send you a detailed outline by Friday so that you can see how it is progressing.', 'Con gusto le enviaría un esquema detallado antes del viernes para que pueda ver cómo avanza.'],
       ] },
-      { role: 'Cierre', sents: [['I look forward to hearing from you.', 'Quedo a la espera de su respuesta.'], ['Kind regards,', 'Un saludo cordial,'], ['Ismael', 'Ismael']] },
+      { role: 'Cierre', sents: [['I look forward to hearing from you.', 'Quedo a la espera de su respuesta.'], ['Kind regards,', 'Un saludo cordial,'], ['Alex', 'Alex']] },
     ],
     marks: [
       ['Thank you for the reminder.', 'c1', 'Conecta con el email recibido.'],

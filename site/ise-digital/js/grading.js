@@ -1,7 +1,7 @@
 // Corrección de Writing y Speaking con Antigravity (agy · Gemini Hydrogen) a través del servidor local.
 // Pantalla "Your response is being marked…" + página de corrección.
 
-import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult } from "./util.js?v=202612090930";
+import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult, CAL_VERSION } from "./util.js?v=202612230043";
 
 const TASK_LABEL = {
   "writing-t1": "Writing · Task 1 · Written online communication",
@@ -238,6 +238,7 @@ export function wordDiffHTML(a, b) {
 
 /** HTML de una corrección individual. extra = {response, recordings[], copyWarnings[]} */
 export function feedbackHTML(task, r, extra = {}) {
+  if (r.selfAssessed) return selfResultHTML(task, r, extra);
   const pass = (r.estimatedScore || 0) >= 105;
   const arr = (x) => (Array.isArray(x) ? x : []); // un corrector puede devolver basura: nunca romper la página
   r = { ...r, criteria: arr(r.criteria).filter((c) => c && typeof c === "object"), errors: arr(r.errors), strengths: arr(r.strengths), improvements: arr(r.improvements), usefulExpressions: arr(r.usefulExpressions) };
@@ -288,8 +289,73 @@ export function feedbackHTML(task, r, extra = {}) {
 }
 
 export function noServerHTML() {
-  return `<div class="notice"><b>La corrección automática solo funciona en local.</b> Arranca el simulador con <code>./start.sh</code>
-    dentro del repo <code>english-c1-suite</code> y abre <code>http://127.0.0.1:8765/ise-digital/</code>. Tu respuesta queda guardada abajo para que la copies.</div>`;
+  return `<div class="notice info"><b>Writing y Speaking se autoevalúan en la versión web.</b> Al terminar verás tus respuestas y grabaciones junto a los criterios para puntuarte. La corrección con IA es opcional y necesita <a href="https://github.com/Ismael-Sallami/english-c1-suite#simulador-ise-digital-en-local-corrección-con-ia" target="_blank" rel="noopener">instalar el simulador en tu ordenador</a>.</div>`;
+}
+
+// ---------------------------------------------------------------- autoevaluación (versión web, sin corrector)
+
+// Descriptores propios, resumidos para autoevaluarse: no reproducen la rating scale de Trinity.
+const SELF_LEVELS = [
+  { id: "B1", band: 2, score: 65 }, { id: "B2", band: 3, score: 92 },
+  { id: "C1", band: 4, score: 117 }, { id: "C2", band: 5, score: 140 },
+];
+const SELF_CRITERIA = {
+  task: ["Cumplimiento de la tarea", ["Falta algún punto o me salgo del tema", "Cubro todos los puntos, con poco desarrollo", "Cubro y desarrollo todo con razones y ejemplos", "Desarrollo completo, preciso y con matices"]],
+  sources: ["Uso de las fuentes", ["Copio frases o uso una sola fuente", "Uso las fuentes, casi sin relacionarlas", "Parafraseo y combino todas las fuentes", "Sintetizo las fuentes y las valoro con criterio propio"]],
+  mediation: ["Resumen de lo escuchado", ["Recojo ideas sueltas", "Recojo las ideas principales", "Recojo las ideas y distingo quién dice qué", "Sintetizo las posturas con precisión y matices"]],
+  language: ["Lengua: gramática y vocabulario", ["Frases simples y errores frecuentes", "Variedad suficiente, con errores que no impiden entender", "Estructuras complejas y vocabulario preciso, pocos errores", "Dominio amplio y natural, errores muy raros"]],
+  style: ["Organización y registro", ["Ideas en lista, registro irregular", "Orden claro con conectores básicos", "Texto cohesionado y registro adecuado de principio a fin", "Texto fluido y elegante, registro impecable"]],
+  delivery: ["Fluidez y pronunciación", ["Muchas pausas, a veces cuesta entenderme", "Se me entiende, con pausas para buscar palabras", "Hablo con fluidez y pronunciación clara", "Fluidez natural y entonación eficaz"]],
+};
+const SELF_BY_TASK = {
+  "writing-t1": ["task", "language", "style"], "writing-t2": ["task", "sources", "language", "style"],
+  "speaking-t1": ["task", "language", "delivery"], "speaking-t2": ["task", "language", "delivery"],
+  "speaking-t3": ["task", "language", "delivery"], "speaking-t4": ["mediation", "language", "delivery"],
+};
+
+export function recordingsHTML(recordings) {
+  return (recordings || []).filter((x) => x.url).map((x) => `<div class="small"><b>${esc(x.label)}</b><audio controls src="${x.url}" style="width:100%;margin-top:6px"></audio></div>`).join("");
+}
+
+/** Formulario de autoevaluación de una tarea. Se activa con wireSelfAssess. */
+export function selfAssessHTML(task) {
+  const crit = (SELF_BY_TASK[task] || []).map((key) => {
+    const [name, desc] = SELF_CRITERIA[key];
+    return `<fieldset class="self-crit"><legend>${name}</legend>${SELF_LEVELS.map((l, i) => `<label><input type="radio" name="${key}" value="${i}" required><span><b>${l.id}</b> ${desc[i]}</span></label>`).join("")}</fieldset>`;
+  }).join("");
+  return `<form class="self-assess stack" data-self="${esc(task)}"><h3>Autoevaluación</h3>
+    <p class="small muted">Elige en cada criterio la frase que mejor describe tu respuesta. La nota resultante es orientativa.</p>
+    ${crit}<div><button class="btn primary" type="submit">Guardar mi nota</button></div></form>`;
+}
+
+/** Activa los formularios de la página. onSaved(item, result) se llama tras guardar en el historial. */
+export function wireSelfAssess(items, examId, onSaved) {
+  for (const form of document.querySelectorAll("form[data-self]")) {
+    const item = items.find((x) => x.task === form.dataset.self);
+    if (!item) continue;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      form.querySelector("button[type=submit]").disabled = true;
+      const data = new FormData(form);
+      const picked = SELF_BY_TASK[item.task].map((key) => ({ key, i: Number(data.get(key)) }));
+      const score = Math.round(picked.reduce((n, p) => n + SELF_LEVELS[p.i].score, 0) / picked.length);
+      const result = {
+        selfAssessed: true, calVersion: CAL_VERSION, estimatedScore: score, overallCefr: cefrFromScore(score),
+        criteria: picked.map((p) => ({ name: SELF_CRITERIA[p.key][0], band: SELF_LEVELS[p.i].band, maxBand: 5, justification: `${SELF_LEVELS[p.i].id}. ${SELF_CRITERIA[p.key][1][p.i]}.` })),
+      };
+      await saveAttempt({ kind: "graded", task: item.task, examId, score, cefr: result.overallCefr, response: item.response, result, context: item.context });
+      onSaved(item, result);
+    });
+  }
+}
+
+function selfResultHTML(task, r, extra) {
+  const recs = recordingsHTML(extra.recordings);
+  return `<section class="card flat"><div class="score-hero">${gauge(r.estimatedScore)}<div><div class="small muted">${esc(taskLabel(task))} · autoevaluación</div>
+      <h2 style="margin:4px 0">Tu nivel <span class="cefr ${r.estimatedScore >= 105 ? "pass" : "fail"}">${esc(r.overallCefr)}</span></h2>
+      <p class="small muted">Nota calculada con lo que has marcado en cada criterio. C1 empieza en 105/150.</p></div></div></section>
+    <section class="card flat"><h3>Criterios</h3>${r.criteria.map((c) => `<div class="crit"><div><b>${esc(c.name)}</b>${pips(c.band, c.maxBand)}</div><div>${esc(c.justification)}</div></div>`).join("")}</section>
+    <section class="card flat"><h3>Tu respuesta</h3>${recs ? `<div class="stack">${recs}</div>` : `<div class="prose">${esc(extra.response || "")}</div>`}</section>`;
 }
 
 /** Corrige una tarea suelta (modo práctica): pantalla de carga + informe + guardado en historial. */
@@ -298,9 +364,20 @@ export async function gradeAndShow({ task, context, response, examId, recordings
   let jobId;
   try { jobId = await startGrade(task, context, response, audio); }
   catch (e) {
-    $("#app").innerHTML = `<div class="wrap stack"><h1>${esc(taskLabel(task))}</h1>${e.message === "NO_LOCAL" ? noServerHTML() : `<div class="notice">${esc(e.message)}</div>`}
-      <section class="card flat"><h3>Tu respuesta</h3><div class="prose">${esc(response)}</div></section>
-      <a class="btn" href="${backHref}">Volver</a></div>`;
+    const web = e.message === "NO_LOCAL";
+    const recs = recordingsHTML(recordings);
+    const page = async (body) => {
+      const model = await modelAnswerHTML(examId, task);
+      if (location.hash !== here) return;
+      $("#app").innerHTML = `<div class="wrap stack"><div class="topbar"><a class="brand" href="#/"><span class="brand-mark">ISE</span>${esc(taskLabel(task))}</a><div class="top-actions"><a class="btn small" href="${backHref}">Volver</a></div></div>
+        ${body}${model}<a class="btn" href="${backHref}">Volver</a></div>`;
+      window.scrollTo(0, 0);
+    };
+    await page(`${web ? "" : `<div class="notice">${esc(e.message)}</div>`}
+      ${copyWarnings.length ? `<div class="copy-warn">⚠ Fragmentos casi literales de las fuentes: ${copyWarnings.map((w) => `“${esc(w)}”`).join(" · ")}</div>` : ""}
+      <section class="card flat"><h3>Tu respuesta</h3>${recs ? `<div class="stack">${recs}</div>` : `<div class="prose">${esc(response)}</div>`}</section>
+      ${web ? `<section class="card flat">${selfAssessHTML(task)}</section>` : ""}`);
+    if (web) wireSelfAssess([{ task, response, context }], examId, (_, r) => page(feedbackHTML(task, r, { response, recordings })));
     return;
   }
   const [res] = await markingScreen([{ task, jobId }]);

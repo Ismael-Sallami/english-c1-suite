@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>English C1 Suite · Aptis ESOL &amp; Trinity ISE Digital</title>
-  <meta name="description" content="Suite web gratuita para preparar el nivel C1 de inglés (Aptis ESOL General y Trinity ISE Digital): simulador completo, biblioteca anotada de writings, chuleta imprimible y guías.">
+  <title>English C1 Suite · Simulador de examen C1 (Trinity ISE Digital y Aptis)</title>
+  <meta name="description" content="Simulador gratuito de inglés C1: ocho exámenes completos de formato Trinity ISE Digital, simulador Aptis ESOL General, gramática, modelos de writing y chuletas. Sin registro.">
+  <meta property="og:title" content="English C1 Suite · Simulador de examen C1">
+  <meta property="og:description" content="Exámenes completos y práctica por partes para Trinity ISE Digital y Aptis ESOL General. Gratis y sin registro.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ismael-sallami.github.io/english-c1-suite/">
+  <link rel="canonical" href="https://ismael-sallami.github.io/english-c1-suite/">
+  <link rel="icon" href="data:,">
   <meta name="author" content="Ismael Sallami Moreno">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,17 +109,9 @@
       margin: 0 auto;
       padding: clamp(32px, 6vw, 64px) clamp(16px, 4vw, 32px) 80px;
     }
-    .kicker {
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
     h1 {
       font-family: "Bricolage Grotesque", sans-serif;
-      font-size: clamp(2.5rem, 6.5vw, 4.4rem);
+      font-size: clamp(2.4rem, 6vw, 4rem);
       font-weight: 800;
       line-height: 0.96;
       letter-spacing: -0.03em;
@@ -127,28 +125,6 @@
       max-width: 64ch;
       font-size: 1.05rem;
       color: var(--muted);
-    }
-    .stats {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 14px;
-    }
-    .stat {
-      background: var(--surface);
-      border: 2px solid var(--ink);
-      padding: 14px 16px;
-    }
-    .stat strong {
-      display: block;
-      font-family: "Bricolage Grotesque", sans-serif;
-      font-size: 1.65rem;
-      line-height: 1.05;
-    }
-    .stat span {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 600;
     }
     .section-head {
       margin-top: 52px;
@@ -171,9 +147,10 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
       gap: 20px;
     }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
     .card {
       background: var(--surface);
       border: 2px solid var(--ink);
@@ -188,18 +165,6 @@
     .card:hover {
       transform: translate(-3px, -3px);
       box-shadow: 9px 9px 0 var(--shadow-col);
-    }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .num {
-      font-family: "Bricolage Grotesque", sans-serif;
-      font-weight: 800;
-      font-size: 1.25rem;
-      color: var(--accent);
     }
     .tag {
       font-size: 0.72rem;
@@ -251,6 +216,12 @@
       background: var(--surface-2);
       color: var(--ink);
     }
+    .legal {
+      margin-top: 44px;
+      max-width: 80ch;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
     footer {
       max-width: 1080px;
       margin: 0 auto;
@@ -273,159 +244,105 @@
     </div>
     <div class="topbar-right">
       <a class="btn" href="https://github.com/Ismael-Sallami/english-c1-suite" target="_blank" rel="noopener">Código en GitHub</a>
-      <button class="btn" type="button" id="themeToggle">Tema</button>
+      <button class="btn" type="button" id="themeToggle" aria-label="Cambiar entre tema claro y oscuro">Tema</button>
     </div>
   </header>
 
   <main class="page">
-    <p class="kicker">Aptis ESOL General &amp; Trinity ISE Digital · Nivel C1</p>
-    <h1>English <span class="stroke">C1 Suite</span></h1>
+    <h1>Simulador de examen <span class="stroke">C1</span></h1>
     <p class="lead">
-      Herramientas interactivas en el navegador para preparar las certificaciones <strong>Aptis ESOL General (banda C)</strong> y <strong>Trinity ISE Digital (ISE III / C1)</strong>: simulador completo cronometrado, biblioteca anotada de writings oficiales, chuleta imprimible y guías tácticas. Todo funciona en local, sin cuentas ni servidores.
+      Exámenes completos y práctica por partes para <strong>Trinity ISE Digital</strong> y <strong>Aptis ESOL General</strong>, con reloj, corrección inmediata y material de repaso. Gratis, sin registro y desde el navegador.
     </p>
 
-    <section class="stats" aria-label="Resumen de contenidos">
-      <div class="stat">
-        <strong>5 módulos</strong>
-        <span>Simulador Aptis completo</span>
-      </div>
-      <div class="stat">
-        <strong>Foro · Email · Essay</strong>
-        <span>Biblioteca Trinity anotada</span>
-      </div>
-      <div class="stat">
-        <strong>A4 / PDF</strong>
-        <span>Chuleta Writing C1 imprimible</span>
-      </div>
-      <div class="stat">
-        <strong>100 % Web</strong>
-        <span>Sin registro ni backend</span>
-      </div>
-    </section>
-
     <div class="section-head">
-      <h2>Aplicaciones interactivas</h2>
-      <span>Aptis British Council &amp; Trinity College London</span>
+      <h2>Simuladores</h2>
+      <span>Elige el examen que vas a hacer</span>
     </div>
-
     <section class="grid">
       <article class="card">
         <div>
-          <div class="card-top">
-            <span class="num">01</span>
-            <span class="tag">Aptis ESOL C1</span>
-          </div>
-          <h3>Simulador Aptis ESOL General</h3>
-          <p>Entorno completo de examen y práctica libre para asegurar la banda C en las cinco partes de la prueba.</p>
-          <ul class="bullets">
-            <li>Core Grammar &amp; Vocab (50 ítems + Flashcards 3D / Speed Quiz)</li>
-            <li>Reading (4 tareas) y Listening con Web Speech API (máx. 2 escuchas)</li>
-            <li>Writing con analizador C1, Speaking con fotos y Cheat Sheet</li>
-          </ul>
-        </div>
-        <div class="card-actions">
-          <a class="cta" href="./aptis/">Abrir simulador →</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <span class="num">★</span>
-            <span class="tag">Trinity ISE Digital</span>
-          </div>
+          <span class="tag">Trinity ISE Digital</span>
           <h3>Simulador ISE Digital C1</h3>
-          <p>Ocho exámenes completos de la ruta C1–C2 (5 de formato oficial y 3 de nivel exigente) con la interfaz y los tiempos del examen real, práctica por partes y repaso de gramática C1.</p>
+          <p>Ocho exámenes completos de la ruta C1–C2, en el mismo orden de pruebas y con un solo reloj de 105 minutos.</p>
           <ul class="bullets">
-            <li>Levelling, Speaking, Listening, Reading y Writing (105 min)</li>
-            <li>Corrección de Writing y Speaking con IA y rating scales oficiales (en local)</li>
-            <li>18 temas de gramática C1 e historial de evolución</li>
+            <li>Levelling, Speaking, Listening, Reading y Writing</li>
+            <li>Examen completo, un módulo o una sola tarea</li>
+            <li>Explicación de cada respuesta, historial y mapa de progreso</li>
           </ul>
         </div>
         <div class="card-actions">
-          <a class="cta" href="./ise-digital/">Abrir simulador →</a>
+          <a class="cta" href="./ise-digital/">Abrir simulador</a>
+          <a class="cta secondary" href="./ise-digital/#/mock/exam-1">Ir al examen 1</a>
         </div>
       </article>
-
       <article class="card">
         <div>
-          <div class="card-top">
-            <span class="num">02</span>
-            <span class="tag">Trinity ISE Digital</span>
-          </div>
-          <h3>Biblioteca de Writings C1</h3>
-          <p>Colección de respuestas oficiales puntuadas por Trinity y modelos C1 anotados para Task 1 y Task 2.</p>
+          <span class="tag">Aptis ESOL General</span>
+          <h3>Simulador Aptis C1</h3>
+          <p>Las cinco partes de la prueba en práctica libre o en modo examen con cronómetro.</p>
           <ul class="bullets">
-            <li>Filtros por tipo: Foro, Email, Chat de grupo, Essay y Report</li>
-            <li>Traducción frase a frase al pasar el ratón o bajo el texto</li>
-            <li>Banco de frases reutilizables y comparador de bandas</li>
+            <li>Grammar and Vocabulary con 50 preguntas</li>
+            <li>Reading con cuatro tareas y Listening con dos escuchas</li>
+            <li>Writing con análisis de estructuras y Speaking con fotos</li>
           </ul>
         </div>
         <div class="card-actions">
-          <a class="cta" href="./writing-library/">Abrir biblioteca →</a>
+          <a class="cta" href="./aptis/">Abrir simulador</a>
         </div>
       </article>
+    </section>
 
+    <div class="section-head">
+      <h2>Material de repaso</h2>
+      <span>Para preparar las partes que más te cuestan</span>
+    </div>
+    <section class="grid grid-2">
       <article class="card">
         <div>
-          <div class="card-top">
-            <span class="num">★</span>
-            <span class="tag">Kit Final · 4 págs</span>
-          </div>
-          <h3>Kit Final Trinity ISE Digital C1</h3>
-          <p>Resumen práctico en 4 caras A4 para repasar rápido: 16 expresiones Speaking universales, tu Task 2 de ChatGPT, esqueletos de Essay, Report y Task 1, y arsenal C1.</p>
-          <ul class="bullets">
-            <li>16 comodines y frases C1 válidas para cualquier tema</li>
-            <li>Topic Notes y respuestas de 30 s para tu charla de ChatGPT</li>
-            <li>Esqueletos rellenables y checklist de los últimos 2 minutos</li>
-          </ul>
+          <span class="tag">Trinity</span>
+          <h3>Biblioteca de writings</h3>
+          <p>Respuestas puntuadas y modelos C1 anotados de foro, email, chat, essay y report, con traducción frase a frase.</p>
         </div>
         <div class="card-actions">
-          <a class="cta" href="./kit-final/">Abrir Kit (Web) →</a>
+          <a class="cta" href="./writing-library/">Abrir biblioteca</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <span class="tag">Trinity</span>
+          <h3>Kit final</h3>
+          <p>Repaso de cuatro páginas: frases de Speaking, charla modelo, esqueletos de Writing y checklist.</p>
+        </div>
+        <div class="card-actions">
+          <a class="cta" href="./kit-final/">Ver kit</a>
           <a class="cta secondary" href="./kit-final/practica.html">Practicar</a>
           <a class="cta secondary" href="./kit-final/Kit_Final_Trinity_ISE_Digital_C1.pdf" download>PDF</a>
         </div>
       </article>
-
       <article class="card">
         <div>
-          <div class="card-top">
-            <span class="num">03</span>
-            <span class="tag">Trinity ISE Digital</span>
-          </div>
-          <h3>Chuleta Writing C1 (A4)</h3>
-          <p>Hoja de referencia condensada con la estructura exacta, tiempos y recursos lingüísticos para Task 1 y Task 2.</p>
-          <ul class="bullets">
-            <li>Esqueletos listos para Foro, Email, Chat, Essay y Report</li>
-            <li>Inversiones, cleft sentences, participios y citas sin plagio</li>
-            <li>Errores frecuentes de hispanohablantes y checklist final</li>
-          </ul>
+          <span class="tag">Trinity</span>
+          <h3>Chuleta de Writing en A4</h3>
+          <p>Estructura, tiempos y recursos de lengua para Task 1 y Task 2 en una hoja imprimible.</p>
         </div>
         <div class="card-actions">
-          <a class="cta" href="./writing-cheatsheet/">Ver chuleta →</a>
+          <a class="cta" href="./writing-cheatsheet/">Ver chuleta</a>
           <a class="cta secondary" href="./writing-cheatsheet/Writing_ISE_Digital_C1.pdf" download>PDF</a>
         </div>
       </article>
-
       <article class="card">
         <div>
-          <div class="card-top">
-            <span class="num">04</span>
-            <span class="tag">Guías y Speaking</span>
-          </div>
-          <h3>Guías Tácticas y Banco C1</h3>
-          <p>Documentación estructurada con el funcionamiento del examen, banco de reactivos reales y guion para el Topic Task.</p>
-          <ul class="bullets">
-            <li>Estructura oficial y papel calibrador del Core en Aptis</li>
-            <li>Banco de preguntas reales de Speaking, Writing y Grammar</li>
-            <li>Guion oral C1: "AI: Catalyst or Threat to Autonomy?"</li>
-          </ul>
+          <span class="tag">Aptis y Trinity</span>
+          <h3>Guías y banco de preguntas</h3>
+          <p>Cómo funciona Aptis, preguntas de práctica por parte y un guion modelo para la charla de Trinity.</p>
         </div>
         <div class="card-actions">
-          <a class="cta" href="./guides/">Leer guías →</a>
+          <a class="cta" href="./guides/">Leer guías</a>
         </div>
       </article>
     </section>
+
+    <p class="legal"><strong>Proyecto independiente y no oficial.</strong> No está afiliado a Trinity College London ni al British Council, ni cuenta con su aprobación. ISE y Aptis son marcas de sus titulares. Las notas son estimaciones para practicar y no equivalen a un resultado oficial.</p>
   </main>
 
   <footer>

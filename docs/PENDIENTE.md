@@ -3,6 +3,9 @@
 Origen: auditoría de 5 agentes Haiku contra el ejemplo oficial C1-C2 (4-dic-2026).
 Hecho el 4-dic: código común (todas las mejoras de flujo) y contenido de los exámenes 1, 2 y 3.
 
+Hecho el 23-dic: versión pública. Portada y simulador reorganizados, autoevaluación de Writing y Speaking en la web, fecha de examen
+elegida por cada usuario, avisos de proyecto no oficial y contenido sin datos personales (lo vigila `tests/check-site.mjs`).
+
 ## Contenido de los exámenes 4 a 8 (mismo brief que 1-3: `docs/briefs/contenido-examen.md`)
 
 Para cada `site/ise-digital/data/exams/exam-N.json` (N = 4..8):
