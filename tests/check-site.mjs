@@ -95,6 +95,17 @@ for (const mdRef of new Set(guidesHtml.match(mdRe) ?? [])) {
   }
 }
 
+// El sitio es público: el contenido no puede llevar datos ni notas personales del autor.
+// Se permiten la autoría (meta author, pie de página) y los enlaces al repositorio.
+const PERSONAL = [/Ismael(?! Sallami Moreno(?:"| ·| <))(?!-Sallami\/)/, /TU NOTA REAL/i, /"candidate",\s*"[^"]+ [^"]+"/, /EXAM_DATE/];
+for (const file of files.filter((f) => /\.(html|js|json|md)$/.test(f))) {
+  const raw = readFileSync(file, "utf8").replace(/© \d{4} Ismael Sallami Moreno/g, "").replace(/(?<=https:\/\/)ismael-sallami\.github\.io/gi, "");
+  for (const re of PERSONAL) {
+    const hit = raw.match(re);
+    if (hit) errors.push(`${file.slice(SITE.length + 1)}: texto personal (${hit[0]})`);
+  }
+}
+
 if (errors.length > 0) {
   console.error("Errores encontrados:\n" + errors.map((e) => `  - ${e}`).join("\n"));
   process.exit(1);

@@ -5,47 +5,63 @@
   "levelling": [
     {
       "type": "synonym",
-      "prompt": "ephemeral",
+      "prompt": "well-known",
       "options": [
-        "short-lived",
-        "valuable",
-        "ancient",
-        "hidden"
+        "famous",
+        "recent",
+        "local",
+        "expensive"
       ],
-      "answer": 0
+      "answer": 0,
+      "cefr": "B1"
+    },
+    {
+      "type": "complete",
+      "prompt": "This is the painting ___ we saw on the school trip.",
+      "options": [
+        "who",
+        "what",
+        "where",
+        "that"
+      ],
+      "answer": 3,
+      "cefr": "B1"
     },
     {
       "type": "synonym",
-      "prompt": "candid",
+      "prompt": "to attract",
       "options": [
-        "polite",
-        "frank",
-        "reluctant",
-        "hesitant"
+        "to push",
+        "to warn",
+        "to repeat",
+        "to draw"
       ],
-      "answer": 1
+      "answer": 3,
+      "cefr": "B2"
     },
     {
-      "type": "synonym",
-      "prompt": "mitigate",
+      "type": "complete",
+      "prompt": "I'm really looking forward to ___ the new exhibition.",
       "options": [
-        "worsen",
-        "postpone",
-        "alleviate",
-        "ignore"
+        "be seen",
+        "seeing",
+        "see",
+        "have seen"
       ],
-      "answer": 2
+      "answer": 1,
+      "cefr": "B2"
     },
     {
-      "type": "synonym",
-      "prompt": "ubiquitous",
+      "type": "complete",
+      "prompt": "The open-air concert was called ___ because of the storm.",
       "options": [
-        "controversial",
-        "rare",
-        "expensive",
-        "omnipresent"
+        "out",
+        "off",
+        "down",
+        "over"
       ],
-      "answer": 3
+      "answer": 1,
+      "cefr": "B2"
     },
     {
       "type": "synonym",
@@ -56,29 +72,8 @@
         "imitate",
         "discover"
       ],
-      "answer": 0
-    },
-    {
-      "type": "synonym",
-      "prompt": "obstinate",
-      "options": [
-        "generous",
-        "flexible",
-        "stubborn",
-        "anxious"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "synonym",
-      "prompt": "paramount",
-      "options": [
-        "optional",
-        "of supreme importance",
-        "surprising",
-        "gradual"
-      ],
-      "answer": 1
+      "answer": 0,
+      "cefr": "C1"
     },
     {
       "type": "synonym",
@@ -89,7 +84,8 @@
         "summarise",
         "spread"
       ],
-      "answer": 3
+      "answer": 3,
+      "cefr": "C1"
     },
     {
       "type": "complete",
@@ -100,29 +96,8 @@
         "were blocking",
         "have blocked"
       ],
-      "answer": 1
-    },
-    {
-      "type": "complete",
-      "prompt": "I'd rather you ___ the article before it was published.",
-      "options": [
-        "didn't share",
-        "don't share",
-        "hadn't shared",
-        "won't share"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "complete",
-      "prompt": "Not until the algorithm changed ___ how much of her income depended on it.",
-      "options": [
-        "she realised",
-        "did she realise",
-        "she had realised",
-        "realised she"
-      ],
-      "answer": 1
+      "answer": 1,
+      "cefr": "C1"
     },
     {
       "type": "complete",
@@ -133,18 +108,8 @@
         "that",
         "of which"
       ],
-      "answer": 1
-    },
-    {
-      "type": "complete",
-      "prompt": "Had the council ___ the warnings, the old quarter might still be liveable for its residents.",
-      "options": [
-        "heeded",
-        "heed",
-        "been heeding",
-        "to heed"
-      ],
-      "answer": 0
+      "answer": 1,
+      "cefr": "C1"
     },
     {
       "type": "complete",
@@ -155,26 +120,81 @@
         "out",
         "off"
       ],
-      "answer": 2
+      "answer": 2,
+      "cefr": "C1"
     },
     {
       "type": "complete",
-      "prompt": "It is high time the industry ___ artists a fairer share of the revenue.",
+      "prompt": "Not until the algorithm changed ___ how much of her income depended on it.",
       "options": [
-        "gives",
-        "will give",
-        "has given",
-        "gave"
+        "she realised",
+        "did she realise",
+        "she had realised",
+        "realised she"
       ],
-      "answer": 3
+      "answer": 1,
+      "cefr": "C2"
+    },
+    {
+      "type": "synonym",
+      "prompt": "iconoclastic",
+      "options": [
+        "poorly planned",
+        "widely admired",
+        "challenging tradition",
+        "deeply religious"
+      ],
+      "answer": 2,
+      "cefr": "C2"
+    },
+    {
+      "type": "synonym",
+      "prompt": "hackneyed",
+      "options": [
+        "offensive",
+        "overused",
+        "original",
+        "exaggerated"
+      ],
+      "answer": 1,
+      "cefr": "C2"
+    },
+    {
+      "type": "complete",
+      "prompt": "___ as it may seem, the smallest gallery draws the biggest crowds.",
+      "options": [
+        "Strangely",
+        "Strangeness",
+        "Strange",
+        "Stranger"
+      ],
+      "answer": 2,
+      "cefr": "C2"
+    },
+    {
+      "type": "complete",
+      "prompt": "The singer refused to be ___ into lowering her fee.",
+      "options": [
+        "browbeaten",
+        "outspoken",
+        "overtaken",
+        "mistaken"
+      ],
+      "answer": 0,
+      "cefr": "C2"
     }
   ],
   "speaking": {
     "t1": {
       "questions": [
-        "How do you usually keep up with the news, and how far do you trust what you read online?",
-        "Some people say that learning a language is easier when you are young. What is your own experience of learning languages?",
-        "What advice would you give to an adult who wants to start learning a new language?"
+        "How do you usually keep up with the news, and how far do you trust it?",
+        "What has been the hardest part of learning a foreign language for you?",
+        "What helped you to get past that difficulty?"
+      ],
+      "leads": [
+        "First, let me ask you about the news.",
+        "Thank you. Now, let's discuss a new topic.",
+        "I see."
       ]
     },
     "t2": {
@@ -185,11 +205,15 @@
       ]
     },
     "t3": {
-      "partner": "the director of a small local museum where you work part-time",
-      "situation": "You work part-time at a small museum in your town. The museum has just announced a new weekend exhibition, but only a handful of visitors have booked tickets. The director, who is keen to hear staff ideas, has asked to speak to you. You should discuss why bookings are low and suggest practical ways of attracting a younger audience without spending much money.",
-      "partnerLine": "Thanks for making time. As you know, the weekend exhibition has had very disappointing bookings so far, and I'm worried we'll have to cancel it. I'd really like to hear what you think is going wrong, and whether you have any ideas for reaching younger visitors.",
-      "newInfo": "That's helpful, thank you. There's one more thing, though. I've just heard that the town council can only offer us a very small grant this year, so we can't pay for any advertising. On the other hand, a local influencer with a large following has offered to visit the exhibition for free, as long as she can film there. I'm not sure whether that would suit the museum's image.",
-      "newTask": "React to the director's new information and give your opinion on whether the museum should accept the influencer's offer."
+      "partner": "the museum director",
+      "situation": "You work part-time at a small museum in your town. Very few people have booked tickets for the new weekend exhibition. The director wants to hear your ideas.",
+      "partnerLine": "Thanks for making time. Bookings are very disappointing so far. What do you think is going wrong?",
+      "newInfo": "That's helpful. There's one more thing, though. A local influencer has offered to visit for free if she can film here. I'm not sure that would suit the museum's image.",
+      "newTask": "React to the director's news and say whether the museum should accept the offer.",
+      "bullets": [
+        "explain why you think bookings are low",
+        "suggest a cheap way to attract younger visitors"
+      ]
     },
     "t4": {
       "title": "Do influencers deserve their influence?",
@@ -246,7 +270,12 @@
           "text": "Mark the date."
         }
       ],
-      "followup": "Do you think people are right to trust influencers' recommendations? Why, or why not?"
+      "followup": "Do you think people are right to trust influencers' recommendations? Why, or why not?",
+      "lead": "Your friend is thinking of becoming an influencer. You have found a conversation about whether influencers deserve their influence.",
+      "bullets": [
+        "What do the speakers say for and against social media influencers?",
+        "What advice would you give your friend before they start?"
+      ]
     }
   },
   "listening": [
@@ -970,14 +999,14 @@
         {
           "author": "Priya Nair",
           "role": "Volunteer organiser, Riverside Arts Centre",
-          "text": "Hi all, we've got the main hall booked for an Analogue Day on the first Saturday of next month, and I'd love to make it something people actually talk about. The idea is to show off hobbies that don't involve a screen: records, film cameras, calligraphy, that sort of thing. I'm still short of ideas and short of hands. Could you let me know what you'd like to do on the day? And, since most of our usual visitors are glued to their phones, I'd value your thoughts on how to get them through the door. Thanks, Priya"
+          "text": "Hi all, we're holding an Analogue Day next month to celebrate hobbies without screens, such as records, film cameras and letters. What would you like to contribute? And how can we attract people who are always on their phones? Thanks, Priya"
         }
       ]
     },
     "t2": {
       "genre": "essay",
       "title": "Should popular destinations limit the number of visitors?",
-      "instructions": "Read the three texts below. Write an essay of about 250 words (maximum 300) for your university's travel and society magazine, discussing whether popular destinations should limit the number of visitors they receive. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
+      "instructions": "Read the three texts in the Source material panel. Write a formal essay of about 250 words (maximum 300) for your university's travel and society magazine, discussing whether popular destinations should limit the number of visitors they receive. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
       "sources": [
         {
           "label": "A",

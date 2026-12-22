@@ -215,3 +215,17 @@ export function cefrFromScore(s) {
   if (s >= 30) return "A2";
   return "A1";
 }
+
+/** Fecha del examen que elige cada usuario en el mapa ("AAAA-MM-DD" en este navegador). null si no hay. */
+export function examDate() {
+  const v = store.get("examDate", "");
+  const d = v ? new Date(`${v}T00:00:00`) : null;
+  return d && !Number.isNaN(d.getTime()) ? d : null;
+}
+/** Días que faltan para el examen (0 = hoy, negativo = pasado) o null si no hay fecha. */
+export function daysToExam() {
+  const d = examDate();
+  if (!d) return null;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  return Math.round((d - today) / 86400000);
+}

@@ -1,95 +1,67 @@
 {
  "id": "exam-8",
- "title": "Exigente 3",
+ "title": "Mock Exam 8",
  "theme": "Culture, language and mind: linguistic relativity, museum replicas after restitution, the attention economy, memory and nostalgia, literary translation and AI, the value of boredom",
  "levelling": [
   {
    "type": "synonym",
-   "prompt": "perfunctory",
+   "prompt": "to remember",
    "options": [
-    "hostile",
-    "cursory",
-    "generous",
-    "prolonged"
+    "to recall",
+    "to repeat",
+    "to learn",
+    "to forget"
    ],
-   "answer": 1
-  },
-  {
-   "type": "synonym",
-   "prompt": "equivocal",
-   "options": [
-    "ambiguous",
-    "balanced",
-    "emphatic",
-    "identical"
-   ],
-   "answer": 0
-  },
-  {
-   "type": "synonym",
-   "prompt": "sanguine",
-   "options": [
-    "bloodthirsty",
-    "gloomy",
-    "furious",
-    "optimistic"
-   ],
-   "answer": 3
+   "answer": 0,
+   "cefr": "B1"
   },
   {
    "type": "complete",
-   "prompt": "Were the committee ___ reconsider its decision, the outcome might yet be different.",
+   "prompt": "She speaks four languages, ___ Spanish and Arabic.",
    "options": [
-    "will",
-    "to",
-    "have",
-    "be"
+    "includes",
+    "included",
+    "including",
+    "include"
    ],
-   "answer": 1
+   "answer": 2,
+   "cefr": "B1"
   },
   {
    "type": "synonym",
-   "prompt": "laconic",
+   "prompt": "accurate",
    "options": [
-    "lazy",
-    "evasive",
-    "terse",
-    "cheerful"
+    "quick",
+    "similar",
+    "recent",
+    "precise"
    ],
-   "answer": 2
+   "answer": 3,
+   "cefr": "B2"
   },
   {
    "type": "complete",
-   "prompt": "No sooner ___ the findings been published than critics began to question the methodology.",
+   "prompt": "I would rather ___ the original than the translation.",
    "options": [
-    "have",
-    "did",
-    "were",
-    "had"
+    "reading",
+    "read",
+    "be read",
+    "to read"
    ],
-   "answer": 3
-  },
-  {
-   "type": "synonym",
-   "prompt": "obdurate",
-   "options": [
-    "unyielding",
-    "obscure",
-    "outdated",
-    "obedient"
-   ],
-   "answer": 0
+   "answer": 1,
+   "cefr": "B2"
   },
   {
    "type": "complete",
-   "prompt": "Her argument, ___ persuasive at first glance, collapses under closer scrutiny.",
+   "prompt": "There is no point in ___ the text word for word.",
    "options": [
-    "despite",
-    "whereas",
-    "though",
-    "unless"
+    "translating",
+    "to translate",
+    "translate",
+    "translated"
    ],
-   "answer": 2
+   "answer": 0,
+   "cefr": "B2"
   },
   {
    "type": "synonym",
@@ -100,51 +72,32 @@
     "hidden",
     "lengthy"
    ],
-   "answer": 1
-  },
-  {
-   "type": "complete",
-   "prompt": "Such ___ the demand for tickets that the exhibition's run had to be extended.",
-   "options": [
-    "was",
-    "had",
-    "did",
-    "being"
-   ],
-   "answer": 0
+   "answer": 1,
+   "cefr": "C1"
   },
   {
    "type": "synonym",
-   "prompt": "egregious",
+   "prompt": "to evoke",
    "options": [
-    "sociable",
-    "minor",
-    "deliberate",
-    "flagrant"
+    "to set aside",
+    "to bring to mind",
+    "to wipe out",
+    "to make up"
    ],
-   "answer": 3
+   "answer": 1,
+   "cefr": "C1"
   },
   {
    "type": "complete",
-   "prompt": "The minister was accused of ___ the figures to fit her preferred narrative.",
+   "prompt": "Her argument, ___ persuasive at first glance, collapses under closer scrutiny.",
    "options": [
-    "kneading",
-    "pressing",
-    "massaging",
-    "rubbing"
+    "despite",
+    "whereas",
+    "though",
+    "unless"
    ],
-   "answer": 2
-  },
-  {
-   "type": "synonym",
-   "prompt": "inveterate",
-   "options": [
-    "habitual",
-    "reluctant",
-    "invented",
-    "occasional"
-   ],
-   "answer": 0
+   "answer": 2,
+   "cefr": "C1"
   },
   {
    "type": "complete",
@@ -155,26 +108,93 @@
     "sight",
     "turn"
    ],
-   "answer": 1
+   "answer": 1,
+   "cefr": "C1"
   },
   {
    "type": "complete",
-   "prompt": "It is high time the university ___ a clear policy on the use of AI in assessment.",
+   "prompt": "The novel loses much of its humour when ___ into English.",
    "options": [
-    "adopts",
-    "will adopt",
-    "adopt",
-    "adopted"
+    "it translates",
+    "translating",
+    "translated",
+    "to translate"
    ],
-   "answer": 3
+   "answer": 2,
+   "cefr": "C1"
+  },
+  {
+   "type": "synonym",
+   "prompt": "sanguine",
+   "options": [
+    "bloodthirsty",
+    "gloomy",
+    "furious",
+    "optimistic"
+   ],
+   "answer": 3,
+   "cefr": "C2"
+  },
+  {
+   "type": "synonym",
+   "prompt": "inveterate",
+   "options": [
+    "habitual",
+    "reluctant",
+    "invented",
+    "occasional"
+   ],
+   "answer": 0,
+   "cefr": "C2"
+  },
+  {
+   "type": "complete",
+   "prompt": "The minister was accused of ___ the figures to fit her preferred narrative.",
+   "options": [
+    "kneading",
+    "pressing",
+    "massaging",
+    "rubbing"
+   ],
+   "answer": 2,
+   "cefr": "C2"
+  },
+  {
+   "type": "complete",
+   "prompt": "Such ___ the demand for tickets that the exhibition's run had to be extended.",
+   "options": [
+    "was",
+    "had",
+    "did",
+    "being"
+   ],
+   "answer": 0,
+   "cefr": "C2"
+  },
+  {
+   "type": "synonym",
+   "prompt": "abstruse",
+   "options": [
+    "badly written",
+    "out of date",
+    "hard to understand",
+    "easy to forget"
+   ],
+   "answer": 2,
+   "cefr": "C2"
   }
  ],
  "speaking": {
   "t1": {
    "questions": [
-    "Is there an object you have kept for many years mainly because of the memories attached to it? Why does it matter to you?",
-    "Do you often read books, watch films or use websites in translation or with subtitles? How much do you think is lost along the way?",
-    "Would you trust an automatic translation for something really important, such as a contract or a medical letter? Why, or why not?"
+    "Is there an object you have kept for years because of the memories attached to it?",
+    "How often do you read books or watch films in translation or with subtitles?",
+    "What do you think is lost when something is translated?"
+   ],
+   "leads": [
+    "First, let me ask you about things you keep.",
+    "Thank you. Now, let's discuss a new topic.",
+    "I see."
    ]
   },
   "t2": {
@@ -186,10 +206,14 @@
   },
   "t3": {
    "partner": "the head of collections at the university museum",
-   "situation": "You are a student volunteer at your university museum, helping to prepare an exhibition on the history of writing. The centrepiece is an ancient clay tablet on loan from a museum abroad. The head of collections has asked you to propose ways of making the exhibition attractive to students who rarely visit museums. You are now meeting to discuss your ideas.",
-   "partnerLine": "Thanks for coming in. As you know, we open in three weeks and, frankly, most students walk straight past this building. What ideas have you got for getting them through the door, and for keeping them interested once they're inside?",
-   "newInfo": "Those are interesting ideas. I'm afraid there's been a development, though. The lending museum has received a formal request to return the tablet to its country of origin, and they want it back before our opening. We could borrow a high-quality replica instead, but some colleagues think an exhibition without the original isn't worth holding. I need a recommendation by tomorrow.",
-   "newTask": "React to this new information and recommend how the museum should proceed."
+   "situation": "You are a volunteer at your university museum. It is preparing an exhibition on the history of writing, built around an ancient clay tablet on loan. You are meeting the head of collections.",
+   "partnerLine": "Thanks for coming in. We open in three weeks, and most students walk straight past this building. What would you do?",
+   "newInfo": "Those are interesting ideas. But the lending museum now wants the tablet back before we open. We could borrow a good replica, although some colleagues think that isn't worth showing.",
+   "newTask": "React to this new information and recommend how the museum should proceed.",
+   "bullets": [
+    "suggest a way to bring in students who rarely visit museums",
+    "explain how you would keep them interested once inside"
+   ]
   },
   "t4": {
    "title": "Why we photograph everything",
@@ -246,7 +270,12 @@
      "text": "Five. I could try that. Though I suspect I'll cheat by taking videos. Mind you, it might be nice to actually watch the band for once."
     }
    ],
-   "followup": "Do you think technology helps us remember our lives better, or does it make us pay less attention to them?"
+   "followup": "Do you think technology helps us remember our lives better, or does it make us pay less attention to them?",
+   "lead": "Your friend takes hundreds of photos on every trip but says they hardly remember anything. You have found a conversation about this habit.",
+   "bullets": [
+    "Why does Owen take so many photos, and what problems do the speakers identify?",
+    "What advice would you give your friend for their next trip?"
+   ]
   }
  },
  "listening": [
@@ -730,7 +759,7 @@
     {
      "q": "What does the term 'exogenous cues' refer to?",
      "options": [
-      "rewards chosen by users",
+      "rewards that users choose themselves",
       "signals that seize our attention",
       "advertisers' hidden payments",
       "habits formed in childhood"
@@ -970,24 +999,24 @@
     {
      "author": "Maya",
      "role": "Classmate",
-     "text": "OK, we need to submit our topic by Friday. My vote: does the language you speak change how you see colour? Loads of studies, and we could do a quick experiment with the class."
+     "text": "We need a topic by Friday. My vote: does your language change how you see colour?"
     },
     {
      "author": "Joel",
      "role": "Classmate",
-     "text": "Colour's been done to death, though. What about museums replacing returned objects with 3D replicas? Real debate, and the city museum has just done it."
+     "text": "Colour's been done to death. What about museums replacing returned objects with 3D replicas? The city museum has just done it."
     },
     {
      "author": "Maya",
      "role": "Classmate",
-     "text": "Fair, but who'd do what? Last time two of us did everything. Thoughts?"
+     "text": "Fair, but who'd do what? Last time two of us did everything."
     }
    ]
   },
   "t2": {
    "genre": "report",
    "title": "Protecting students' attention",
-   "instructions": "The Student Union is concerned that constant digital distraction is affecting students' ability to study, and has asked for a report. Read the three texts below. Write a report of about 250 words (maximum 300 words) for the Student Union committee describing the problem and recommending what the university and students could do about it. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
+   "instructions": "The Student Union is concerned that constant digital distraction is affecting students' ability to study, and has asked for a report. Read the three texts in the Source material panel. Write a formal report of about 250 words (maximum 300 words) for the Student Union committee describing the problem and recommending what the university and students could do about it. You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
    "sources": [
     {
      "label": "A",

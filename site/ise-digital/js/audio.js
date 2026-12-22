@@ -1,7 +1,7 @@
 // Audio del simulador: reproducción (MP3 pregenerados con Kokoro o, si faltan, voz del navegador)
 // y grabación de micrófono para Speaking.
 
-import { getJSON, store } from "./util.js?v=202612071700";
+import { getJSON, store } from "./util.js?v=202612230053";
 
 // Volumen global (1 = 100 %, hasta 2,5 = 250 % con amplificación Web Audio).
 // Por defecto 1: con 1.6 la señal saturaba (clipping) y sonaba rara o "cortada".
@@ -224,9 +224,12 @@ export function say(key, text, voice = "female", onProgress) {
 // ---------------------------------------------------------------- grabación
 
 export async function micReady() {
-  if (stream) return true;
+  // Si el micro se quedó colgado (cambio de dispositivo, Bluetooth, otra app), se vuelve a pedir.
+  const tr = stream?.getAudioTracks()[0];
+  if (stream && tr && tr.readyState === "live" && !tr.muted && tr.enabled) return true;
+  if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: true } });
     return true;
   } catch { return false; }
 }
@@ -250,6 +253,16 @@ export function record(seconds, onTick = () => {}) {
       clearInterval(timer);
       const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
       currentRec = null;
+      // Opus de voz ocupa ~12-16 KB/s; muy por debajo = el micro dejó de mandar audio a mitad (grabación cortada).
+      const secs = (activeNow() - t0) / 1000;
+      if (secs > 8 && blob.size / secs < 6000) {
+        console.warn("[rec] grabación sospechosa", blob.size, secs);
+        const w = document.createElement("div");
+        w.textContent = "⚠ Esta grabación ha salido cortada (el micrófono dejó de enviar audio). Revisa el micro y repite la respuesta.";
+        w.style.cssText = "position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#b91c1c;color:#fff;padding:10px 16px;border-radius:10px;z-index:99999;font-weight:600;max-width:90%";
+        document.body.appendChild(w); setTimeout(() => w.remove(), 9000);
+        stream?.getTracks().forEach((t) => t.stop()); stream = null; // la próxima grabación pide el micro de nuevo
+      }
       resolve({ blob, url: URL.createObjectURL(blob), seconds: Math.round((activeNow() - t0) / 1000) });
     };
     rec.start();

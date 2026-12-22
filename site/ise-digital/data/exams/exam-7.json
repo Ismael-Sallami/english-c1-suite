@@ -1,51 +1,67 @@
 {
  "id": "exam-7",
- "title": "Exigente 2",
+ "title": "Mock Exam 7",
  "theme": "Economics, society and politics (demanding level): housing markets and inheritance, universal basic income pilots, behavioural economics and nudges, inequality and positional goods, trust in institutions and official statistics, compulsory voting, cashless societies",
  "levelling": [
   {
    "type": "synonym",
-   "prompt": "obfuscate",
+   "prompt": "salary",
    "options": [
-    "clarify",
-    "obscure",
-    "exaggerate",
-    "postpone"
+    "bill",
+    "price",
+    "wage",
+    "tax"
    ],
-   "answer": 1
-  },
-  {
-   "type": "synonym",
-   "prompt": "parsimonious",
-   "options": [
-    "miserly",
-    "cautious",
-    "generous",
-    "pompous"
-   ],
-   "answer": 0
-  },
-  {
-   "type": "synonym",
-   "prompt": "egregious",
-   "options": [
-    "sociable",
-    "minor",
-    "flagrant",
-    "deliberate"
-   ],
-   "answer": 2
+   "answer": 2,
+   "cefr": "B1"
   },
   {
    "type": "complete",
-   "prompt": "It is essential that every applicant ___ proof of income before the deadline.",
+   "prompt": "Flats here are ___ expensive than they were ten years ago.",
    "options": [
-    "submits",
-    "will submit",
-    "submitted",
-    "submit"
+    "most",
+    "much",
+    "as",
+    "more"
    ],
-   "answer": 3
+   "answer": 3,
+   "cefr": "B1"
+  },
+  {
+   "type": "synonym",
+   "prompt": "shortage",
+   "options": [
+    "increase",
+    "lack",
+    "delivery",
+    "price"
+   ],
+   "answer": 1,
+   "cefr": "B2"
+  },
+  {
+   "type": "complete",
+   "prompt": "The government ___ to lower taxes before the election.",
+   "options": [
+    "considered",
+    "admitted",
+    "promised",
+    "suggested"
+   ],
+   "answer": 2,
+   "cefr": "B2"
+  },
+  {
+   "type": "complete",
+   "prompt": "Food prices have gone up, ___ means that fewer people can save.",
+   "options": [
+    "what",
+    "which",
+    "that",
+    "who"
+   ],
+   "answer": 1,
+   "cefr": "B2"
   },
   {
    "type": "synonym",
@@ -56,29 +72,8 @@
     "lasting",
     "hidden"
    ],
-   "answer": 1
-  },
-  {
-   "type": "complete",
-   "prompt": "Not until the revised figures were published ___ how deep the recession had been.",
-   "options": [
-    "did anyone realise",
-    "anyone realised",
-    "had anyone realise",
-    "anyone did realise"
-   ],
-   "answer": 0
-  },
-  {
-   "type": "synonym",
-   "prompt": "inimical",
-   "options": [
-    "friendly",
-    "identical",
-    "intimate",
-    "harmful"
-   ],
-   "answer": 3
+   "answer": 1,
+   "cefr": "C1"
   },
   {
    "type": "complete",
@@ -89,18 +84,8 @@
     "fiercer",
     "fierceness"
    ],
-   "answer": 1
-  },
-  {
-   "type": "synonym",
-   "prompt": "perfunctory",
-   "options": [
-    "thorough",
-    "punctual",
-    "cursory",
-    "official"
-   ],
-   "answer": 2
+   "answer": 1,
+   "cefr": "C1"
   },
   {
    "type": "complete",
@@ -111,29 +96,8 @@
     "Much",
     "However"
    ],
-   "answer": 3
-  },
-  {
-   "type": "synonym",
-   "prompt": "recalcitrant",
-   "options": [
-    "obstinate",
-    "repentant",
-    "hesitant",
-    "tolerant"
-   ],
-   "answer": 0
-  },
-  {
-   "type": "complete",
-   "prompt": "Little ___ that the scheme would end up costing twice the original estimate.",
-   "options": [
-    "they suspected",
-    "had suspected they",
-    "did they suspect",
-    "they did suspect"
-   ],
-   "answer": 2
+   "answer": 3,
+   "cefr": "C1"
   },
   {
    "type": "synonym",
@@ -144,7 +108,8 @@
     "assess",
     "replace"
    ],
-   "answer": 1
+   "answer": 1,
+   "cefr": "C1"
   },
   {
    "type": "complete",
@@ -155,7 +120,56 @@
     "pile",
     "swarm"
    ],
-   "answer": 0
+   "answer": 0,
+   "cefr": "C1"
+  },
+  {
+   "type": "synonym",
+   "prompt": "parsimonious",
+   "options": [
+    "miserly",
+    "cautious",
+    "generous",
+    "pompous"
+   ],
+   "answer": 0,
+   "cefr": "C2"
+  },
+  {
+   "type": "synonym",
+   "prompt": "egregious",
+   "options": [
+    "sociable",
+    "minor",
+    "flagrant",
+    "deliberate"
+   ],
+   "answer": 2,
+   "cefr": "C2"
+  },
+  {
+   "type": "synonym",
+   "prompt": "inimical",
+   "options": [
+    "friendly",
+    "identical",
+    "intimate",
+    "harmful"
+   ],
+   "answer": 3,
+   "cefr": "C2"
+  },
+  {
+   "type": "synonym",
+   "prompt": "recalcitrant",
+   "options": [
+    "obstinate",
+    "repentant",
+    "hesitant",
+    "tolerant"
+   ],
+   "answer": 0,
+   "cefr": "C2"
   },
   {
    "type": "complete",
@@ -166,15 +180,21 @@
     "if anything",
     "in any case"
    ],
-   "answer": 2
+   "answer": 2,
+   "cefr": "C2"
   }
  ],
  "speaking": {
   "t1": {
    "questions": [
-    "When you have to make a big decision about money, such as what to spend or save, how do you usually go about it, and has that changed over the years?",
-    "Do you think young people in your country have a fair chance of owning their own home one day? Why, or why not?",
-    "You've talked about young people and home ownership. If renting for life became the norm, would that actually matter? Why, or why not?"
+    "How do you usually go about making a big decision about money?",
+    "Do young people in your country have a fair chance of owning a home one day?",
+    "If most people rented for life, would that be a problem?"
+   ],
+   "leads": [
+    "First, let me ask you about money.",
+    "Thank you. Now, let's discuss a new topic.",
+    "I see."
    ]
   },
   "t2": {
@@ -186,10 +206,14 @@
   },
   "t3": {
    "partner": "the chair of the Student Union finance committee",
-   "situation": "You are a member of your Student Union's finance committee. The union runs a hardship fund for students struggling with living costs. At present, students receive supermarket vouchers. Some members want to switch to direct cash payments, which students could spend on anything, including rent and transport. You have been asked to meet the committee chair to give your view before next week's vote.",
-   "partnerLine": "Thanks for coming in. So, the big question: should we keep the vouchers or move to cash? I'd like your honest view, and your reasons.",
-   "newInfo": "That's helpful, thank you. But things have just got more complicated. The university has told us the fund will be cut by a third next year, and our largest private donor says she'll only keep contributing if the money can't be spent on what she calls non-essentials. We still have to vote next Thursday.",
-   "newTask": "React to this new information and suggest how the committee should proceed."
+   "situation": "You are on your Student Union's finance committee. The hardship fund gives students supermarket vouchers, but some members want to pay cash instead. You are meeting the committee chair before the vote.",
+   "partnerLine": "Thanks for coming in. So, should we keep the vouchers or move to cash? I'd like your honest view.",
+   "newInfo": "Thank you. But things have got more complicated. The fund will be cut by a third, and our largest donor will only continue if the money isn't spent on what she calls non-essentials.",
+   "newTask": "React to this new information and suggest how the committee should proceed.",
+   "bullets": [
+    "say whether you prefer vouchers or cash, and why",
+    "suggest how the union could check that the fund works"
+   ]
   },
   "t4": {
    "title": "The cashless society",
@@ -246,7 +270,12 @@
      "text": "That I could live with. Protect cash where people genuinely depend on it, and let everyone else go digital if they want to. Mind you, my gran would still say you can't put an app in an envelope."
     }
    ],
-   "followup": "Should governments protect people's right to pay with cash, or is it inevitable that it will disappear? Why?"
+   "followup": "Should governments protect people's right to pay with cash, or is it inevitable that it will disappear? Why?",
+   "lead": "Your friend runs a small café and is thinking of refusing cash. You have found a conversation about the move away from cash.",
+   "bullets": [
+    "Why are some people worried about the disappearance of cash, and what compromise do the speakers suggest?",
+    "What advice would you give your friend about going card-only?"
+   ]
   }
  },
  "listening": [
@@ -978,24 +1007,24 @@
     {
      "author": "Leah",
      "role": "President",
-     "text": "Quick one: the rent controls debate is confirmed for the 14th. We've got a tenants' union organiser for the 'for' side. For 'against', a local property investor has offered to come. He's articulate but, let's say, not popular on campus."
+     "text": "The rent controls debate is on the 14th. A tenants' union organiser is speaking for, and a local property investor has offered to speak against."
     },
     {
      "author": "Dev",
      "role": "Treasurer",
-     "text": "Honestly that's the point of a debate, isn't it? If we only invite people students already agree with, it's a rally, not a debate."
+     "text": "Let's have him. If we only invite people we agree with, it isn't a debate."
     },
     {
      "author": "Sofia",
      "role": "Events officer",
-     "text": "I see that, but half our members are paying silly rents to people like him. I'd rather have an academic economist argue the 'against' case. Less personal. What does everyone else think?"
+     "text": "Half our members rent from people like him. I'd prefer an academic."
     }
    ]
   },
   "t2": {
    "genre": "essay",
    "title": "Should voting be compulsory?",
-   "instructions": "Your politics class has been discussing falling turnout at elections. Read the three texts below and write an essay for your tutor discussing whether voting should be made compulsory. Write approximately 250 words (maximum 300 words). You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
+   "instructions": "Your politics class has been discussing falling turnout at elections. Read the three texts in the Source material panel and write a formal essay for your tutor discussing whether voting should be made compulsory. Write approximately 250 words (maximum 300 words). You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
    "sources": [
     {
      "label": "A",

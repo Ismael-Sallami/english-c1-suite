@@ -5,113 +5,63 @@
  "levelling": [
   {
    "type": "synonym",
-   "prompt": "reluctant",
+   "prompt": "purchase",
    "options": [
-    "unwilling",
-    "eager",
-    "exhausted",
-    "unable"
+    "borrow",
+    "buy",
+    "lend",
+    "sell"
    ],
-   "answer": 0
+   "answer": 1,
+   "cefr": "B1"
   },
   {
    "type": "complete",
-   "prompt": "If I ___ the answer, I would gladly tell you.",
+   "prompt": "If it ___ tomorrow, we will cancel the run.",
    "options": [
-    "would know",
-    "knew",
-    "have known",
-    "know"
+    "would rain",
+    "rains",
+    "will rain",
+    "rained"
    ],
-   "answer": 1
+   "answer": 1,
+   "cefr": "B1"
   },
   {
    "type": "synonym",
-   "prompt": "mitigate",
+   "prompt": "to tackle",
    "options": [
-    "aggravate",
-    "postpone",
-    "alleviate",
-    "conceal"
+    "to avoid",
+    "to describe",
+    "to delay",
+    "to deal with"
    ],
-   "answer": 2
+   "answer": 3,
+   "cefr": "B2"
   },
   {
    "type": "complete",
-   "prompt": "The director insisted that every employee ___ the safety form before leaving.",
+   "prompt": "The nurses at this clinic are used to ___ with anxious patients.",
    "options": [
-    "fills",
-    "filled",
-    "is filling",
-    "fill"
+    "dealing",
+    "deal",
+    "dealt",
+    "be dealing"
    ],
-   "answer": 3
-  },
-  {
-   "type": "synonym",
-   "prompt": "ubiquitous",
-   "options": [
-    "omnipresent",
-    "ambiguous",
-    "superficial",
-    "notorious"
-   ],
-   "answer": 0
+   "answer": 0,
+   "cefr": "B2"
   },
   {
    "type": "complete",
-   "prompt": "No sooner ___ the results been published than critics began questioning them.",
+   "prompt": "You ___ have told me you were allergic to nuts. I would have cooked something else.",
    "options": [
-    "did",
-    "had",
-    "have",
-    "were"
+    "can",
+    "must",
+    "shall",
+    "should"
    ],
-   "answer": 1
-  },
-  {
-   "type": "synonym",
-   "prompt": "candid",
-   "options": [
-    "cautious",
-    "courteous",
-    "frank",
-    "clumsy"
-   ],
-   "answer": 2
-  },
-  {
-   "type": "complete",
-   "prompt": "I'd rather you ___ anything to the press until we have spoken to the lawyers.",
-   "options": [
-    "didn't say",
-    "don't say",
-    "won't say",
-    "not to say"
-   ],
-   "answer": 0
-  },
-  {
-   "type": "synonym",
-   "prompt": "ephemeral",
-   "options": [
-    "fragile",
-    "short-lived",
-    "hollow",
-    "elaborate"
-   ],
-   "answer": 1
-  },
-  {
-   "type": "complete",
-   "prompt": "The new policy, ___ details remain unclear, will come into force in May.",
-   "options": [
-    "which",
-    "that",
-    "of which",
-    "whose"
-   ],
-   "answer": 3
+   "answer": 3,
+   "cefr": "B2"
   },
   {
    "type": "synonym",
@@ -122,7 +72,68 @@
     "summarise briefly",
     "imitate carefully"
    ],
-   "answer": 0
+   "answer": 0,
+   "cefr": "C1"
+  },
+  {
+   "type": "synonym",
+   "prompt": "debilitating",
+   "options": [
+    "infectious",
+    "painless",
+    "weakening",
+    "temporary"
+   ],
+   "answer": 2,
+   "cefr": "C1"
+  },
+  {
+   "type": "complete",
+   "prompt": "___ all the evidence, the committee decided to approve the treatment.",
+   "options": [
+    "Weighed up",
+    "Being weighed up",
+    "Having weighed up",
+    "To have weighed up"
+   ],
+   "answer": 2,
+   "cefr": "C1"
+  },
+  {
+   "type": "synonym",
+   "prompt": "to alleviate",
+   "options": [
+    "to prolong",
+    "to ease",
+    "to worsen",
+    "to diagnose"
+   ],
+   "answer": 1,
+   "cefr": "C1"
+  },
+  {
+   "type": "complete",
+   "prompt": "The side effects, most of ___ are mild, usually disappear within a week.",
+   "options": [
+    "which",
+    "that",
+    "whom",
+    "them"
+   ],
+   "answer": 0,
+   "cefr": "C1"
+  },
+  {
+   "type": "complete",
+   "prompt": "Under no circumstances ___ this medicine on an empty stomach.",
+   "options": [
+    "take you",
+    "you should take",
+    "should you take",
+    "you take"
+   ],
+   "answer": 2,
+   "cefr": "C2"
   },
   {
    "type": "complete",
@@ -133,18 +144,8 @@
     "with",
     "from"
    ],
-   "answer": 0
-  },
-  {
-   "type": "synonym",
-   "prompt": "obsolete",
-   "options": [
-    "unreliable",
-    "obscure",
-    "outdated",
-    "excessive"
-   ],
-   "answer": 2
+   "answer": 0,
+   "cefr": "C2"
   },
   {
    "type": "complete",
@@ -155,7 +156,8 @@
     "to have",
     "that he has"
    ],
-   "answer": 2
+   "answer": 2,
+   "cefr": "C2"
   },
   {
    "type": "synonym",
@@ -166,15 +168,33 @@
     "generous",
     "meticulous"
    ],
-   "answer": 1
+   "answer": 1,
+   "cefr": "C2"
+  },
+  {
+   "type": "synonym",
+   "prompt": "insidious",
+   "options": [
+    "openly hostile",
+    "gradually harmful",
+    "easily cured",
+    "highly contagious"
+   ],
+   "answer": 1,
+   "cefr": "C2"
   }
  ],
  "speaking": {
   "t1": {
    "questions": [
-    "How do you usually unwind after a particularly stressful day?",
-    "How easy is it for you to get enough sleep, and what tends to get in the way?",
-    "Should schools and workplaces do more to help people get enough rest? What could they do?"
+    "How do you usually unwind after a stressful day at work or university?",
+    "What tends to stop people your age from getting enough sleep?",
+    "What could schools or employers do to help with that?"
+   ],
+   "leads": [
+    "First, let me ask you about stress.",
+    "Thank you. Now, let's discuss a new topic.",
+    "I see."
    ]
   },
   "t2": {
@@ -186,10 +206,14 @@
   },
   "t3": {
    "partner": "the events coordinator",
-   "situation": "You are a member of the student committee organising a Wellbeing Week at your university. You are meeting the events coordinator, who is helping you plan the programme. You have prepared a timetable with yoga sessions, a talk on sleep and a free breakfast every morning. You need to agree the final plan with the coordinator.",
-   "partnerLine": "Hello, thanks for coming in. I've looked at your draft timetable and I'm impressed overall. Before we finalise things, can you tell me which parts of the programme you think will matter most to students, and why?",
-   "newInfo": "I'm afraid I have some bad news. The faculty has just told me that the budget for Wellbeing Week has been cut by almost half, and the main hall will no longer be available on the Tuesday. We'll have to drop or change quite a lot.",
-   "newTask": "React to the news and suggest how the programme could be adapted, explaining which parts you would protect and why."
+   "situation": "You are on the student committee organising a Wellbeing Week at your university. You have drafted a programme with yoga, a talk on sleep and free breakfasts. You are meeting the events coordinator.",
+   "partnerLine": "Thanks for coming in. I like your draft programme. Which part do you think students will value most, and why?",
+   "newInfo": "I'm afraid I have bad news. Our budget has been cut by almost half, and we've lost the main hall on Tuesday. We'll have to drop or change quite a lot.",
+   "newTask": "React to the news and suggest how the programme could be adapted.",
+   "bullets": [
+    "explain which activity matters most to students",
+    "propose a way to get more students to take part"
+   ]
   },
   "t4": {
    "title": "Burnout and remote work",
@@ -246,7 +270,12 @@
      "text": "Couldn't have put it better myself."
     }
    ],
-   "followup": "Some people argue that employers have no responsibility for their staff's wellbeing outside working hours. To what extent do you agree?"
+   "followup": "Some people argue that employers have no responsibility for their staff's wellbeing outside working hours. To what extent do you agree?",
+   "lead": "Your friend works from home and feels exhausted. You have found a conversation about burnout and remote work that could help.",
+   "bullets": [
+    "Why do the speakers think working from home has not solved the problem of exhaustion?",
+    "What advice would you give your friend about separating work from home life?"
+   ]
   }
  },
  "listening": [
@@ -970,24 +999,24 @@
     {
      "author": "Dr Hall",
      "role": "Tutor",
-     "text": "This week we are looking at 'social prescribing', where GPs refer patients with mild depression, loneliness or long-term conditions to community activities rather than, or alongside, medication. Should publicly funded health systems pay for it?"
+     "text": "This week's topic is 'social prescribing': doctors sending patients to community activities as well as, or instead of, giving medication."
     },
     {
      "author": "Leila",
      "role": "Student",
-     "text": "I think it's a great idea. Pills treat symptoms, but isolation is often the real cause. A walking group could do more for an elderly patient than another prescription."
+     "text": "Great idea. Pills treat symptoms, but loneliness is often the real cause."
     },
     {
      "author": "Marcus",
      "role": "Student",
-     "text": "I'm not so sure. Money is tight, and there's very little hard evidence that these schemes work. I'd rather the health service spent its budget on proven treatments."
+     "text": "I'm not sure. Money is tight and there's little evidence it works."
     }
    ]
   },
   "t2": {
    "genre": "essay",
    "title": "Essay: Can we trust health advice online?",
-   "instructions": "Your university's Health Sciences department is running a seminar series. Write an essay in response to the following statement: 'Ordinary people can no longer tell reliable health advice from misinformation online, so social media platforms should be responsible for removing it.' To what extent do you agree? Write about 250 words (maximum 300). You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
+   "instructions": "Your university's Health Sciences department is running a seminar series. Write a formal essay in response to the following statement: 'Ordinary people can no longer tell reliable health advice from misinformation online, so social media platforms should be responsible for removing it.' To what extent do you agree? Write about 250 words (maximum 300). You MUST use ideas from the texts AND your own ideas. You MUST NOT copy from the texts.",
    "sources": [
     {
      "label": "A",

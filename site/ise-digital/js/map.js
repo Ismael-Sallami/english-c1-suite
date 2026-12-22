@@ -1,8 +1,6 @@
 // Mapa de progreso: qué está hecho (según el historial y lo marcado a mano) y plan diario hasta el examen.
 
-import { $, $$, esc, store, loadExamIndex, loadHistory, loadGrammar, cefrFromScore, scaled } from "./util.js?v=202612071700";
-
-const EXAM_DATE = new Date("2026-12-10T09:00:00");
+import { $, $$, esc, store, loadExamIndex, loadHistory, loadGrammar, cefrFromScore, scaled, health, examDate, daysToExam } from "./util.js?v=202612230053";
 
 // Columnas del mapa por examen: [clave, etiqueta, módulo, parte, tarea calificada]
 const COLS = [
@@ -24,7 +22,7 @@ const MANUAL = [
   ["off-writing", "Demo oficial de Writing", "https://demo.trinitycollege.com/ISE-Digital/example-writing-tasks/launch_html_delivery.html"],
   ["off-criteria", "Leer los criterios de corrección de Speaking y Writing", "recursos.html"],
   ["talk-notes", "Topic notes de la charla escritas en papel", "#/talk"],
-  ["day-logistics", "Logística del día: DNI, sede, hora, llegar 1 h antes", "recursos.html"],
+  ["day-logistics", "Logística del día: documento de identidad, sede, hora y llegar con antelación", "recursos.html"],
 ];
 
 const marks = () => store.get("map:marks", {});
@@ -120,9 +118,9 @@ function computeDone(hist) {
 }
 
 export async function progressMap() {
-  const [idx0, hist, gram] = await Promise.all([loadExamIndex(), loadHistory(), loadGrammar()]);
+  const [idx0, hist, gram, h] = await Promise.all([loadExamIndex(), loadHistory(), loadGrammar(), health()]);
   const idx = idx0;
-  const allExams = [OFICIAL, ...idx0];
+  const allExams = h.local ? [OFICIAL, ...idx0] : idx0;
   const done = computeDone(hist);
   const m = marks();
   const isDone = (k) => !!done[k] || !!m[k];
@@ -137,7 +135,7 @@ export async function progressMap() {
   const nMan = MANUAL.filter(([k]) => m[`m|${k}`]).length;
   const total = cells.length + gram.topics.length + MANUAL.length + 1;
   const pct = Math.round(((nCells + nGram + nMan + (talkDone ? 1 : 0)) / total) * 100);
-  const days = Math.max(0, Math.ceil((EXAM_DATE - new Date()) / 86400000));
+  const days = daysToExam();
 
   const cellHTML = (e, c) => {
     const k = `${e.id}|${c[0]}`;
@@ -151,11 +149,12 @@ export async function progressMap() {
   $("#app").innerHTML = `<div class="wrap stack">
     <div class="topbar"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Mapa de progreso</a><div class="top-actions"><a class="btn small" href="#/">Inicio</a></div></div>
     <section class="hero"><h1>Mapa de progreso</h1>
-      <p>Faltan <b>${days} días</b> para el examen. Llevas el <b>${pct} %</b> del recorrido.</p>
+      <p>Llevas el <b>${pct} %</b> del recorrido.${days > 0 ? ` ${days === 1 ? "Falta <b>1 día</b>" : `Faltan <b>${days} días</b>`} para tu examen.` : ""}</p>
+      <label class="exam-date">Fecha de tu examen <input type="date" class="ex-input" id="exam-date" value="${esc(store.get("examDate", ""))}"></label>
       <div class="bar" style="height:10px;max-width:520px"><i style="width:${pct}%"></i></div>
       <p class="small muted">Se marca solo con lo que haces en el simulador (verde = C1 o más, ámbar = por debajo). <b>Clic</b> en una casilla: abre la tarea. <b>Clic derecho</b>: marcarla o desmarcarla a mano.</p></section>
 
-    <h2 class="section-title">Plan hasta el examen <span class="muted">se recalcula con lo que te queda</span></h2>
+    <h2 class="section-title">${days != null && days >= 0 ? "Plan hasta el examen" : "Plan de estudio"} <span class="muted">se recalcula con lo que te queda</span></h2>
     ${planHTML(idx, isDone, gram, gDone, m, talkDone, days)}
 
     <h2 class="section-title">Notas por examen <span class="muted">¿llegas al C1?</span></h2>
@@ -172,11 +171,12 @@ export async function progressMap() {
 
     <h2 class="section-title">Charla, recursos oficiales y día del examen</h2>
     <div class="stack">
-      <label class="check"><input type="checkbox" disabled ${talkDone ? "checked" : ""}> <a href="#/talk">Ensayar la charla de la Task 2 y que la corrija Antigravity</a> <span class="small muted">(se marca sola)</span></label>
+      <label class="check"><input type="checkbox" disabled ${talkDone ? "checked" : ""}> <a href="#/talk">Ensayar la charla de la Task 2 y puntuarla</a> <span class="small muted">(se marca sola)</span></label>
       ${MANUAL.map(([k, label, href]) => `<label class="check"><input type="checkbox" data-m="${k}" ${m[`m|${k}`] ? "checked" : ""}> <a href="${href}" ${href.startsWith("http") || href.endsWith(".html") ? 'target="_blank" rel="noopener"' : ""}>${esc(label)}</a></label>`).join("")}
     </div>
   </div>`;
 
+  $("#exam-date").onchange = (e) => { store.set("examDate", e.target.value); progressMap(); };
   const toggle = (k) => { const mm = marks(); mm[k] ? delete mm[k] : (mm[k] = true); store.set("map:marks", mm); progressMap(); };
   $$(".mcell, .mchip").forEach((a) => a.addEventListener("contextmenu", (ev) => { ev.preventDefault(); if (!done[a.dataset.k]) toggle(a.dataset.k); }));
   $$("input[data-m]").forEach((i) => i.addEventListener("change", () => toggle(`m|${i.dataset.m}`)));
@@ -185,7 +185,9 @@ export async function progressMap() {
 
 /** Reparte lo pendiente en los días que quedan. Prioridad: formato oficial, partes débiles, charla y recursos. */
 function planHTML(idx, isDone, gram, gDone, m, talkDone, days) {
-  if (days <= 0) return `<div class="notice info">¡Hoy es el examen! Descansa, repasa tus topic notes y llega una hora antes.</div>`;
+  if (days === 0) return `<div class="notice info">Hoy es tu examen. Repasa tus topic notes con calma y llega con antelación.</div>`;
+  const past = days != null && days < 0;
+  if (days == null || past) days = 7; // sin fecha: plan orientativo de una semana
   const pending = (e, keys) => keys.filter((k) => !isDone(`${e.id}|${k}`));
   const queue = { mock: [], parts: [], extra: [] };
   // Primero los fundamentales (ajustados al oficial), luego los extra.
@@ -200,14 +202,14 @@ function planHTML(idx, isDone, gram, gDone, m, talkDone, days) {
   const gram_ = gram.topics.filter((t) => !gDone(t) && !m[`g|${t.id}`]).map((t) => ({ t: `Gramática · ${t.title}`, h: `#/grammar/${t.id}` }));
   if (!m["m|off-c1c2"]) queue.extra.push({ t: "Examen de ejemplo oficial C1–C2 en la demo de Trinity", h: MANUAL[0][2], ext: true });
   const plan = [];
-  const lastDay = new Date(EXAM_DATE); lastDay.setHours(0, 0, 0, 0);
+  const lastDay = past ? null : examDate();
   for (let d = 0; d < Math.min(days, 14); d++) {
     const date = new Date(); date.setHours(0, 0, 0, 0); date.setDate(date.getDate() + d);
     const items = [];
-    const isEve = date.getTime() === lastDay.getTime() - 86400000;
+    const isEve = !!lastDay && date.getTime() === lastDay.getTime() - 86400000;
     if (isEve) {
       items.push({ t: "Solo repaso ligero: tus topic notes, expresiones C1 y la chuleta de Writing", h: "#/talk" });
-      items.push({ t: "Prepara DNI, ruta a la sede y descansa", h: "recursos.html", ext: true });
+      items.push({ t: "Prepara tu documento de identidad, la ruta a la sede y descansa", h: "recursos.html", ext: true });
     } else {
       // Un simulacro completo cada dos días mientras queden; el resto, partes sueltas.
       if (d % 2 === 0 && queue.mock.length) items.push(queue.mock.shift());

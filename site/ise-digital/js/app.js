@@ -1,17 +1,16 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep } from "./util.js?v=202612071700";
-import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612071700";
-import { startGrade, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML } from "./grading.js?v=202612071700";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612071700";
-import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612071700";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612071700";
-import { progressMap } from "./map.js?v=202612071700";
-import { statsHTML } from "./stats.js?v=202612071700";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612071700";
-import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612071700";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep, daysToExam } from "./util.js?v=202612230053";
+import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612230053";
+import { startGrade, processRecordings, audioOf, wordDiffHTML, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML, selfAssessHTML, wireSelfAssess, recordingsHTML } from "./grading.js?v=202612230053";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612230053";
+import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612230053";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612230053";
+import { progressMap } from "./map.js?v=202612230053";
+import { statsHTML } from "./stats.js?v=202612230053";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612230053";
+import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612230053";
 
-const EXAM_DATE = new Date("2026-12-10T09:00:00");
 const MODULES = [
   { id: "levelling", name: "Levelling", tasks: [] },
   { id: "speaking", name: "Speaking", tasks: [["t1", "T1 Questions"], ["t2", "T2 Talk"], ["t3", "T3 Interacting"], ["t4", "T4 Summarising"]] },
@@ -36,6 +35,7 @@ async function route() {
       return grammarTopic(parts[1]);
     }
     if (parts[0] === "map") return progressMap();
+    if (parts[0] === "mis") return myPage(parts[1]);
     if (parts[0] === "vocab") return vocabPage();
     if (parts[0] === "cheat") return parts[1] === "speaking" ? speakCheatPage() : parts[1] === "mejoras" ? upgradesPage() : cheatPage();
     if (parts[0] === "correct") return correctPage(parts[1], (parts[2] || "t1").split("?")[0]);
@@ -182,20 +182,70 @@ route();
 // ---------------------------------------------------------------- portada
 
 const SECTIONS = [
-  { id: "fundamental", name: "⭐ Fundamentales", sub: "haz estos primero · ajustados al examen de ejemplo oficial",
-    desc: "El examen oficial de Trinity clonado en local y los 3 simulacros revisados contra él (formato, longitud de textos, Speaking guiado, Levelling B1–C2). Es lo más parecido al día del examen." },
-  { id: "extra", name: "Extra", sub: "mismo formato y tiempos · aún sin el último ajuste al oficial",
-    desc: "Para seguir practicando cuando termines los fundamentales. Algunos detalles (Levelling solo C1–C2, Speaking T3 más largo) todavía no están igualados al oficial." },
-  { id: "exigente", name: "Nivel exigente", sub: "mismo formato y tiempos, contenido C1 alto / C2",
-    desc: "Textos más densos y abstractos, más inferencia y distractores más finos, Listening más rápido. Si aquí sacas C1, en el real vas sobrado." },
+  { id: "fundamental", name: "Formato examen", sub: "empieza por aquí",
+    desc: "Tres simulacros con la estructura, los tiempos y la dificultad habituales del examen." },
+  { id: "extra", name: "Práctica adicional", sub: "mismo formato y tiempos",
+    desc: "Dos simulacros más, con otros temas, para seguir practicando." },
+  { id: "exigente", name: "Nivel exigente", sub: "C1 alto y C2",
+    desc: "Textos más densos, más inferencia, distractores más finos y Listening más rápido." },
 ];
+const TRINITY_SAMPLE = "https://demo.trinitycollege.com/ISE-Digital/example-c1-c2/launch_html_delivery.html";
+const T_NAME = { forum: "foro", email: "email", chat: "chat", essay: "essay", report: "report" };
+const examNum = (e) => e.id.replace("exam-", "");
 // Tarjeta del examen oficial clonado (local-oficial/, servido en /oficial/ por el servidor local).
 const OFICIAL_URL = "/oficial/ISE-Digital/example-c1-c2/launch_html_delivery.html";
 const OFICIAL_PARTES = [["levelling", "Levelling", 10], ["speaking", "Speaking", 25], ["listening", "Listening", 30], ["reading", "Reading", 35], ["writing", "Writing", 45]];
-function oficialCard(local) {
+// ---------------------------------------------------------------- mis writings (se añaden solos desde el Historial)
+
+const WR_HIDE = "ise.myWritings.hidden";
+const myList = (hist, kind) => {
+  const hidden = new Set(store.get(WR_HIDE) || []);
+  return hist.filter((a) => a.kind === "graded" && String(a.task || "").startsWith(kind) && a.result && !a.result.selfAssessed && (a.score || 0) >= 20 && !hidden.has(a.id))
+    .sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+};
+async function myPage(kind) {
+  kind = kind === "speaking" ? "speaking" : "writing";
+  const hist = await loadHistory();
+  const name = kind === "speaking" ? "speakings" : "writings";
+  $("#app").innerHTML = `<div class="wrap stack"><div class="topbar"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Mis ${name} corregidos</a>
+    <div class="top-actions"><a class="btn small ghost" href="#/mis/${kind === "speaking" ? "writing" : "speaking"}">Ver ${kind === "speaking" ? "writings" : "speakings"}</a><a class="btn small" href="#/">Inicio</a></div></div>
+    ${myListHTML(myList(hist, kind), name) || `<p class="muted">Aún no hay ${name} corregidos.</p>`}</div>`;
+  window.scrollTo(0, 0);
+}
+function myListHTML(list, name) {
+  if (!list.length) return "";
+  const nMin = list.filter((a) => a.result.minimalC1Version).length;
+  const item = (a) => {
+    const r = a.result, pass = (a.score || 0) >= 105;
+    const body = r.minimalC1Version
+      ? `${r.quickReason ? `<p><b>${esc(r.quickReason)}</b></p>` : ""}
+         <p class="small muted"><del class="dmin">tachado</del> = quitar · <ins class="dmin">verde</ins> = añadir</p>
+         <div class="prose diff-min">${wordDiffHTML(a.response, r.minimalC1Version)}</div>
+         <details><summary class="small">Versión mínima limpia</summary><div class="prose" style="margin-top:8px">${esc(r.minimalC1Version)}</div></details>`
+      : `<p class="small muted">Corrección antigua, sin versión de cambios mínimos.</p>
+         <details><summary class="small">Versión mejorada (C1/C2, reescrita)</summary><div class="prose" style="margin-top:8px">${esc(r.improvedVersion || "")}</div></details>
+         <details><summary class="small">Tu respuesta</summary><div class="prose" style="margin-top:8px">${esc(a.response || "")}</div></details>`;
+    return `<details class="card flat" data-wid="${esc(a.id)}"><summary style="cursor:pointer"><b>${esc(taskLabel(a.task))}</b> · ${esc(a.examId || "")} · ${esc(new Date(a.ts).toLocaleDateString("es-ES"))}
+      · <span class="cefr ${pass ? "pass" : "fail"}">${esc(a.cefr || cefrFromScore(a.score))}</span> ${Math.round(a.score)}/150${r.minimalC1Version ? " · ✎ cambios mínimos" : ""}</summary>
+      <div class="stack" style="margin-top:12px">${body}
+      <div class="row" style="display:flex;gap:8px"><a class="btn small" href="#/history/${esc(a.id)}">Corrección completa</a><button class="btn small ghost" data-wr-hide="${esc(a.id)}">Quitar de la lista</button></div></div></details>`;
+  };
+  return `<p class="muted">${list.length} ${name} · ${nMin} con cambios mínimos para C1 · se añaden solos al corregir. Más nuevos primero.</p>
+    <div class="stack">${list.map(item).join("")}</div>`;
+}
+
+document.addEventListener("click", (e) => {
+  const id = e.target.closest?.("[data-wr-hide]")?.dataset.wrHide;
+  if (!id) return;
+  store.set(WR_HIDE, [...new Set([...(store.get(WR_HIDE) || []), id])]);
+  e.target.closest("details[data-wid]")?.remove();
+  toast("Quitado de la lista (sigue en el Historial)");
+});
+
+function oficialCard() {
   const parte = ([id, name, min]) => `<a class="btn small" href="/oficial/ISE-Digital/example-c1-c2-${id}/launch_html_delivery.html" target="_blank" rel="noopener" title="Solo ${name}, ${min} min">${name}</a>`;
   return `<div class="card exam-card" style="border:2px solid #e0b100"><div class="num">★</div><h3>Examen oficial de ejemplo C1–C2</h3>
-    <div class="meta">El examen de Trinity tal cual (vídeos, audios, interfaz). Código ABCD1234 → OK. Al terminar cada parte sale abajo «Ver corrección» con su nota (Levelling, Listening y Reading con la clave oficial; Speaking y Writing con IA).${local ? "" : "<br><b>Solo funciona en local (./start.sh).</b>"}</div>
+    <div class="meta">El examen de Trinity tal cual (vídeos, audios, interfaz). Código ABCD1234 → OK. Al terminar cada parte sale abajo «Ver corrección» con su nota (Levelling, Listening y Reading con la clave oficial; Speaking y Writing con IA).</div>
     <div class="row" style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn primary small" href="${OFICIAL_URL}" target="_blank" rel="noopener">Examen completo</a><a class="btn small" href="#/oficial">Ver corrección</a></div>
     <div class="small muted" style="margin-top:6px">Solo una parte:</div>
     <div class="row" style="display:flex;gap:6px;flex-wrap:wrap">${OFICIAL_PARTES.map(parte).join("")}</div></div>`;
@@ -203,65 +253,81 @@ function oficialCard(local) {
 
 async function hub() {
   const [idx, h, hist] = await Promise.all([loadExamIndex(), health(), loadHistory()]);
-  const days = Math.ceil((EXAM_DATE - new Date()) / 86400000);
+  const days = daysToExam();
   const doneKey = new Set(hist.map((a) => `${a.examId}|${a.module || (a.task || "").split("-")[0]}|${a.part ?? (a.task || "").split("-")[1] ?? ""}`));
   const lastMock = (id) => hist.find((a) => a.kind === "mock" && a.examId === id);
   const chip = (on, label) => `<span class="chip ${on ? "on" : "off"}"><span class="dot"></span>${label}</span>`;
+  const examCard = (e) => {
+    const lm = lastMock(e.id);
+    const sv = loadMock(e.id);
+    const svLabel = sv && (sv.idx >= ORDER.length ? "Falta puntuar Writing o Speaking" : `A medias: vas por ${MOD_NAME[ORDER[sv.idx]]} · ${fmtTime(sv.left)}`);
+    return `<div class="card exam-card"><div class="num">${esc(examNum(e))}</div><h3>${esc(e.title)}</h3>
+      <div class="meta">${esc(e.theme.split(":")[0].replace(/\s*\(demanding level\)/, ""))}<br>Writing: ${esc(T_NAME[e.t1] || e.t1)} y ${esc(T_NAME[e.t2] || e.t2)}${lm ? `<br><b>Último: ${esc(lm.cefr)} (${lm.minScore}/150)</b>` : ""}${sv ? `<br><b class="pending">${esc(svLabel)}</b>` : ""}</div>
+      <div class="row"><a class="btn primary small" href="#/mock/${e.id}">${sv ? "Continuar" : "Empezar examen"}</a></div></div>`;
+  };
+  const link = (href, title, meta) => `<a class="card link-card" href="${href}"><h3>${title}</h3><div class="meta">${meta}</div></a>`;
   $("#app").innerHTML = `<div class="wrap">
     <div class="topbar"><a class="brand" href="../"><span class="brand-mark">ISE</span>English C1 Suite</a>
-      <div class="top-actions">${chip(h.local, h.local ? "Servidor local" : "Modo web (sin corrección IA)")}${h.local ? chip(h.agy, "Antigravity · Hydrogen") + chip(h.whisper, "Whisper") : ""}
-      <a class="btn small ghost" href="#/map" title="Lo que llevas hecho y plan hasta el examen">🗺 Mapa</a>
-      <a class="btn small ghost" href="recursos.html" target="_blank" rel="noopener" title="Enlaces oficiales de Trinity: simulacro C1–C2, demos, booklet, criterios">Recursos oficiales ↗</a>
-      <button class="btn small ghost" id="theme">◐</button></div></div>
+      <div class="top-actions">${h.local ? chip(true, "Servidor local") + chip(h.agy, "Corrección con IA") + chip(h.whisper, "Whisper") : ""}
+      <a class="btn small ghost" href="#/map">Mi progreso</a>
+      <a class="btn small ghost" href="#/history">Historial</a>
+      <a class="btn small ghost" href="recursos.html">Recursos de Trinity</a>
+      <button class="btn small ghost" id="theme" aria-label="Cambiar entre tema claro y oscuro">◐</button></div></div>
     <section class="hero">
-      <h1>Trinity ISE Digital · Simulador C1</h1>
-      <p>Exámenes completos de la ruta C1–C2 con el formato, los tiempos y la interfaz del examen real. Writing y Speaking los corrige Antigravity con las <i>rating scales</i> oficiales de Trinity. El C1 empieza en <b>105/150</b>. Trinity da nota por módulo y un nivel global; confirma con la UGR si exigen C1 en cada destreza.</p>
-      ${days > 0 ? `<span class="countdown">Faltan ${days} días · 10 de diciembre</span>` : ""}
+      <h1>Simulador ISE Digital C1</h1>
+      <p>Practica el Trinity ISE Digital (ruta C1–C2) con ocho exámenes completos, el mismo orden de pruebas y un solo reloj de 105 minutos. Gratis y sin registro.</p>
+      <div class="hero-actions"><a class="btn primary" href="#/mock/exam-1">Empezar el primer examen</a><button class="btn" id="to-parts">Practicar una parte</button></div>
+      ${days != null && days >= 0 ? `<a class="countdown" href="#/map">${days === 0 ? "Tu examen es hoy" : days === 1 ? "Falta 1 día para tu examen" : `Faltan ${days} días para tu examen`}</a>` : ""}
     </section>
-    ${h.local ? "" : `<div class="notice info" style="margin-bottom:10px"><b>Estás en modo web.</b> Levelling, Reading, Listening y Gramática se corrigen aquí mismo. Para que Antigravity corrija Writing y Speaking, abre el simulador en local con <code>./start.sh</code> (repo english-c1-suite).</div>`}
+    <section class="card flat how"><h2>Cómo se puntúa</h2>
+      <dl><div><dt>Levelling, Listening y Reading</dt><dd>Se corrigen al momento, con la explicación de cada respuesta.</dd></div>
+      <div><dt>Writing y Speaking</dt><dd>${h.local ? "Los corrige la IA con las rating scales de Trinity." : "Te puntúas con una guía de criterios, con tus textos y grabaciones delante. En Writing también hay respuestas modelo."}</dd></div>
+      <div><dt>Escala</dt><dd>De 0 a 150. El C1 empieza en 105 y el C2 en 130.</dd></div>
+      <div><dt>Tus datos</dt><dd>El historial se guarda solo en este navegador${h.local ? " y en tu ordenador" : ""}.</dd></div></dl></section>
 
+    <h2 class="section-title">Exámenes completos <span class="muted">105 minutos · puedes hacerlos por módulos en modo estudio</span></h2>
     ${SECTIONS.map((sec) => {
       const list = idx.filter((e) => (e.section || "extra") === sec.id);
       if (!list.length) return "";
-      return `<h2 class="section-title">${sec.name} <span class="muted">${sec.sub}</span></h2>
-    <p class="small muted" style="margin:-6px 0 10px">${sec.desc}</p>
-    <div class="grid">${sec.id === "fundamental" ? oficialCard(h.local) : ""}${list.map((e, i) => {
-      const lm = lastMock(e.id);
-      const sv = loadMock(e.id);
-      const svLabel = sv && (sv.idx >= ORDER.length ? "Correcciones pendientes" : `A medias: vas por ${MOD_NAME[ORDER[sv.idx]]} · ${fmtTime(sv.left)}`);
-      return `<div class="card exam-card"><div class="num">${i + 1}</div><h3>${esc(e.title)}</h3>
-        <div class="meta">${esc(e.theme.split(":")[0])}<br>Writing: ${esc(e.t1)} + ${esc(e.t2)}${lm ? `<br><b>Último: ${esc(lm.cefr)} (${lm.minScore}/150)</b>` : ""}${sv ? `<br><b style="color:var(--tr-purple-2)">${esc(svLabel)}</b>` : ""}</div>
-        <div class="row"><a class="btn primary small" href="#/mock/${e.id}">${sv ? "Continuar" : "Empezar examen"}</a></div></div>`;
-    }).join("")}</div>`;
+      return `<div class="exam-group"><h3>${sec.name} <span class="muted small">${sec.sub}</span></h3><p class="small muted">${sec.desc}</p>
+      <div class="grid hub-grid">${sec.id === "fundamental" && h.local ? oficialCard() : ""}${list.map(examCard).join("")}</div></div>`;
     }).join("")}
+    <p class="small muted">Antes del examen, haz también el <a href="${TRINITY_SAMPLE}" target="_blank" rel="noopener">examen de ejemplo de Trinity</a> en su propia plataforma.</p>
 
-    <h2 class="section-title">Práctica por partes <span class="muted">elige módulo o tarea suelta, con su tiempo oficial</span></h2>
-    <div class="table-scroll"><table class="practice-table"><thead><tr><th>Examen</th>${MODULES.map((m) => `<th>${m.name}</th>`).join("")}</tr></thead><tbody>
+    <h2 class="section-title" id="parts">Práctica por partes <span class="muted">un módulo entero o una sola tarea, con su tiempo</span></h2>
+    <div class="table-scroll"><table class="practice-table parts-table"><thead><tr><th>Examen</th>${MODULES.map((m) => `<th>${m.name}</th>`).join("")}</tr></thead><tbody>
     ${SECTIONS.map((sec) => {
       const list = idx.filter((e) => (e.section || "extra") === sec.id);
       if (!list.length) return "";
-      return `<tr class="sec-row"><td colspan="${MODULES.length + 1}"><b>${sec.name}</b></td></tr>` + list.map((e) => `<tr><td><span class="small">${esc(e.title)}</span></td>${MODULES.map((m) => `<td><div class="task-links">
+      return `<tr class="sec-row"><td colspan="${MODULES.length + 1}"><b>${sec.name}</b></td></tr>` + list.map((e) => `<tr><td class="exam-name"><span class="small">${esc(e.title)}</span></td>${MODULES.map((m) => `<td data-label="${m.name}"><div class="task-links">
       <a href="#/practice/${e.id}/${m.id}" class="${doneKey.has(`${e.id}|${m.id}|`) ? "done" : ""}">${m.tasks.length ? "Módulo" : "Hacer"}</a>
       ${m.tasks.map(([t, l]) => `<a href="#/practice/${e.id}/${m.id}/${t}" title="${esc(l)}" class="${doneKey.has(`${e.id}|${m.id}|${t}`) ? "done" : ""}">${esc(l)}</a>`).join("")}</div></td>`).join("")}</tr>`).join("");
     }).join("")}
     </tbody></table></div>
 
-    <h2 class="section-title">Más</h2>
-    <div class="grid">
-      <div class="card" style="border-color:var(--tr-purple-2)"><h3>★ Kit Final Trinity C1 (Todo en 1)</h3><div class="meta">4 caras A4 con traducciones: 16 expresiones Speaking, tu Task 2 de ChatGPT literal, esqueletos Essay/Report/Task 1 y arsenal C1</div><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn small primary" href="../kit-final/">Ver web / Imprimir</a><a class="btn small" href="../kit-final/practica.html">✍ Practicar de memoria</a><a class="btn small" href="../kit-final/Kit_Final_Trinity_ISE_Digital_C1.pdf" download>PDF</a></div></div>
-      <a class="card" href="#/map" style="text-decoration:none"><h3>Mapa de progreso</h3><div class="meta">Qué llevas hecho, notas por tarea y plan diario hasta el 10 de diciembre</div><span class="btn small primary">Ver mapa</span></a>
-      <a class="card" href="#/cheat/mejoras" style="text-decoration:none"><h3>Mejoras Speaking B2 → C1</h3><div class="meta">Cambia cada hábito B2 por su expresión C1/C2, con significado y tarea donde usarla</div><span class="btn small primary">Ver mejoras</span></a>
-      <a class="card" href="#/cheat/speaking" style="text-decoration:none"><h3>Chuleta Speaking</h3><div class="meta">Frases y conectores por tarea, con traducción: arrancar, desarrollar, ganar tiempo y cerrar</div><span class="btn small primary">Abrir chuleta</span></a>
-      <a class="card" href="#/cheat" style="text-decoration:none"><h3>Chuleta Writing</h3><div class="meta">Plantilla paso a paso para Task 1, essay y report: aperturas, estructuras C1 y checklist</div><span class="btn small primary">Abrir chuleta</span></a>
-      <a class="card" href="#/vocab" style="text-decoration:none"><h3>Mis palabras</h3><div class="meta">Vocabulario guardado desde el Reading, con repaso espaciado</div><span class="btn small primary">Repasar</span></a>
-      <a class="card" href="#/talk" style="text-decoration:none"><h3>Mi charla (Speaking T2)</h3><div class="meta">Tus temas, topic notes, charla modelo y ensayo de 2 min + follow-up</div><span class="btn small primary">Preparar</span></a>
-      <a class="card" href="#/grammar" style="text-decoration:none"><h3>Gramática C1</h3><div class="meta">18 temas · 180 ejercicios · repaso de fallos</div><span class="btn small primary">Repasar</span></a>
-      <a class="card" href="#/history" style="text-decoration:none"><h3>Historial</h3><div class="meta">${hist.length} intentos guardados · evolución por destreza</div><span class="btn small">Ver</span></a>
-      <a class="card" href="../writing-library/" style="text-decoration:none"><h3>Biblioteca de writings</h3><div class="meta">Respuestas oficiales puntuadas y modelos C1</div><span class="btn small">Abrir</span></a>
-      <a class="card" href="../writing-cheatsheet/" style="text-decoration:none"><h3>Chuleta A4 (resumen denso)</h3><div class="meta">Versión de una página para imprimir: esqueletos, conectores y checklist</div><span class="btn small">Abrir</span></a>
+    <h2 class="section-title">Preparación</h2>
+    <div class="grid hub-grid">
+      ${link("#/grammar", "Gramática C1", "18 temas y 180 ejercicios, con repaso de fallos")}
+      ${link("#/cheat", "Chuleta de Writing", "Plantillas para Task 1, essay y report, con checklist")}
+      ${link("#/cheat/speaking", "Chuleta de Speaking", "Frases y conectores por tarea, con traducción")}
+      ${link("#/cheat/mejoras", "Speaking: de B2 a C1", "Expresiones que suben el nivel de lo que ya dices")}
+      ${link("#/talk", "Charla del Speaking Task 2", "Prepara tu tema, escribe tus notas y ensaya con reloj")}
+      ${link("#/vocab", "Mis palabras", "Vocabulario que guardas del Reading, con repaso espaciado")}
+      ${link("../writing-library/", "Biblioteca de writings", "Modelos C1 y respuestas B2 con errores anotados")}
+      ${link("../kit-final/", "Kit final", "Repaso de cuatro páginas para los últimos días, web y PDF")}
+      ${link("../writing-cheatsheet/", "Chuleta de Writing en A4", "Resumen de una hoja para imprimir")}
     </div>
-    <footer class="foot">Contenido original generado para practicar; formato basado en la guía oficial ISE Digital y su demo. La puntuación es una estimación, no un resultado oficial de Trinity.</footer>
+
+    <h2 class="section-title">Tu progreso</h2>
+    <div class="grid hub-grid">
+      ${link("#/map", "Mapa de progreso", "Tareas hechas, notas por examen y plan diario hasta tu fecha")}
+      ${link("#/history", "Historial", `${hist.length} ${hist.length === 1 ? "intento guardado" : "intentos guardados"} y evolución por destreza`)}
+      ${h.local ? link("#/mis/writing", "Writings corregidos", `${myList(hist, "writing").length} textos con los cambios mínimos para C1`) + link("#/mis/speaking", "Speakings corregidos", `${myList(hist, "speaking").length} transcripciones con los cambios mínimos para C1`) : ""}
+    </div>
+    <footer class="foot"><p><b>Simulador independiente y no oficial.</b> No está afiliado a Trinity College London ni cuenta con su aprobación. Trinity e ISE son marcas de su titular. Los exámenes son contenido propio, creado para practicar a partir del formato público del ISE Digital, y las notas son estimaciones.</p>
+      <p>Desarrollado por Ismael Sallami Moreno · <a href="https://github.com/Ismael-Sallami/english-c1-suite" target="_blank" rel="noopener">Código en GitHub</a> · <a href="https://github.com/Ismael-Sallami/english-c1-suite/issues" target="_blank" rel="noopener">Avisar de un error</a></p></footer>
   </div>`;
+  $("#to-parts").onclick = () => $("#parts").scrollIntoView({ behavior: "smooth" });
   $("#theme").onclick = () => {
     const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", cur);
@@ -337,7 +403,7 @@ function levelBar({ autos = {}, graded = [], pending = [] }, title = "Tu nivel h
       ? `<div class="mscore"><span class="small muted">${s}</span><b>${mods[s]}</b><span class="cefr ${mods[s] >= 105 ? "pass" : "fail"}">${cefrFromScore(mods[s])}</span></div>`
       : `<div class="mscore"><span class="small muted">${s}</span><b class="muted">—</b><span class="small muted">${pend.has(s) ? "se corrige al final" : "pendiente"}</span></div>`).join("")}
       ${autos.levelling ? `<div class="mscore"><span class="small muted">Levelling (no puntúa)</span><b>${autos.levelling.correct}/${autos.levelling.total}</b></div>` : ""}</div>
-    <p class="small muted">Global = media de los módulos (estimación; Trinity da un <i>combined level</i> sin publicar la fórmula). Mínimo = escenario prudente si se exige C1 en cada destreza: confírmalo con la UGR. Speaking = (T1 + T2 + 1,5·T3 + 1,5·T4) / 5 · Writing = (T1 + 1,5·T2) / 2,5 · Reading/Listening: estimación lineal (70 % ≈ 105).</p></section>`;
+    <p class="small muted">Global = media de los módulos (estimación; Trinity da un <i>combined level</i> sin publicar la fórmula). Mínimo = escenario prudente si se exige C1 en cada destreza: consulta los requisitos de tu universidad o centro. Speaking = (T1 + T2 + 1,5·T3 + 1,5·T4) / 5 · Writing = (T1 + 1,5·T2) / 2,5 · Reading/Listening: estimación lineal (70 % ≈ 105).</p></section>`;
 }
 
 // ---------------------------------------------------------------- práctica
@@ -395,6 +461,7 @@ async function practice(examId, module, part) {
       if (gone()) return;
       const items = await speakingItems(exam, r);
       if (!items || gone()) return;
+      if (!items.length) { $("#app").innerHTML = `<div class="wrap stack"><div class="notice">No se ha grabado ninguna respuesta. Revisa el permiso del micrófono y vuelve a intentarlo.</div><a class="btn" href="${back}">Volver</a></div>`; return; }
       if (items.length === 1) return gradeAndShow({ ...items[0], examId: exam.id, backHref: back });
       return gradeBundle(exam, items, { back });
     }
@@ -418,31 +485,28 @@ async function speakingItems(exam, r, { silentNoServer = false } = {}) {
   const tasks = ["t1", "t2", "t3", "t4"].filter((t) => r[t]);
   const recsAll = tasks.flatMap((t) => r[t].recs);
   const h = await health();
-  if (!h.local || !h.whisper) {
+  if (!h.local) {
+    // Versión web: sin transcripción. Las grabaciones se escuchan y se autoevalúan al terminar.
+    return tasks.filter((t) => r[t].recs.some((x) => x.blob && x.blob.size > 1000)).map((t) => ({
+      task: `speaking-${t}`, context: speakingContext(exam, t, r[t]), recordings: r[t].recs, audio: null,
+      response: r[t].recs.map((x) => `[${x.label}] (${x.seconds || 0} s grabados)`).join("\n"),
+    }));
+  }
+  if (!h.whisper) {
     if (silentNoServer) return [];
-    $("#app").innerHTML = `<div class="wrap stack"><h1>Speaking grabado</h1>${noServerHTML()}
+    $("#app").innerHTML = `<div class="wrap stack"><h1>Speaking grabado</h1><div class="notice">La transcripción (Whisper) no está disponible en el servidor local. Puedes escuchar tus grabaciones aquí.</div>
       ${recsAll.filter((x) => x.url).map((x) => `<div class="card flat"><b>${esc(x.label)}</b><audio controls src="${x.url}" style="width:100%;margin-top:6px"></audio></div>`).join("")}
       <a class="btn" href="#/">Volver</a></div>`;
     return null;
   }
-  $("#app").innerHTML = `<div class="marking"><div class="box"><div class="spinner"></div><h2>Processing your recordings…</h2><p id="tp" style="opacity:.85">Transcribing with Whisper</p></div></div>`;
-  let k = 0;
-  for (const rec of recsAll) {
-    k++;
-    $("#tp").textContent = `Transcribing ${k} of ${recsAll.length}…`;
-    if (!rec.blob || rec.blob.size < 1000) { rec.text = ""; continue; }
-    try {
-      const resp = await fetch("/api/transcribe", { method: "POST", headers: { "Content-Type": rec.blob.type || "audio/webm" }, body: rec.blob });
-      const d = await resp.json();
-      rec.text = d.error ? "" : d.text || "";
-    } catch { rec.text = ""; }
-  }
+  $("#app").innerHTML = `<div class="marking"><div class="box"><div class="spinner"></div><h2>Processing your recordings…</h2><p id="tp" style="opacity:.85">Preparing…</p></div></div>`;
+  const mode = await processRecordings(recsAll, (t) => { const el = $("#tp"); if (el) el.textContent = t; });
   return tasks
     .filter((t) => r[t].recs.some((x) => x.blob && x.blob.size > 1000))
     .map((t) => {
       const recs = r[t].recs;
       const response = recs.map((x) => `[${x.label}] (spoke ${x.seconds || 0}s)\n${x.text || "(no speech detected)"}`).join("\n\n");
-      return { task: `speaking-${t}`, context: speakingContext(exam, t, r[t]), response, recordings: recs };
+      return { task: `speaking-${t}`, context: speakingContext(exam, t, r[t]), response, recordings: recs, audio: mode === "agy" ? audioOf(recs) : null };
     });
 }
 
@@ -521,13 +585,14 @@ async function gradeNow(exam, items, title) {
   if (!h.local) return { ok: [], failed: items.map((it) => ({ ...it, error: "NO_LOCAL" })) };
   const jobs = [], failed = [];
   for (const it of items) {
-    try { jobs.push({ ...it, jobId: await startGrade(it.task, it.context, it.response) }); }
+    try { jobs.push({ ...it, jobId: await startGrade(it.task, it.context, it.response, it.audio) }); }
     catch (e) { failed.push({ ...it, error: e.message }); }
   }
   const results = jobs.length ? await markingScreen(jobs, title) : [];
   const ok = [];
   for (const r of results) {
     if (r.result) {
+      if (r.result.transcript) r.response = r.result.transcript; // vía agy: transcripción de Antigravity
       ok.push(r);
       await saveAttempt({ kind: "graded", task: r.task, examId: exam.id, score: Math.round(r.result.estimatedScore || 0), cefr: r.result.overallCefr, response: r.response, result: r.result, jobId: r.jobId, elapsed: r.elapsed, context: r.context });
     } else failed.push(r);
@@ -539,14 +604,15 @@ const TASK_ORDER = ["speaking-t1", "speaking-t2", "speaking-t3", "speaking-t4", 
 const byTask = (a, b) => TASK_ORDER.indexOf(a.task) - TASK_ORDER.indexOf(b.task);
 
 function gradedSections(list, { openFirst = true } = {}) {
-  return [...list].sort(byTask).map((r, i) => `<details class="card flat" ${openFirst && i === 0 ? "open" : ""}><summary style="cursor:pointer;font-weight:700">${esc(taskLabel(r.task))}${r.result ? ` · <span class="cefr ${(r.result.estimatedScore || 0) >= 105 ? "pass" : "fail"}">${esc(r.result.overallCefr)}</span> ${Math.round(r.result.estimatedScore)}/150` : " · sin corregir"}</summary>
-    <div class="stack" style="margin-top:14px">${r.result ? feedbackHTML(r.task, r.result, r) : `${r.error === "NO_LOCAL" ? noServerHTML() : `<div class="notice">${esc(r.error || "Pendiente de corregir")}</div>`}<div class="prose">${esc(r.response)}</div>`}</div></details>`).join("");
+  return [...list].sort(byTask).map((r, i) => `<details class="card flat" ${openFirst && i === 0 ? "open" : ""}><summary style="cursor:pointer;font-weight:700">${esc(taskLabel(r.task))}${r.result ? ` · <span class="cefr ${(r.result.estimatedScore || 0) >= 105 ? "pass" : "fail"}">${esc(r.result.overallCefr)}</span> ${Math.round(r.result.estimatedScore)}/150` : r.error === "NO_LOCAL" ? " · por puntuar" : " · sin corregir"}</summary>
+    <div class="stack" style="margin-top:14px">${r.result ? feedbackHTML(r.task, r.result, r) : `${r.error && r.error !== "NO_LOCAL" ? `<div class="notice">${esc(r.error)}</div>` : ""}${recordingsHTML(r.recordings) || `<div class="prose">${esc(r.response)}</div>`}${r.error === "NO_LOCAL" ? selfAssessHTML(r.task) : ""}`}</div></details>`).join("");
 }
 
 /** Práctica de un módulo entero de Writing/Speaking: corrige todo y muestra notas. */
-async function gradeBundle(exam, items, { back }) {
+async function gradeBundle(exam, items, { back, graded = null }) {
   const here = location.hash;
-  const { ok, failed } = await gradeNow(exam, items, "Your responses are being marked");
+  const { ok, failed } = graded || (await gradeNow(exam, items, "Your responses are being marked"));
+  const web = failed.some((x) => x.error === "NO_LOCAL") || ok.some((x) => x.result.selfAssessed);
   if (location.hash !== here) return; // ya guardado en el Historial por gradeNow
   $("#app").innerHTML = `<div class="wrap stack">
     <div class="topbar"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Corrección</a><div class="top-actions"><a class="btn small ghost" href="#/history">Historial</a><a class="btn small" href="${back}">Inicio</a></div></div>
@@ -554,11 +620,12 @@ async function gradeBundle(exam, items, { back }) {
     ${ok.length ? levelBar({ graded: ok }, "Nota de este módulo") : ""}
     ${failed.length && failed[0].error !== "NO_LOCAL" ? `<button class="btn primary" id="retry">Reintentar las ${failed.length} correcciones fallidas</button>` : ""}
     ${gradedSections([...ok, ...failed])}
-    <div><button class="btn" id="regrade-all">↻ Corregir todo de nuevo</button></div>
+    ${web ? "" : `<div><button class="btn" id="regrade-all">↻ Corregir todo de nuevo</button></div>`}
     ${(await Promise.all([...ok, ...failed].filter((x) => x.task.startsWith("writing")).sort(byTask).map((x) => modelAnswerHTML(exam.id, x.task)))).join("")}
     <a class="btn" href="${back}">Volver al inicio</a></div>`;
   $("#retry")?.addEventListener("click", () => gradeBundle(exam, failed.map(({ error, ...it }) => it), { back }));
-  $("#regrade-all")?.addEventListener("click", () => gradeBundle(exam, [...ok, ...failed].map(({ task, response, context }) => ({ task, response, context })), { back }));
+  $("#regrade-all")?.addEventListener("click", () => gradeBundle(exam, [...ok, ...failed].map(({ task, response, context, audio }) => ({ task, response, context, audio })), { back }));
+  wireSelfAssess(failed, exam.id, (item, result) => gradeBundle(exam, items, { back, graded: { ok: [...ok, { ...item, error: undefined, result }], failed: failed.filter((x) => x !== item) } }));
   window.scrollTo(0, 0);
 }
 
@@ -591,11 +658,11 @@ async function mock(examId) {
         <p>You can only move forward. When you select <b>Next</b>, you cannot return to the previous page.</p></div></div>
       ${h.local ? "" : noServerHTML()}
       <div class="card flat stack"><b>Modo</b>
-        <label style="display:flex;gap:10px;align-items:flex-start"><input type="radio" name="mode" value="study" checked style="margin-top:5px"><span><b>Modo estudio</b> · al terminar cada módulo el reloj se pausa y ves su nota, tu nivel y las soluciones (Writing y Speaking corregidos por Antigravity en ese momento). Puedes <b>guardar y seguir otro día</b>.</span></label>
+        <label style="display:flex;gap:10px;align-items:flex-start"><input type="radio" name="mode" value="study" checked style="margin-top:5px"><span><b>Modo estudio</b> · al terminar cada módulo el reloj se pausa y ves su nota, tu nivel y las soluciones (${h.local ? "la IA corrige Writing y Speaking en ese momento" : "en Writing y Speaking te puntúas tú"}). Puedes <b>guardar y seguir otro día</b>.</span></label>
         <label style="display:flex;gap:10px;align-items:flex-start"><input type="radio" name="mode" value="real" style="margin-top:5px"><span><b>Modo real</b> · como el día del examen: sin pausas ni soluciones hasta el final. Si sales, se guarda lo hecho hasta el último módulo terminado.</span></label></div>
       <div class="card flat stack"><b>Antes de empezar</b>
         <ul style="margin-left:18px"><li>Auriculares puestos y micrófono permitido.</li><li>Ten a mano tus <i>topic notes</i> para el Speaking Task 2.</li></ul>
-        <label class="small muted">Nombre en pantalla</label><input class="ex-input" id="cand" value="${esc(store.get("candidate", "Ismael Sallami Moreno"))}"></div>
+        <label class="small muted">Nombre en pantalla</label><input class="ex-input" id="cand" placeholder="Candidate" value="${esc(store.get("candidate", ""))}"></div>
       <div style="display:flex;gap:10px"><button class="next-btn" id="go">Start the Test ›</button><a class="btn ghost" href="#/">Cancelar</a></div>
     </div></div>`;
   $("#restart")?.addEventListener("click", () => { $("#newbox").classList.remove("hidden"); $("#resume").closest(".card").classList.add("hidden"); });
@@ -704,6 +771,7 @@ async function finishModule(exam, st, m, r) {
 async function moduleResultScreen(exam, st, m, clock) {
   const last = st.idx >= ORDER.length;
   const nextName = last ? "" : MOD_NAME[ORDER[st.idx]];
+  const pageHash = location.hash;
   let body = "";
   if (st.autos[m] && (m === "levelling" || m === "listening" || m === "reading")) {
     body = autoHeaderHTML(exam, st.autos[m]) + reviewAutoHTML(exam, st.autos[m]);
@@ -728,7 +796,18 @@ async function moduleResultScreen(exam, st, m, clock) {
   return new Promise((res) => {
     $("#cont").onclick = () => res("go");
     $("#exit")?.addEventListener("click", () => res("exit"));
+    wireSelfAssess(st.pending, exam.id, (item, result) => {
+      applySelf(st, item, result);
+      if (location.hash === pageHash) res(moduleResultScreen(exam, st, m, clock));
+    });
   });
+}
+
+/** Pasa una tarea pendiente a puntuada con la autoevaluación y guarda el examen. */
+function applySelf(st, item, result) {
+  st.pending = st.pending.filter((x) => x.task !== item.task);
+  st.graded.push({ ...stripItem(item), error: undefined, result });
+  saveMock(st);
 }
 
 /** Final del examen: corrige lo pendiente, muestra notas y guarda el intento. */
@@ -751,6 +830,8 @@ async function mockFinal(exam, st, { regrade = true } = {}) {
     st.pending = failed.map(stripItem);
     saveMock(st);
   }
+  // Versión web: lo pendiente lo puntúa el usuario.
+  if (!h.local) st.pending = st.pending.map((it) => ({ ...it, error: "NO_LOCAL" }));
   const mods = moduleScores(st.autos, st.graded);
   const vals = Object.values(mods);
   const min = vals.length ? Math.min(...vals) : null;
@@ -766,13 +847,14 @@ async function mockFinal(exam, st, { regrade = true } = {}) {
     <div class="topbar"><a class="brand" href="#/"><span class="brand-mark">ISE</span>Resultados del examen</a><div class="top-actions"><a class="btn small ghost" href="#/history">Historial</a><a class="btn small" href="#/">Inicio</a></div></div>
     <h1>${esc(exam.title)}</h1>
     ${levelBar(st, "Resultado final")}
-    ${st.pending.length ? `<div class="notice">${st.pending.length} tarea(s) sin corregir${st.pending[0].error && st.pending[0].error !== "NO_LOCAL" ? `: ${esc(st.pending[0].error)}` : ""}. Quedan guardadas; puedes reintentarlo ahora o desde la portada.</div>
-      ${h.local ? `<button class="btn primary" id="retry">Reintentar corrección pendiente</button>` : noServerHTML()}` : ""}
+    ${st.pending.length ? `<div class="notice">${!h.local ? `Te falta puntuar ${st.pending.length === 1 ? "1 tarea" : `${st.pending.length} tareas`} para cerrar el examen` : `${st.pending.length} tarea(s) sin corregir`}${st.pending[0].error && st.pending[0].error !== "NO_LOCAL" ? `: ${esc(st.pending[0].error)}` : ""}. ${h.local ? "Quedan guardadas; puedes reintentarlo ahora o desde la portada." : "Puedes hacerlo ahora o volver desde la portada; las grabaciones se pierden al cerrar la página."}</div>
+      ${h.local ? `<button class="btn primary" id="retry">Reintentar corrección pendiente</button>` : ""}` : ""}
     <div style="display:flex;gap:8px;flex-wrap:wrap">${["reading", "listening", "levelling"].filter((k) => autos[k]).map((k) => `<button class="btn small" data-rev="${k}">Revisar ${MOD_NAME[k]}</button>`).join("")}</div>
     ${gradedSections([...st.graded, ...st.pending].map(withRecs))}
     ${await modelAnswerHTML(exam.id, "writing-t1")}${await modelAnswerHTML(exam.id, "writing-t2")}
     <a class="btn" href="#/">Volver al inicio</a></div>`;
   $("#retry")?.addEventListener("click", () => mockFinal(exam, st));
+  wireSelfAssess(st.pending.map(withRecs), exam.id, (item, result) => { applySelf(st, item, result); if (location.hash === `#/mock/${exam.id}`) mockFinal(exam, st, { regrade: false }); });
   $$("[data-rev]").forEach((b) => (b.onclick = () => {
     const r = autos[b.dataset.rev];
     $("#app").innerHTML = `<div class="wrap stack"><button class="btn primary" id="backres">‹ Volver a los resultados</button>${autoHeaderHTML(exam, r)}${reviewAutoHTML(exam, r)}</div>`;

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Práctica de Memoria · Kit Final Trinity ISE Digital C1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234a2a7a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'%3EC1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=IBM+Plex+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -310,7 +311,7 @@
   <div class="controls no-print">
     <div class="tabs" id="sec-tabs">
       <button type="button" class="tab active" data-sec="speaking">Speaking (16 frases)</button>
-      <button type="button" class="tab" data-sec="talk">Task 2 (ChatGPT)</button>
+      <button type="button" class="tab" data-sec="talk">Task 2 (charla modelo)</button>
       <button type="button" class="tab" data-sec="writing">Writing (3 Esqueletos)</button>
       <button type="button" class="tab" data-sec="c1">Arsenal C1 (8 estructuras)</button>
       <button type="button" class="tab" data-sec="all">Todo junto</button>
@@ -447,8 +448,8 @@ const SECTIONS = [
   },
   {
     id: "talk",
-    title: "Tu Task 2 · ChatGPT & AI (guion literal)",
-    badge: "5 bloques · 194 palabras · nivel 115 C1",
+    title: "Task 2 · Charla modelo sobre IA",
+    badge: "5 bloques · 194 palabras · nivel C1",
     tone: "amber",
     items: [
       {
@@ -564,8 +565,8 @@ const SECTIONS = [
         label: "Task 1 (B · Email) · Formal / semi-formal",
         es: "Estimado [Nombre], le escribo en relación con... Me preguntaba si sería posible... / Disculpe por... Estaría encantado de... Quedo a la espera.",
         tall: true,
-        parts: ["Dear [Nombre], ", ["I am writing regarding"], " [asunto]. [Bullet 1: ", ["I was wondering whether"], " it would be possible to... / Please accept my apologies for...]. [Bullet 2: ", ["I would be happy to"], "...] ", ["I look forward to hearing from you"], ". Kind regards, Ismael"],
-        full: "Dear [Nombre], I am writing regarding [asunto]. [Bullet 1: I was wondering whether it would be possible to... / Please accept my apologies for...]. [Bullet 2: I would be happy to...] I look forward to hearing from you. Kind regards, Ismael"
+        parts: ["Dear [Nombre], ", ["I am writing regarding"], " [asunto]. [Bullet 1: ", ["I was wondering whether"], " it would be possible to... / Please accept my apologies for...]. [Bullet 2: ", ["I would be happy to"], "...] ", ["I look forward to hearing from you"], ". Kind regards, [tu nombre]"],
+        full: "Dear [Nombre], I am writing regarding [asunto]. [Bullet 1: I was wondering whether it would be possible to... / Please accept my apologies for...]. [Bullet 2: I would be happy to...] I look forward to hearing from you. Kind regards, [tu nombre]"
       },
       {
         label: "Task 1 (C · Chat de grupo) · Informal",
