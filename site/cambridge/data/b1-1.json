@@ -1,0 +1,1227 @@
+{
+ "id": "b1-1",
+ "level": "B1",
+ "title": "B1 Preliminary · Test 1",
+ "reading": {
+  "minutes": 45,
+  "parts": [
+   {
+    "kind": "mc",
+    "title": "Part 1",
+    "marks": 1,
+    "instr": "For each question, choose the correct answer. What does each short text say?",
+    "questions": [
+     {
+      "q": "What should people do?",
+      "options": [
+       "Collect a key from reception before 10 pm.",
+       "Avoid going out of the hostel after 10 pm.",
+       "Tell reception if they plan to return after 10 pm."
+      ],
+      "answer": 2,
+      "why": "«Let reception know» = avisar. La puerta se cierra a las 10, pero se puede volver más tarde si se avisa antes.",
+      "text": "SUNNYBANK HOSTEL\nThe front door is locked at 10 pm. If you'll be back later than this, let reception know before you go out."
+     },
+     {
+      "q": "Why has Jake written to Mia?",
+      "options": [
+       "to ask her to bring something",
+       "to change the time of their meeting",
+       "to offer her some food"
+      ],
+      "answer": 0,
+      "why": "Le pide la manta: «could you bring yours?». La hora no cambia («still 1 o'clock»).",
+      "text": "Hi Mia, still 1 o'clock for the picnic? I've made plenty of sandwiches, but I can't find my blanket anywhere. Could you bring yours? Jake"
+     },
+     {
+      "q": "What does this notice say about the swimming pool?",
+      "options": [
+       "It opens later at weekends.",
+       "Children cannot use it during the first hour of the day.",
+       "Adults must pay more before 8 am."
+      ],
+      "answer": 1,
+      "why": "Abre a las 7 y hasta las 8 es solo para adultos, así que los niños no pueden entrar en la primera hora.",
+      "text": "CITY POOL\nOpen daily from 7 am.\nAdults only until 8 am.\nFamily tickets available at the desk."
+     },
+     {
+      "q": "What is Professor Lane telling her students?",
+      "options": [
+       "They will have a different teacher on Monday.",
+       "They must send their work by email.",
+       "They can hand in their work later than planned."
+      ],
+      "answer": 2,
+      "why": "El plazo pasa del viernes al lunes: «you now have until Monday».",
+      "text": "To: History group\nAs the library was closed this week, you now have until Monday to give me your projects instead of Friday. Please bring a printed copy to class.\nProfessor Lane"
+     },
+     {
+      "q": "The bicycle for sale",
+      "options": [
+       "is suitable for a child.",
+       "needs a small repair.",
+       "has never been used."
+      ],
+      "answer": 1,
+      "why": "«The back light needs replacing» = hay que cambiar la luz trasera. Es de adulto y tiene dos años.",
+      "text": "FOR SALE\nAdult's bicycle, two years old, €90. Rides perfectly, although the back light needs replacing. Lock included. Call Sam after 6 pm."
+     }
+    ]
+   },
+   {
+    "kind": "match",
+    "title": "Part 2",
+    "marks": 1,
+    "instr": "The people below all want to do a weekend course. Decide which course (A–H) would be the most suitable for each person. There are three courses you do not need.",
+    "bankTitle": "Weekend courses",
+    "bank": [
+     [
+      "A",
+      "Bread and More",
+      "Learn to make four kinds of bread in our professional kitchen. Saturday only, 9 am to 4 pm. You need no experience, and you take home everything you bake. Not suitable for people who cannot eat wheat."
+     ],
+     [
+      "B",
+      "City Through a Lens",
+      "Walk around the old town with a professional photographer. Phones are welcome, so you don't need a camera. Two Sunday mornings. On the last day we choose the best pictures for a small exhibition."
+     ],
+     [
+      "C",
+      "Stage in a Day",
+      "Actors from the city theatre help you to prepare a short play. You will perform it for friends and family on Sunday evening. For over-16s who already have some acting experience."
+     ],
+     [
+      "D",
+      "Green Fingers",
+      "Grow vegetables in a small space, even on a balcony. The course takes place outdoors, in the community garden, on Saturday afternoon. Families are welcome, and children under 12 go free."
+     ],
+     [
+      "E",
+      "Fast Food, Good Food",
+      "Cook healthy dinners in under 30 minutes. Our evening classes on Friday and Saturday are perfect for busy people. All dishes are vegetarian, and we can make them without wheat."
+     ],
+     [
+      "F",
+      "Camera Basics",
+      "Do you own a good camera but only use the automatic button? Spend all Saturday in our studio learning what the other buttons do. Bring your own camera. Maximum six students."
+     ],
+     [
+      "G",
+      "First Steps on Stage",
+      "Are you afraid of speaking in front of people? Our friendly drama games will help you to feel more confident. For complete beginners. Sunday morning. There is no performance at the end."
+     ],
+     [
+      "H",
+      "Wild Weekend",
+      "Sleep in a tent, make a fire and learn which plants you can eat. From Friday evening until Sunday lunchtime. Adults only. You need to be fit, as we walk 15 km a day."
+     ]
+    ],
+    "questions": [
+     {
+      "q": "Lucía works long hours and wants to learn to prepare quick meals. She doesn't eat meat, and wheat makes her ill.",
+      "answer": "E",
+      "why": "Cenas en menos de 30 minutos, vegetarianas y sin trigo. A no vale: lleva trigo."
+     },
+     {
+      "q": "Tom gets very nervous when he gives presentations at work. He has never acted and doesn't want an audience.",
+      "answer": "G",
+      "why": "Para principiantes, da confianza al hablar en público y no hay actuación final. C exige experiencia y actuar."
+     },
+     {
+      "q": "Nadia wants to spend time outside with her eight-year-old son and learn something they can continue at their flat.",
+      "answer": "D",
+      "why": "Al aire libre, admite niños y sirve para un balcón. H es solo para adultos."
+     },
+     {
+      "q": "Peter has just bought an expensive camera and doesn't understand how it works. He prefers small groups.",
+      "answer": "F",
+      "why": "Enseña a usar los botones de tu propia cámara, con un máximo de seis alumnos."
+     },
+     {
+      "q": "Yuki enjoys taking pictures on her phone and would like other people to see them. She is busy every Saturday.",
+      "answer": "B",
+      "why": "Se puede usar el móvil, es en domingo y termina con una exposición."
+     }
+    ]
+   },
+   {
+    "kind": "mc",
+    "title": "Part 3",
+    "marks": 1,
+    "instr": "Read the text and the questions. For each question, choose the correct answer.",
+    "textTitle": "The boy who delivered books by boat",
+    "text": "When Daniel Reyes was fifteen, the only bridge to his village was destroyed in a storm. The school stayed open, but the library bus could no longer cross the river. 'I didn't think about the shops or the doctor,' he says. 'I thought: I'm in the middle of a detective story, and now I'll never know who did it.'\n\nHis uncle had an old fishing boat that he hardly ever used. Daniel offered to paint it if he could borrow it on Saturdays. He then rang the library in town and explained his idea. The librarian, Mrs Ortiz, laughed at first. A week later, however, she was waiting by the river with two boxes of books and a list of everybody in the village who had a library card.\n\nThe first trips were difficult. Daniel knew how to use the boat, but he hadn't thought about the rain, and some of the books got wet. He was sure that Mrs Ortiz would be angry. Instead, she gave him some plastic boxes and told him that a wet book was better than a book nobody read.\n\nPeople soon began to ask for more than novels. An old farmer wanted information about bees. A young mother asked for a book on starting a business, and today she runs the village bakery. Daniel started to write down what people asked for in a notebook, which he still keeps. 'I learned more about my neighbours in three months than in fifteen years,' he says.\n\nThe new bridge opened a year later and the library bus returned. Most people thought that Daniel would be pleased to have his Saturdays free, and in some ways he was. But he missed the conversations. He is now twenty-four and works for an organisation that takes books to islands without libraries. 'The boats are bigger,' he says, 'but the job is the same. You arrive, you listen, and next time you bring the right book.'",
+    "questions": [
+     {
+      "q": "How did Daniel feel when the bridge was destroyed?",
+      "options": [
+       "afraid that another storm would come",
+       "pleased because the school might close",
+       "worried about how people would see a doctor",
+       "disappointed because he couldn't finish a story"
+      ],
+      "answer": 3,
+      "why": "«I'll never know who did it»: le preocupaba no acabar su novela. Dice que no pensó en el médico."
+     },
+     {
+      "q": "What did Daniel do to get the boat?",
+      "options": [
+       "He paid his uncle to use it.",
+       "He asked Mrs Ortiz to talk to his uncle.",
+       "He agreed to go fishing on Saturdays.",
+       "He promised to do some work on it."
+      ],
+      "answer": 3,
+      "why": "Se ofreció a pintarlo a cambio de usarlo los sábados."
+     },
+     {
+      "q": "What happened when some books got wet?",
+      "options": [
+       "Mrs Ortiz was more understanding than Daniel expected.",
+       "Mrs Ortiz asked Daniel to stop.",
+       "Daniel had to pay for new ones.",
+       "People in the village complained."
+      ],
+      "answer": 0,
+      "why": "Creía que se enfadaría, pero le dio cajas de plástico y lo animó."
+     },
+     {
+      "q": "Why does the writer mention the bakery?",
+      "options": [
+       "to show how the books changed someone's life",
+       "to show that the village had few shops",
+       "to describe where Daniel worked",
+       "to explain where the books were kept"
+      ],
+      "answer": 0,
+      "why": "La madre pidió un libro sobre montar un negocio y hoy lleva la panadería: es un ejemplo del efecto de los libros."
+     },
+     {
+      "q": "What would Daniel say about his present job?",
+      "options": [
+       "I'd prefer to have my Saturdays free again.",
+       "It is much harder than what he did before.",
+       "I wish we had boats like my uncle's.",
+       "Finding out what people need is the most important part."
+      ],
+      "answer": 3,
+      "why": "«You arrive, you listen, and next time you bring the right book»: escuchar es la clave."
+     }
+    ]
+   },
+   {
+    "kind": "gapsent",
+    "title": "Part 4",
+    "marks": 1,
+    "instr": "Five sentences have been removed from the text. For each question, choose the correct answer. There are three extra sentences which you do not need to use.",
+    "textTitle": "A month without my car",
+    "text": "I have always driven to work. The office is only five kilometres from my house, but I used to tell myself that I had no time to walk. {1} The mechanic said that the repair would take a month.\n\nOn the first morning I took the bus. It was full and I had to stand, but something surprised me. {2} In the car, I only ever looked at the traffic.\n\nIn the second week, a colleague lent me her old bicycle. I hadn't ridden one since I was a child, so I practised in the park on Sunday. {3} By Wednesday, though, I was passing long lines of cars and smiling.\n\nThere were bad days too, of course. One evening it rained so hard that I arrived home completely wet. {4} Now I always carry a light one in my bag.\n\nWhen the garage finally called, I went to collect the car and drove it home. {5} I haven't sold it, because I need it to visit my parents. But from Monday to Friday, it stays outside the house and I take the bike.",
+    "bank": [
+     [
+      "A",
+      "I noticed shops and gardens that I had never seen before."
+     ],
+     [
+      "B",
+      "That was the day I bought a proper raincoat."
+     ],
+     [
+      "C",
+      "Then one day in March, it broke down."
+     ],
+     [
+      "D",
+      "It felt strange to sit alone in all that space."
+     ],
+     [
+      "E",
+      "The bus driver told me to get off."
+     ],
+     [
+      "F",
+      "My first ride to the office was slow and a bit frightening."
+     ],
+     [
+      "G",
+      "She wanted me to pay her for it."
+     ],
+     [
+      "H",
+      "That is why I have never learned to drive."
+     ]
+    ],
+    "questions": [
+     {
+      "answer": "C",
+      "why": "«it broke down» explica por qué habla después del mecánico y la reparación."
+     },
+     {
+      "answer": "A",
+      "why": "«something surprised me» se concreta en lo que vio; contrasta con «I only ever looked at the traffic»."
+     },
+     {
+      "answer": "F",
+      "why": "«though» en la frase siguiente marca contraste con un comienzo lento y con miedo."
+     },
+     {
+      "answer": "B",
+      "why": "«a light one» se refiere a «raincoat»."
+     },
+     {
+      "answer": "D",
+      "why": "«all that space» es el coche que acaba de recoger."
+     }
+    ]
+   },
+   {
+    "kind": "cloze",
+    "title": "Part 5",
+    "marks": 1,
+    "instr": "For each question, choose the correct answer.",
+    "textTitle": "Why do cats sleep so much?",
+    "text": "Most cats sleep for between twelve and sixteen hours a day. This may {1} lazy to us, but there is a good reason for it. In the wild, cats have to {2} other animals for food, and this uses a lot of energy. They therefore rest for as long as {3} between meals. A cat at home doesn't need to look for its dinner, but its body still works in the same {4}.\n\nCats are not always in a deep sleep, however. For much of the time they are only resting, and they will wake up immediately if they hear a strange {5}. So if your cat opens one eye when you walk past, don't be surprised. It is simply {6} sure that everything is safe.",
+    "questions": [
+     {
+      "q": "",
+      "options": [
+       "show",
+       "think",
+       "seem",
+       "look like"
+      ],
+      "answer": 2,
+      "why": "seem + adjetivo = parecer. «Look like» necesita un sustantivo."
+     },
+     {
+      "q": "",
+      "options": [
+       "follow",
+       "hunt",
+       "win",
+       "search"
+      ],
+      "answer": 1,
+      "why": "hunt = cazar. «Search» necesitaría «for»."
+     },
+     {
+      "q": "",
+      "options": [
+       "available",
+       "probable",
+       "able",
+       "possible"
+      ],
+      "answer": 3,
+      "why": "Expresión fija: as long as possible."
+     },
+     {
+      "q": "",
+      "options": [
+       "method",
+       "habit",
+       "way",
+       "kind"
+      ],
+      "answer": 2,
+      "why": "in the same way = de la misma manera."
+     },
+     {
+      "q": "",
+      "options": [
+       "voice",
+       "noise",
+       "music",
+       "speech"
+      ],
+      "answer": 1,
+      "why": "a strange noise = un ruido extraño."
+     },
+     {
+      "q": "",
+      "options": [
+       "making",
+       "doing",
+       "being",
+       "having"
+      ],
+      "answer": 0,
+      "why": "make sure = asegurarse."
+     }
+    ]
+   },
+   {
+    "kind": "open",
+    "title": "Part 6",
+    "marks": 1,
+    "instr": "For each question, write the correct answer. Write ONE word for each gap.",
+    "textTitle": "My first job",
+    "text": "Last summer I worked in a small café near the beach. I got the job because my cousin, {1} is the manager, needed some help in July and August. At first I was really slow, and I couldn't remember {2} of the orders without writing it down. After a week or two, however, I became much better {3} it.\n\nThe best thing about the job was meeting people {4} all over the world. I even learned to say 'good morning' in nine languages! The worst thing was that I {5} to get up at six o'clock every day. I'm going to work there again next year {6} my exam results are good enough.",
+    "questions": [
+     {
+      "answer": [
+       "who"
+      ],
+      "why": "Relativo de persona entre comas: who (no «that»)."
+     },
+     {
+      "answer": [
+       "any",
+       "all",
+       "most",
+       "half"
+      ],
+      "why": "Con «couldn’t» lo más natural es any of the orders. También valen all, most y half."
+     },
+     {
+      "answer": [
+       "at"
+      ],
+      "why": "good / better AT something."
+     },
+     {
+      "answer": [
+       "from"
+      ],
+      "why": "people from all over the world."
+     },
+     {
+      "answer": [
+       "had"
+      ],
+      "why": "Obligación en pasado: had to."
+     },
+     {
+      "answer": [
+       "if"
+      ],
+      "why": "Condición: si mis notas son buenas."
+     }
+    ]
+   }
+  ]
+ },
+ "listening": {
+  "minutes": 36,
+  "parts": [
+   {
+    "kind": "mc",
+    "title": "Part 1",
+    "marks": 1,
+    "perAudio": true,
+    "instr": "For each question, choose the correct answer. You hear each recording twice. In the real exam the options are pictures.",
+    "questions": [
+     {
+      "q": "What will the girl take to the party?",
+      "options": [
+       "a cake",
+       "a salad",
+       "some drinks"
+      ],
+      "answer": 1,
+      "why": "Su hermano ya hace la tarta y las bebidas están compradas: «I'll make a salad, then».",
+      "speakers": [
+       {
+        "name": "Ella",
+        "voice": "female"
+       },
+       {
+        "name": "Ben",
+        "voice": "male"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Ella",
+        "text": "Shall I bring a cake to your party, Ben?"
+       },
+       {
+        "speaker": "Ben",
+        "text": "That's kind, but my brother's already making one. And Dad bought all the drinks yesterday."
+       },
+       {
+        "speaker": "Ella",
+        "text": "Well, I don't want to come with nothing. I'll make a salad, then."
+       },
+       {
+        "speaker": "Ben",
+        "text": "Perfect. Nobody ever thinks of that."
+       }
+      ]
+     },
+     {
+      "q": "How will the man travel to the airport?",
+      "options": [
+       "by taxi",
+       "by bus",
+       "by train"
+      ],
+      "answer": 2,
+      "why": "El taxi es caro y el autobús tarda demasiado: decide ir en tren.",
+      "speakers": [
+       {
+        "name": "Anna",
+        "voice": "female"
+       },
+       {
+        "name": "Mark",
+        "voice": "male"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Anna",
+        "text": "Have you booked a taxi to the airport, Mark?"
+       },
+       {
+        "speaker": "Mark",
+        "text": "I was going to, but it's forty pounds. The bus is cheap, but it takes nearly two hours."
+       },
+       {
+        "speaker": "Anna",
+        "text": "What about the train? My sister took it last month."
+       },
+       {
+        "speaker": "Mark",
+        "text": "Yes, I looked at that this morning. It only takes half an hour, so that's what I'll do."
+       }
+      ]
+     },
+     {
+      "q": "What did the woman lose?",
+      "options": [
+       "her glasses",
+       "her phone",
+       "her keys"
+      ],
+      "answer": 0,
+      "why": "Tiene el móvil en la mano y las llaves en el bolso; lo que olvidó en el café son las gafas.",
+      "speakers": [
+       {
+        "name": "Waiter",
+        "voice": "male"
+       },
+       {
+        "name": "Woman",
+        "voice": "female"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Waiter",
+        "text": "Good afternoon, Blue Café."
+       },
+       {
+        "speaker": "Woman",
+        "text": "Hello. I had lunch there today and I think I left something on the table. I'm calling from my phone, so it isn't that, and I've got my keys here."
+       },
+       {
+        "speaker": "Waiter",
+        "text": "We found some glasses by the window. Are they brown?"
+       },
+       {
+        "speaker": "Woman",
+        "text": "Yes! Oh, thank goodness. I can't read anything without them."
+       }
+      ]
+     },
+     {
+      "q": "What time does the film start?",
+      "options": [
+       "eight o'clock",
+       "a quarter past eight",
+       "half past seven"
+      ],
+      "answer": 1,
+      "why": "Quedan a las 7:30, los anuncios empiezan a las 8 y la película a las 8:15.",
+      "speakers": [
+       {
+        "name": "Leo",
+        "voice": "male"
+       },
+       {
+        "name": "Kate",
+        "voice": "female"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Leo",
+        "text": "What time shall we meet tonight, Kate? Is half past seven OK?"
+       },
+       {
+        "speaker": "Kate",
+        "text": "That's a bit early. It says eight o'clock on the ticket."
+       },
+       {
+        "speaker": "Leo",
+        "text": "Yes, but that's when the adverts begin. The film itself doesn't start until quarter past."
+       },
+       {
+        "speaker": "Kate",
+        "text": "OK, but let's still meet at half past seven. I want to get some popcorn."
+       }
+      ]
+     },
+     {
+      "q": "What will the weather be like tomorrow afternoon?",
+      "options": [
+       "sunny",
+       "rainy",
+       "windy"
+      ],
+      "answer": 2,
+      "why": "La lluvia para por la mañana y el sol vuelve el domingo. Por la tarde habrá viento fuerte.",
+      "speakers": [
+       {
+        "name": "Presenter",
+        "voice": "female"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Presenter",
+        "text": "And now the weather for tomorrow. Saturday will begin with some rain, so take an umbrella if you're going out early. This will stop before lunch, but don't plan a picnic, because in the afternoon there will be strong winds, especially near the coast. If you're hoping for some sunshine, you'll have to wait until Sunday."
+       }
+      ]
+     },
+     {
+      "q": "Which sport does the boy do now?",
+      "options": [
+       "climbing",
+       "swimming",
+       "football"
+      ],
+      "answer": 0,
+      "why": "Dejó el fútbol por la rodilla y la natación le aburría. Ahora escala.",
+      "speakers": [
+       {
+        "name": "Girl",
+        "voice": "female"
+       },
+       {
+        "name": "Boy",
+        "voice": "male"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Girl",
+        "text": "Do you still play football, Adam?"
+       },
+       {
+        "speaker": "Boy",
+        "text": "No, I hurt my knee, so I had to stop. The doctor told me to try swimming."
+       },
+       {
+        "speaker": "Girl",
+        "text": "And do you like it?"
+       },
+       {
+        "speaker": "Boy",
+        "text": "I went for a few weeks, but I got bored. Then a friend took me to the climbing centre and I loved it. I go twice a week."
+       }
+      ]
+     },
+     {
+      "q": "What does the woman want to change?",
+      "options": [
+       "the date of a delivery",
+       "the size of a jacket",
+       "the colour of a jacket"
+      ],
+      "answer": 1,
+      "why": "El color le gusta y llegó a tiempo, pero le queda pequeña.",
+      "speakers": [
+       {
+        "name": "Clerk",
+        "voice": "male"
+       },
+       {
+        "name": "Customer",
+        "voice": "female"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Clerk",
+        "text": "Customer service, how can I help?"
+       },
+       {
+        "speaker": "Customer",
+        "text": "Hello, I ordered a jacket from your website. It arrived yesterday, right on time."
+       },
+       {
+        "speaker": "Clerk",
+        "text": "Great. Is there a problem with it?"
+       },
+       {
+        "speaker": "Customer",
+        "text": "Well, the blue is lovely, even nicer than in the photo. But I can't close it. I need a large, not a medium."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "mc",
+    "title": "Part 2",
+    "marks": 1,
+    "perAudio": true,
+    "instr": "For each question, choose the correct answer. You hear each recording twice.",
+    "questions": [
+     {
+      "q": "You will hear two friends talking about a new restaurant. What did they both like?",
+      "options": [
+       "the quiet atmosphere",
+       "the low prices",
+       "the friendly waiters"
+      ],
+      "answer": 2,
+      "why": "Él dice que era ruidoso y ella que era caro. Coinciden en el personal.",
+      "speakers": [
+       {
+        "name": "Rosa",
+        "voice": "female"
+       },
+       {
+        "name": "Dan",
+        "voice": "male"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Rosa",
+        "text": "What did you think of the new Italian place, Dan?"
+       },
+       {
+        "speaker": "Dan",
+        "text": "The food was good, but I could hardly hear you. It was so noisy!"
+       },
+       {
+        "speaker": "Rosa",
+        "text": "I didn't mind that. I thought it was a bit expensive, though."
+       },
+       {
+        "speaker": "Dan",
+        "text": "Really? It seemed fair to me. The staff were great. They even sang for that little boy's birthday."
+       },
+       {
+        "speaker": "Rosa",
+        "text": "I know, they were so kind. I'd go back just for them."
+       }
+      ]
+     },
+     {
+      "q": "You will hear a girl telling a friend about her piano lessons. How does she feel?",
+      "options": [
+       "proud of her progress",
+       "bored with practising",
+       "nervous about a concert"
+      ],
+      "answer": 0,
+      "why": "Hace un año no sabía ni una nota y ahora toca una canción entera: está orgullosa.",
+      "speakers": [
+       {
+        "name": "Sam",
+        "voice": "male"
+       },
+       {
+        "name": "Ivy",
+        "voice": "female"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Sam",
+        "text": "Are you still having piano lessons, Ivy?"
+       },
+       {
+        "speaker": "Ivy",
+        "text": "Yes, every Thursday. I practise for an hour a day, and I actually look forward to it."
+       },
+       {
+        "speaker": "Sam",
+        "text": "Wow. Will you be in the school concert?"
+       },
+       {
+        "speaker": "Ivy",
+        "text": "Not this year. But last night I played a whole song without a mistake. A year ago I didn't know a single note. I can't quite believe it!"
+       }
+      ]
+     },
+     {
+      "q": "You will hear two colleagues talking about their office. What does the man suggest?",
+      "options": [
+       "working from home",
+       "moving the desks",
+       "buying new lamps"
+      ],
+      "answer": 1,
+      "why": "La mujer habla de lámparas; él propone poner las mesas junto a la ventana.",
+      "speakers": [
+       {
+        "name": "Jill",
+        "voice": "female"
+       },
+       {
+        "name": "Omar",
+        "voice": "male"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Jill",
+        "text": "It's so dark in here. I'm going to ask for some new lamps."
+       },
+       {
+        "speaker": "Omar",
+        "text": "They'll say there's no money. Why don't we just put our desks next to the window?"
+       },
+       {
+        "speaker": "Jill",
+        "text": "Would they fit?"
+       },
+       {
+        "speaker": "Omar",
+        "text": "I think so, if we turn them round. We could do it at lunchtime."
+       },
+       {
+        "speaker": "Jill",
+        "text": "All right. It's either that or I start working from home!"
+       }
+      ]
+     },
+     {
+      "q": "You will hear a teacher talking to a student about a project. What should the student do?",
+      "options": [
+       "include more examples",
+       "choose another topic",
+       "make it shorter"
+      ],
+      "answer": 0,
+      "why": "El tema y la longitud están bien. Le faltan ejemplos.",
+      "speakers": [
+       {
+        "name": "Teacher",
+        "voice": "female"
+       },
+       {
+        "name": "Student",
+        "voice": "male"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Student",
+        "text": "Did you read my project on rivers, Mrs Hall?"
+       },
+       {
+        "speaker": "Teacher",
+        "text": "I did, and it's a great topic. You explain the problem of pollution very clearly."
+       },
+       {
+        "speaker": "Student",
+        "text": "I was worried that it was too long."
+       },
+       {
+        "speaker": "Teacher",
+        "text": "No, the length is fine. But you only talk about one river. If you described two or three others, your argument would be much stronger."
+       },
+       {
+        "speaker": "Student",
+        "text": "OK, I'll do that tonight."
+       }
+      ]
+     },
+     {
+      "q": "You will hear two friends talking about a camping trip. Why did they come home early?",
+      "options": [
+       "They ran out of food.",
+       "The weather was bad.",
+       "One of them was ill."
+      ],
+      "answer": 2,
+      "why": "Hizo sol y sobró comida; volvieron porque él tenía fiebre.",
+      "speakers": [
+       {
+        "name": "Lily",
+        "voice": "female"
+       },
+       {
+        "name": "Max",
+        "voice": "male"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Lily",
+        "text": "How are you feeling now, Max?"
+       },
+       {
+        "speaker": "Max",
+        "text": "Much better, thanks. I'm sorry I spoiled our camping trip."
+       },
+       {
+        "speaker": "Lily",
+        "text": "Don't be silly. You had a temperature! We couldn't stay another night in a tent."
+       },
+       {
+        "speaker": "Max",
+        "text": "And it was so sunny, too. We've still got all that food."
+       },
+       {
+        "speaker": "Lily",
+        "text": "Well, let's have a picnic in my garden on Sunday instead."
+       }
+      ]
+     },
+     {
+      "q": "You will hear a man leaving a message for his sister. Why is he calling?",
+      "options": [
+       "to invite her to something",
+       "to apologise for something",
+       "to ask for advice"
+      ],
+      "answer": 2,
+      "why": "Quiere saber qué regalo comprar: «What do you think I should get?».",
+      "speakers": [
+       {
+        "name": "Man",
+        "voice": "male"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Man",
+        "text": "Hi, Laura, it's me. Listen, it's Mum's birthday next week, and I've got no idea what to buy her. Last year I gave her that cookery book and I don't think she's ever opened it. You always choose such good presents. What do you think I should get? I'm going into town tomorrow, so call me tonight if you can. Bye!"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "open",
+    "title": "Part 3",
+    "marks": 1,
+    "audio": true,
+    "instr": "For each question, write the correct answer in the gap. Write ONE or TWO words, or a number, a date or a time. You will hear a woman giving information about a summer volunteering programme.",
+    "textTitle": "Green Coast summer programme",
+    "text": "Volunteers must be at least {1} years old.\nMost of the work is on the {2}.\nWork starts at {3} am.\nVolunteers sleep in a {4}.\nEverybody needs to bring strong {5}.\nThe last day to apply is {6}.",
+    "speakers": [
+     {
+      "name": "Guide",
+      "voice": "female"
+     }
+    ],
+    "script": [
+     {
+      "speaker": "Guide",
+      "text": "Good evening, and thank you for coming to hear about the Green Coast summer programme. Let me tell you how it works."
+     },
+     {
+      "speaker": "Guide",
+      "text": "First, who can take part? Last year we accepted people from the age of sixteen, but the rules have changed, and you now need to be seventeen or over. There's no upper limit. Our oldest volunteer last year was seventy-two!"
+     },
+     {
+      "speaker": "Guide",
+      "text": "People often imagine that they'll be planting trees in the forest. We do a little of that, but you'll spend most of your time on the beach, collecting plastic and counting birds."
+     },
+     {
+      "speaker": "Guide",
+      "text": "It gets very hot in the middle of the day, so we begin early. Breakfast is at seven, and we start work at half past seven. We finish at one, and your afternoons are free."
+     },
+     {
+      "speaker": "Guide",
+      "text": "You won't need a tent, because we have an agreement with the local school. It's empty in summer, so everyone sleeps there. There are beds and hot showers."
+     },
+     {
+      "speaker": "Guide",
+      "text": "Now, what should you bring? We'll give you gloves and a hat. What we can't give you is boots, so please bring a strong pair. Sandals aren't safe with broken glass around."
+     },
+     {
+      "speaker": "Guide",
+      "text": "If you're interested, there's a form on our website. The programme begins on the first of July, and you need to send us the form by the fifteenth of May. Don't leave it too late, because we only have thirty places."
+     }
+    ],
+    "questions": [
+     {
+      "answer": [
+       "17",
+       "seventeen"
+      ],
+      "why": "Antes 16; ahora «seventeen or over»."
+     },
+     {
+      "answer": [
+       "beach"
+      ],
+      "why": "El bosque es solo una parte pequeña."
+     },
+     {
+      "answer": [
+       "7.30",
+       "7:30",
+       "half past seven",
+       "half past 7",
+       "seven thirty"
+      ],
+      "why": "El desayuno es a las 7; el trabajo, a las 7:30."
+     },
+     {
+      "answer": [
+       "school",
+       "local school"
+      ],
+      "why": "Duermen en el colegio, que está vacío en verano."
+     },
+     {
+      "answer": [
+       "boots"
+      ],
+      "why": "Guantes y gorro los dan ellos."
+     },
+     {
+      "answer": [
+       "15 may",
+       "may 15",
+       "15th may",
+       "15th of may",
+       "may 15th",
+       "the 15th of may",
+       "the fifteenth of may",
+       "fifteenth of may",
+       "may the fifteenth",
+       "15/5",
+       "15/05"
+      ],
+      "why": "El 1 de julio empieza el programa; el plazo acaba el 15 de mayo."
+     }
+    ]
+   },
+   {
+    "kind": "mc",
+    "title": "Part 4",
+    "marks": 1,
+    "audio": true,
+    "instr": "For each question, choose the correct answer. You will hear an interview with a young woman called Holly Grant, who makes video games.",
+    "speakers": [
+     {
+      "name": "Interviewer",
+      "voice": "male"
+     },
+     {
+      "name": "Holly",
+      "voice": "female"
+     }
+    ],
+    "script": [
+     {
+      "speaker": "Interviewer",
+      "text": "Today I'm talking to Holly Grant, whose video game about a lost dog has been downloaded two million times. Holly, how did you start making games?"
+     },
+     {
+      "speaker": "Holly",
+      "text": "Well, it wasn't at school. We had computer lessons, but they were mostly about writing letters. When I was thirteen I broke my leg and had to stay at home for six weeks. My grandmother gave me a book about making games, just to keep me quiet!"
+     },
+     {
+      "speaker": "Interviewer",
+      "text": "And was your first game good?"
+     },
+     {
+      "speaker": "Holly",
+      "text": "It was awful! You had to help a fish to cross a road. My friends laughed at it, but they kept asking to play it again. That's when I understood that a game doesn't need beautiful pictures. It just has to make people want one more try."
+     },
+     {
+      "speaker": "Interviewer",
+      "text": "You studied biology at university. Why not computing?"
+     },
+     {
+      "speaker": "Holly",
+      "text": "Everyone asks me that. I love animals, and I thought games would always be a hobby. I don't regret it, because my ideas come from what I learned there. The dog in my game behaves like a real dog."
+     },
+     {
+      "speaker": "Interviewer",
+      "text": "What was the hardest part of making that game?"
+     },
+     {
+      "speaker": "Holly",
+      "text": "People think it's the programming, but I enjoy that. And I had a friend to do the music. The problem was finishing it. I always wanted to add one more thing. In the end my sister told me to stop, and she was right."
+     },
+     {
+      "speaker": "Interviewer",
+      "text": "How has success changed your life?"
+     },
+     {
+      "speaker": "Holly",
+      "text": "I still live in the same flat and I still ride my old bike. But I can choose what I work on now. Before, I made adverts for companies, and I never liked that. Having that freedom is the best part."
+     },
+     {
+      "speaker": "Interviewer",
+      "text": "And what's next?"
+     },
+     {
+      "speaker": "Holly",
+      "text": "People expect a second game about the dog, and maybe one day I'll do it. At the moment, though, I'm visiting schools to teach children how to make their own games. I'd like more girls to try it."
+     }
+    ],
+    "questions": [
+     {
+      "q": "How did Holly first become interested in making games?",
+      "options": [
+       "A friend showed her how to do it.",
+       "She was given a book while she was at home.",
+       "She learned about it in computer lessons."
+      ],
+      "answer": 1,
+      "why": "Su abuela le dio un libro cuando se rompió la pierna."
+     },
+     {
+      "q": "What did Holly learn from her first game?",
+      "options": [
+       "Games must make people want to continue.",
+       "Friends don't always tell the truth.",
+       "Good pictures are very important."
+      ],
+      "answer": 0,
+      "why": "«It just has to make people want one more try»."
+     },
+     {
+      "q": "What does Holly say about studying biology?",
+      "options": [
+       "She wishes she had studied computing.",
+       "It has helped her in her work.",
+       "She found it more difficult than she expected."
+      ],
+      "answer": 1,
+      "why": "Sus ideas vienen de lo que aprendió; no se arrepiente."
+     },
+     {
+      "q": "What was the most difficult thing about making the dog game?",
+      "options": [
+       "deciding when it was complete",
+       "finding the right music",
+       "writing the computer program"
+      ],
+      "answer": 0,
+      "why": "«The problem was finishing it»: siempre quería añadir algo."
+     },
+     {
+      "q": "What does Holly like most about being successful?",
+      "options": [
+       "working for well-known companies",
+       "having enough money for a new home",
+       "being able to choose her projects"
+      ],
+      "answer": 2,
+      "why": "La libertad de elegir en qué trabaja."
+     },
+     {
+      "q": "What is Holly doing at the moment?",
+      "options": [
+       "making a second dog game",
+       "studying at a school",
+       "teaching young people"
+      ],
+      "answer": 2,
+      "why": "Visita colegios para enseñar a crear juegos."
+     }
+    ]
+   }
+  ]
+ },
+ "writing": {
+  "minutes": 45,
+  "min": 80,
+  "max": 120,
+  "target": "about 100 words",
+  "parts": [
+   {
+    "title": "Part 1",
+    "tasks": [
+     {
+      "id": "email",
+      "name": "Email",
+      "prompt": "Read this email from your English-speaking friend Alex and the notes you have made. Write your email to Alex using all the notes. Write about 100 words.\n\nFrom: Alex\nSubject: My visit\n\nHi!\nI'm so excited about visiting you next month! My parents say I can stay for a week.  [Great!]\nShould I come at the beginning or at the end of the month?  [Say which and why]\nI'd love to do something typical of your area. What could we do together?  [Suggest something]\nI want to bring a present for your family. What would they like?  [Tell Alex]\nWrite soon!\nAlex",
+      "model": "Hi Alex,\n\nIt's great that you can stay for a whole week! My family can't wait to meet you.\n\nI think you should come at the end of the month because I've got exams in the first two weeks. After that I'll be completely free.\n\nThere's a lot to do here, but I'd like to take you to the mountains. We could go walking in the morning and have lunch in a small village. If the weather is bad, we can visit the old market instead.\n\nYou don't have to bring anything, but my parents love chocolate, so a small box would be perfect.\n\nSee you soon!\nSara",
+      "notes": [
+       "Contesta a las cuatro notas, cada una en su párrafo.",
+       "Da razones: «because I've got exams».",
+       "Tono de amigo: contracciones, «can't wait», «See you soon!»."
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Part 2",
+    "choice": true,
+    "tasks": [
+     {
+      "id": "article",
+      "name": "Article",
+      "prompt": "You see this announcement on an English-language website.\n\nARTICLES WANTED!\nA place where I can relax\nWhere do you go when you want to relax? What do you do there? Is it better to relax alone or with other people?\nWrite an article answering these questions and we will publish the best ones!\n\nWrite your article in about 100 words.",
+      "model": "My favourite place to relax\n\nDo you ever need to forget about homework for an hour? When I do, I go to the river near my house.\n\nIt isn't a famous place, but it's really quiet. I usually sit under a big tree, listen to music and watch the ducks. Sometimes I take a book, although I often fall asleep before the second page!\n\nI love being with my friends, but I prefer to relax alone. When I'm with other people we talk about school, and then I start thinking about exams again.\n\nSo turn off your phone and find your own river. You'll feel much better!",
+      "notes": [
+       "Título y pregunta inicial para enganchar al lector.",
+       "Responde a las tres preguntas del anuncio.",
+       "Cierre que se dirige al lector."
+      ]
+     },
+     {
+      "id": "story",
+      "name": "Story",
+      "prompt": "Your English teacher has asked you to write a story. Your story must begin with this sentence:\n\nWhen Marta opened the door, there was nobody there, only a small blue box.\n\nWrite your story in about 100 words.",
+      "model": "When Marta opened the door, there was nobody there, only a small blue box. She looked up and down the street, but it was empty.\n\nShe carried the box to the kitchen and opened it carefully. Inside, there was an old key and a note that said, 'Look under the stairs.' Marta's heart was beating fast.\n\nUnder the stairs she found a little door which she had never noticed before. The key fitted perfectly. Slowly, she pushed the door open and turned on the light.\n\n'Surprise!' shouted her friends. Marta started to laugh. She had completely forgotten that it was her birthday.",
+      "notes": [
+       "Empieza con la frase dada, sin cambiarla.",
+       "Tiempos del pasado mezclados: simple, continuo y pluscuamperfecto.",
+       "Tiene principio, tensión y final."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "speaking": {
+  "parts": [
+   {
+    "title": "Part 1 · Interview",
+    "seconds": 20,
+    "instr": "Contesta a cada pregunta con una o dos frases y una razón.",
+    "prompts": [
+     "Where do you live, and what do you like about it?",
+     "What do you usually do at weekends?",
+     "Tell me about a teacher you remember well.",
+     "Which country would you like to visit? Why?"
+    ]
+   },
+   {
+    "title": "Part 2 · Describe a photo",
+    "seconds": 60,
+    "instr": "Describe la foto durante un minuto: quién, dónde, qué hace, qué hay alrededor y cómo crees que se siente.",
+    "image": "speaking_part2_craft.jpg",
+    "alt": "Una persona trabajando en un taller de artesanía",
+    "prompts": [
+     "Here is your photograph. Please tell us what you can see."
+    ]
+   },
+   {
+    "title": "Part 3 · Discussion",
+    "seconds": 120,
+    "instr": "En el examen lo haces con otro candidato. Aquí, comenta en voz alta las ventajas e inconvenientes de cada opción y termina eligiendo una.",
+    "prompts": [
+     "A class of students wants to give their teacher a present at the end of the year. Talk about these ideas and say which would be best: a plant · a book · a photo of the class · a dinner in a restaurant · a cake made by the students · tickets for a concert"
+    ]
+   },
+   {
+    "title": "Part 4 · Conversation",
+    "seconds": 30,
+    "instr": "Preguntas generales sobre el tema de la parte 3. Da tu opinión y un ejemplo.",
+    "prompts": [
+     "Do you enjoy choosing presents for other people? Why?",
+     "Is it better to give money or a present?",
+     "Do people spend too much money on presents nowadays?"
+    ]
+   }
+  ]
+ }
+}

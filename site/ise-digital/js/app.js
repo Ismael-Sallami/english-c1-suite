@@ -1,15 +1,15 @@
 // ISE Digital Simulator · router, portada, modo práctica, examen completo, revisión e historial.
 
-import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep, daysToExam } from "./util.js?v=202612230053";
-import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612230053";
-import { startGrade, processRecordings, audioOf, wordDiffHTML, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML, selfAssessHTML, wireSelfAssess, recordingsHTML } from "./grading.js?v=202612230053";
-import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612230053";
-import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612230053";
-import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612230053";
-import { progressMap } from "./map.js?v=202612230053";
-import { statsHTML } from "./stats.js?v=202612230053";
-import { vocabPage, applyGlossary } from "./gloss.js?v=202612230053";
-import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612230053";
+import { $, $$, esc, paras, fmtTime, wordCount, health, loadExam, loadExamIndex, saveAttempt, loadHistory, scaled, cefrFromScore, store, toast, sleep, daysToExam } from "./util.js?v=202612230142";
+import { fingerprint, chrome, Clock, TimeUp, Aborted, L_INST, runLevelling, runReading, runListening, runWriting, runSpeaking, writingContext, speakingContext } from "./exam.js?v=202612230142";
+import { startGrade, processRecordings, audioOf, wordDiffHTML, markingScreen, feedbackHTML, noServerHTML, gradeAndShow, copyCheck, taskLabel, modelAnswerHTML, selfAssessHTML, wireSelfAssess, recordingsHTML } from "./grading.js?v=202612230142";
+import { grammarHome, grammarTopic, grammarQuiz } from "./grammar.js?v=202612230142";
+import { stopAudio, abortAll, audioDuration } from "./audio.js?v=202612230142";
+import { talkHome, talkTopic, talkRehearse } from "./talk.js?v=202612230142";
+import { progressMap } from "./map.js?v=202612230142";
+import { statsHTML } from "./stats.js?v=202612230142";
+import { vocabPage, applyGlossary } from "./gloss.js?v=202612230142";
+import { cheatPage, speakCheatPage, upgradesPage } from "./cheat.js?v=202612230142";
 
 const MODULES = [
   { id: "levelling", name: "Levelling", tasks: [] },
@@ -272,6 +272,7 @@ async function hub() {
       <a class="btn small ghost" href="#/map">Mi progreso</a>
       <a class="btn small ghost" href="#/history">Historial</a>
       <a class="btn small ghost" href="recursos.html">Recursos de Trinity</a>
+      <a class="btn small ghost" href="../ia/">Usar tu IA</a>
       <button class="btn small ghost" id="theme" aria-label="Cambiar entre tema claro y oscuro">◐</button></div></div>
     <section class="hero">
       <h1>Simulador ISE Digital C1</h1>
@@ -281,7 +282,7 @@ async function hub() {
     </section>
     <section class="card flat how"><h2>Cómo se puntúa</h2>
       <dl><div><dt>Levelling, Listening y Reading</dt><dd>Se corrigen al momento, con la explicación de cada respuesta.</dd></div>
-      <div><dt>Writing y Speaking</dt><dd>${h.local ? "Los corrige la IA con las rating scales de Trinity." : "Te puntúas con una guía de criterios, con tus textos y grabaciones delante. En Writing también hay respuestas modelo."}</dd></div>
+      <div><dt>Writing y Speaking</dt><dd>${h.local ? "Los corrige la IA con las rating scales de Trinity." : "Te puntúas con una guía de criterios, o copias un prompt para que te corrija <a href=\"../ia/\">tu propia IA</a>. En Writing también hay respuestas modelo."}</dd></div>
       <div><dt>Escala</dt><dd>De 0 a 150. El C1 empieza en 105 y el C2 en 130.</dd></div>
       <div><dt>Tus datos</dt><dd>El historial se guarda solo en este navegador${h.local ? " y en tu ordenador" : ""}.</dd></div></dl></section>
 
@@ -314,6 +315,7 @@ async function hub() {
       ${link("#/talk", "Charla del Speaking Task 2", "Prepara tu tema, escribe tus notas y ensaya con reloj")}
       ${link("#/vocab", "Mis palabras", "Vocabulario que guardas del Reading, con repaso espaciado")}
       ${link("../writing-library/", "Biblioteca de writings", "Modelos C1 y respuestas B2 con errores anotados")}
+      ${link("../ia/", "Corrige con tu IA", "Prompts listos para ChatGPT, Claude, Gemini u otra")}
       ${link("../kit-final/", "Kit final", "Repaso de cuatro páginas para los últimos días, web y PDF")}
       ${link("../writing-cheatsheet/", "Chuleta de Writing en A4", "Resumen de una hoja para imprimir")}
     </div>

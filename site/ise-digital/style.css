@@ -451,3 +451,8 @@ a.countdown { text-decoration: none; }
   .parts-table td[data-label] { display: grid; grid-template-columns: 82px 1fr; gap: 8px; }
   .parts-table td[data-label]::before { content: attr(data-label); font-size: .82rem; color: var(--muted); padding-top: 4px; }
 }
+/* ---------- corregir con tu IA ---------- */
+.ai-box { border: 1.5px dashed var(--tr-purple-2); border-radius: 12px; padding: 14px 16px; background: var(--surface-2); }
+.ai-box p { margin: 4px 0 10px; }
+.ai-box .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ai-box textarea { min-height: 180px; margin-top: 10px; font-size: .86rem; }
