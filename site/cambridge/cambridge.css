@@ -1,0 +1,48 @@
+/* Exámenes de formato Cambridge: usa la hoja del simulador ISE con otra gama y los elementos propios (huecos, bancos). */
+:root .camb, .camb { --tr-purple: #1f5673; --tr-purple-2: #2f7ba3; --tr-lilac: #e4f0f6; --tr-lilac-ink: #12364a; }
+[data-theme="dark"] .camb { --tr-purple: #1c4a62; --tr-purple-2: #6db3d6; --tr-lilac: #14303f; --tr-lilac-ink: #d8edf7; }
+.camb .stack > * { min-width: 0; }
+.camb .papers { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.camb .paper { display: flex; flex-direction: column; gap: 8px; }
+.camb .paper .row { margin-top: auto; }
+.camb .part-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.camb .part-links a { font-size: .82rem; padding: 4px 9px; border-radius: 7px; border: 1.5px solid var(--line); text-decoration: none; background: var(--surface-2); }
+.camb .part-links a.done { border-color: var(--ok); }
+.camb .level-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 38px 0 6px; }
+.camb .level-head .big { font-family: "Bricolage Grotesque"; font-size: 2.4rem; font-weight: 800; color: var(--tr-purple-2); line-height: 1; }
+.camb .level-head h2 { font-size: 1.5rem; }
+.camb .scale { width: 100%; border-collapse: collapse; }
+.camb .scale td, .camb .scale th { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.camb .gap-text p { margin-bottom: 14px; line-height: 2.1; }
+.camb .gap { display: inline-flex; align-items: center; gap: 4px; margin: 0 2px; }
+.camb .gap b { font-size: .78rem; color: var(--tr-purple-2); }
+.camb .gap select, .camb .gap input, .camb .line-input { font: inherit; line-height: 1.3; padding: 5px 8px; border: 1.5px solid var(--muted); border-radius: 7px; background: var(--surface); color: var(--ink); max-width: 100%; }
+.camb .gap input { width: 8.5em; }
+.camb .gap .root { font-weight: 800; font-size: .78rem; letter-spacing: .04em; }
+.camb .ok-f, .camb .gap .ok-f { border-color: var(--ok) !important; background: var(--ok-bg) !important; }
+.camb .ko-f, .camb .gap .ko-f { border-color: var(--bad) !important; background: var(--bad-bg) !important; }
+.camb .bank { display: grid; gap: 10px; }
+.camb .bank.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.camb .bank div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface); }
+.camb .bank .lt { font-weight: 800; color: var(--tr-purple-2); margin-right: 6px; }
+.camb .short-text { white-space: pre-line; border: 1.5px solid var(--line); border-left: 5px solid var(--tr-purple-2); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; background: var(--surface-2); }
+.camb .match-row { display: flex; gap: 12px; align-items: flex-start; }
+.camb .match-row select { flex: none; font: inherit; padding: 7px 8px; border: 1.5px solid var(--muted); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.camb .kwt { line-height: 2.2; }
+.camb .kwt input { width: min(100%, 20em); }
+.camb .explain { margin: 8px 0 0; }
+.camb .explain-list { display: grid; gap: 8px; margin-top: 14px; }
+.camb .exam-body { max-width: 980px; }
+.camb .prompt { white-space: pre-line; }
+.camb .photo { width: 100%; max-height: 380px; object-fit: cover; border-radius: 12px; display: block; }
+.camb .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.camb .marks { display: grid; gap: 12px; }
+.camb .marks label { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.camb .marks select { font: inherit; padding: 7px 10px; border: 1.5px solid var(--muted); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.camb .marks small { grid-column: 1 / -1; color: var(--muted); }
+.camb .choice { display: flex; gap: 8px; flex-wrap: wrap; }
+.camb table.ref { width: 100%; border-collapse: collapse; font-size: .94rem; }
+.camb table.ref th, .camb table.ref td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.camb .flip summary { cursor: pointer; }
+.camb .flip p { margin-top: 6px; }
+@media (max-width: 640px) { .camb .match-row { flex-direction: column; } }

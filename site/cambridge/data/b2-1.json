@@ -1,0 +1,1342 @@
+{
+ "id": "b2-1",
+ "level": "B2",
+ "title": "B2 First · Test 1",
+ "reading": {
+  "minutes": 75,
+  "parts": [
+   {
+    "kind": "cloze",
+    "title": "Part 1",
+    "section": "reading",
+    "marks": 1,
+    "instr": "For questions 1–8, read the text and decide which answer (A, B, C or D) best fits each gap.",
+    "textTitle": "The return of the night train",
+    "text": "Not long ago, the night train seemed to have no future. Cheap flights had {1} most passengers away, and one company after another closed its overnight routes. Today, however, sleeper trains are {2} a comeback across Europe.\n\nConcern for the environment has {3} an important part in this change. A train journey usually produces only a small {4} of the pollution caused by the same trip by plane. But many travellers {5} out that there are practical advantages too. You go to sleep in one city and wake up in the centre of another, which {6} you the cost of a hotel.\n\nThe new services are not perfect. Tickets can be hard to {7} hold of in summer, and light sleepers may find the noise difficult to put up {8}. Even so, for a growing number of people, the journey has become part of the holiday.",
+    "questions": [
+     {
+      "q": "",
+      "options": [
+       "pulled",
+       "carried",
+       "sent",
+       "driven"
+      ],
+      "answer": 3,
+      "why": "drive somebody away = ahuyentar, hacer que alguien deje de venir."
+     },
+     {
+      "q": "",
+      "options": [
+       "doing",
+       "making",
+       "taking",
+       "having"
+      ],
+      "answer": 1,
+      "why": "make a comeback = volver a tener éxito."
+     },
+     {
+      "q": "",
+      "options": [
+       "played",
+       "held",
+       "given",
+       "done"
+      ],
+      "answer": 0,
+      "why": "play a part in = influir en, desempeñar un papel."
+     },
+     {
+      "q": "",
+      "options": [
+       "division",
+       "shortage",
+       "fraction",
+       "slice"
+      ],
+      "answer": 2,
+      "why": "a small fraction of = una pequeña parte de."
+     },
+     {
+      "q": "",
+      "options": [
+       "point",
+       "bring",
+       "figure",
+       "speak"
+      ],
+      "answer": 0,
+      "why": "point out = señalar. «Figure out» es averiguar."
+     },
+     {
+      "q": "",
+      "options": [
+       "reduces",
+       "avoids",
+       "saves",
+       "loses"
+      ],
+      "answer": 2,
+      "why": "save somebody the cost of = ahorrar a alguien. «Avoid» no admite dos objetos."
+     },
+     {
+      "q": "",
+      "options": [
+       "catch",
+       "make",
+       "keep",
+       "get"
+      ],
+      "answer": 3,
+      "why": "get hold of = conseguir."
+     },
+     {
+      "q": "",
+      "options": [
+       "against",
+       "with",
+       "from",
+       "to"
+      ],
+      "answer": 1,
+      "why": "put up with = soportar."
+     }
+    ]
+   },
+   {
+    "kind": "open",
+    "title": "Part 2",
+    "section": "uoe",
+    "marks": 1,
+    "instr": "For questions 9–16, read the text and think of the word which best fits each gap. Use only ONE word in each gap.",
+    "textTitle": "Learning to be bored",
+    "text": "When was the last time you had nothing to do? For most of us, boredom has become something to be avoided {1} all costs. As soon {2} we have a free moment, we reach for our phones.\n\nYet some psychologists believe that we are missing {3} on something valuable. In one study, people {4} had just completed a very dull task went on to produce more creative ideas than those who had not. It seems that when the mind is not kept busy, it starts to wander, and this is {5} many good ideas come from.\n\nThis does not mean that we should give {6} our phones completely. But it might be worth leaving them at home once in a {7}. The next time you are waiting for a bus, try looking out at the street {8} of down at a screen. You may be surprised by what you think of.",
+    "questions": [
+     {
+      "answer": [
+       "at"
+      ],
+      "why": "at all costs = a toda costa."
+     },
+     {
+      "answer": [
+       "as"
+      ],
+      "why": "as soon as = en cuanto."
+     },
+     {
+      "answer": [
+       "out"
+      ],
+      "why": "miss out on = perderse algo."
+     },
+     {
+      "answer": [
+       "who",
+       "that"
+      ],
+      "why": "Relativo de persona sin comas: who / that."
+     },
+     {
+      "answer": [
+       "where"
+      ],
+      "why": "this is where… = de aquí es de donde…"
+     },
+     {
+      "answer": [
+       "up"
+      ],
+      "why": "give up = dejar, renunciar a."
+     },
+     {
+      "answer": [
+       "while"
+      ],
+      "why": "once in a while = de vez en cuando."
+     },
+     {
+      "answer": [
+       "instead"
+      ],
+      "why": "instead of = en lugar de."
+     }
+    ]
+   },
+   {
+    "kind": "wordform",
+    "title": "Part 3",
+    "section": "uoe",
+    "marks": 1,
+    "instr": "For questions 17–24, use the word given in capitals to form a word that fits in the gap.",
+    "textTitle": "A city built for walking",
+    "text": "Pontevedra, in the north-west of Spain, is well known for one {1} decision. In 1999, the city removed almost all cars from its centre. There was some {2} at first, as shop owners feared that they would lose customers. {3}, the opposite happened: people began to spend more time in the streets, and local businesses benefited.\n\nThe change also brought an {4} in air quality, and the number of traffic accidents fell {5}. Parents now feel that it is safe for their children to walk to school {6}. Planners from other countries visit regularly to learn from the city's {7}. Of course, what works in a small city may be {8} in a very large one, but the experiment has certainly given others something to think about.",
+    "questions": [
+     {
+      "answer": [
+       "courageous"
+      ],
+      "why": "courage → courageous (adjetivo).",
+      "root": "COURAGE"
+     },
+     {
+      "answer": [
+       "opposition"
+      ],
+      "why": "oppose → opposition (nombre).",
+      "root": "OPPOSE"
+     },
+     {
+      "answer": [
+       "surprisingly"
+      ],
+      "why": "surprise → surprisingly (adverbio al inicio de la frase).",
+      "root": "SURPRISE"
+     },
+     {
+      "answer": [
+       "improvement"
+      ],
+      "why": "improve → improvement (nombre).",
+      "root": "IMPROVE"
+     },
+     {
+      "answer": [
+       "dramatically"
+      ],
+      "why": "drama → dramatically (adverbio que modifica a «fell»).",
+      "root": "DRAMA"
+     },
+     {
+      "answer": [
+       "independently"
+      ],
+      "why": "depend → independently (adverbio con prefijo in-).",
+      "root": "DEPEND"
+     },
+     {
+      "answer": [
+       "success",
+       "successes"
+      ],
+      "why": "succeed → success (nombre).",
+      "root": "SUCCEED"
+     },
+     {
+      "answer": [
+       "impractical",
+       "unpractical"
+      ],
+      "why": "practice → impractical: el sentido es negativo («but…»).",
+      "root": "PRACTICE"
+     }
+    ]
+   },
+   {
+    "kind": "kwt",
+    "title": "Part 4",
+    "section": "uoe",
+    "marks": 2,
+    "instr": "For questions 25–30, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. Use between two and five words, including the word given.",
+    "questions": [
+     {
+      "lead": "I haven't seen Marta for three years.",
+      "key": "LAST",
+      "before": "The",
+      "after": "was three years ago.",
+      "halves": [
+       [
+        "last time"
+       ],
+       [
+        "i saw marta",
+        "that i saw marta"
+       ]
+      ],
+      "answer": [
+       "last time I saw Marta"
+      ],
+      "why": "«The last time + pasado simple» equivale a «I haven't… for»."
+     },
+     {
+      "lead": "'You broke my camera, Tom,' said Lucy.",
+      "key": "ACCUSED",
+      "before": "Lucy",
+      "after": "her camera.",
+      "halves": [
+       [
+        "accused tom"
+       ],
+       [
+        "of breaking",
+        "of having broken"
+       ]
+      ],
+      "answer": [
+       "accused Tom of breaking"
+      ],
+      "why": "accuse somebody OF + -ing."
+     },
+     {
+      "lead": "It was such a boring film that we left early.",
+      "key": "SO",
+      "before": "The film",
+      "after": "we left early.",
+      "halves": [
+       [
+        "was so"
+       ],
+       [
+        "boring that",
+        "boring"
+       ]
+      ],
+      "answer": [
+       "was so boring that"
+      ],
+      "why": "such a + adjetivo + nombre → so + adjetivo + that."
+     },
+     {
+      "lead": "They will have to postpone the match because of the snow.",
+      "key": "PUT",
+      "before": "The match will",
+      "after": "because of the snow.",
+      "halves": [
+       [
+        "have to be",
+        "need to be"
+       ],
+       [
+        "put off"
+       ]
+      ],
+      "answer": [
+       "have to be put off"
+      ],
+      "why": "postpone = put off, en pasiva: have to be put off."
+     },
+     {
+      "lead": "I'm sorry I didn't tell you the truth.",
+      "key": "WISH",
+      "before": "I",
+      "after": "you the truth.",
+      "halves": [
+       [
+        "wish i",
+        "wish that i",
+        "wish i'd"
+       ],
+       [
+        "had told",
+        "i'd told"
+       ]
+      ],
+      "answer": [
+       "wish I had told",
+       "wish I'd told"
+      ],
+      "why": "wish + past perfect para lamentar algo pasado."
+     },
+     {
+      "lead": "Although he was tired, Ben finished the race.",
+      "key": "SPITE",
+      "before": "Ben finished the race",
+      "after": "tired.",
+      "halves": [
+       [
+        "in spite of"
+       ],
+       [
+        "being",
+        "feeling"
+       ]
+      ],
+      "answer": [
+       "in spite of being"
+      ],
+      "why": "in spite of + -ing."
+     }
+    ]
+   },
+   {
+    "kind": "mc",
+    "title": "Part 5",
+    "section": "reading",
+    "marks": 2,
+    "instr": "You are going to read an extract from a story. For questions 31–36, choose the answer which you think fits best according to the text.",
+    "textTitle": "The understudy",
+    "text": "The call came at ten past four, while Nora was scrubbing the kitchen floor. She let it ring. People who wanted to sell her things always rang in the afternoon. It was only when the phone started again, and then a third time, that she dried her hands and picked it up.\n\n'Where on earth have you been?' said Philip. He was the stage manager, and in two years she had never heard him raise his voice. 'Helena's lost hers. Completely. She can't even whisper. You're on tonight.'\n\nNora sat down on the wet floor.\n\nFor fourteen months she had been Helena Marsh's understudy. She had learned every line of the play, every step and every pause, and three times a week she had rehearsed them in an empty theatre for the benefit of a bored assistant with a sandwich. In the evenings she sat in a dressing room with no window and listened to Helena through a loudspeaker on the wall. Friends had stopped asking when they could come and see her. Her mother still asked, which was worse.\n\nShe had imagined this phone call so often that it had become a kind of film in her head. In the film she was calm. She said something amusing, put on a red coat and walked to the theatre through golden evening light. In reality it was raining, the coat was at the cleaner's, and on the bus she discovered that she could not remember how the second act began.\n\nShe did not panic. It was more like looking for your keys: she knew that the words were somewhere, and that staring at the place where they should be would not help. So she looked out of the window instead and counted dogs. She had reached seven when the line walked back into her mind as if it had only been out for some air.\n\nAt the theatre everybody was kind to her, and that was the frightening part. The lighting man, who usually called her 'love' because he had forgotten her name, called her Nora. Someone had brought flowers. The dress had been made for Helena, who was taller, and while a woman with pins in her mouth shortened it, Nora studied the great actress's table: the lucky stone, the photographs, the cup that nobody else was permitted to touch.\n\nThere was a card leaning against the mirror. She supposed that it was from an admirer until she saw her own name on it. The handwriting was terrible. 'They will groan when they hear that I'm not on,' it said. 'They groaned for me too, in 1987, when I went on for Judith Crane. Give them ten minutes. H.'\n\nNora read it twice and put it inside her shoe, where she would be able to feel it.\n\nAt half past seven the announcement was made. She stood in the dark behind the curtain and heard it: a low, disappointed sound, like a big animal turning over in its sleep. Eight hundred people had paid to see somebody else.\n\nTen minutes, thought Nora, and she walked out into the light.",
+    "questions": [
+     {
+      "q": "Why didn't Nora answer the phone at first?",
+      "options": [
+       "She was afraid it was bad news.",
+       "She assumed the call was unimportant.",
+       "She was annoyed with Philip.",
+       "She couldn't hear it from the kitchen."
+      ],
+      "answer": 1,
+      "why": "Creía que era alguien que quería venderle algo."
+     },
+     {
+      "q": "What do we learn about Nora's job in the fourth paragraph?",
+      "options": [
+       "It had taught her to dislike Helena.",
+       "It left her little time to see her friends.",
+       "It involved a lot of work that nobody noticed.",
+       "It was easier than people imagined."
+      ],
+      "answer": 2,
+      "why": "Se sabía toda la obra, pero ensayaba en un teatro vacío y nadie la veía."
+     },
+     {
+      "q": "What is the purpose of the 'film' in the fifth paragraph?",
+      "options": [
+       "to explain why she became an actress",
+       "to show that she had acted in the cinema",
+       "to suggest that she was calm by nature",
+       "to contrast her expectations with what happened"
+      ],
+      "answer": 3,
+      "why": "En la película todo era perfecto; en la realidad llovía y olvidó el texto."
+     },
+     {
+      "q": "How did Nora manage to remember the words?",
+      "options": [
+       "by thinking about something else",
+       "by looking for her notes",
+       "by asking someone on the bus",
+       "by repeating the first act"
+      ],
+      "answer": 0,
+      "why": "Se puso a contar perros y la frase volvió sola."
+     },
+     {
+      "q": "Why did Nora find people's kindness frightening?",
+      "options": [
+       "She suspected that they were not sincere.",
+       "She felt that she didn't deserve flowers.",
+       "It reminded her of Helena's illness.",
+       "It showed her how serious the situation was."
+      ],
+      "answer": 3,
+      "why": "Que la trataran de forma distinta le hizo ver lo importante que era la noche. Es una inferencia: el texto no dice que fueran falsos."
+     },
+     {
+      "q": "What was Helena's message intended to do?",
+      "options": [
+       "reassure Nora by sharing a similar experience",
+       "warn Nora that she might fail",
+       "apologise to Nora for being ill",
+       "remind Nora who the real star was"
+      ],
+      "answer": 0,
+      "why": "Helena también fue suplente en 1987 y le dice que solo necesita diez minutos."
+     }
+    ]
+   },
+   {
+    "kind": "gapsent",
+    "title": "Part 6",
+    "section": "reading",
+    "marks": 2,
+    "instr": "Six sentences have been removed from the article. Choose from the sentences A–G the one which fits each gap (37–42). There is one extra sentence which you do not need to use.",
+    "textTitle": "The café where nothing is thrown away until it's beyond hope",
+    "text": "On the first Saturday of every month, a queue forms outside a community hall in a quiet part of the city. The people in it are carrying toasters, lamps, trousers and, in one case, a talking parrot that no longer talks. They have come to the Repair Café, where volunteers will try to mend almost anything for nothing.\n\nThe idea is a simple one. Visitors take a number, have a cup of tea and wait to be matched with a volunteer who has the right skills. {1} That way, they learn how the job is done and may be able to do it themselves next time.\n\nThe first café of this kind opened in Amsterdam in 2009. Its founder, Martine Postma, was a journalist who was worried about the amount of waste that people produced. {2} There are now thousands of groups around the world.\n\nHere, the oldest volunteer is Ron, a retired engineer of eighty-one. He has a queue of his own. 'Most things aren't really broken,' he tells me, opening a silent radio. 'They're dirty, or a wire has come loose.' {3} The radio, it turns out, belongs in the first group. He cleans it with a small brush and it starts to play. Its owner bursts into tears. It had been her father's.\n\nNot every story ends like this. Around a third of the items that arrive cannot be saved, often because the manufacturer has made them impossible to open. {4} Volunteers keep a record of these failures, and the information is used by campaigners who want companies to make products that last.\n\nWhat surprised me most, however, was the noise. I had expected a kind of workshop, with people bent silently over machines. {5} A teenager was teaching a businessman to sew on a button. Two women who had arrived as strangers were planning a walk.\n\n'People come for the toaster,' says Amira, who organises the event, 'but that isn't why they come back.' {6} Several of the volunteers, she tells me, first walked in with something broken under their arm and a free afternoon to fill.\n\nAs for the parrot, it took Ron twenty minutes. When I left, it was telling everybody in the room to be quiet.",
+    "bank": [
+     [
+      "A",
+      "Instead, it felt more like a party."
+     ],
+     [
+      "B",
+      "Some are held together with glue, while others need special tools."
+     ],
+     [
+      "C",
+      "They are expected to sit beside this person and help rather than simply leave the object and go."
+     ],
+     [
+      "D",
+      "For many of them, she believes, the company matters as much as the repair."
+     ],
+     [
+      "E",
+      "Only a few, he says, have truly reached the end of their lives."
+     ],
+     [
+      "F",
+      "She wanted to do something practical about it instead of just writing articles."
+     ],
+     [
+      "G",
+      "For this reason, the café has decided to charge a small fee."
+     ]
+    ],
+    "questions": [
+     {
+      "answer": "C",
+      "why": "«this person» = el voluntario; «That way, they learn» necesita que el visitante participe."
+     },
+     {
+      "answer": "F",
+      "why": "«She» = Martine Postma, periodista: «instead of just writing articles»."
+     },
+     {
+      "answer": "E",
+      "why": "«the first group» (cosas que no están rotas) exige que antes haya dos grupos."
+     },
+     {
+      "answer": "B",
+      "why": "Explica por qué son imposibles de abrir: pegamento o herramientas especiales."
+     },
+     {
+      "answer": "A",
+      "why": "«I had expected… Instead» marca el contraste con el taller silencioso."
+     },
+     {
+      "answer": "D",
+      "why": "«the company» = la compañía de la gente; explica por qué vuelven."
+     }
+    ]
+   },
+   {
+    "kind": "match",
+    "title": "Part 7",
+    "section": "reading",
+    "marks": 1,
+    "instr": "You are going to read about four people who changed their careers. For questions 43–52, choose from the people (A–D). The people may be chosen more than once.",
+    "bankTitle": "Starting again",
+    "bank": [
+     [
+      "A",
+      "Grace, from lawyer to baker",
+      "I was a lawyer for eleven years, and people assume I must have hated it. I didn't. I was good at it and my colleagues were fun. But I noticed that on Sunday evenings I was happiest when I was making bread for the week. I took a six-month course while I was still working, which nearly killed me, and then I rented a tiny shop. My parents were horrified. They had made sacrifices to pay for my studies, and it took them a long time to visit. Now my father comes every Friday and tells the customers how to run a business. I earn about half of what I used to, and I get up at three. What I hadn't expected was how much I would use my old skills. When the owner of the building tried to raise the rent, he soon found out what I used to do."
+     ],
+     [
+      "B",
+      "Hassan, from chef to nurse",
+      "I didn't plan it at all. My restaurant closed, and while I was looking for another kitchen I helped to look after my grandfather, who was in hospital. I watched the nurses and thought: they work under pressure, on their feet, as a team. That's exactly what I do! I was thirty-four, and most of the students in my class were nineteen. I felt ancient for about a week, and then they started asking me to cook for them. The studying was hard, because I had left school at sixteen, and I failed my first chemistry exam. But I have never once regretted it. In a restaurant, you never really find out whether you've made a difference to anybody."
+     ],
+     [
+      "C",
+      "Ingrid, from bank manager to mountain guide",
+      "The bank offered money to anyone who was willing to leave, and I put my hand up before they had finished the sentence. I had been planning my escape for years. I had even done all the guiding exams during my holidays. The first winter was a shock. There was hardly any snow, so there were no clients, and I had to go back to the bank and ask for some part-time work, which was embarrassing. I've learned to put money aside in the good months. People tell me that I'm living the dream. I am, mostly, but the dream includes a lot of emails, and carrying other people's rucksacks."
+     ],
+     [
+      "D",
+      "Joel, from musician to teacher",
+      "I played the guitar in a band for most of my twenties. We were never famous, but we were always about to be. When my daughter was born, I couldn't be away for eight months of the year. I took a job in a school for one term, just to pay the bills. That was nine years ago. To begin with, I was ashamed to tell the others in the band. I thought they would say that I had given up. In fact, two of them have asked me since how to become teachers. I still play, but only for pleasure, and I enjoy it far more. An audience of thirty twelve-year-olds is tougher than any crowd I ever faced."
+     ]
+    ],
+    "questions": [
+     {
+      "answer": "D",
+      "why": "«I took a job for one term, just to pay the bills»: iba a ser temporal.",
+      "q": "only intended to do the new job for a short time?"
+     },
+     {
+      "answer": "A",
+      "why": "Usó sus conocimientos de abogada con el dueño del local.",
+      "q": "found that previous experience was unexpectedly useful?"
+     },
+     {
+      "answer": "C",
+      "why": "Tuvo que volver al banco a pedir trabajo a tiempo parcial.",
+      "q": "had to return to a former employer?"
+     },
+     {
+      "answer": "B",
+      "why": "«I was thirty-four, and most of the students were nineteen».",
+      "q": "was much older than the people they studied with?"
+     },
+     {
+      "answer": "A",
+      "why": "«My parents were horrified».",
+      "q": "faced disapproval from family members?"
+     },
+     {
+      "answer": "C",
+      "why": "Había hecho los exámenes de guía en vacaciones, antes de irse.",
+      "q": "was fully qualified before leaving the old job?"
+     },
+     {
+      "answer": "D",
+      "why": "Le daba vergüenza contárselo al grupo y resultó que dos le pidieron consejo.",
+      "q": "was wrong about how former colleagues would react?"
+     },
+     {
+      "answer": "B",
+      "why": "«You never really find out whether you've made a difference».",
+      "q": "now feels that their work has more effect on people?"
+     },
+     {
+      "answer": "C",
+      "why": "«I've learned to put money aside in the good months».",
+      "q": "has had to become more careful with money?"
+     },
+     {
+      "answer": "A",
+      "why": "«People assume I must have hated it. I didn't».",
+      "q": "says that people have a false idea of how they felt about the old job?"
+     }
+    ]
+   }
+  ]
+ },
+ "listening": {
+  "minutes": 40,
+  "parts": [
+   {
+    "kind": "mc",
+    "title": "Part 1",
+    "marks": 1,
+    "perAudio": true,
+    "instr": "You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C).",
+    "questions": [
+     {
+      "q": "You hear a woman talking about a gym she has joined. Why did she choose it?",
+      "options": [
+       "It offers the cheapest price.",
+       "It is close to her office.",
+       "It has flexible opening hours."
+      ],
+      "answer": 2,
+      "why": "Trabaja a turnos y el gimnasio abre toda la noche. No es el más barato y le queda lejos.",
+      "speakers": [
+       {
+        "name": "Woman",
+        "voice": "female"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Woman",
+        "text": "Everyone at work goes to the gym next door to the office, and I did think about it. It would have been handy, and they've got a good offer on at the moment. But I work shifts, so I might finish at eleven at night. The place I've joined is a bit of a drive, and it certainly isn't the cheapest, but it never closes. I was there at two in the morning last week. I had the whole place to myself!"
+       }
+      ]
+     },
+     {
+      "q": "You hear two students talking about a lecture. What do they agree about?",
+      "options": [
+       "The speaker was amusing.",
+       "It should have been shorter.",
+       "The topic was too difficult."
+      ],
+      "answer": 1,
+      "why": "Ella dice que duró media hora de más y él que podía haber acabado mucho antes.",
+      "speakers": [
+       {
+        "name": "Amy",
+        "voice": "female"
+       },
+       {
+        "name": "Josh",
+        "voice": "male"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Amy",
+        "text": "So what did you make of that lecture on sleep?"
+       },
+       {
+        "speaker": "Josh",
+        "text": "I got a bit lost with all the brain chemistry."
+       },
+       {
+        "speaker": "Amy",
+        "text": "Really? I thought she explained that well. But she'd said everything she had to say half an hour before the end."
+       },
+       {
+        "speaker": "Josh",
+        "text": "Tell me about it. She could have stopped long before she did. Her jokes didn't help either."
+       },
+       {
+        "speaker": "Amy",
+        "text": "Oh, I thought they were quite funny, actually."
+       }
+      ]
+     },
+     {
+      "q": "You hear part of a radio programme. What is the speaker doing?",
+      "options": [
+       "correcting a common belief",
+       "describing a personal experience",
+       "advertising a product"
+      ],
+      "answer": 0,
+      "why": "Explica que es falso que haya que beber ocho vasos de agua al día.",
+      "speakers": [
+       {
+        "name": "Presenter",
+        "voice": "male"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Presenter",
+        "text": "You've probably been told that you need to drink eight glasses of water a day. It's on posters, it's in magazines, and my own doctor used to say it. But when researchers went looking for the evidence, they couldn't find any. We get a good deal of water from food, and the body is very good at telling us when it needs more. It's called being thirsty. So unless it's very hot or you're doing sport, you can probably stop counting."
+       }
+      ]
+     },
+     {
+      "q": "You hear a man leaving a message for a colleague. What does he want her to do?",
+      "options": [
+       "attend a meeting",
+       "check some figures",
+       "contact a customer"
+      ],
+      "answer": 1,
+      "why": "Él irá a la reunión y ya ha hablado con el cliente. Quiere que revise los números de la página cuatro.",
+      "speakers": [
+       {
+        "name": "Man",
+        "voice": "male"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Man",
+        "text": "Hi, Priya, it's Neil. I'm on my way to the meeting with the Danish customers. Don't worry, you don't need to come. I spoke to them this morning and they're happy with the design. The thing is, I've just looked at the report again, and the costs on page four don't seem to add up. Could you go through them and text me before three? I'd hate to give them the wrong total."
+       }
+      ]
+     },
+     {
+      "q": "You hear a girl talking about her brother. How does she feel about him moving away?",
+      "options": [
+       "jealous of his new life",
+       "annoyed that he rarely calls",
+       "relieved that they are still close"
+      ],
+      "answer": 2,
+      "why": "Temía perder el contacto, pero hablan más que antes.",
+      "speakers": [
+       {
+        "name": "Girl",
+        "voice": "female"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Girl",
+        "text": "My brother moved to Canada in September. I was dreading it, to be honest. We'd shared a room for years, and I thought we'd just turn into people who send each other a card at Christmas. But it's funny. When he lived here, we'd argue about the bathroom. Now he rings every Sunday and we talk for ages, about proper things. I wouldn't want his life, it's minus twenty there! But I'm so glad that we haven't lost what we had."
+       }
+      ]
+     },
+     {
+      "q": "You hear two people talking in a shop. What is the problem with the lamp?",
+      "options": [
+       "It was damaged in the box.",
+       "It is the wrong colour.",
+       "A part is missing."
+      ],
+      "answer": 2,
+      "why": "No está rota: falta el tornillo que une la base.",
+      "speakers": [
+       {
+        "name": "Assistant",
+        "voice": "female"
+       },
+       {
+        "name": "Customer",
+        "voice": "male"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Assistant",
+        "text": "Hello, can I help you?"
+       },
+       {
+        "speaker": "Customer",
+        "text": "I hope so. I bought this lamp on Tuesday."
+       },
+       {
+        "speaker": "Assistant",
+        "text": "Oh dear, is it broken? We've had a few of those."
+       },
+       {
+        "speaker": "Customer",
+        "text": "No, it's in perfect condition. And my wife's delighted with the green. But I can't put it together. There should be a screw to fix the base on, and it wasn't in the box."
+       },
+       {
+        "speaker": "Assistant",
+        "text": "Let me see if I can take one from another box."
+       }
+      ]
+     },
+     {
+      "q": "You hear a writer talking about her work. What does she find hardest?",
+      "options": [
+       "getting started each day",
+       "dealing with criticism",
+       "thinking of new ideas"
+      ],
+      "answer": 0,
+      "why": "Las ideas le sobran y no lee las críticas; lo difícil es sentarse a empezar.",
+      "speakers": [
+       {
+        "name": "Writer",
+        "voice": "female"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Writer",
+        "text": "People always ask where I get my ideas from, as if there were a shop. Ideas are the easy part. I've got notebooks full of them. And I stopped reading what the critics say years ago, so that doesn't trouble me. No, what I struggle with is nine o'clock in the morning. I'll clean the oven, I'll reorganise the bookshelves, anything rather than write that first sentence. Once it's down, I'm fine until lunch."
+       }
+      ]
+     },
+     {
+      "q": "You hear a man talking about a walking holiday. What advice does he give?",
+      "options": [
+       "Travel with a group.",
+       "Take less luggage.",
+       "Book accommodation early."
+      ],
+      "answer": 1,
+      "why": "Se arrepiente de haber cargado tanto: «Half of that stayed at the bottom of my bag».",
+      "speakers": [
+       {
+        "name": "Man",
+        "voice": "male"
+       }
+      ],
+      "script": [
+       {
+        "speaker": "Man",
+        "text": "It was the best holiday I've had in years. I went on my own, which some people find odd, but you meet others along the way. And I never booked a bed in advance. There was always something. If I did it again, though, I'd be stricter with myself when I packed. Three jumpers, two books, a hairdryer! Half of that stayed at the bottom of my bag for two hundred kilometres. You really need very little, and your back will thank you."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "open",
+    "title": "Part 2",
+    "marks": 1,
+    "audio": true,
+    "instr": "You will hear a man called Oliver Webb talking about his work as a beekeeper in a city. For questions 9–18, complete the sentences with a word or short phrase.",
+    "textTitle": "Beekeeping in the city",
+    "text": "Oliver used to work as an {1} before he became a beekeeper.\nHe first saw city bees on the roof of a {2}.\nOliver was surprised to learn that city bees often have a more varied {3} than bees in the countryside.\nOliver says that the most important quality for a beekeeper is {4}.\nHe compares the sound of a healthy hive to a {5}.\nIn summer, he has to check the hives every {6} days.\nThe only time he was badly stung was when he had forgotten to close his {7}.\nNeighbours were mainly worried about the safety of their {8}.\nOliver's best-selling product is not honey but {9}.\nHe advises beginners to join a {10} before buying any bees.",
+    "speakers": [
+     {
+      "name": "Oliver",
+      "voice": "male"
+     }
+    ],
+    "script": [
+     {
+      "speaker": "Oliver",
+      "text": "Good evening, everybody. My name's Oliver Webb, and I look after about forty hives of bees, all of them in the middle of the city. People sometimes think I must have grown up on a farm. In fact, I was an accountant for twelve years, and the closest I came to nature was a plant on my desk, which died."
+     },
+     {
+      "speaker": "Oliver",
+      "text": "What changed everything was a business trip. I was staying in Paris, and from my hotel window I could see some boxes on the roof of the opera house across the road. I asked at reception, and they told me they were beehives. I couldn't believe it. I went home and read everything I could find."
+     },
+     {
+      "speaker": "Oliver",
+      "text": "Now, you might imagine that a city is a terrible place for a bee. I certainly did. But think about the countryside today. You often have one crop for miles and miles. In a city there are parks, gardens, balconies and trees along the streets, so the bees may actually enjoy a more varied diet. That really did surprise me."
+     },
+     {
+      "speaker": "Oliver",
+      "text": "People ask whether you need to be brave to do this job. Not really. Strength helps, because a full box of honey weighs about fifteen kilos. But what you need above all is patience. If you hurry, you make sudden movements, and bees don't care for that."
+     },
+     {
+      "speaker": "Oliver",
+      "text": "You also learn to listen. When something's wrong, the hive makes a high, nervous noise. When all is well, it's a lovely low sound, a bit like a fridge. My wife says I'm the only man who gets emotional in the kitchen."
+     },
+     {
+      "speaker": "Oliver",
+      "text": "The work depends on the season. In winter I leave the bees alone for weeks at a time. In summer it's a different story. I open every hive every seven days, because if they run out of space, half of them will simply fly away and find a new home."
+     },
+     {
+      "speaker": "Oliver",
+      "text": "Do I get stung? Of course, a few times a month, and you get used to it. I've only had one really bad day. I'd checked my gloves and my hat, but I'd left my boots open at the top. I'll let you imagine the rest. I danced across that roof."
+     },
+     {
+      "speaker": "Oliver",
+      "text": "When I started, I expected the neighbours to be afraid for their children. Actually, the children were fascinated. It was their dogs that people worried about. So I invited everyone to come and see the hives, dogs included, and since then I haven't had a single complaint."
+     },
+     {
+      "speaker": "Oliver",
+      "text": "You can't get rich from honey, I'm afraid. I sell it at the market on Saturdays, and people like it. But the thing that sells best, to my surprise, is the candles I make from the wax. At Christmas I can't make enough of them."
+     },
+     {
+      "speaker": "Oliver",
+      "text": "Finally, if any of you are thinking of trying this, please don't order a box of bees online tomorrow. Read a book, by all means, but first of all find a local club and join it. You'll be able to open a hive with somebody who knows what they're doing, and you'll soon find out whether it's for you. Thank you."
+     }
+    ],
+    "questions": [
+     {
+      "answer": [
+       "accountant"
+      ],
+      "why": "«I was an accountant for twelve years»."
+     },
+     {
+      "answer": [
+       "opera house",
+       "opera"
+      ],
+      "why": "Él estaba en el hotel; las colmenas, en la ópera."
+     },
+     {
+      "answer": [
+       "diet"
+      ],
+      "why": "«a more varied diet»."
+     },
+     {
+      "answer": [
+       "patience"
+      ],
+      "why": "La fuerza ayuda, pero «above all» hace falta paciencia."
+     },
+     {
+      "answer": [
+       "fridge",
+       "refrigerator"
+      ],
+      "why": "«a bit like a fridge»."
+     },
+     {
+      "answer": [
+       "7",
+       "seven"
+      ],
+      "why": "«every seven days»."
+     },
+     {
+      "answer": [
+       "boots"
+      ],
+      "why": "Revisó guantes y gorro, pero dejó abiertas las botas."
+     },
+     {
+      "answer": [
+       "dogs"
+      ],
+      "why": "Esperaba que temieran por los niños, pero era por los perros."
+     },
+     {
+      "answer": [
+       "candles"
+      ],
+      "why": "Las velas de cera se venden mejor que la miel."
+     },
+     {
+      "answer": [
+       "club",
+       "local club"
+      ],
+      "why": "«find a local club and join it»."
+     }
+    ]
+   },
+   {
+    "kind": "match",
+    "title": "Part 3",
+    "marks": 1,
+    "audio": true,
+    "instr": "You will hear five short extracts in which people are talking about learning to drive. For questions 19–23, choose from the list (A–H) what each speaker says. Use the letters only once. There are three extra letters which you do not need to use.",
+    "bankTitle": "What each speaker says",
+    "bank": [
+     [
+      "A",
+      "I was taught by a member of my family.",
+      ""
+     ],
+     [
+      "B",
+      "I passed the test the first time I took it.",
+      ""
+     ],
+     [
+      "C",
+      "I only learned because of my job.",
+      ""
+     ],
+     [
+      "D",
+      "I found the lessons too expensive.",
+      ""
+     ],
+     [
+      "E",
+      "I still feel nervous when I drive.",
+      ""
+     ],
+     [
+      "F",
+      "I regret not learning earlier.",
+      ""
+     ],
+     [
+      "G",
+      "I changed instructors.",
+      ""
+     ],
+     [
+      "H",
+      "I hardly ever drive now.",
+      ""
+     ]
+    ],
+    "speakers": [
+     {
+      "name": "One",
+      "voice": "female"
+     },
+     {
+      "name": "Two",
+      "voice": "male"
+     },
+     {
+      "name": "Three",
+      "voice": "female"
+     },
+     {
+      "name": "Four",
+      "voice": "male"
+     },
+     {
+      "name": "Five",
+      "voice": "female"
+     },
+     {
+      "name": "Narrator",
+      "voice": "male"
+     }
+    ],
+    "script": [
+     {
+      "speaker": "Narrator",
+      "text": "Speaker one."
+     },
+     {
+      "speaker": "One",
+      "text": "I'd always lived in the city, and I never saw the point of having a car. I cycled everywhere. Then I was offered a wonderful position as a vet in the countryside, and at the bottom of the letter it said 'driving licence essential'. I had ten weeks! I took two lessons a day, and I passed on my second attempt, three days before I started."
+     },
+     {
+      "speaker": "Narrator",
+      "text": "Speaker two."
+     },
+     {
+      "speaker": "Two",
+      "text": "The first man who taught me used to shout. If I went too slowly he'd shout, and if I went too fast he'd shout louder. I nearly gave the whole thing up. Then a friend gave me the number of a woman called Jean, who had the calmest voice I've ever heard. After a month with her, I actually started to look forward to it. I should have found her sooner."
+     },
+     {
+      "speaker": "Narrator",
+      "text": "Speaker three."
+     },
+     {
+      "speaker": "Three",
+      "text": "My sister couldn't afford a driving school, and neither could I. But our grandad had plenty of time and an old car that he didn't mind us scratching. So on Sundays he took us to an empty car park and showed us everything. He was very strict about mirrors. I failed the test twice, which wasn't his fault, and he was more disappointed than I was."
+     },
+     {
+      "speaker": "Narrator",
+      "text": "Speaker four."
+     },
+     {
+      "speaker": "Four",
+      "text": "I was forty-six when I finally got my licence. I used to tell people that I preferred trains, but the truth is that I was scared of failing. Now I drive to the coast with my kids at weekends, and I think of all the places I could have taken them when they were small. What was I waiting for? If you're thinking about it, just do it."
+     },
+     {
+      "speaker": "Narrator",
+      "text": "Speaker five."
+     },
+     {
+      "speaker": "Five",
+      "text": "I got my licence at eighteen, like all my friends, and I was so proud of it. I drove my parents' car all that summer. Then I moved to London, where parking costs more than my lunch and the underground is much quicker. I must have been behind the wheel twice in the last three years. I'm not frightened of it. I just have no reason to do it."
+     }
+    ],
+    "questions": [
+     {
+      "answer": "C",
+      "why": "Aprendió porque el puesto de veterinaria exigía carné. Aprobó al segundo intento, así que B no vale.",
+      "q": "Speaker 1"
+     },
+     {
+      "answer": "G",
+      "why": "Dejó al profesor que gritaba y se pasó a Jean.",
+      "q": "Speaker 2"
+     },
+     {
+      "answer": "A",
+      "why": "Le enseñó su abuelo. No pagó clases, así que D es una trampa.",
+      "q": "Speaker 3"
+     },
+     {
+      "answer": "F",
+      "why": "«What was I waiting for?»: se arrepiente de no haberlo hecho antes.",
+      "q": "Speaker 4"
+     },
+     {
+      "answer": "H",
+      "why": "Ha conducido dos veces en tres años. Dice que no le da miedo, así que E no vale.",
+      "q": "Speaker 5"
+     }
+    ]
+   },
+   {
+    "kind": "mc",
+    "title": "Part 4",
+    "marks": 1,
+    "audio": true,
+    "instr": "You will hear an interview with Clara Benson, who spent a year living without buying anything new. For questions 24–30, choose the best answer (A, B or C).",
+    "speakers": [
+     {
+      "name": "Interviewer",
+      "voice": "male"
+     },
+     {
+      "name": "Clara",
+      "voice": "female"
+     }
+    ],
+    "script": [
+     {
+      "speaker": "Interviewer",
+      "text": "With me today is Clara Benson, who has written a book about the year she spent without buying anything new. Clara, where did the idea come from?"
+     },
+     {
+      "speaker": "Clara",
+      "text": "People expect me to say that I saw a film about pollution. The truth is less noble. I was moving house, and I found four identical black jumpers, two of them with the price still on. I sat down on a box and I thought, I don't even know what I own. It wasn't about the planet, at least not then."
+     },
+     {
+      "speaker": "Interviewer",
+      "text": "What were the rules?"
+     },
+     {
+      "speaker": "Clara",
+      "text": "Food and medicine were allowed, of course. Everything else had to be second-hand, borrowed or repaired. My friends thought I'd cheat over underwear, and I'll be honest: I made an exception for socks. I decided that a rule you can keep is better than a perfect one you abandon in March."
+     },
+     {
+      "speaker": "Interviewer",
+      "text": "How were the first few months?"
+     },
+     {
+      "speaker": "Clara",
+      "text": "Oddly enough, quite easy. It was new, and I felt rather pleased with myself. It was around June that it got difficult. I'd had an awful week at work, and I found myself standing outside my favourite shop. That's when I realised that I didn't want the shoes. I wanted to feel better. Shopping was what I did instead of phoning somebody."
+     },
+     {
+      "speaker": "Interviewer",
+      "text": "Did it affect your friendships?"
+     },
+     {
+      "speaker": "Clara",
+      "text": "It did. A couple of friends and I had always met up to go shopping, and I was afraid there'd be nothing left. We tried a few things, and we ended up cooking together on Saturdays. Now I know far more about them than I ever did when we were looking at handbags. One of them did start giving me her old clothes, which I took as a compliment, I think!"
+     },
+     {
+      "speaker": "Interviewer",
+      "text": "You must have saved a lot of money."
+     },
+     {
+      "speaker": "Clara",
+      "text": "That's the first thing everybody asks. I did save some, though less than you'd imagine. Repairing a good pair of boots isn't cheap. What I gained was time. I used to spend whole evenings comparing things online. I got through thirty-one books that year. The year before, I'd read three."
+     },
+     {
+      "speaker": "Interviewer",
+      "text": "Some critics say that if everybody did this, shops would close and people would lose their jobs."
+     },
+     {
+      "speaker": "Clara",
+      "text": "It's a reasonable point, and I don't think everyone should do what I did. My brother runs a shop! But we'd still need people to mend things, and to make things that are worth mending. I'd like to see the work change rather than disappear."
+     },
+     {
+      "speaker": "Interviewer",
+      "text": "And now that the year is over?"
+     },
+     {
+      "speaker": "Clara",
+      "text": "On the first of January I went out to buy a new coat. I'd been dreaming about it. I tried on six, and I came home with nothing. I do buy new things now, but I have a rule. I write down what I want and wait for thirty days. Most of the time, when I look at the list again, I can't remember why I wanted it."
+     }
+    ],
+    "questions": [
+     {
+      "q": "What made Clara decide to start the project?",
+      "options": [
+       "needing to save money for a new house",
+       "discovering how much she already had",
+       "watching a film about the environment"
+      ],
+      "answer": 1,
+      "why": "Encontró cuatro jerséis iguales al mudarse. Niega que fuera por una película."
+     },
+     {
+      "q": "What does Clara say about the rules she made?",
+      "options": [
+       "She broke them more than once.",
+       "Her friends helped her to write them.",
+       "They needed to be realistic."
+      ],
+      "answer": 2,
+      "why": "«A rule you can keep is better than a perfect one you abandon»."
+     },
+     {
+      "q": "What did Clara realise in June?",
+      "options": [
+       "She used shopping to deal with her feelings.",
+       "She had chosen the wrong time to start.",
+       "She needed new shoes for work."
+      ],
+      "answer": 0,
+      "why": "No quería los zapatos, quería sentirse mejor."
+     },
+     {
+      "q": "How did the project affect Clara's friendships?",
+      "options": [
+       "It caused arguments about clothes.",
+       "It brought her closer to her friends.",
+       "It meant that she saw her friends less."
+      ],
+      "answer": 1,
+      "why": "Ahora cocinan juntas y sabe mucho más de ellas."
+     },
+     {
+      "q": "According to Clara, what was the main benefit?",
+      "options": [
+       "having more free time",
+       "owning better-quality things",
+       "spending far less money"
+      ],
+      "answer": 0,
+      "why": "«What I gained was time». Ahorró menos de lo que la gente cree."
+     },
+     {
+      "q": "How does Clara respond to the criticism?",
+      "options": [
+       "She believes that it has been proved wrong.",
+       "She thinks it is unfair to shop owners.",
+       "She accepts it to some extent."
+      ],
+      "answer": 2,
+      "why": "«It's a reasonable point», aunque propone que el trabajo cambie."
+     },
+     {
+      "q": "What does Clara do now when she wants something new?",
+      "options": [
+       "She waits before deciding.",
+       "She asks a friend for advice.",
+       "She looks for it second-hand first."
+      ],
+      "answer": 0,
+      "why": "Lo apunta y espera treinta días."
+     }
+    ]
+   }
+  ]
+ },
+ "writing": {
+  "minutes": 80,
+  "min": 140,
+  "max": 190,
+  "target": "140–190 words",
+  "parts": [
+   {
+    "title": "Part 1",
+    "tasks": [
+     {
+      "id": "essay",
+      "name": "Essay",
+      "prompt": "In your English class you have been talking about technology and education. Now your English teacher has asked you to write an essay.\n\nWrite an essay using all the notes and giving reasons for your point of view. Write 140–190 words.\n\n'Mobile phones should be banned in schools.' Do you agree?\n\nNotes\nWrite about:\n1. concentration in class\n2. safety and contact with parents\n3. ........................ (your own idea)",
+      "model": "Mobile phones have become part of our daily lives, and many people wonder whether students should be allowed to have them at school. In my opinion, they should be banned in lessons, but not completely.\n\nThe main argument for a ban is that phones make it difficult to concentrate. Even when a phone is silent, students are often tempted to look at it, and it may take them several minutes to focus on their work again.\n\nOn the other hand, some parents feel safer if they can contact their children, especially when they travel to school alone. However, this problem could easily be solved by letting students keep their phones switched off in their bags.\n\nAnother point to consider is social life. If everybody is looking at a screen during the break, they do not talk or play together. Schools which have limited phones often say that students spend more time with each other.\n\nTo sum up, I believe that phones should be kept out of lessons and breaks, although students should be able to carry them for the journey home.",
+      "notes": [
+       "Postura clara en la introducción y en la conclusión.",
+       "Un párrafo para cada nota, incluida la idea propia (la vida social).",
+       "Registro neutro-formal: sin contracciones y con conectores variados."
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Part 2",
+    "choice": true,
+    "tasks": [
+     {
+      "id": "email",
+      "name": "Email",
+      "prompt": "You have received this email from your English-speaking friend Jo.\n\nI've been offered a place at a university in another city, but there's a good one in my town too. If I stay, I can live with my parents and save money. If I go, I'll be on my own for the first time. What would you do? And is it easy to make friends in a new city?\nThanks,\nJo\n\nWrite your email in 140–190 words.",
+      "model": "Hi Jo,\n\nCongratulations on getting a place! I can see why you're finding it hard to decide.\n\nIf I were you, I'd go. I know that living with your parents is cheaper, but you'll learn so much from being on your own. When I moved out last year, I could hardly cook an egg. Now I can look after myself, and I actually get on better with my family because we miss each other!\n\nYou should think about money, though. Have you found out whether the university offers cheap rooms? You could also look for a part-time job at weekends, as long as it doesn't affect your studies.\n\nAs for making friends, don't worry about it. Everybody is new in the first week, so people are really keen to talk. The best thing you can do is join a club. I signed up for the climbing group, even though I'm scared of heights, and that's where I met my closest friends.\n\nWhatever you decide, let me know. And if you do go, I'm coming to visit!\n\nLove,\nSara",
+      "notes": [
+       "Responde a las dos preguntas de Jo.",
+       "Consejos con estructuras variadas: If I were you, You should, You could also.",
+       "Ejemplos personales y tono de amigo."
+      ]
+     },
+     {
+      "id": "review",
+      "name": "Review",
+      "prompt": "You see this announcement on an English-language website.\n\nREVIEWS WANTED\nHave you seen a series recently that surprised you? Write a review telling us what it is about, what surprised you, and whether you would recommend it to other people.\n\nWrite your review in 140–190 words.",
+      "model": "The Last Lighthouse\n\nI don't usually watch crime series, because I tend to guess the ending. The Last Lighthouse, however, had me completely fooled.\n\nThe story is set on a small island where a lighthouse keeper disappears one winter. His daughter, who hasn't spoken to him for years, comes back to look for him. As she talks to the neighbours, she finds out that everybody on the island has something to hide.\n\nWhat surprised me most was how quiet it is. There are no car chases and hardly any music. Instead, the tension comes from the actors' faces, and the woman who plays the daughter is absolutely brilliant. My only criticism is that the third episode is rather slow, so you'll need to be patient.\n\nI'd recommend this series to anyone who enjoys a good mystery but is tired of violence. It has just six episodes, which makes it perfect for a rainy weekend. Just don't read anything about the ending before you watch it!",
+      "notes": [
+       "Responde a los tres puntos: argumento, sorpresa y recomendación.",
+       "Vocabulario de reseñas: is set on, episode, plays the daughter.",
+       "Incluye una crítica: una reseña equilibrada resulta más creíble."
+      ]
+     },
+     {
+      "id": "article",
+      "name": "Article",
+      "prompt": "You see this notice in an international student magazine.\n\nTHE BEST ADVICE I EVER RECEIVED\nWho gave you the advice? How did it help you? Would you give the same advice to other people?\nWe will publish the best articles next month.\n\nWrite your article in 140–190 words.",
+      "model": "Do it badly first\n\nHave you ever put something off because you were afraid of getting it wrong? I used to do it all the time, until my aunt gave me the best advice I've ever received: 'Do it badly first.'\n\nI was sixteen, and I had to write a speech for school. I'd been staring at an empty page for two hours. My aunt, who is a designer, laughed and told me to write the worst speech I could imagine. It took me ten minutes and it was terrible! But suddenly I had something to improve, and by the evening it was actually quite good.\n\nSince then I've used the same trick for everything, from learning to cook to speaking English. My first conversation was full of mistakes, but nobody minded, and the second one was easier.\n\nWould I give this advice to other people? Definitely, although perhaps not to pilots or surgeons. For the rest of us, a bad start is far better than no start at all. So what are you waiting for?",
+      "notes": [
+       "Título llamativo y preguntas directas al lector.",
+       "Cuenta una anécdota concreta en lugar de hablar en general.",
+       "Cierre con humor que responde a la última pregunta."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "speaking": {
+  "parts": [
+   {
+    "title": "Part 1 · Interview",
+    "seconds": 25,
+    "instr": "Contesta con dos o tres frases: respuesta, razón y ejemplo.",
+    "prompts": [
+     "What do you enjoy most about the place where you live?",
+     "How do you usually keep in touch with your friends?",
+     "Is there a skill you would like to learn in the future? Why?",
+     "Tell us about a journey that you will always remember."
+    ]
+   },
+   {
+    "title": "Part 2 · Long turn",
+    "seconds": 60,
+    "instr": "Compara las dos fotos y contesta a la pregunta en un minuto. No las describas por separado: busca parecidos y diferencias.",
+    "images": [
+     "speaking_part3_gym.jpg",
+     "speaking_part3_bicycle.jpg"
+    ],
+    "alt": "Foto para comparar",
+    "prompts": [
+     "The photographs show people exercising in different places. Compare them, and say why the people might have chosen to exercise there."
+    ]
+   },
+   {
+    "title": "Part 3 · Collaborative task",
+    "seconds": 180,
+    "instr": "En el examen hablas con otro candidato: dos minutos para comentar las ideas y uno para decidir. Aquí, comenta todas en voz alta y termina con una decisión razonada.",
+    "prompts": [
+     "A town wants to encourage young people to read more. Talk about how useful these ideas would be, and then decide which two would work best: a reading club in a café · visits from famous writers · free e-books · a competition for stories · longer library opening hours"
+    ]
+   },
+   {
+    "title": "Part 4 · Discussion",
+    "seconds": 45,
+    "instr": "Preguntas relacionadas con la parte 3. Da tu opinión, justifícala y considera la postura contraria.",
+    "prompts": [
+     "Do you think people will stop reading paper books one day? Why?",
+     "Some people say that watching a film is as good as reading the book. What do you think?",
+     "Should schools let students choose which books they read?"
+    ]
+   }
+  ]
+ }
+}

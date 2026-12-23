@@ -1,6 +1,6 @@
 // Mapa de progreso: qué está hecho (según el historial y lo marcado a mano) y plan diario hasta el examen.
 
-import { $, $$, esc, store, loadExamIndex, loadHistory, loadGrammar, cefrFromScore, scaled, health, examDate, daysToExam } from "./util.js?v=202612230053";
+import { $, $$, esc, store, loadExamIndex, loadHistory, loadGrammar, cefrFromScore, scaled, health, examDate, daysToExam } from "./util.js?v=202612230142";
 
 // Columnas del mapa por examen: [clave, etiqueta, módulo, parte, tarea calificada]
 const COLS = [

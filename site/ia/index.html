@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corrige tu inglés con tu propia IA · English C1 Suite</title>
+  <meta name="description" content="Guía y prompts para corregir Writing y Speaking y practicar inglés con ChatGPT, Claude, Gemini u otra IA, según el examen que prepares.">
+  <meta name="author" content="Ismael Sallami Moreno">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap">
+  <script>
+    (function () { try { var s = localStorage.getItem("course-theme"); if (s) document.documentElement.setAttribute("data-theme", s); } catch (e) {} })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234a2a7a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'%3EIA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../ise-digital/style.css?v=202612230142">
+  <style>
+    .steps3 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); list-style: none; }
+    .steps3 b { display: block; font-family: "Bricolage Grotesque"; font-size: 1.15rem; margin-bottom: 4px; }
+    .form { display: grid; gap: 14px; }
+    .form .two { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+    .form label > span { display: block; font-weight: 700; margin-bottom: 5px; }
+    .form select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--surface); }
+    .form .editor { min-height: 130px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .86rem/1.55 ui-monospace, Menlo, Consolas, monospace; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; max-height: 260px; overflow: auto; }
+    .prompt-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+    .plain { margin-left: 20px; display: grid; gap: 8px; }
+    code { background: var(--surface-2); border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar"><a class="brand" href="../"><span class="brand-mark">IA</span>English C1 Suite</a><div class="top-actions"><a class="btn small ghost" href="../ise-digital/">Simulador C1</a><a class="btn small ghost" href="../cambridge/">B1 y B2</a><button class="btn small ghost" id="theme" aria-label="Cambiar entre tema claro y oscuro">◐</button></div></div>
+    <section class="hero"><h1>Corrige con tu propia IA</h1>
+      <p>Esta web no lleva ninguna IA conectada ni te pide claves. Te da el prompt ya preparado para que uses la que tengas: ChatGPT, Claude, Gemini, Copilot u otra.</p></section>
+
+    <ol class="steps3">
+      <li class="card"><b>1. Haz la tarea</b>Escribe o graba tu respuesta en un simulador, con el tiempo real.</li>
+      <li class="card"><b>2. Copia el prompt</b>Pulsa «Copiar prompt» al terminar, o créalo aquí debajo. Ya lleva el enunciado y los criterios.</li>
+      <li class="card"><b>3. Pégalo en tu IA</b>Lee la corrección y traslada las notas al simulador para guardar tu progreso.</li>
+    </ol>
+
+    <h2 class="section-title" id="crear">Crea tu prompt de corrección</h2>
+    <div class="card flat form">
+      <div class="two"><label><span>Examen</span><select id="exam"></select></label>
+        <label><span>Qué quieres corregir</span><select id="skill"><option value="writing">Writing</option><option value="speaking">Speaking</option></select></label></div>
+      <label><span>Enunciado de la tarea</span><textarea class="editor" id="task" placeholder="Pega aquí lo que te pide el ejercicio"></textarea></label>
+      <label><span id="resp-l">Tu texto</span><textarea class="editor" id="resp" spellcheck="false"></textarea></label>
+      <div class="row"><button class="btn primary" type="button" id="copy">Copiar prompt</button><span class="small" id="st" role="status"></span></div>
+      <div class="row"><span class="small muted">Después, ábrelo en:</span><a class="btn small ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="btn small ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a class="btn small ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
+      <details><summary>Ver el prompt</summary><pre id="out" style="margin-top:10px"></pre></details>
+    </div>
+
+    <h2 class="section-title" id="speaking">Speaking <span class="muted">cómo pasarle lo que has dicho</span></h2>
+    <div class="card flat"><ul class="plain">
+      <li><b>Con audio.</b> Si tu IA acepta archivos de audio, descarga la grabación desde los tres puntos del reproductor y adjúntala con el prompt. Así puede valorar también la pronunciación.</li>
+      <li><b>Con texto.</b> Dicta tu respuesta con el micrófono del móvil o del teclado y pega la transcripción. No arregles los errores, porque son lo que quieres corregir. La IA no podrá juzgar tu pronunciación.</li>
+      <li><b>En directo.</b> Abre el modo de voz de tu IA y pega antes el prompt «Compañero de Speaking».</li>
+    </ul></div>
+
+    <h2 class="section-title" id="prompts">Más prompts <span class="muted">cambia lo que va entre corchetes</span></h2>
+    <div class="prompt-grid"><article class="card flat stack prompt-card"><div><h3>Compañero de Speaking</h3><p class="muted small">Para hablar por voz o por texto. Funciona mejor con el modo de voz de tu IA.</p></div><pre>You are my speaking partner and examiner for [B1 Preliminary / B2 First / Trinity ISE C1].
+Ask me ONE question at a time and wait for my answer. Start with easy personal questions and make them more difficult as we go.
+React naturally to what I say and sometimes disagree with me politely, so that I have to defend my opinion.
+Do not correct me during the conversation. After 8 questions, stop and give me in Spanish:
+1. The five mistakes that matter most, with my exact words and the correction.
+2. Three moments where my answer was too short, with a better version at my target level.
+3. One thing I did well.
+Ask me the first question now.</pre><div class="row"><button class="btn small" type="button" data-copy-card>Copiar</button><span class="small" role="status"></span></div></article><article class="card flat stack prompt-card"><div><h3>Convertir fallos en ejercicios</h3><p class="muted small">Después de un simulacro, con las preguntas que has fallado.</p></div><pre>These are questions I got wrong in an English practice test. My target level is [B1 / B2 / C1].
+For each one, explain in Spanish, in two sentences at most, why the correct answer is right and why mine is wrong.
+Then find the pattern behind my mistakes and write 10 new exercises on it, from easy to difficult, with no answers.
+Wait for my answers, and then correct them one by one.
+
+MY MISTAKES
+[Pega aquí la pregunta, tu respuesta y la correcta]</pre><div class="row"><button class="btn small" type="button" data-copy-card>Copiar</button><span class="small" role="status"></span></div></article><article class="card flat stack prompt-card"><div><h3>Transformaciones y Use of English</h3><p class="muted small">Práctica nueva para el B2.</p></div><pre>Write 8 key word transformations in the style of a B2 English exam. For each one, give me a sentence, a key word in capitals and a second sentence with a gap.
+The answer must have between two and five words, including the key word, which cannot change.
+Use a different grammar point in each one: passive, reported speech, wish, third conditional, comparatives, modals of deduction, phrasal verbs and causative have.
+Before you show them to me, check that each one has a single clear answer. Do not show the answers until I reply.</pre><div class="row"><button class="btn small" type="button" data-copy-card>Copiar</button><span class="small" role="status"></span></div></article><article class="card flat stack prompt-card"><div><h3>Subir un texto de nivel</h3><p class="muted small">Para ver qué separa tu nivel del siguiente.</p></div><pre>This is a text I wrote. Rewrite it three times: at B1, B2 and C1 level. Keep the same ideas and a similar length.
+Then make a table with the six changes that make the biggest difference between B2 and C1, with the sentence from each version, and explain each change in Spanish.
+
+MY TEXT
+[Pega aquí tu texto]</pre><div class="row"><button class="btn small" type="button" data-copy-card>Copiar</button><span class="small" role="status"></span></div></article><article class="card flat stack prompt-card"><div><h3>Vocabulario para repasar</h3><p class="muted small">Crea tarjetas a partir de un texto que hayas leído.</p></div><pre>From the text below, choose the 12 most useful words and expressions for [B1 / B2 / C1]. Prefer collocations and phrasal verbs to rare words.
+Give me a table with these columns: expression | meaning in Spanish | the sentence from the text | a new example.
+Then test me: give me the Spanish meaning, one at a time, and wait for my answer.
+
+TEXT
+[Pega aquí el texto]</pre><div class="row"><button class="btn small" type="button" data-copy-card>Copiar</button><span class="small" role="status"></span></div></article></div>
+
+    <h2 class="section-title" id="fijo">Para no pegar el prompt cada vez</h2>
+    <div class="card flat"><p>Casi todas las IA permiten guardar instrucciones fijas: busca «Proyectos» en ChatGPT o Claude, o «Gems» en Gemini. Crea uno para tu examen, pega como instrucciones el prompt de corrección sin el enunciado ni la respuesta, y en cada chat envía solo esas dos cosas.</p></div>
+
+    <h2 class="section-title" id="fiarse">Cuánto fiarte de la nota</h2>
+    <div class="card flat"><ul class="plain">
+      <li>Una IA suele ser generosa. Por eso el prompt le pide ser estricta y justificar cada nota con tus palabras.</li>
+      <li>Fíate más de los errores que señala que de la nota. Si dos correcciones del mismo texto dan notas distintas, quédate con la más baja.</li>
+      <li>Si una corrección te suena rara, compruébala en un diccionario o pídele la regla con dos ejemplos.</li>
+      <li>Ninguna nota de aquí ni de tu IA equivale a un resultado oficial.</li>
+    </ul></div>
+
+    <h2 class="section-title" id="privacidad">Tus datos</h2>
+    <div class="card flat"><p>El prompt se crea en tu navegador y esta web no envía ni guarda lo que escribes en esta página. Al pegarlo en una IA, se aplican sus condiciones. Quita antes nombres, direcciones o datos personales, y revisa en sus ajustes si usa tus chats para entrenar modelos.</p></div>
+
+    <h2 class="section-title" id="local">Conectarla al simulador <span class="muted">opción avanzada</span></h2>
+    <div class="card flat stack"><p>Si sabes usar la terminal, puedes instalar la suite en tu ordenador (Linux). Entonces el simulador ISE Digital corrige Writing y Speaking con un solo botón, usando un asistente de línea de comandos en el que ya tengas sesión: Antigravity, GitHub Copilot CLI o Claude Code.</p>
+      <pre>git clone https://github.com/Ismael-Sallami/english-c1-suite.git
+cd english-c1-suite
+./start.sh</pre>
+      <p>La primera línea descarga el proyecto, la segunda entra en su carpeta y la tercera prepara el entorno de Python y abre el simulador. La primera vez tarda, porque descarga los modelos de voz. Necesitas añadir tú los criterios de corrección de Trinity, que no se incluyen: los pasos están en el <a href="https://github.com/Ismael-Sallami/english-c1-suite#simulador-ise-digital-en-local-corrección-con-ia" target="_blank" rel="noopener">README</a>.</p></div>
+    <footer class="foot"><p>Proyecto independiente. No está afiliado a las empresas de IA ni a los exámenes que se mencionan.</p></footer>
+  </div>
+  <script type="module">
+    import { EXAMS, gradingPrompt, copyText } from "./prompt.js?v=202612230142";
+    const $ = (id) => document.getElementById(id);
+    $("exam").innerHTML = Object.entries(EXAMS).map(([k, x]) => `<option value="${k}">${x.name}</option>`).join("");
+    const make = () => gradingPrompt({ exam: $("exam").value, skill: $("skill").value, task: $("task").value, response: $("resp").value });
+    const upd = () => { $("out").textContent = make(); $("resp-l").textContent = $("skill").value === "speaking" ? "Transcripción de lo que has dicho (déjalo vacío si adjuntas el audio)" : "Tu texto"; };
+    for (const id of ["exam", "skill", "task", "resp"]) $(id).addEventListener("input", upd);
+    upd();
+    const say = (el, ok) => { el.textContent = ok ? "Copiado. Pégalo en tu IA." : "No se ha podido copiar: selecciona el texto a mano."; };
+    $("copy").addEventListener("click", async () => say($("st"), await copyText(make())));
+    document.querySelectorAll("[data-copy-card]").forEach((b) => b.addEventListener("click", async () => {
+      const c = b.closest(".prompt-card");
+      say(c.querySelector("[role=status]"), await copyText(c.querySelector("pre").textContent));
+    }));
+    document.getElementById("theme").addEventListener("click", () => {
+      const n = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", n);
+      try { localStorage.setItem("course-theme", n); } catch { /* sin almacenamiento */ }
+    });
+  </script>
+</body>
+</html>

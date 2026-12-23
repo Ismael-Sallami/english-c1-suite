@@ -1,7 +1,8 @@
 // Corrección de Writing y Speaking con Antigravity (agy · Gemini Hydrogen) a través del servidor local.
 // Pantalla "Your response is being marked…" + página de corrección.
 
-import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult, CAL_VERSION } from "./util.js?v=202612230053";
+import { $, esc, paras, fmtTime, sleep, health, postJSON, getJSON, saveAttempt, cefrFromScore, store, wordCount, calibrateResult, CAL_VERSION } from "./util.js?v=202612230142";
+import { aiBoxHTML, wireAiBox } from "../../ia/prompt.js?v=202612230142";
 
 const TASK_LABEL = {
   "writing-t1": "Writing · Task 1 · Written online communication",
@@ -289,7 +290,7 @@ export function feedbackHTML(task, r, extra = {}) {
 }
 
 export function noServerHTML() {
-  return `<div class="notice info"><b>Writing y Speaking se autoevalúan en la versión web.</b> Al terminar verás tus respuestas y grabaciones junto a los criterios para puntuarte. La corrección con IA es opcional y necesita <a href="https://github.com/Ismael-Sallami/english-c1-suite#simulador-ise-digital-en-local-corrección-con-ia" target="_blank" rel="noopener">instalar el simulador en tu ordenador</a>.</div>`;
+  return `<div class="notice info"><b>Writing y Speaking se autoevalúan en la versión web.</b> Al terminar verás tus respuestas y grabaciones junto a los criterios para puntuarte. También puedes <a href="../ia/" target="_blank" rel="noopener">pedirle la corrección a tu propia IA</a> con un prompt ya preparado.</div>`;
 }
 
 // ---------------------------------------------------------------- autoevaluación (versión web, sin corrector)
@@ -325,6 +326,7 @@ export function selfAssessHTML(task) {
   }).join("");
   return `<form class="self-assess stack" data-self="${esc(task)}"><h3>Autoevaluación</h3>
     <p class="small muted">Elige en cada criterio la frase que mejor describe tu respuesta. La nota resultante es orientativa.</p>
+    ${aiBoxHTML(task, "../ia/", task.startsWith("speaking"))}
     ${crit}<div><button class="btn primary" type="submit">Guardar mi nota</button></div></form>`;
 }
 
@@ -333,6 +335,9 @@ export function wireSelfAssess(items, examId, onSaved) {
   for (const form of document.querySelectorAll("form[data-self]")) {
     const item = items.find((x) => x.task === form.dataset.self);
     if (!item) continue;
+    const spoken = item.task.startsWith("speaking");
+    // En la web, el "response" de Speaking solo lista las grabaciones: la transcripción la pone cada persona.
+    wireAiBox(form, item.task, { exam: "ise", skill: spoken ? "speaking" : "writing", task: taskLabel(item.task), context: item.context, response: spoken ? "" : item.response });
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       form.querySelector("button[type=submit]").disabled = true;

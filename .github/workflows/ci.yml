@@ -21,3 +21,6 @@ jobs:
 
       - name: Verify exam content (structure and answer-option bias)
         run: node tests/check-exams.mjs
+
+      - name: Verify Cambridge-format exams
+        run: node tests/check-cambridge.mjs
