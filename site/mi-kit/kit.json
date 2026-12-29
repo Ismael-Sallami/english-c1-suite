@@ -1,0 +1,464 @@
+{
+ "grupos": [
+  {
+   "t": "Describir",
+   "e": [
+    {
+     "en": "in the foreground / in the background",
+     "es": "en primer plano / al fondo",
+     "ej": "In the foreground, a woman is reading, and there are shelves in the background.",
+     "re": "in the (fore|back)ground"
+    },
+    {
+     "en": "appears to be + -ing",
+     "es": "parece que está + gerundio",
+     "ej": "She appears to be waiting for someone.",
+     "re": "\\bappears? to be\\b"
+    },
+    {
+     "en": "judging by",
+     "es": "a juzgar por",
+     "ej": "Judging by their coats, it must be winter.",
+     "re": "\\bjudging by\\b"
+    },
+    {
+     "en": "I get the impression that",
+     "es": "me da la impresión de que",
+     "ej": "I get the impression that they know each other well.",
+     "re": "\\bget the impression\\b"
+    },
+    {
+     "en": "What immediately catches my eye is",
+     "es": "lo primero que me llama la atención es",
+     "ej": "What immediately catches my eye is the huge window.",
+     "re": "\\bcatches my eye\\b"
+    },
+    {
+     "en": "as if / as though",
+     "es": "como si",
+     "ej": "He is smiling as if he had just heard good news.",
+     "re": "\\bas (if|though)\\b"
+    }
+   ]
+  },
+  {
+   "t": "Opinar",
+   "e": [
+    {
+     "en": "I'd say that",
+     "es": "yo diría que",
+     "ej": "I'd say that most people prefer to travel in summer.",
+     "re": "\\bi'?d say\\b|\\bi would say\\b"
+    },
+    {
+     "en": "it boils down to",
+     "es": "todo se reduce a",
+     "ej": "For me, it boils down to money.",
+     "re": "\\bboils? down to\\b"
+    },
+    {
+     "en": "What strikes me most is",
+     "es": "lo que más me llama la atención es",
+     "ej": "What strikes me most is how patient she was.",
+     "re": "\\bstrikes me\\b"
+    },
+    {
+     "en": "If it were up to me, I'd",
+     "es": "si dependiera de mí, yo",
+     "ej": "If it were up to me, I'd close the centre to cars.",
+     "re": "\\bif it were up to me\\b"
+    },
+    {
+     "en": "I'm all for",
+     "es": "estoy muy a favor de",
+     "ej": "I'm all for shorter classes.",
+     "re": "\\bi'?m all for\\b|\\bi am all for\\b"
+    },
+    {
+     "en": "I'd lean towards",
+     "es": "me inclinaría por (+ nombre o -ing)",
+     "ej": "I'd lean towards living in a small town.",
+     "re": "\\blean towards\\b"
+    }
+   ]
+  },
+  {
+   "t": "Dar razones y ejemplos",
+   "e": [
+    {
+     "en": "largely because",
+     "es": "sobre todo porque",
+     "ej": "I walk to class, largely because the bus is always full.",
+     "re": "\\blargely because\\b"
+    },
+    {
+     "en": "in my own experience",
+     "es": "en mi propia experiencia",
+     "ej": "For instance, in my own experience, group work saves time.",
+     "re": "\\bin my (own )?experience\\b"
+    },
+    {
+     "en": "which is why",
+     "es": "por eso",
+     "ej": "I get nervous easily, which is why I prepare everything the day before.",
+     "re": "\\bwhich is why\\b"
+    },
+    {
+     "en": "This, in turn,",
+     "es": "esto, a su vez,",
+     "ej": "People sleep better. This, in turn, helps them concentrate.",
+     "re": "\\bthis, in turn\\b|\\bwhich, in turn\\b"
+    },
+    {
+     "en": "as a result of",
+     "es": "como consecuencia de",
+     "ej": "Many shops closed as a result of online shopping.",
+     "re": "\\bas a result of\\b"
+    }
+   ]
+  },
+  {
+   "t": "Matizar",
+   "e": [
+    {
+     "en": "Admittedly,",
+     "es": "es cierto que,",
+     "ej": "Admittedly, it is more expensive, but it lasts longer.",
+     "re": "\\badmittedly\\b"
+    },
+    {
+     "en": "While it is true that",
+     "es": "si bien es cierto que",
+     "ej": "While it is true that phones distract us, they also help us learn.",
+     "re": "\\bwhile it('s| is) true\\b"
+    },
+    {
+     "en": "by no means",
+     "es": "en absoluto, ni mucho menos",
+     "ej": "It is by no means easy, but it is worth it.",
+     "re": "\\bby no means\\b"
+    },
+    {
+     "en": "provided that",
+     "es": "siempre que, con tal de que",
+     "ej": "I like working in groups, provided that everybody helps.",
+     "re": "\\bprovided that\\b"
+    },
+    {
+     "en": "That said,",
+     "es": "dicho esto,",
+     "ej": "I love big cities. That said, I could not live in one.",
+     "re": "\\bthat said\\b"
+    },
+    {
+     "en": "a double-edged sword",
+     "es": "un arma de doble filo",
+     "ej": "Social media is a double-edged sword.",
+     "re": "\\bdouble-edged sword\\b"
+    },
+    {
+     "en": "whereas",
+     "es": "mientras que",
+     "ej": "My brother loves crowds, whereas I need some quiet.",
+     "re": "\\bwhereas\\b"
+    }
+   ]
+  },
+  {
+   "t": "Contar algo tuyo",
+   "e": [
+    {
+     "en": "One that comes to mind is",
+     "es": "uno que me viene a la cabeza es",
+     "ej": "There are many trips I remember, but one that comes to mind is my first visit to Rome.",
+     "re": "\\bcomes to mind\\b"
+    },
+    {
+     "en": "It all started when",
+     "es": "todo empezó cuando",
+     "ej": "It all started when my cousin lent me her guitar.",
+     "re": "\\ball started when\\b"
+    },
+    {
+     "en": "I ended up + -ing",
+     "es": "acabé + gerundio",
+     "ej": "We missed the train and I ended up sleeping at the station.",
+     "re": "\\bended up\\b"
+    },
+    {
+     "en": "Looking back,",
+     "es": "visto ahora,",
+     "ej": "Looking back, it was the best decision I could have made.",
+     "re": "\\blooking back\\b"
+    }
+   ]
+  },
+  {
+   "t": "Ganar tiempo y cerrar",
+   "e": [
+    {
+     "en": "Off the top of my head,",
+     "es": "así, de primeras,",
+     "ej": "Off the top of my head, I would say three or four.",
+     "re": "\\boff the top of my head\\b"
+    },
+    {
+     "en": "What I mean is",
+     "es": "lo que quiero decir es",
+     "ej": "It was hard. What I mean is that nobody explained the rules.",
+     "re": "\\bwhat i mean is\\b"
+    },
+    {
+     "en": "On balance,",
+     "es": "en conjunto,",
+     "ej": "On balance, the advantages are greater.",
+     "re": "\\bon balance\\b"
+    },
+    {
+     "en": "At the end of the day,",
+     "es": "al fin y al cabo,",
+     "ej": "At the end of the day, friends matter more than money.",
+     "re": "\\bat the end of the day\\b"
+    }
+   ]
+  }
+ ],
+ "tareas": [
+  {
+   "id": "foto",
+   "n": "Describir una foto",
+   "seg": "Escrita: 1 minuto. Hablada: 20 s para pensar y 90 s para hablar.",
+   "claves": [
+    "foto_w",
+    "foto_s"
+   ],
+   "ideas": [
+    "¿Quién o qué se ve, y qué está haciendo?",
+    "¿Dónde está? Di una cosa de delante y otra del fondo.",
+    "¿Qué detalle te hace pensar algo? La ropa, la luz, la cara.",
+    "¿Qué acaba de pasar o qué va a pasar ahora?",
+    "Solo hablando: ¿te recuerda a algo tuyo?"
+   ],
+   "plan": [
+    [
+     "Lo principal",
+     "In this photo, I can see…"
+    ],
+    [
+     "Dónde está cada cosa",
+     "In the foreground… / in the background…"
+    ],
+    [
+     "Un detalle y lo que deduces",
+     "Judging by…, … appears to be…"
+    ],
+    [
+     "Tu impresión",
+     "I get the impression that…"
+    ]
+   ],
+   "pide": "Foto: una mujer lee en un sillón, junto a una ventana, con té y libros.",
+   "modelo": "In this photo, I can see a woman reading in an armchair next to a large window. In the foreground, there is a small table with a cup of tea, and in the background there are shelves full of books. Judging by the light, it is probably early in the morning. She appears to be enjoying a quiet moment, and I get the impression that this is her favourite corner of the house.",
+   "usa": [
+    "in the foreground / in the background",
+    "judging by",
+    "appears to be + -ing",
+    "I get the impression that",
+    "What immediately catches my eye is",
+    "as if / as though"
+   ]
+  },
+  {
+   "id": "opinion",
+   "n": "Dar tu opinión por escrito",
+   "seg": "Interactive Writing: 5 min y luego 3 min. Writing Sample: 5 min.",
+   "claves": [
+    "interactiva_w",
+    "muestra_w"
+   ],
+   "ideas": [
+    "Elige un lado en 10 segundos. No tiene que ser lo que piensas de verdad.",
+    "Busca la razón con cuatro palabras: dinero, tiempo, salud, gente. ¿Cuál encaja?",
+    "¿A quién conoces que le haya pasado? Ese es tu ejemplo, y puede ser inventado.",
+    "¿Qué diría alguien que no está de acuerdo? Dale un poco de razón y contesta.",
+    "Contesta a todas las preguntas del enunciado, una por una."
+   ],
+   "plan": [
+    [
+     "Tu postura",
+     "I'd lean towards…, largely because…"
+    ],
+    [
+     "Un ejemplo concreto",
+     "For instance, in my own experience,…"
+    ],
+    [
+     "La consecuencia",
+     "This, in turn,… / which is why…"
+    ],
+    [
+     "La otra parte",
+     "Admittedly,… That said,…"
+    ],
+    [
+     "Cierre",
+     "On balance,…"
+    ]
+   ],
+   "pide": "Is it better to live in a big city or in a small town? Give specific reasons.",
+   "modelo": "I'd lean towards living in a small town, largely because everyday life is cheaper and calmer. For instance, in my own experience, I used to spend an hour a day on the bus, whereas now I walk to class in ten minutes. This, in turn, gives me time to cook and see my friends. Admittedly, a big city offers more jobs and more concerts. That said, I can always visit one at the weekend. On balance, I would rather have more free time than more things to do.",
+   "usa": [
+    "I'd lean towards",
+    "largely because",
+    "in my own experience",
+    "This, in turn,",
+    "Admittedly,",
+    "That said,",
+    "On balance,"
+   ]
+  },
+  {
+   "id": "contar",
+   "n": "Hablar de algo tuyo",
+   "seg": "Read, Then Speak: 20 s y 90 s. Speaking Sample: 30 s y hasta 3 min.",
+   "claves": [
+    "hablar",
+    "muestra_s"
+   ],
+   "ideas": [
+    "Coge el primer recuerdo que te venga. No busques el mejor.",
+    "¿Cuándo fue y con quién estabas?",
+    "¿Qué salió mal o qué te sorprendió?",
+    "¿Qué aprendiste o qué cambió después?",
+    "Si te sobran segundos, compáralo con ahora."
+   ],
+   "plan": [
+    [
+     "Elige uno",
+     "One that comes to mind is…"
+    ],
+    [
+     "Cómo empezó",
+     "It all started when…"
+    ],
+    [
+     "Qué pasó",
+     "I ended up…"
+    ],
+    [
+     "Por qué importa",
+     "What strikes me most is… / which is why…"
+    ],
+    [
+     "Cierre",
+     "Looking back,…"
+    ]
+   ],
+   "pide": "Talk about a skill you learned outside school. How did you learn it, and why was it useful?",
+   "modelo": "One that comes to mind is cooking. It all started when I moved to another city to study and I didn't know how to make anything except pasta. At first it was a disaster, and I ended up eating toast for dinner most nights. Then my grandmother began to explain her recipes to me on the phone, step by step. What strikes me most is how patient she was. Now I cook for my flatmates every Sunday, which is why they never complain about the noise. Looking back, I didn't just learn to cook, I also got closer to her.",
+   "usa": [
+    "One that comes to mind is",
+    "It all started when",
+    "I ended up + -ing",
+    "What strikes me most is",
+    "which is why",
+    "Looking back,"
+   ]
+  },
+  {
+   "id": "charla",
+   "n": "Responder en una conversación",
+   "seg": "Interactive Speaking: 35 s por pregunta, y la oyes una sola vez.",
+   "claves": [
+    "charla"
+   ],
+   "ideas": [
+    "Contesta en la primera frase: sí, no o depende.",
+    "Una razón. Solo una.",
+    "Un ejemplo tuyo, de esta semana si puedes.",
+    "Si no se te ocurre nada, di por qué es difícil la pregunta mientras piensas."
+   ],
+   "plan": [
+    [
+     "Gana dos segundos",
+     "Off the top of my head, I'd say…"
+    ],
+    [
+     "Razón",
+     "largely because…"
+    ],
+    [
+     "Ejemplo",
+     "in my own experience,…"
+    ],
+    [
+     "Cierre",
+     "At the end of the day,…"
+    ]
+   ],
+   "pide": "How do you usually decide what clothes to buy?",
+   "modelo": "Off the top of my head, I'd say it boils down to comfort. I walk a lot, so I need shoes that don't hurt. For example, last month I bought some cheap ones, and I ended up throwing them away. What I mean is that I'd rather buy fewer things, provided that they last. At the end of the day, nobody notices what I'm wearing.",
+   "usa": [
+    "Off the top of my head,",
+    "I'd say that",
+    "it boils down to",
+    "What I mean is",
+    "provided that",
+    "At the end of the day,"
+   ]
+  },
+  {
+   "id": "resumen",
+   "n": "Resumir una conversación",
+   "seg": "Summarize the Conversation: 75 segundos. Va justo: tres frases bastan.",
+   "claves": [
+    "resumen"
+   ],
+   "ideas": [
+    "¿Quién habló con quién y qué necesitaba?",
+    "¿Qué problema o duda salió?",
+    "¿En qué quedaron?",
+    "Escribe algo siempre: una frase completa vale mucho más que nada."
+   ],
+   "plan": [
+    [
+     "Quién y para qué",
+     "I talked to… because I needed…"
+    ],
+    [
+     "Lo importante",
+     "He explained that…, whereas I…"
+    ],
+    [
+     "Acuerdo",
+     "In the end, we agreed to…"
+    ]
+   ],
+   "pide": "Has hablado con tu profesora porque no puedes entregar un trabajo a tiempo.",
+   "modelo": "I talked to my professor because I could not finish my essay on time as a result of a family problem. She explained that late work normally loses marks, but she was understanding. In the end, we agreed that I would hand it in on Monday, provided that I sent her a draft before the weekend.",
+   "usa": [
+    "as a result of",
+    "whereas",
+    "provided that"
+   ]
+  }
+ ],
+ "preguntas": [
+  "Should children learn to cook at school?",
+  "Describe a place where you feel relaxed.",
+  "Is it better to shop online or in a store?",
+  "Talk about a gift you remember well.",
+  "Would you rather work alone or in a team?",
+  "Do people spend too much time on their phones?",
+  "Talk about a journey that did not go as planned.",
+  "Should public transport be free?",
+  "What makes a good neighbour?",
+  "Describe a habit you would like to change.",
+  "Is it important to do sport every week?",
+  "Talk about someone who taught you something useful.",
+  "Is it better to travel alone or with friends?",
+  "What would you improve in your town?",
+  "Do you prefer early mornings or late nights?",
+  "Talk about a time you had to wait a long time."
+ ]
+}
